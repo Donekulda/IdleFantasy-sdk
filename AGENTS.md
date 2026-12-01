@@ -15,6 +15,17 @@ Instructions for AI coding agents (and humans) working in the Idle Fantasy SDK.
   access, networking or wall-clock reads; those belong to clients and reach the SDK through injected ports.
 - Keep every `.md` under `docs/` listed in the `index.toml` of its folder.
 
+## Core principle: stability and performance
+
+- **Stability and performance come first.** The SDK must be stable and as fast as possible, so that it needs as
+  little energy (CPU time, memory, battery) as possible. Prefer simple, predictable algorithms, avoid needless
+  allocations and per-tick work, and compute in closed form instead of simulating step by step where the result is
+  the same.
+- **Offer cheaper alternatives for expensive features.** When a feature that is computationally expensive by design
+  is being added, do not just implement it. First propose to the user several alternative approaches that achieve
+  the same or a very similar result more cheaply (e.g. approximation, caching, precomputation, event-driven updates
+  instead of polling, lower update frequency), with their trade-offs, and let the user choose.
+
 ## The Android reference
 
 - The Android app ([IdleFantasy-android](https://github.com/Donekulda/IdleFantasy-android)) is a **tested
