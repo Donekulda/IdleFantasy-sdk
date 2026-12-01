@@ -1,0 +1,19 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "architecture"
+title = "Architecture"
+summary = "Shape of the SDK and its boundary towards clients."
+layer = "design"
+parent = "../index.toml"
+
+[[documents]]
+path = "overview.md"
+title = "Architecture overview"
+summary = "Engine, state, content, ports and the client boundary."
+status = "planned"
+
+[[folders]]
+path = "decisions"
+index = "decisions/index.toml"
+title = "Decisions (ADR)"

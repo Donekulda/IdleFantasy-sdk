@@ -1,0 +1,20 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "combat"
+title = "Combat"
+summary = "Dungeons, raids, tower, expeditions and the damage model."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "overview.md"
+title = "Domain overview"
+summary = "Dungeons, raids, tower, expeditions and the damage model."
+status = "planned"
+
+[[documents]]
+path = "rules.md"
+title = "Rules and formulas"
+summary = "Rules, formulas and data of the domain as implemented by the SDK."
+status = "planned"

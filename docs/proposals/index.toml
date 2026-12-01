@@ -1,0 +1,16 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "proposals"
+title = "Porting proposals"
+summary = "Paper trail of proposals for replacing Android reference code with the SDK; one subfolder per domain, created on demand."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "template.md"
+title = "Proposal template"
+summary = "Template for a porting proposal: origin, proposal, deviations, decision log."
+status = "stable"
+
+# Domain subfolders are added here as [[folders]] when their first proposal is written.

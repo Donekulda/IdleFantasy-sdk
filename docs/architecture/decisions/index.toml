@@ -1,0 +1,14 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "decisions"
+title = "Decisions (ADR)"
+summary = "Architecture decision records."
+layer = "design"
+parent = "../index.toml"
+
+[[documents]]
+path = "0001-android-as-reference.md"
+title = "ADR 0001: The Android game is a reference, not a specification"
+summary = "Android is a tested baseline; the SDK may follow, adapt or reinterpret it, with proposals as the paper trail."
+status = "draft"

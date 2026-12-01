@@ -1,0 +1,50 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "design"
+title = "SDK design"
+summary = "Internal design: crates, state model, engine API, content and text, persistence, bindings."
+layer = "design"
+parent = "../index.toml"
+
+[[documents]]
+path = "crate-layout.md"
+title = "Crate layout"
+summary = "Workspace crates and module map."
+status = "planned"
+
+[[documents]]
+path = "state-model.md"
+title = "State model"
+summary = "Game state decomposition, typed IDs and invariants."
+status = "planned"
+
+[[documents]]
+path = "engine-api.md"
+title = "Engine API"
+summary = "Engine, commands, events, views, ports, determinism and errors."
+status = "planned"
+
+[[documents]]
+path = "sessions-and-time.md"
+title = "Sessions and time"
+summary = "Wall-clock driven sessions, offline catch-up and resets."
+status = "planned"
+
+[[documents]]
+path = "content-and-text.md"
+title = "Content and text"
+summary = "Game data loading and validation, text references and localization."
+status = "planned"
+
+[[documents]]
+path = "persistence.md"
+title = "Persistence"
+summary = "Versioned snapshots, migrations and save import."
+status = "planned"
+
+[[documents]]
+path = "bindings.md"
+title = "Bindings"
+summary = "Native Rust use and generated bindings for other platforms."
+status = "planned"

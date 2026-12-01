@@ -1,0 +1,39 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "docs"
+title = "Idle Fantasy SDK documentation"
+summary = "Root of the SDK documentation; start with CONCEPT.md."
+layer = "meta"
+# root folder: no parent
+
+[[documents]]
+path = "CONCEPT.md"
+title = "Documentation concept"
+summary = "Purpose, folder structure, the index.toml format and the role of the Android reference."
+status = "draft"
+
+[[folders]]
+path = "architecture"
+index = "architecture/index.toml"
+title = "Architecture"
+
+[[folders]]
+path = "design"
+index = "design/index.toml"
+title = "SDK design"
+
+[[folders]]
+path = "domains"
+index = "domains/index.toml"
+title = "Game domains"
+
+[[folders]]
+path = "proposals"
+index = "proposals/index.toml"
+title = "Porting proposals"
+
+[[folders]]
+path = "process"
+index = "process/index.toml"
+title = "Development process"

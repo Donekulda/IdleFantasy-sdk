@@ -1,0 +1,69 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "domains"
+title = "Game domains"
+summary = "One folder per game system; rules and formulas implemented by the SDK."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "glossary.md"
+title = "Glossary"
+summary = "Shared terminology across domains."
+status = "planned"
+
+[[folders]]
+path = "skills"
+index = "skills/index.toml"
+title = "Skills"
+
+[[folders]]
+path = "prestige"
+index = "prestige/index.toml"
+title = "Prestige"
+
+[[folders]]
+path = "sessions"
+index = "sessions/index.toml"
+title = "Sessions"
+
+[[folders]]
+path = "combat"
+index = "combat/index.toml"
+title = "Combat"
+
+[[folders]]
+path = "quests"
+index = "quests/index.toml"
+title = "Quests"
+
+[[folders]]
+path = "guilds"
+index = "guilds/index.toml"
+title = "Guilds"
+
+[[folders]]
+path = "housing"
+index = "housing/index.toml"
+title = "Housing"
+
+[[folders]]
+path = "economy"
+index = "economy/index.toml"
+title = "Economy"
+
+[[folders]]
+path = "blessings"
+index = "blessings/index.toml"
+title = "Blessings"
+
+[[folders]]
+path = "pets"
+index = "pets/index.toml"
+title = "Pets"
+
+[[folders]]
+path = "persistence"
+index = "persistence/index.toml"
+title = "Persistence"

@@ -1,0 +1,20 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "process"
+title = "Development process"
+summary = "Proposal workflow, testing and documentation conventions."
+layer = "meta"
+parent = "../index.toml"
+
+[[documents]]
+path = "proposal-workflow.md"
+title = "Proposal workflow"
+summary = "When and how porting proposals are written, decided on and kept."
+status = "draft"
+
+[[documents]]
+path = "testing.md"
+title = "Testing"
+summary = "Parity, property and scenario testing."
+status = "planned"

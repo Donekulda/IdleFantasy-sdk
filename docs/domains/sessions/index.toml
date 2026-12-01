@@ -1,0 +1,20 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "sessions"
+title = "Sessions"
+summary = "Timed activities, queue, workers and offline progress."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "overview.md"
+title = "Domain overview"
+summary = "Timed activities, queue, workers and offline progress."
+status = "planned"
+
+[[documents]]
+path = "rules.md"
+title = "Rules and formulas"
+summary = "Rules, formulas and data of the domain as implemented by the SDK."
+status = "planned"

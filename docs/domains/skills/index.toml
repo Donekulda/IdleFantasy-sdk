@@ -1,0 +1,20 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "skills"
+title = "Skills"
+summary = "Skills: XP curves, levels, speeds and drops."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "overview.md"
+title = "Domain overview"
+summary = "Skills: XP curves, levels, speeds and drops."
+status = "planned"
+
+[[documents]]
+path = "rules.md"
+title = "Rules and formulas"
+summary = "Rules, formulas and data of the domain as implemented by the SDK."
+status = "planned"

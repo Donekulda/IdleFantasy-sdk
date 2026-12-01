@@ -1,0 +1,20 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "economy"
+title = "Economy"
+summary = "Shop, mercantile, inn, carnival, prices and food."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "overview.md"
+title = "Domain overview"
+summary = "Shop, mercantile, inn, carnival, prices and food."
+status = "planned"
+
+[[documents]]
+path = "rules.md"
+title = "Rules and formulas"
+summary = "Rules, formulas and data of the domain as implemented by the SDK."
+status = "planned"
