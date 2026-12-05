@@ -12,3 +12,9 @@ path = "0001-android-as-reference.md"
 title = "ADR 0001: The Android game is a reference, not a specification"
 summary = "Android is a tested baseline; the SDK may follow, adapt or reinterpret it, with proposals as the paper trail."
 status = "draft"
+
+[[documents]]
+path = "0002-content-model-layers-and-text.md"
+title = "ADR 0002: Content model, layers, requirements and text"
+summary = "No order in content, layered content with mod overrides, requirement expressions, trait-bound data, SDK-owned content and Fluent text."
+status = "stable"

@@ -1,0 +1,39 @@
+//! Serde types for every game-data JSON file, mirroring the Android `data/json/*.kt` models.
+//!
+//! Unknown keys are ignored (forward compatible); missing required keys are errors. Fields the Kotlin
+//! models default carry `#[serde(default)]` with the same default.
+
+mod combat;
+mod economy;
+mod quests;
+mod registry;
+mod seasonal;
+mod skills;
+mod world;
+
+pub use combat::*;
+pub use economy::*;
+pub use quests::*;
+pub use registry::*;
+pub use seasonal::*;
+pub use skills::*;
+pub use world::*;
+
+/// Key of a game object (item, enemy, skill, ...): the snake_case key used in the JSON files.
+pub type Key = String;
+
+pub(crate) fn one() -> u32 {
+    1
+}
+
+pub(crate) fn one_f32() -> f32 {
+    1.0
+}
+
+pub(crate) fn max_level() -> u32 {
+    99
+}
+
+pub(crate) fn emoji_fire() -> String {
+    "🔥".to_owned()
+}

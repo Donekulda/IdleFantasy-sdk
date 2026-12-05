@@ -1,0 +1,24 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "core"
+title = "Core proposals"
+summary = "Proposals for cross-cutting units with no single domain (content types, save import, RNG, text keys)."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "content-types.md"
+title = "Proposal: Game-data JSON types and loader"
+summary = "Origin of the Android data/json classes, GameDataRepository and assets/data, and how the if-content crate (typed content, Content::validate, embedded/from_dir) replaces them."
+status = "draft"
+decision = "adapted"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/data/json/",
+  "app/src/main/kotlin/com/fantasyidler/repository/GameDataRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/di/AppModule.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/CarnivalRepository.kt",
+  "app/src/main/assets/data/",
+]
+reference = "acb5e30"

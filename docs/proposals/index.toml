@@ -14,3 +14,8 @@ summary = "Template for a porting proposal: origin, proposal, deviations, decisi
 status = "stable"
 
 # Domain subfolders are added here as [[folders]] when their first proposal is written.
+
+[[folders]]
+path = "core"
+index = "core/index.toml"
+title = "Core proposals"
