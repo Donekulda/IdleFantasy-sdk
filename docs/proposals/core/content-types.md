@@ -367,6 +367,9 @@ pub struct ContentIssue { pub rule: &'static str, pub file: String, pub key: Str
   | V14 town and house | `buildings`: `tiers` not empty, `construction_level_required` non-decreasing, `materials` -> item universe; `house_tiles.items`: `rotates_to` and `name_key` -> `items` of the same file, `materials` -> item universe, `footprint_w/h` >= 1; `rooms` and `expansion` tiers' materials -> item universe. Sprite rects are presentation and only checked for non-negative size. |
   | V15 economy | `marketplace`: every item key -> item universe, `price` >= 0, `stock` parses, `mercantile_level_required` in 0..=99; `trade_routes`: `xp_ranges` and `coin_ranges` have the same threshold keys, `min` <= `max`, `level_required` of routes not duplicated; `carnival_prizes`: `type` in {equipment, pet, xp_lamp}, key -> `equipment.json` for `equipment` and -> `pets.json` for `pet`, `xp_amount` > 0 for `xp_lamp`, `requirements` -> `SkillId`; `blessings.type` known (serde), `magnitude` > 0; `mercenaries` stats >= 0, `hire_cost` > 0. |
   | V16 prestige | `skill` -> `SkillId`; per skill unique path `key`; node `effect` in the 17 documented effects (`PrestigeData.kt:8-27`); `unlock_recipe` nodes have `unlock` -> some recipe table key; `races` values in the race list (list location unverified); `cost` >= 0; within a path `value` non-decreasing (*warn*, since "values are totals", `PrestigeData.kt:5-6`). |
+  | V17 requirement references | every `entry` leaf names an existing entry of its table (any table; single-object tables have no entries); `skill_level` skills are skill keys; `guild_level` guilds are skill or combat guild keys; `at_least n` has at least `n` operands. Added 2026-12-05 with ADR 0002. |
+  | V18 requirement cycles | no cycle over positive references across all tables: `not`, `nand`, `nor` and `at_most` flip polarity, only positive references are edges, `xor` operands are edges whatever their polarity. Each strongly connected group is reported once with one cycle path and the layer of every entry. Added 2026-12-05. |
+  | V19 traits | every `traits` tag is known and its parameters are present, typed and not unknown. Added 2026-12-05. |
 
   Issues are collected, not first-failure: `validate()` returns the whole list so one CI run shows every dangling key.
 - **Determinism & time:** n/a for randomness and time (no RNG, no clock). Determinism of the loaded structure:
@@ -496,3 +499,10 @@ pub struct ContentIssue { pub rule: &'static str, pub file: String, pub key: Str
   family removal by file stem, id lists merged by id without removal, single-object files replaced whole);
   `layer.json` manifests with `ignore` patterns; `Content::origin` provenance and the layer in every error and
   validation issue. `ContentSource::list(dir)` became `files()`; sources report `SourceError`.
+- `2026-12-05` — requirements and traits implemented ([content and text](../../design/content-and-text.md)):
+  `Requirement` (`and`, `or`, `not`, `nand`, `nor`, `xor` = exactly one, `at_least`, `at_most`; leaves
+  `skill_level`, `total_level`, `combat_level`, `guild_level`, `flag`, `entry`, `badges`), `evaluate` and
+  `explain`; legacy gate fields folded into `requires` at load (meanings verified in Android, cited in
+  `crates/if-content/src/legacy.rs`); traits `food` and `two_handed`; rules V17-V19. The planned "progression has
+  a root" rule is not separate: with no positive cycle, every group of entries already has one without positive
+  references, and counting negative references would forbid the mutual exclusion Q26 allows.

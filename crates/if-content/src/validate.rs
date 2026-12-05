@@ -24,6 +24,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.quests();
     v.world();
     v.seasonal();
+    v.requirements();
     ValidationReport {
         errors: v.issues,
         warnings: Vec::new(),
@@ -474,6 +475,19 @@ impl Check<'_> {
                 let path = format!("night_market.{}.items", o.id);
                 self.items_of(t, k, &path, o.items.keys());
             }
+        }
+    }
+
+    /// V17-V19: requirement references, positive cycles, traits.
+    fn requirements(&mut self) {
+        let c = self.c;
+        let gates = crate::gates::gates(c);
+        let problems = crate::gates::references(c, &gates)
+            .into_iter()
+            .chain(crate::gates::cycles(c, &gates))
+            .chain(crate::gates::rejected_traits(c));
+        for p in problems {
+            self.bad(p.table, &p.entry, &p.path, p.message);
         }
     }
 }
