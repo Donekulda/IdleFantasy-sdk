@@ -34,8 +34,8 @@ status = "planned"
 [[documents]]
 path = "content-and-text.md"
 title = "Content and text"
-summary = "Game data loading and validation, text references and localization."
-status = "planned"
+summary = "Game data tables, layers and mods, manifests, provenance; later requirements, traits and text."
+status = "draft"
 
 [[documents]]
 path = "persistence.md"

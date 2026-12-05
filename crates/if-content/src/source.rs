@@ -5,13 +5,35 @@ use std::borrow::Cow;
 
 use crate::error::ContentError;
 
-/// Read access to one content tree, addressed by `/`-separated paths relative to its root
+/// Read access to one content tree (a layer), addressed by `/`-separated paths relative to its root
 /// (`ores.json`, `dungeons/spider_den.json`).
 pub trait ContentSource {
-    /// The text of one file; [`ContentError::Missing`] if it does not exist.
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, ContentError>;
-    /// Sorted names of the `*.json` files directly inside `dir`.
-    fn list(&self, dir: &str) -> Result<Vec<String>, ContentError>;
+    /// The text of one file; [`SourceError::Missing`] if it does not exist.
+    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError>;
+    /// Every file of the tree, recursively, as sorted `/`-separated relative paths. Files that are not
+    /// content (`README.md`, art) may be listed; the loader decides what it reads.
+    fn files(&self) -> Result<Vec<String>, SourceError>;
+}
+
+/// A failure of a [`ContentSource`]; the loader adds the layer and path ([`ContentError`]).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SourceError {
+    Missing,
+    Io(String),
+}
+
+impl SourceError {
+    pub(crate) fn at(self, layer: &str, path: &str) -> ContentError {
+        let (layer, path) = (layer.to_owned(), path.to_owned());
+        match self {
+            Self::Missing => ContentError::Missing { layer, path },
+            Self::Io(message) => ContentError::Io {
+                layer,
+                path,
+                message,
+            },
+        }
+    }
 }
 
 /// The content shipped with the crate (`sdk/content`, embedded at build time). Reading it copies nothing.
@@ -26,24 +48,21 @@ mod embedded_files {
 
 #[cfg(feature = "embedded-content")]
 impl ContentSource for EmbeddedContent {
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, ContentError> {
+    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
         embedded_files::EMBEDDED_FILES
             .iter()
             .find(|(p, _)| *p == path)
             .map(|(_, text)| Cow::Borrowed(*text))
-            .ok_or_else(|| ContentError::Missing {
-                path: path.to_owned(),
-            })
+            .ok_or(SourceError::Missing)
     }
 
-    fn list(&self, dir: &str) -> Result<Vec<String>, ContentError> {
-        let prefix = format!("{dir}/");
-        Ok(embedded_files::EMBEDDED_FILES
+    fn files(&self) -> Result<Vec<String>, SourceError> {
+        let mut files: Vec<String> = embedded_files::EMBEDDED_FILES
             .iter()
-            .filter_map(|(p, _)| p.strip_prefix(&prefix))
-            .filter(|rest| !rest.contains('/'))
-            .map(str::to_owned)
-            .collect())
+            .map(|(p, _)| (*p).to_owned())
+            .collect();
+        files.sort();
+        Ok(files)
     }
 }
 
@@ -61,37 +80,31 @@ impl DirSource {
 
 #[cfg(feature = "fs")]
 impl ContentSource for DirSource {
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, ContentError> {
+    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
         std::fs::read_to_string(self.0.join(path))
             .map(Cow::Owned)
             .map_err(|e| match e.kind() {
-                std::io::ErrorKind::NotFound => ContentError::Missing {
-                    path: path.to_owned(),
-                },
-                _ => ContentError::Io {
-                    path: path.to_owned(),
-                    message: e.to_string(),
-                },
+                std::io::ErrorKind::NotFound => SourceError::Missing,
+                _ => SourceError::Io(e.to_string()),
             })
     }
 
-    fn list(&self, dir: &str) -> Result<Vec<String>, ContentError> {
-        let io = |e: std::io::Error| ContentError::Io {
-            path: dir.to_owned(),
-            message: e.to_string(),
-        };
-        let mut names = Vec::new();
-        for entry in std::fs::read_dir(self.0.join(dir)).map_err(io)? {
-            let name = entry
-                .map_err(io)?
-                .file_name()
-                .to_string_lossy()
-                .into_owned();
-            if name.ends_with(".json") {
-                names.push(name);
+    fn files(&self) -> Result<Vec<String>, SourceError> {
+        fn walk(dir: &std::path::Path, prefix: &str, out: &mut Vec<String>) -> std::io::Result<()> {
+            for entry in std::fs::read_dir(dir)? {
+                let entry = entry?;
+                let name = format!("{prefix}{}", entry.file_name().to_string_lossy());
+                if entry.file_type()?.is_dir() {
+                    walk(&entry.path(), &format!("{name}/"), out)?;
+                } else {
+                    out.push(name);
+                }
             }
+            Ok(())
         }
-        names.sort();
-        Ok(names)
+        let mut files = Vec::new();
+        walk(&self.0, "", &mut files).map_err(|e| SourceError::Io(e.to_string()))?;
+        files.sort();
+        Ok(files)
     }
 }

@@ -89,7 +89,8 @@ Findings that drove the decisions:
 ## Consequences
 
 - Implementation order: (1) Phase 0 crate rework (done with this ADR: `KeyMap`, `ContentSource`, merged skills,
-  `ValidationReport`, XP fixture); (2) layers and manifests; (3) the `Requirement` and traits frameworks;
+  `ValidationReport`, XP fixture); (2) layers and manifests (done: `Table`, `Layer`, `layer.json`, provenance,
+  see [content and text](../../design/content-and-text.md)); (3) the `Requirement` and traits frameworks;
   then each domain's restructuring in Phases 1-4, and `if-text` with the translation import.
 - Android adoption step 2 (`content via the SDK`) reads restructured content through the bindings; Android's own
   JSON and Kotlin data classes are not kept compatible.
