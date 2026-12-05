@@ -1,4 +1,5 @@
 use crate::KeyMap;
+use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
@@ -82,6 +83,9 @@ pub struct OreData {
     pub level_required: u32,
     pub xp_per_ore: u32,
     pub time_per_ore: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -92,6 +96,9 @@ pub struct TreeData {
     pub level_required: u32,
     pub xp_per_log: u32,
     pub time_per_log: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Bonus gem drop while mining (`gems.json`).
@@ -101,6 +108,9 @@ pub struct GemData {
     pub description: String,
     pub drop_rate: f64,
     pub rarity: String,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -109,6 +119,9 @@ pub struct FishData {
     pub level_required: u32,
     pub xp_per_catch: u32,
     pub time_per_catch: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// A burnable log (`logs.json`).
@@ -119,6 +132,9 @@ pub struct LogData {
     pub xp_per_log: u32,
     #[serde(default = "one")]
     pub time_per_log: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -129,6 +145,9 @@ pub struct AgilityCourseData {
     pub xp_per_success: u32,
     #[serde(default)]
     pub description: String,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -141,6 +160,9 @@ pub struct BoneData {
     pub time_per_bone: u32,
     #[serde(default)]
     pub is_ash: bool,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 fn sixty() -> u32 {
@@ -167,6 +189,9 @@ pub struct ThievingNpcData {
     pub coins_max: u32,
     #[serde(default)]
     pub loot_table: Vec<ThievingLootEntry>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -183,6 +208,9 @@ pub struct CropData {
     pub yield_max: u32,
     #[serde(default)]
     pub seed_cost: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 impl CropData {
@@ -203,6 +231,9 @@ pub struct SmithingRecipe {
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Cooking recipe (`recipes/cooking.json`): raw to cooked.
@@ -215,6 +246,12 @@ pub struct CookingRecipe {
     pub xp_per_item: f64,
     pub healing_value: u32,
     pub time_per_item: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
+    /// Behaviour tags; legacy fields are folded into them at load.
+    #[serde(default, skip_serializing_if = "Traits::is_empty")]
+    pub traits: Traits,
 }
 
 /// Fletching recipe (`recipes/fletching.json`): bows, arrows and components.
@@ -237,6 +274,9 @@ pub struct FletchingRecipe {
     pub strength_bonus: Option<i32>,
     #[serde(default)]
     pub requirements: KeyMap<Key, u32>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Crafting recipe (`recipes/crafting.json`): jewellery and other precious items.
@@ -250,6 +290,9 @@ pub struct CraftingRecipe {
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Construction recipe (`recipes/construction.json`): furniture and structures.
@@ -261,6 +304,9 @@ pub struct ConstructionRecipe {
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Herblore recipe (`recipes/herblore.json`): a potion and the stat bonuses it grants.
@@ -275,6 +321,9 @@ pub struct HerbloreRecipe {
     #[serde(default = "onetwenty")]
     pub time_per_item: u32,
     pub effects: KeyMap<Key, u32>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 fn onetwenty() -> u32 {

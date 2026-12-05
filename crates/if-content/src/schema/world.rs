@@ -1,4 +1,5 @@
 use crate::KeyMap;
+use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
@@ -21,6 +22,9 @@ pub struct BlessingData {
     pub kind: BlessingType,
     /// 1.10 multiplier for XP, 3 for defense, 0.10 for coins.
     pub magnitude: f32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -143,6 +147,9 @@ pub struct ArenaZone {
     /// Rolled once per battle won.
     #[serde(default)]
     pub loot: Vec<ArenaLoot>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -168,6 +175,9 @@ pub struct ArenaTrainer {
     pub reward_coins: u64,
     #[serde(default)]
     pub reward_items: KeyMap<Key, u32>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// One purchasable node of a prestige skill tree.
@@ -190,6 +200,9 @@ pub struct PrestigeNodeData {
     /// Recipe key unlocked (`unlock_recipe` effect only).
     #[serde(default)]
     pub unlock: Option<Key>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// An ordered tier chain: each node requires the previous node in the same path.
@@ -231,6 +244,9 @@ pub struct SkillingDungeonData {
     /// Combat dungeon unlocked when `note_threshold` is reached.
     pub unlock_dungeon: Key,
     pub unlock_message: String,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 fn note_chance() -> f64 {

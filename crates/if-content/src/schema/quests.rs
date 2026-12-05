@@ -1,4 +1,5 @@
 use crate::KeyMap;
+use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
@@ -21,6 +22,9 @@ pub struct QuestData {
     /// Hidden until this combat dungeon is unlocked.
     #[serde(default)]
     pub requires_dungeon_unlock: Option<Key>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -46,6 +50,9 @@ pub struct DailyQuestTemplate {
     pub description: String,
     #[serde(default = "one")]
     pub level_required: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// A weekly quest template (`weekly_quests.json`); same shape as the daily one.
@@ -77,6 +84,9 @@ pub struct GuildQuestData {
     pub amount: u32,
     pub description: String,
     pub rewards: GuildQuestRewards,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -92,4 +102,7 @@ pub struct GuildDailyTemplate {
     pub amount: u32,
     pub description: String,
     pub rewards: GuildQuestRewards,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
