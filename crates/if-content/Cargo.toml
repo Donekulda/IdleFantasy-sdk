@@ -1,0 +1,21 @@
+[package]
+name = "if-content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Static Idle Fantasy game data: typed JSON schema, loading and cross-reference validation."
+
+[features]
+default = ["embedded-content"]
+# Bakes `<sdk>/content` into the binary (`Content::embedded()`).
+embedded-content = []
+# Enables `Content::from_dir` (file access is opt-in: the SDK itself stays IO-free).
+fs = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+if-content = { path = ".", features = ["fs"] }

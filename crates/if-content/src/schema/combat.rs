@@ -1,0 +1,308 @@
+use crate::KeyMap;
+
+use serde::{Deserialize, Serialize};
+
+use super::{Key, one_f32};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EnemyData {
+    pub name: Key,
+    pub display_name: String,
+    pub hp: u32,
+    pub combat_stats: EnemyCombatStats,
+    pub defensive_stats: EnemyDefensiveStats,
+    pub xp_drops: KeyMap<Key, u32>,
+    #[serde(default)]
+    pub drop_table: Vec<DropEntry>,
+    #[serde(default)]
+    pub always_drops: Vec<AlwaysDrop>,
+    #[serde(default)]
+    pub tags: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EnemyCombatStats {
+    pub attack_level: u32,
+    pub strength_level: u32,
+    pub defense_level: u32,
+    pub attack_bonus: i32,
+    pub strength_bonus: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EnemyDefensiveStats {
+    pub attack_defense: i32,
+    pub strength_defense: i32,
+    pub ranged_defense: i32,
+    pub magic_defense: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DropEntry {
+    pub item: Key,
+    pub chance: f64,
+    pub quantity_min: u32,
+    pub quantity_max: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AlwaysDrop {
+    pub item: Key,
+    pub quantity: u32,
+}
+
+/// A combat dungeon (`dungeons/*.json`), keyed by `name`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DungeonData {
+    pub name: Key,
+    pub display_name: String,
+    pub description: String,
+    pub recommended_level: u32,
+    pub encounter_rate: f64,
+    pub enemy_spawns: Vec<EnemySpawn>,
+    /// Only reachable through a lore unlock, not the level gate.
+    #[serde(default)]
+    pub lore_unlock_only: bool,
+    /// Rolled once per completed run (not per kill).
+    #[serde(default)]
+    pub rare_drops: Vec<ChanceDrop>,
+    /// The player cannot die here; HP is clamped to 1.
+    #[serde(default)]
+    pub safe_zone: bool,
+    #[serde(default)]
+    pub lore_hint: Option<String>,
+    /// Only listed while the matching seasonal event is active.
+    #[serde(default)]
+    pub event_key: Option<Key>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EnemySpawn {
+    pub enemy: Key,
+    pub weight: u32,
+}
+
+/// Item with a drop chance and no quantity range (dungeon/boss rare drops, skill drop tables).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ChanceDrop {
+    pub item: Key,
+    pub chance: f64,
+}
+
+/// A boss or raid boss (`raid_bosses.json`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BossData {
+    pub id: Key,
+    pub display_name: String,
+    pub emoji: String,
+    pub description: String,
+    pub combat_level_required: u32,
+    pub duration_minutes: u32,
+    pub hp: u32,
+    pub combat_stats: BossCombatStats,
+    pub defensive_stats: BossDefensiveStats,
+    pub xp_rewards: KeyMap<Key, u32>,
+    pub common_loot: BossCommonLoot,
+    pub rare_drops: Vec<ChanceDrop>,
+    #[serde(default)]
+    pub pet: Option<BossPet>,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    #[serde(default)]
+    pub event_key: Option<Key>,
+    /// Unlocked by completing the Grand Monument.
+    #[serde(default)]
+    pub requires_monument: bool,
+    /// Unlocked once the town Dock is built.
+    #[serde(default)]
+    pub requires_dock: bool,
+    /// Main story boss, listed once the story reaches its chapter.
+    #[serde(default)]
+    pub requires_story: bool,
+    /// Minimum total level; 0 means no gate.
+    #[serde(default)]
+    pub total_level_required: u32,
+    /// Raid tier: unbeatable solo, fought with hired mercenaries.
+    #[serde(default)]
+    pub raid: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BossCombatStats {
+    #[serde(default = "super::one")]
+    pub attack_level: u32,
+    #[serde(default = "super::one")]
+    pub strength_level: u32,
+    #[serde(default = "super::one")]
+    pub defense_level: u32,
+    #[serde(default)]
+    pub attack_bonus: i32,
+    #[serde(default)]
+    pub strength_bonus: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BossDefensiveStats {
+    #[serde(default)]
+    pub attack_defense: i32,
+    #[serde(default)]
+    pub strength_defense: i32,
+    #[serde(default)]
+    pub ranged_defense: i32,
+    #[serde(default)]
+    pub magic_defense: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BossCommonLoot {
+    pub coins_min: u32,
+    pub coins_max: u32,
+    pub items: KeyMap<Key, Range>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Range {
+    pub min: u32,
+    pub max: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BossPet {
+    pub id: Key,
+    pub display_name: String,
+    pub emoji: String,
+    pub chance: f64,
+}
+
+/// Equipment, tools, capes and heirlooms (`equipment.json`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EquipmentData {
+    pub name: Key,
+    pub display_name: String,
+    pub slot: String,
+    #[serde(default)]
+    pub combat_style: Option<String>,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub attack_bonus: i32,
+    #[serde(default)]
+    pub strength_bonus: i32,
+    #[serde(default)]
+    pub defense_bonus: i32,
+    #[serde(default)]
+    pub ranged_attack_bonus: Option<i32>,
+    #[serde(default)]
+    pub ranged_strength_bonus: Option<i32>,
+    #[serde(default)]
+    pub magic_attack_bonus: Option<i32>,
+    #[serde(default)]
+    pub magic_damage_bonus: Option<i32>,
+    #[serde(default)]
+    pub requirements: KeyMap<Key, u32>,
+    #[serde(default)]
+    pub infinite_runes: Option<String>,
+    #[serde(default)]
+    pub attack_speed: Option<f64>,
+    // Gathering/skilling tool efficiency (absent for combat gear).
+    #[serde(default)]
+    pub mining_efficiency: Option<f32>,
+    #[serde(default)]
+    pub woodcutting_efficiency: Option<f32>,
+    #[serde(default)]
+    pub fishing_efficiency: Option<f32>,
+    #[serde(default)]
+    pub farming_efficiency: Option<f32>,
+    #[serde(default)]
+    pub smithing_efficiency: Option<f32>,
+    #[serde(default)]
+    pub firemaking_efficiency: Option<f32>,
+    #[serde(default)]
+    pub agility_efficiency: Option<f32>,
+    #[serde(default)]
+    pub cooking_efficiency: Option<f32>,
+    #[serde(default)]
+    pub thieving_efficiency: Option<f32>,
+    #[serde(default)]
+    pub cape_skill: Option<Key>,
+    #[serde(default)]
+    pub cape_bonus: f32,
+    #[serde(default)]
+    pub two_handed: bool,
+    /// Marks an heirloom and names the skill whose XP levels it.
+    #[serde(default)]
+    pub heirloom_skill: Option<Key>,
+    /// Item-level-1 stats; the plain fields hold the level-99 potential.
+    #[serde(default)]
+    pub heirloom_base: Option<HeirloomBase>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct HeirloomBase {
+    #[serde(default)]
+    pub attack_bonus: i32,
+    #[serde(default)]
+    pub strength_bonus: i32,
+    #[serde(default)]
+    pub defense_bonus: i32,
+    #[serde(default)]
+    pub ranged_attack_bonus: i32,
+    #[serde(default)]
+    pub ranged_strength_bonus: i32,
+    #[serde(default)]
+    pub magic_attack_bonus: i32,
+    #[serde(default)]
+    pub magic_damage_bonus: i32,
+    /// Starting value of whichever single `*_efficiency` field the tool defines.
+    #[serde(default = "one_f32")]
+    pub efficiency: f32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SpellData {
+    pub display_name: String,
+    pub rune_type: Key,
+    pub magic_level_required: u32,
+    pub max_hit: u32,
+    pub rune_cost: u32,
+    #[serde(default)]
+    pub description: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RuneData {
+    pub display_name: String,
+    pub level_required: u32,
+    pub essence_cost: u32,
+    pub xp_per_rune: f64,
+    pub time_per_rune: u32,
+    #[serde(default)]
+    pub description: String,
+}
+
+/// A hireable raid mercenary (`mercenaries.json`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MercenaryData {
+    pub id: Key,
+    pub display_name: String,
+    pub emoji: String,
+    /// `cheap`, `seasoned` or `elite`: display grouping only.
+    pub tier: String,
+    pub combat_style: String,
+    pub attack_level: u32,
+    pub strength_level: u32,
+    pub defense_level: u32,
+    pub hp: u32,
+    pub attack_bonus: i32,
+    pub strength_bonus: i32,
+    /// Coins for a contract lasting until the next daily reset.
+    pub hire_cost: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SlayerTaskData {
+    pub min_kills: u32,
+    pub max_kills: u32,
+    pub slayer_level: u32,
+    pub xp_per_kill: u32,
+}
