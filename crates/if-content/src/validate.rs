@@ -10,6 +10,7 @@ struct Check<'a> {
     c: &'a Content,
     items: BTreeSet<String>,
     issues: Vec<ValidationIssue>,
+    warnings: Vec<ValidationIssue>,
 }
 
 pub(crate) fn run(c: &Content) -> ValidationReport {
@@ -17,6 +18,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
         c,
         items: item_universe(c),
         issues: Vec::new(),
+        warnings: Vec::new(),
     };
     v.skills_and_gathering();
     v.recipes();
@@ -27,7 +29,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.requirements();
     ValidationReport {
         errors: v.issues,
-        warnings: Vec::new(),
+        warnings: v.warnings,
     }
 }
 
@@ -68,9 +70,15 @@ fn item_universe(c: &Content) -> BTreeSet<String> {
 }
 
 impl Check<'_> {
-    /// Reports a problem at `path` inside the entry `entry` of `table`; layer and file come from the
-    /// entry's origin. Single-object tables use the empty entry key.
-    fn bad(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+    /// Builds the issue for `path` inside the entry `entry` of `table`; layer and file come from the entry's
+    /// origin. Single-object tables use the empty entry key.
+    fn issue(
+        &self,
+        table: Table,
+        entry: &str,
+        path: &str,
+        message: impl Into<String>,
+    ) -> ValidationIssue {
         let c = self.c;
         let (layer, file) = match c.origin(table, entry) {
             Some(o) => (c.layers()[o.layer].name.clone(), o.path.to_string()),
@@ -88,12 +96,24 @@ impl Check<'_> {
             (_, e, "") => e.to_owned(),
             (_, e, p) => format!("{e}.{p}"),
         };
-        self.issues.push(ValidationIssue {
+        ValidationIssue {
             layer,
             file,
             key,
             message: message.into(),
-        });
+        }
+    }
+
+    /// Reports an error: content that cannot be used.
+    fn bad(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+        let issue = self.issue(table, entry, path, message);
+        self.issues.push(issue);
+    }
+
+    /// Reports a warning: tolerated for mods, rejected by CI for the shipped base.
+    fn warn(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+        let issue = self.issue(table, entry, path, message);
+        self.warnings.push(issue);
     }
 
     fn item(&mut self, table: Table, entry: &str, path: &str, item: &str) {
@@ -182,6 +202,7 @@ impl Check<'_> {
             if let Some(s) = &e.heirloom_skill {
                 self.skill(t, k, "heirloom_skill", s);
             }
+            self.gear_modifiers(k, e);
             if let Some(r) = &e.infinite_runes
                 && r != "all"
                 && !c.runes.contains_key(r)
@@ -198,6 +219,117 @@ impl Check<'_> {
         for k in c.slayer_tasks.keys() {
             if !c.enemies.contains_key(k) {
                 self.bad(Table::SlayerTasks, k, "", "no enemy with this key");
+            }
+        }
+    }
+
+    /// Gear boost rules (V18): one entry per effective (kind, scope, op), a usable `op`, matching scope fields,
+    /// known skills, values inside the kind's range, `base`/`max` only on heirlooms.
+    fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
+        let t = Table::Equipment;
+        let mut seen = BTreeSet::new();
+        for (i, m) in e.modifiers.iter().enumerate() {
+            let at = |field: &str| format!("modifiers[{i}].{field}");
+            let op = m.effective_op();
+            if op.is_none() {
+                let message = format!("kind `{:?}` has no default `op`; state one", m.kind);
+                self.bad(t, key, &at("op"), message);
+            }
+            if !seen.insert((m.kind, m.skill.clone(), m.stat, op)) {
+                let message = "duplicate modifier (same kind, scope and op) on one item";
+                self.bad(t, key, &at("kind"), message);
+            }
+            match (m.kind, &m.skill, m.stat) {
+                (ModifierKind::CombatStat, Some(_), _) => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("skill"),
+                        "a `combat_stat` modifier cannot be skill-scoped",
+                    );
+                }
+                (ModifierKind::CombatStat, None, None) => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("stat"),
+                        "a `combat_stat` modifier needs a `stat`",
+                    );
+                }
+                (kind, _, Some(_)) if kind != ModifierKind::CombatStat => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("stat"),
+                        "`stat` is only valid on a `combat_stat` modifier",
+                    );
+                }
+                _ => {}
+            }
+            if let Some(s) = &m.skill {
+                self.skill(t, key, &at("skill"), s);
+            }
+            let (values, scaled): (&[f64], bool) = match &m.value {
+                ModifierValue::Fixed(v) => (&[*v][..], false),
+                ModifierValue::Scaled { base, max } => (&[*base, *max][..], true),
+            };
+            if let Some(op) = op {
+                let range = m.kind.value_range(op);
+                if values.iter().any(|v| !v.is_finite() || !range.contains(v)) {
+                    let message = format!(
+                        "value outside the allowed range {}..={} for `{op:?}`",
+                        range.start(),
+                        range.end()
+                    );
+                    self.bad(t, key, &at("value"), message);
+                }
+            }
+            if scaled {
+                if e.heirloom_skill.is_none() {
+                    self.bad(
+                        t,
+                        key,
+                        &at("base"),
+                        "`base`/`max` are only valid on a heirloom",
+                    );
+                } else if let ModifierValue::Scaled { base, max } = m.value
+                    && base > max
+                {
+                    self.warn(t, key, &at("base"), "heirloom `base` exceeds `max`");
+                }
+            }
+        }
+        if let Some(b) = &e.heirloom_base {
+            let stats = [
+                ("attack_bonus", b.attack_bonus, Some(e.attack_bonus)),
+                ("strength_bonus", b.strength_bonus, Some(e.strength_bonus)),
+                ("defense_bonus", b.defense_bonus, Some(e.defense_bonus)),
+                (
+                    "ranged_attack_bonus",
+                    b.ranged_attack_bonus,
+                    e.ranged_attack_bonus,
+                ),
+                (
+                    "ranged_strength_bonus",
+                    b.ranged_strength_bonus,
+                    e.ranged_strength_bonus,
+                ),
+                (
+                    "magic_attack_bonus",
+                    b.magic_attack_bonus,
+                    e.magic_attack_bonus,
+                ),
+                (
+                    "magic_damage_bonus",
+                    b.magic_damage_bonus,
+                    e.magic_damage_bonus,
+                ),
+            ];
+            for (name, base, max) in stats {
+                if max.is_some_and(|max| base > max) {
+                    let message = format!("heirloom_base `{name}` exceeds the maximum stat");
+                    self.warn(t, key, &format!("heirloom_base.{name}"), message);
+                }
             }
         }
     }

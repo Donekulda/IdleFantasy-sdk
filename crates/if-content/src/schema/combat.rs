@@ -3,7 +3,7 @@ use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
-use super::{Key, one_f32};
+use super::{GearModifier, Key, one_f32};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EnemyData {
@@ -288,24 +288,25 @@ pub struct EquipmentData {
     pub infinite_runes: Option<String>,
     #[serde(default)]
     pub attack_speed: Option<f64>,
-    // Gathering/skilling tool efficiency (absent for combat gear).
-    #[serde(default)]
+    // Gathering/skilling tool efficiency (absent for combat gear). Legacy inputs: folded into `modifiers`
+    // at load and never written back.
+    #[serde(default, skip_serializing)]
     pub mining_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub woodcutting_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub fishing_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub farming_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub smithing_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub firemaking_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub agility_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub cooking_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub thieving_efficiency: Option<f32>,
     #[serde(default)]
     pub cape_skill: Option<Key>,
@@ -319,6 +320,9 @@ pub struct EquipmentData {
     /// Item-level-1 stats; the plain fields hold the level-99 potential.
     #[serde(default)]
     pub heirloom_base: Option<HeirloomBase>,
+    /// Gear boosts (ADR 0003). The legacy `*_efficiency` fields above are folded into this list at load.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub modifiers: Vec<GearModifier>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,

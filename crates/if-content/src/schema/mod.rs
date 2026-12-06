@@ -5,6 +5,7 @@
 
 mod combat;
 mod economy;
+mod modifiers;
 mod quests;
 mod registry;
 mod seasonal;
@@ -13,6 +14,7 @@ mod world;
 
 pub use combat::*;
 pub use economy::*;
+pub use modifiers::*;
 pub use quests::*;
 pub use registry::*;
 pub use seasonal::*;
