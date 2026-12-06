@@ -1,4 +1,5 @@
 use crate::KeyMap;
+use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
@@ -74,6 +75,9 @@ pub struct DungeonData {
     /// Only listed while the matching seasonal event is active.
     #[serde(default)]
     pub event_key: Option<Key>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -125,6 +129,9 @@ pub struct BossData {
     /// Raid tier: unbeatable solo, fought with hired mercenaries.
     #[serde(default)]
     pub raid: bool,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -235,6 +242,12 @@ pub struct EquipmentData {
     /// Item-level-1 stats; the plain fields hold the level-99 potential.
     #[serde(default)]
     pub heirloom_base: Option<HeirloomBase>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
+    /// Behaviour tags; legacy fields are folded into them at load.
+    #[serde(default, skip_serializing_if = "Traits::is_empty")]
+    pub traits: Traits,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -267,6 +280,9 @@ pub struct SpellData {
     pub rune_cost: u32,
     #[serde(default)]
     pub description: String,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -278,6 +294,9 @@ pub struct RuneData {
     pub time_per_rune: u32,
     #[serde(default)]
     pub description: String,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// A hireable raid mercenary (`mercenaries.json`).

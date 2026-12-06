@@ -122,6 +122,53 @@ impl Content {
         self.origins.get(&table)?.get(key)
     }
 
+    /// Whether `table` has an entry `key`. Single-object tables have no keyed entries.
+    pub fn contains(&self, table: Table, key: &str) -> bool {
+        use Table::*;
+        match table {
+            ItemCategories => self.item_categories.contains_key(key),
+            Skills => self.skills.contains_key(key),
+            Ores => self.ores.contains_key(key),
+            Trees => self.trees.contains_key(key),
+            Gems => self.gems.contains_key(key),
+            Fish => self.fish.contains_key(key),
+            Logs => self.logs.contains_key(key),
+            AgilityCourses => self.agility_courses.contains_key(key),
+            Bones => self.bones.contains_key(key),
+            Runes => self.runes.contains_key(key),
+            Spells => self.spells.contains_key(key),
+            Crops => self.crops.contains_key(key),
+            ThievingNpcs => self.thieving_npcs.contains_key(key),
+            Enemies => self.enemies.contains_key(key),
+            Dungeons => self.dungeons.contains_key(key),
+            SkillingDungeons => self.skilling_dungeons.contains_key(key),
+            Bosses => self.bosses.contains_key(key),
+            Mercenaries => self.mercenaries.iter().any(|m| m.id == key),
+            Equipment => self.equipment.contains_key(key),
+            Blessings => self.blessings.iter().any(|b| b.key == key),
+            SlayerTasks => self.slayer_tasks.contains_key(key),
+            SmithingRecipes => self.smithing_recipes.contains_key(key),
+            CookingRecipes => self.cooking_recipes.contains_key(key),
+            FletchingRecipes => self.fletching_recipes.contains_key(key),
+            CraftingRecipes => self.crafting_recipes.contains_key(key),
+            HerbloreRecipes => self.herblore_recipes.contains_key(key),
+            ConstructionRecipes => self.construction_recipes.contains_key(key),
+            Quests => self.quests.contains_key(key),
+            DailyQuests => self.daily_quests.iter().any(|q| q.id == key),
+            WeeklyQuests => self.weekly_quests.iter().any(|q| q.id == key),
+            GuildQuests => self.guild_quests.contains_key(key),
+            GuildDailyQuests => self.guild_daily_quests.iter().any(|q| q.id == key),
+            SeasonalEvents => self.seasonal_events.contains_key(key),
+            Pets => self.pets.contains_key(key),
+            Marketplace => self.marketplace.contains_key(key),
+            CarnivalPrizes => self.carnival_prizes.contains_key(key),
+            TownBuildings => self.town_buildings.contains_key(key),
+            TradeRoutes => self.trade_routes.iter().any(|r| r.id == key),
+            PrestigeTrees => self.prestige_trees.contains_key(key),
+            PetArena | HouseTiles => false,
+        }
+    }
+
     /// Loads the `base` layer, then every mod in `mods` over it.
     ///
     /// Every table file of the base must exist; mods may be partial. Within each layer, an object entry
@@ -203,6 +250,7 @@ impl Content {
         content.trade_routes.sort_by_key(|r| r.level_required);
         content.layers = l.layers.into_iter().map(|l| l.info).collect();
         content.origins = l.origins;
+        content.fold_legacy();
         Ok(content)
     }
 }
