@@ -24,6 +24,9 @@ pub use world::*;
 /// Key of a game object (item, enemy, skill, ...): the snake_case key used in the JSON files.
 pub type Key = String;
 
+/// A free-form descriptive tag on an entry (open vocabulary, unlike the closed `traits`).
+pub type Tag = String;
+
 pub(crate) fn one() -> u32 {
     1
 }

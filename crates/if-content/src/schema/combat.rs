@@ -3,7 +3,7 @@ use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
-use super::{GearModifier, Key, one_f32};
+use super::{GearModifier, Key, Tag, one_f32};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EnemyData {
@@ -329,6 +329,17 @@ pub struct EquipmentData {
     /// Behaviour tags; legacy fields are folded into them at load.
     #[serde(default, skip_serializing_if = "Traits::is_empty")]
     pub traits: Traits,
+    /// Open, descriptive tags (ADR 0003): any string, authored by content and mods. Unlike the closed `traits`
+    /// they bind no code behaviour; they are read by set selectors and queries.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<Tag>,
+}
+
+impl EquipmentData {
+    /// Whether the item carries `tag`.
+    pub fn has_tag(&self, tag: &str) -> bool {
+        self.tags.iter().any(|t| t == tag)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

@@ -203,6 +203,7 @@ impl Check<'_> {
                 self.skill(t, k, "heirloom_skill", s);
             }
             self.gear_modifiers(k, e);
+            self.tags(k, e);
             if let Some(r) = &e.infinite_runes
                 && r != "all"
                 && !c.runes.contains_key(r)
@@ -219,6 +220,26 @@ impl Check<'_> {
         for k in c.slayer_tasks.keys() {
             if !c.enemies.contains_key(k) {
                 self.bad(Table::SlayerTasks, k, "", "no enemy with this key");
+            }
+        }
+    }
+
+    /// Tag rules: a tag is a non-empty string without surrounding whitespace (error); repeating a tag on one
+    /// item is a warning.
+    fn tags(&mut self, key: &str, e: &EquipmentData) {
+        let t = Table::Equipment;
+        let mut seen = BTreeSet::new();
+        for (i, tag) in e.tags.iter().enumerate() {
+            let path = format!("tags[{i}]");
+            if tag.is_empty() || tag.trim() != tag {
+                self.bad(
+                    t,
+                    key,
+                    &path,
+                    "a tag must be non-empty without surrounding whitespace",
+                );
+            } else if !seen.insert(tag.as_str()) {
+                self.warn(t, key, &path, format!("tag `{tag}` is listed twice"));
             }
         }
     }
