@@ -383,11 +383,27 @@ impl Check<'_> {
             self.skill(t, k, "skill", &tree.skill);
             for path in &tree.paths {
                 for n in &path.nodes {
+                    let at = format!("{}.{}.unlock", path.key, n.id);
                     if let Some(u) = &n.unlock
                         && !self.recipe_exists(u)
                     {
-                        let at = format!("{}.{}.unlock", path.key, n.id);
                         self.bad(t, k, &at, format!("unknown recipe `{u}`"));
+                    }
+                    let unlocks = n.effect == PrestigeEffect::UnlockRecipe;
+                    if unlocks && n.unlock.is_none() {
+                        self.bad(
+                            t,
+                            k,
+                            &at,
+                            "an `unlock_recipe` node needs an `unlock` recipe",
+                        );
+                    } else if !unlocks && n.unlock.is_some() {
+                        self.bad(
+                            t,
+                            k,
+                            &at,
+                            "`unlock` is only valid on an `unlock_recipe` node",
+                        );
                     }
                 }
             }
