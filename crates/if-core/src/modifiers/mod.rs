@@ -7,11 +7,16 @@
 
 mod gear;
 mod kind;
+mod sets;
 mod stack;
 
 pub use gear::gear_modifiers;
 pub use if_content::{CombatStat, ModifierKind, ModifierOp};
 pub use kind::{KindSpec, ValueUnit, kind_spec};
+pub use sets::{
+    EquippedItem, GearModifierView, InactiveReason, SetCache, SetEvaluation, SetIndex, SetView,
+    ThresholdView, set_modifiers, set_views,
+};
 pub use stack::{
     ClampSide, Modifier, ModifierContext, ModifierScope, ModifierSource, ModifierStack, Op, Origin,
     Provenance, Resolved, SkipReason, TraceStep,

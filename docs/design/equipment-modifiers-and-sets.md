@@ -7,8 +7,8 @@ entries are shared with [`proposals/core/modifiers.md`](../proposals/core/modifi
 Android mapping) and [`proposals/combat/heirloom-stats.md`](../proposals/combat/heirloom-stats.md) (heirloom base/max values).
 
 > Status: draft. **Implemented so far (2026-12-06):** the content shape of gear modifiers, tags and sets and the validator
-> rules V20, V21 and V23 in `if-content`; the pure functions (`gear_modifiers`, `set_modifiers`, `set_views`) are still to be
-> written in `if-core`. Decided by the authors on 2026-12-06 (decisions 11-21 of the Phase 1 review, revised the same day, see
+> rules V20, V21 and V23 in `if-content`; `gear_modifiers`, `set_modifiers`, `set_views` and the `SetCache` in `if-core::modifiers`
+> (the cache memoises evaluations per loadout and `requires` outcome). Decided by the authors on 2026-12-06 (decisions 11-21 of the Phase 1 review, revised the same day, see
 > Decision log). Rust appears only as type and signature sketches. The decisions are recorded in
 > [ADR 0003](../architecture/decisions/0003-equipment-modifiers-tags-and-sets.md).
 
