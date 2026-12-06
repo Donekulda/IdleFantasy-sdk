@@ -36,7 +36,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         Ores => ores, Trees => trees, Gems => gems, Fish => fish, Logs => logs,
         AgilityCourses => agility_courses, Bones => bones, Runes => runes, Spells => spells,
         Crops => crops, ThievingNpcs => thieving_npcs, Dungeons => dungeons,
-        SkillingDungeons => skilling_dungeons, Bosses => bosses, Equipment => equipment,
+        SkillingDungeons => skilling_dungeons, Bosses => bosses, Equipment => equipment, EquipmentSets => equipment_sets,
         SmithingRecipes => smithing_recipes, CookingRecipes => cooking_recipes,
         FletchingRecipes => fletching_recipes, CraftingRecipes => crafting_recipes,
         HerbloreRecipes => herblore_recipes, ConstructionRecipes => construction_recipes,

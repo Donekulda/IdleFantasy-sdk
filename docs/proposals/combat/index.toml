@@ -1,0 +1,31 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "combat"
+title = "Combat proposals"
+summary = "Proposals for replacing Android combat-side rules (heirloom items, Infinite Tower scaling) with the SDK."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "heirloom-stats.md"
+title = "Proposal: HeirloomStats"
+summary = "Origin of the Android heirloom item scaling and how if-core modifiers::heirloom replaces it (f32 maths, equipped-item lookup instead of a slot map, base/max modifier entries)."
+status = "draft"
+decision = "adapted"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/simulator/HeirloomStats.kt",
+  "app/src/test/kotlin/com/fantasyidler/simulator/HeirloomStatsTest.kt",
+]
+reference = "acb5e30"
+
+[[documents]]
+path = "tower-scaling.md"
+title = "Proposal: TowerScaling"
+summary = "Origin of the Android Infinite Tower floor tiers and enemy scaling and how if-core sim::tower replaces them with a content table and per-enemy scaling."
+status = "draft"
+decision = "adapted"
+fidelity = "adapted"
+origin = ["app/src/main/kotlin/com/fantasyidler/simulator/TowerScaling.kt"]
+reference = "acb5e30"

@@ -38,6 +38,12 @@ summary = "Game data tables, layers and mods, manifests, provenance, requirement
 status = "draft"
 
 [[documents]]
+path = "equipment-modifiers-and-sets.md"
+title = "Equipment modifiers and sets"
+summary = "Generic gear boosts, open item tags and equipment sets (bonus thresholds, stacking modes, set views): content shape, validation and evaluation."
+status = "draft"
+
+[[documents]]
 path = "persistence.md"
 title = "Persistence"
 summary = "Versioned snapshots, migrations and save import."

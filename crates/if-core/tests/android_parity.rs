@@ -1,0 +1,231 @@
+//! Phase 1 exit criterion: every case of the Android `XpTableTest`, `PrestigePointsTest` and `HeirloomStatsTest`
+//! (`inspiration/android` @ `acb5e303`), one Rust test per Kotlin test, same numbers. Real content stands in for the
+//! Kotlin fixtures (`heirloom_blade`: 9/12 to 128/143; `heirloom_pickaxe`: 1.25 to 5.25).
+
+use std::collections::BTreeMap;
+
+use if_content::{Content, ModifierKind, ModifierValue};
+use if_core::modifiers::heirloom::{
+    self, HeirloomInputs, owned_heirloom_keys, resolve, resolve_all,
+};
+use if_core::modifiers::tool::{ToolQuery, tool_efficiency};
+use if_core::skills::prestige::points_for_xp;
+use if_core::skills::xp::{
+    Level, level_for_xp, next_level_threshold, progress_fraction, xp_for_level, xp_to_next_level,
+};
+
+fn xp(level: u32) -> u64 {
+    xp_for_level(Level::new(level))
+}
+
+fn l99() -> u64 {
+    xp(99)
+}
+
+// ---- XpTableTest ----
+
+#[test]
+fn xp_known_anchor_thresholds_match_the_classic_table() {
+    assert_eq!(xp(1), 0);
+    assert_eq!(xp(2), 83);
+    assert_eq!(xp(50), 101_333);
+    assert_eq!(xp(99), 13_034_431);
+}
+
+#[test]
+fn xp_thresholds_strictly_increase_across_the_whole_range() {
+    for level in 2..=99 {
+        assert!(xp(level) > xp(level - 1), "level {level}");
+    }
+}
+
+#[test]
+fn xp_for_level_clamps_out_of_range_levels() {
+    assert_eq!(xp(0), xp(1));
+    assert_eq!(xp(200), xp(99));
+}
+
+#[test]
+fn xp_level_for_xp_is_the_inverse_at_every_threshold() {
+    for level in 1..=99 {
+        assert_eq!(u32::from(level_for_xp(xp(level)).get()), level);
+    }
+}
+
+#[test]
+fn xp_level_for_xp_maps_boundary_values() {
+    assert_eq!(level_for_xp(0).get(), 1);
+    assert_eq!(level_for_xp(82).get(), 1);
+    assert_eq!(level_for_xp(83).get(), 2);
+    assert_eq!(level_for_xp(13_034_431).get(), 99);
+    assert_eq!(level_for_xp(u64::MAX).get(), 99);
+}
+
+#[test]
+fn xp_to_next_level_is_the_gap_and_zero_at_max() {
+    assert_eq!(xp_to_next_level(0), 83);
+    assert_eq!(xp_to_next_level(l99()), 0);
+    assert_eq!(xp_to_next_level(u64::MAX), 0);
+}
+
+#[test]
+fn xp_next_level_threshold_returns_the_upcoming_threshold() {
+    assert_eq!(next_level_threshold(0), 83);
+    assert_eq!(next_level_threshold(l99()), l99());
+}
+
+#[test]
+fn xp_progress_fraction_stays_within_bounds_and_is_full_at_max() {
+    assert!((progress_fraction(0) - 0.0).abs() < 0.0001);
+    assert!((progress_fraction(l99()) - 1.0).abs() < 0.0001);
+    assert!((progress_fraction(41) - 0.5).abs() < 0.05);
+    for x in [0, 50, 1_000, 101_333, 5_000_000, 13_034_431] {
+        assert!((0.0..=1.0).contains(&progress_fraction(x)), "{x}");
+    }
+}
+
+// ---- PrestigePointsTest ----
+
+#[test]
+fn prestige_below_level_99_earns_nothing() {
+    assert_eq!(points_for_xp(l99() - 1), 0);
+    assert_eq!(points_for_xp(0), 0);
+}
+
+#[test]
+fn prestige_level_99_earns_exactly_base_points() {
+    assert_eq!(points_for_xp(l99()), 3);
+}
+
+#[test]
+fn prestige_banked_xp_past_99_earns_no_extra_points() {
+    assert_eq!(points_for_xp(l99() + 10_000_000), 3);
+    assert_eq!(points_for_xp(l99() + 100_000_000), 3);
+    assert_eq!(points_for_xp(u64::MAX / 4), 3);
+}
+
+// ---- HeirloomStatsTest ----
+
+#[test]
+fn heirloom_level_1_item_at_gate_level_equals_base_stats() {
+    let c = Content::embedded().unwrap();
+    let r = resolve(&c.equipment["heirloom_blade"], 0, 85);
+    assert_eq!((r.attack_bonus, r.strength_bonus), (9, 12));
+}
+
+#[test]
+fn heirloom_level_99_item_at_gate_level_equals_max_stats() {
+    let c = Content::embedded().unwrap();
+    let r = resolve(&c.equipment["heirloom_blade"], l99(), 85);
+    assert_eq!((r.attack_bonus, r.strength_bonus), (128, 143));
+}
+
+#[test]
+fn heirloom_prestige_nerf_collapses_a_maxed_item_toward_base() {
+    let c = Content::embedded().unwrap();
+    let r = resolve(&c.equipment["heirloom_blade"], l99(), 1);
+    assert!((9..=12).contains(&r.attack_bonus), "{}", r.attack_bonus);
+}
+
+#[test]
+fn heirloom_gate_is_flat_above_85() {
+    let c = Content::embedded().unwrap();
+    let b = &c.equipment["heirloom_blade"];
+    let (a, z) = (resolve(b, l99(), 85), resolve(b, l99(), 99));
+    assert_eq!(
+        (a.attack_bonus, a.strength_bonus),
+        (z.attack_bonus, z.strength_bonus)
+    );
+}
+
+#[test]
+fn heirloom_item_xp_is_capped_at_the_level_99_threshold() {
+    let c = Content::embedded().unwrap();
+    let b = &c.equipment["heirloom_blade"];
+    assert_eq!(heirloom::level(u64::MAX).get(), 99);
+    assert_eq!(
+        resolve(b, u64::MAX, 85).attack_bonus,
+        resolve(b, l99(), 85).attack_bonus
+    );
+}
+
+#[test]
+fn heirloom_tool_efficiency_lerps_between_base_and_max() {
+    let c = Content::embedded().unwrap();
+    let p = &c.equipment["heirloom_pickaxe"];
+    let mining = |item_xp: u64| -> f32 {
+        let r = resolve(p, item_xp, 85);
+        let m = r
+            .modifiers
+            .iter()
+            .find(|m| {
+                m.kind == ModifierKind::ToolEfficiency && m.skill.as_deref() == Some("mining")
+            })
+            .expect("mining tool_efficiency entry");
+        match m.value {
+            ModifierValue::Fixed(v) => v as f32,
+            ModifierValue::Scaled { .. } => panic!("unresolved"),
+        }
+    };
+    assert!((mining(0) - 1.25).abs() < 0.001);
+    assert!((mining(l99()) - 5.25).abs() < 0.001);
+    let mid = mining(xp(50));
+    assert!(mid > 1.25 && mid < 5.25, "{mid}");
+    // the same number through the public tool-efficiency query
+    let levels: BTreeMap<String, u32> = [("mining".to_owned(), 85)].into();
+    let heirloom_xp: BTreeMap<String, u64> = [("heirloom_pickaxe".to_owned(), l99())].into();
+    let e = tool_efficiency(
+        &c.equipment,
+        &ToolQuery {
+            item: Some("heirloom_pickaxe"),
+            skill: "mining",
+            resource_level_required: None,
+            skill_levels: &levels,
+            heirloom_xp: &heirloom_xp,
+        },
+    );
+    assert!((e - 5.25).abs() < 0.001, "{e}");
+}
+
+#[test]
+fn heirloom_non_heirloom_items_pass_through_resolve_untouched() {
+    let c = Content::embedded().unwrap();
+    let plain = &c.equipment["bronze_pickaxe"];
+    assert_eq!(&*resolve(plain, 0, 1), plain);
+}
+
+#[test]
+fn heirloom_resolve_all_only_replaces_heirloom_entries() {
+    let c = Content::embedded().unwrap();
+    let levels: BTreeMap<String, u32> = [("attack".to_owned(), 85)].into();
+    let heirloom_xp: BTreeMap<String, u64> = [("heirloom_blade".to_owned(), l99())].into();
+    let all = resolve_all(
+        c.equipment.iter(),
+        HeirloomInputs {
+            levels: &levels,
+            heirloom_xp: &heirloom_xp,
+        },
+    );
+    assert!(
+        all.iter()
+            .all(|(k, _)| c.equipment[*k].heirloom_skill.is_some())
+    );
+    assert!(all.iter().all(|(k, _)| *k != "bronze_pickaxe"));
+    let blade = all.iter().find(|(k, _)| *k == "heirloom_blade").unwrap();
+    assert_eq!(blade.1.attack_bonus, 128);
+}
+
+#[test]
+fn heirloom_owned_keys_picks_only_owned_heirlooms() {
+    let c = Content::embedded().unwrap();
+    let inv: BTreeMap<String, u32> = [
+        ("heirloom_blade".to_owned(), 1),
+        ("bronze_pickaxe".to_owned(), 3),
+    ]
+    .into();
+    let owned = owned_heirloom_keys(c.equipment.iter(), &inv);
+    assert_eq!(owned.into_iter().collect::<Vec<_>>(), ["heirloom_blade"]);
+}
+
+// `slotForSkill` has no counterpart by design: the SDK derives the credited item from content
+// (`heirloom_for_skill`, covered in `heirloom_tool.rs`), see the heirloom-stats proposal.

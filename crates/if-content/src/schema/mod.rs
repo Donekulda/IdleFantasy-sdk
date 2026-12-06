@@ -5,22 +5,29 @@
 
 mod combat;
 mod economy;
+mod modifiers;
 mod quests;
 mod registry;
 mod seasonal;
+mod sets;
 mod skills;
 mod world;
 
 pub use combat::*;
 pub use economy::*;
+pub use modifiers::*;
 pub use quests::*;
 pub use registry::*;
 pub use seasonal::*;
+pub use sets::*;
 pub use skills::*;
 pub use world::*;
 
 /// Key of a game object (item, enemy, skill, ...): the snake_case key used in the JSON files.
 pub type Key = String;
+
+/// A free-form descriptive tag on an entry (open vocabulary, unlike the closed `traits`).
+pub type Tag = String;
 
 pub(crate) fn one() -> u32 {
     1

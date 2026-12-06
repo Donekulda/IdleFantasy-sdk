@@ -42,7 +42,7 @@
 //! (`GameDataRepository.kt:348-351`); equipment `two_handed` is [`Trait::TwoHanded`]
 //! (`InventoryViewModel.kt:347-363`).
 
-use crate::schema::Key;
+use crate::schema::{EquipmentData, GearModifier, Key, ModifierKind, ModifierValue};
 use crate::table::Table;
 use crate::{Content, Requirement, Trait};
 
@@ -82,6 +82,44 @@ fn fold(requires: &mut Requirement, legacy: impl IntoIterator<Item = Option<Requ
     let legacy: Vec<Requirement> = legacy.into_iter().flatten().collect();
     if !legacy.is_empty() {
         *requires = std::mem::take(requires).and(legacy);
+    }
+}
+
+impl EquipmentData {
+    /// Folds the nine legacy `*_efficiency` fields into `modifiers` as skill-scoped `tool_efficiency` entries
+    /// (op omitted: the kind's default is `mul`). A heirloom's field is its maximum; its start value is
+    /// `heirloom_base.efficiency` (1.0 when the base is absent, as in Android).
+    fn fold_efficiency(&mut self) {
+        let legacy = [
+            ("mining", self.mining_efficiency),
+            ("woodcutting", self.woodcutting_efficiency),
+            ("fishing", self.fishing_efficiency),
+            ("farming", self.farming_efficiency),
+            ("smithing", self.smithing_efficiency),
+            ("firemaking", self.firemaking_efficiency),
+            ("agility", self.agility_efficiency),
+            ("cooking", self.cooking_efficiency),
+            ("thieving", self.thieving_efficiency),
+        ];
+        let start = self.heirloom_base.as_ref().map_or(1.0, |b| b.efficiency);
+        for (skill, efficiency) in legacy {
+            let Some(max) = efficiency else { continue };
+            let value = if self.heirloom_skill.is_some() {
+                ModifierValue::Scaled {
+                    base: f64::from(start),
+                    max: f64::from(max),
+                }
+            } else {
+                ModifierValue::Fixed(f64::from(max))
+            };
+            self.modifiers.push(GearModifier {
+                kind: ModifierKind::ToolEfficiency,
+                skill: Some(skill.to_owned()),
+                stat: None,
+                op: None,
+                value,
+            });
+        }
     }
 }
 
@@ -126,6 +164,7 @@ impl Content {
             if e.two_handed {
                 e.traits.add_default(Trait::TwoHanded);
             }
+            e.fold_efficiency();
         }
         for q in self.daily_quests.iter_mut().chain(&mut self.weekly_quests) {
             let gate = if q.skill == crate::schema::COMBAT_XP {

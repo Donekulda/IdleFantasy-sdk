@@ -3,7 +3,7 @@ use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
-use super::{Key, one_f32};
+use super::{GearModifier, Key, Tag, one_f32};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EnemyData {
@@ -181,14 +181,128 @@ pub struct BossPet {
     pub chance: f64,
 }
 
+/// The fighting style of a weapon item: the **closed** vocabulary of `equipment.json` `combat_style`. It names the
+/// combat skill the weapon trains; melee is split in two (`attack` and `strength`), so a loadout can hold one weapon
+/// per style. An unknown value is a load error.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CombatStyle {
+    Attack,
+    Strength,
+    Ranged,
+    Magic,
+}
+
+impl CombatStyle {
+    /// Every style.
+    pub const ALL: [CombatStyle; 4] = [Self::Attack, Self::Strength, Self::Ranged, Self::Magic];
+
+    /// The key used in content files (and Android).
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Attack => "attack",
+            Self::Strength => "strength",
+            Self::Ranged => "ranged",
+            Self::Magic => "magic",
+        }
+    }
+}
+
+/// How a hireable mercenary fights (`mercenaries.json` `combat_style`): the **closed** vocabulary, where melee is one
+/// style (unlike [`CombatStyle`], a mercenary has no separate attack and strength weapons).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MercenaryStyle {
+    Melee,
+    Ranged,
+    Magic,
+}
+
+/// Where an item is worn or held: the **closed** vocabulary of `equipment.json` `slot`. It names the kind of
+/// item, not a position in a player's loadout (a loadout has four weapon positions, one per combat style, but
+/// every weapon item has the slot `weapon`; the combat style tells them apart).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EquipSlot {
+    Weapon,
+    Head,
+    Body,
+    Legs,
+    Boots,
+    Shield,
+    Necklace,
+    Ring,
+    Cape,
+    Signet,
+    Pickaxe,
+    Axe,
+    FishingRod,
+    Hoe,
+    Hammer,
+    Tinderbox,
+    GrapplingHook,
+    FryingPan,
+    Lockpick,
+}
+
+impl EquipSlot {
+    /// Every slot.
+    pub const ALL: [EquipSlot; 19] = [
+        Self::Weapon,
+        Self::Head,
+        Self::Body,
+        Self::Legs,
+        Self::Boots,
+        Self::Shield,
+        Self::Necklace,
+        Self::Ring,
+        Self::Cape,
+        Self::Signet,
+        Self::Pickaxe,
+        Self::Axe,
+        Self::FishingRod,
+        Self::Hoe,
+        Self::Hammer,
+        Self::Tinderbox,
+        Self::GrapplingHook,
+        Self::FryingPan,
+        Self::Lockpick,
+    ];
+
+    /// The key used in content files (and Android).
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Weapon => "weapon",
+            Self::Head => "head",
+            Self::Body => "body",
+            Self::Legs => "legs",
+            Self::Boots => "boots",
+            Self::Shield => "shield",
+            Self::Necklace => "necklace",
+            Self::Ring => "ring",
+            Self::Cape => "cape",
+            Self::Signet => "signet",
+            Self::Pickaxe => "pickaxe",
+            Self::Axe => "axe",
+            Self::FishingRod => "fishing_rod",
+            Self::Hoe => "hoe",
+            Self::Hammer => "hammer",
+            Self::Tinderbox => "tinderbox",
+            Self::GrapplingHook => "grappling_hook",
+            Self::FryingPan => "frying_pan",
+            Self::Lockpick => "lockpick",
+        }
+    }
+}
+
 /// Equipment, tools, capes and heirlooms (`equipment.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EquipmentData {
     pub name: Key,
     pub display_name: String,
-    pub slot: String,
+    pub slot: EquipSlot,
     #[serde(default)]
-    pub combat_style: Option<String>,
+    pub combat_style: Option<CombatStyle>,
     #[serde(default)]
     pub description: String,
     #[serde(default)]
@@ -211,24 +325,25 @@ pub struct EquipmentData {
     pub infinite_runes: Option<String>,
     #[serde(default)]
     pub attack_speed: Option<f64>,
-    // Gathering/skilling tool efficiency (absent for combat gear).
-    #[serde(default)]
+    // Gathering/skilling tool efficiency (absent for combat gear). Legacy inputs: folded into `modifiers`
+    // at load and never written back.
+    #[serde(default, skip_serializing)]
     pub mining_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub woodcutting_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub fishing_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub farming_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub smithing_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub firemaking_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub agility_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub cooking_efficiency: Option<f32>,
-    #[serde(default)]
+    #[serde(default, skip_serializing)]
     pub thieving_efficiency: Option<f32>,
     #[serde(default)]
     pub cape_skill: Option<Key>,
@@ -242,12 +357,26 @@ pub struct EquipmentData {
     /// Item-level-1 stats; the plain fields hold the level-99 potential.
     #[serde(default)]
     pub heirloom_base: Option<HeirloomBase>,
+    /// Gear boosts (ADR 0003). The legacy `*_efficiency` fields above are folded into this list at load.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub modifiers: Vec<GearModifier>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
     /// Behaviour tags; legacy fields are folded into them at load.
     #[serde(default, skip_serializing_if = "Traits::is_empty")]
     pub traits: Traits,
+    /// Open, descriptive tags (ADR 0003): any string, authored by content and mods. Unlike the closed `traits`
+    /// they bind no code behaviour; they are read by set selectors and queries.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<Tag>,
+}
+
+impl EquipmentData {
+    /// Whether the item carries `tag`.
+    pub fn has_tag(&self, tag: &str) -> bool {
+        self.tags.iter().any(|t| t == tag)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -269,6 +398,22 @@ pub struct HeirloomBase {
     /// Starting value of whichever single `*_efficiency` field the tool defines.
     #[serde(default = "one_f32")]
     pub efficiency: f32,
+}
+
+impl Default for HeirloomBase {
+    /// All stats 0, efficiency 1.0: what an item without `heirloom_base` starts from.
+    fn default() -> Self {
+        Self {
+            attack_bonus: 0,
+            strength_bonus: 0,
+            defense_bonus: 0,
+            ranged_attack_bonus: 0,
+            ranged_strength_bonus: 0,
+            magic_attack_bonus: 0,
+            magic_damage_bonus: 0,
+            efficiency: 1.0,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -307,7 +452,7 @@ pub struct MercenaryData {
     pub emoji: String,
     /// `cheap`, `seasoned` or `elite`: display grouping only.
     pub tier: String,
-    pub combat_style: String,
+    pub combat_style: MercenaryStyle,
     pub attack_level: u32,
     pub strength_level: u32,
     pub defense_level: u32,

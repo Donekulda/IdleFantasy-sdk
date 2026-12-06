@@ -10,6 +10,7 @@ struct Check<'a> {
     c: &'a Content,
     items: BTreeSet<String>,
     issues: Vec<ValidationIssue>,
+    warnings: Vec<ValidationIssue>,
 }
 
 pub(crate) fn run(c: &Content) -> ValidationReport {
@@ -17,17 +18,20 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
         c,
         items: item_universe(c),
         issues: Vec::new(),
+        warnings: Vec::new(),
     };
     v.skills_and_gathering();
     v.recipes();
     v.combat();
     v.quests();
     v.world();
+    v.tower();
+    v.equipment_sets();
     v.seasonal();
     v.requirements();
     ValidationReport {
         errors: v.issues,
-        warnings: Vec::new(),
+        warnings: v.warnings,
     }
 }
 
@@ -68,9 +72,15 @@ fn item_universe(c: &Content) -> BTreeSet<String> {
 }
 
 impl Check<'_> {
-    /// Reports a problem at `path` inside the entry `entry` of `table`; layer and file come from the
-    /// entry's origin. Single-object tables use the empty entry key.
-    fn bad(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+    /// Builds the issue for `path` inside the entry `entry` of `table`; layer and file come from the entry's
+    /// origin. Single-object tables use the empty entry key.
+    fn issue(
+        &self,
+        table: Table,
+        entry: &str,
+        path: &str,
+        message: impl Into<String>,
+    ) -> ValidationIssue {
         let c = self.c;
         let (layer, file) = match c.origin(table, entry) {
             Some(o) => (c.layers()[o.layer].name.clone(), o.path.to_string()),
@@ -88,12 +98,24 @@ impl Check<'_> {
             (_, e, "") => e.to_owned(),
             (_, e, p) => format!("{e}.{p}"),
         };
-        self.issues.push(ValidationIssue {
+        ValidationIssue {
             layer,
             file,
             key,
             message: message.into(),
-        });
+        }
+    }
+
+    /// Reports an error: content that cannot be used.
+    fn bad(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+        let issue = self.issue(table, entry, path, message);
+        self.issues.push(issue);
+    }
+
+    /// Reports a warning: tolerated for mods, rejected by CI for the shipped base.
+    fn warn(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+        let issue = self.issue(table, entry, path, message);
+        self.warnings.push(issue);
     }
 
     fn item(&mut self, table: Table, entry: &str, path: &str, item: &str) {
@@ -182,6 +204,8 @@ impl Check<'_> {
             if let Some(s) = &e.heirloom_skill {
                 self.skill(t, k, "heirloom_skill", s);
             }
+            self.gear_modifiers(k, e);
+            self.tags(k, e);
             if let Some(r) = &e.infinite_runes
                 && r != "all"
                 && !c.runes.contains_key(r)
@@ -198,6 +222,151 @@ impl Check<'_> {
         for k in c.slayer_tasks.keys() {
             if !c.enemies.contains_key(k) {
                 self.bad(Table::SlayerTasks, k, "", "no enemy with this key");
+            }
+        }
+    }
+
+    /// Tag rules (V21): a tag is a non-empty string without surrounding whitespace (error); repeating a tag on one
+    /// item is a warning.
+    fn tags(&mut self, key: &str, e: &EquipmentData) {
+        let t = Table::Equipment;
+        let mut seen = BTreeSet::new();
+        for (i, tag) in e.tags.iter().enumerate() {
+            let path = format!("tags[{i}]");
+            if tag.is_empty() || tag.trim() != tag {
+                self.bad(
+                    t,
+                    key,
+                    &path,
+                    "a tag must be non-empty without surrounding whitespace",
+                );
+            } else if !seen.insert(tag.as_str()) {
+                self.warn(t, key, &path, format!("tag `{tag}` is listed twice"));
+            }
+        }
+    }
+
+    /// The rules for one list of gear boosts (V20; also used for set rows, V23): one entry per effective (kind,
+    /// scope, op), a usable `op`, matching scope fields, known skills, values inside the kind's range, and
+    /// `base`/`max` only where `heirloom` is true.
+    fn modifier_list(
+        &mut self,
+        t: Table,
+        key: &str,
+        prefix: &str,
+        list: &[GearModifier],
+        heirloom: bool,
+    ) {
+        let mut seen = BTreeSet::new();
+        for (i, m) in list.iter().enumerate() {
+            let at = |field: &str| format!("{prefix}[{i}].{field}");
+            let op = m.effective_op();
+            if op.is_none() {
+                let message = format!("kind `{:?}` has no default `op`; state one", m.kind);
+                self.bad(t, key, &at("op"), message);
+            }
+            if !seen.insert((m.kind, m.skill.clone(), m.stat, op)) {
+                let message = "duplicate modifier (same kind, scope and op) in one list";
+                self.bad(t, key, &at("kind"), message);
+            }
+            match (m.kind, &m.skill, m.stat) {
+                (ModifierKind::CombatStat, Some(_), _) => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("skill"),
+                        "a `combat_stat` modifier cannot be skill-scoped",
+                    );
+                }
+                (ModifierKind::CombatStat, None, None) => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("stat"),
+                        "a `combat_stat` modifier needs a `stat`",
+                    );
+                }
+                (kind, _, Some(_)) if kind != ModifierKind::CombatStat => {
+                    self.bad(
+                        t,
+                        key,
+                        &at("stat"),
+                        "`stat` is only valid on a `combat_stat` modifier",
+                    );
+                }
+                _ => {}
+            }
+            if let Some(s) = &m.skill {
+                self.skill(t, key, &at("skill"), s);
+            }
+            let (values, scaled): (&[f64], bool) = match &m.value {
+                ModifierValue::Fixed(v) => (&[*v][..], false),
+                ModifierValue::Scaled { base, max } => (&[*base, *max][..], true),
+            };
+            if let Some(op) = op {
+                let range = m.kind.value_range(op);
+                if values.iter().any(|v| !v.is_finite() || !range.contains(v)) {
+                    let message = format!(
+                        "value outside the allowed range {}..={} for `{op:?}`",
+                        range.start(),
+                        range.end()
+                    );
+                    self.bad(t, key, &at("value"), message);
+                }
+            }
+            if scaled {
+                if !heirloom {
+                    self.bad(
+                        t,
+                        key,
+                        &at("base"),
+                        "`base`/`max` are only valid on a heirloom",
+                    );
+                } else if let ModifierValue::Scaled { base, max } = m.value
+                    && base > max
+                {
+                    self.warn(t, key, &at("base"), "heirloom `base` exceeds `max`");
+                }
+            }
+        }
+    }
+
+    /// Gear boost rules (V20) for one item: the modifier list rules plus the heirloom base-stat warnings.
+    fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
+        let t = Table::Equipment;
+        let heirloom = e.heirloom_skill.is_some();
+        self.modifier_list(t, key, "modifiers", &e.modifiers, heirloom);
+        if let Some(b) = &e.heirloom_base {
+            let stats = [
+                ("attack_bonus", b.attack_bonus, Some(e.attack_bonus)),
+                ("strength_bonus", b.strength_bonus, Some(e.strength_bonus)),
+                ("defense_bonus", b.defense_bonus, Some(e.defense_bonus)),
+                (
+                    "ranged_attack_bonus",
+                    b.ranged_attack_bonus,
+                    e.ranged_attack_bonus,
+                ),
+                (
+                    "ranged_strength_bonus",
+                    b.ranged_strength_bonus,
+                    e.ranged_strength_bonus,
+                ),
+                (
+                    "magic_attack_bonus",
+                    b.magic_attack_bonus,
+                    e.magic_attack_bonus,
+                ),
+                (
+                    "magic_damage_bonus",
+                    b.magic_damage_bonus,
+                    e.magic_damage_bonus,
+                ),
+            ];
+            for (name, base, max) in stats {
+                if max.is_some_and(|max| base > max) {
+                    let message = format!("heirloom_base `{name}` exceeds the maximum stat");
+                    self.warn(t, key, &format!("heirloom_base.{name}"), message);
+                }
             }
         }
     }
@@ -383,11 +552,27 @@ impl Check<'_> {
             self.skill(t, k, "skill", &tree.skill);
             for path in &tree.paths {
                 for n in &path.nodes {
+                    let at = format!("{}.{}.unlock", path.key, n.id);
                     if let Some(u) = &n.unlock
                         && !self.recipe_exists(u)
                     {
-                        let at = format!("{}.{}.unlock", path.key, n.id);
                         self.bad(t, k, &at, format!("unknown recipe `{u}`"));
+                    }
+                    let unlocks = n.effect == PrestigeEffect::UnlockRecipe;
+                    if unlocks && n.unlock.is_none() {
+                        self.bad(
+                            t,
+                            k,
+                            &at,
+                            "an `unlock_recipe` node needs an `unlock` recipe",
+                        );
+                    } else if !unlocks && n.unlock.is_some() {
+                        self.bad(
+                            t,
+                            k,
+                            &at,
+                            "`unlock` is only valid on an `unlock_recipe` node",
+                        );
                     }
                 }
             }
@@ -427,6 +612,206 @@ impl Check<'_> {
             }
             for (i, l) in u.loot.iter().enumerate() {
                 self.item(t, "", &format!("ultimate.loot[{i}].item"), &l.item);
+            }
+        }
+    }
+
+    /// Tower rules (V22): the tiers start at floor 1 and ascend, every spawn is a known enemy with weight >= 1, and
+    /// the scaling window and multipliers make sense.
+    fn tower(&mut self) {
+        let c = self.c;
+        let t = Table::Tower;
+        let tower = &c.tower;
+        if !(tower.encounter_rate > 0.0 && tower.encounter_rate <= 1.0) {
+            self.bad(t, "", "encounter_rate", "must be in (0, 1]");
+        }
+        if tower.recommended_level.per_floor == 0 || tower.recommended_level.cap == 0 {
+            self.bad(
+                t,
+                "",
+                "recommended_level",
+                "`per_floor` and `cap` must be at least 1",
+            );
+        }
+        if tower
+            .tiers
+            .first()
+            .is_none_or(|first| first.from_floor != 1)
+        {
+            self.bad(
+                t,
+                "",
+                "tiers[0].from_floor",
+                "the first tier must start at floor 1",
+            );
+        }
+        for (i, tier) in tower.tiers.iter().enumerate() {
+            if i > 0 && tier.from_floor <= tower.tiers[i - 1].from_floor {
+                let at = format!("tiers[{i}].from_floor");
+                self.bad(t, "", &at, "tiers must start at strictly increasing floors");
+            }
+            if tier.enemy_spawns.is_empty() {
+                self.bad(
+                    t,
+                    "",
+                    &format!("tiers[{i}].enemy_spawns"),
+                    "a tier needs at least one spawn",
+                );
+            }
+            for (j, spawn) in tier.enemy_spawns.iter().enumerate() {
+                let at = format!("tiers[{i}].enemy_spawns[{j}]");
+                if !c.enemies.contains_key(&spawn.enemy) {
+                    let message = format!("unknown enemy `{}`", spawn.enemy);
+                    self.bad(t, "", &format!("{at}.enemy"), message);
+                }
+                if spawn.weight == 0 {
+                    self.bad(t, "", &format!("{at}.weight"), "weight must be at least 1");
+                }
+            }
+        }
+        let s = tower.scaling;
+        if s.start_floor >= s.end_floor {
+            self.bad(t, "", "scaling.start_floor", "must be below `end_floor`");
+        }
+        for (name, v) in [("hp_extra", s.hp_extra), ("stat_extra", s.stat_extra)] {
+            if !v.is_finite() || v < 0.0 {
+                self.bad(
+                    t,
+                    "",
+                    &format!("scaling.{name}"),
+                    "must be a finite number, not negative",
+                );
+            }
+        }
+    }
+
+    /// Equipment set rules (V23). Errors: an unknown item, a selector with neither or both of `items` and
+    /// `tags`, no thresholds, `pieces` of 0 or not strictly increasing, a row that needs more pieces than the
+    /// selector can match worn together, a row without modifiers, and any modifier-list error (V20). Warnings:
+    /// a tag no item carries (mods may add some), and rows that look like a mistake for the set's `stacking`.
+    fn equipment_sets(&mut self) {
+        let c = self.c;
+        let t = Table::EquipmentSets;
+        for (k, set) in &c.equipment_sets {
+            let selector = &set.selector;
+            let matched: Vec<&EquipmentData> =
+                match (selector.items.is_empty(), selector.tags.is_empty()) {
+                    (true, true) => {
+                        self.bad(t, k, "selector", "a selector needs `items` or `tags`");
+                        Vec::new()
+                    }
+                    (false, false) => {
+                        self.bad(
+                            t,
+                            k,
+                            "selector",
+                            "a selector is either `items` or `tags`, not both",
+                        );
+                        Vec::new()
+                    }
+                    (false, true) => {
+                        let mut found = Vec::new();
+                        for (i, item) in selector.items.iter().enumerate() {
+                            match c.equipment.get(item) {
+                                Some(e) => found.push(e),
+                                None => {
+                                    let at = format!("selector.items[{i}]");
+                                    self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
+                                }
+                            }
+                        }
+                        found
+                    }
+                    (true, false) => {
+                        let mut every_tag_exists = true;
+                        for (i, tag) in selector.tags.iter().enumerate() {
+                            if !c.equipment.values().any(|e| e.has_tag(tag)) {
+                                every_tag_exists = false;
+                                let at = format!("selector.tags[{i}]");
+                                self.warn(t, k, &at, format!("no item carries the tag `{tag}`"));
+                            }
+                        }
+                        let all: Vec<_> = c
+                            .equipment
+                            .values()
+                            .filter(|e| selector.tags.iter().all(|tag| e.has_tag(tag)))
+                            .collect();
+                        if all.is_empty() && every_tag_exists {
+                            self.warn(t, k, "selector.tags", "no item carries all of these tags");
+                        }
+                        all
+                    }
+                };
+            let capacity = worn_together(&matched);
+            if set.thresholds.is_empty() {
+                self.bad(t, k, "thresholds", "a set needs at least one threshold");
+            }
+            for (i, row) in set.thresholds.iter().enumerate() {
+                let at = |field: &str| format!("thresholds[{i}].{field}");
+                if row.pieces == 0 {
+                    self.bad(t, k, &at("pieces"), "pieces must be at least 1");
+                } else if i > 0 && row.pieces <= set.thresholds[i - 1].pieces {
+                    self.bad(t, k, &at("pieces"), "pieces must increase strictly");
+                }
+                if !matched.is_empty() && row.pieces as usize > capacity {
+                    let message = format!(
+                        "needs {} pieces but the selector matches at most {capacity} worn together",
+                        row.pieces
+                    );
+                    self.bad(t, k, &at("pieces"), message);
+                }
+                if row.modifiers.is_empty() {
+                    self.bad(
+                        t,
+                        k,
+                        &at("modifiers"),
+                        "a threshold needs at least one modifier",
+                    );
+                }
+                let prefix = format!("thresholds[{i}].modifiers");
+                self.modifier_list(t, k, &prefix, &row.modifiers, false);
+            }
+            self.stacking_warnings(k, set);
+        }
+    }
+
+    /// Warnings that depend on how the rows of a set combine.
+    fn stacking_warnings(&mut self, key: &str, set: &EquipmentSetData) {
+        let t = Table::EquipmentSets;
+        let target = |m: &GearModifier| (m.kind, m.skill.clone(), m.stat);
+        for (i, row) in set.thresholds.iter().enumerate().skip(1) {
+            let earlier = &set.thresholds[..i];
+            match set.stacking {
+                SetStacking::Cumulative => {
+                    for (j, m) in row.modifiers.iter().enumerate() {
+                        let repeated = earlier.iter().flat_map(|r| &r.modifiers).any(|o| {
+                            target(o) == target(m)
+                                && o.effective_op() == m.effective_op()
+                                && o.value == m.value
+                        });
+                        if repeated {
+                            let at = format!("thresholds[{i}].modifiers[{j}]");
+                            let message = "repeats a lower row's modifier unchanged; in `cumulative` mode it would apply twice";
+                            self.warn(t, key, &at, message);
+                        }
+                    }
+                }
+                SetStacking::Highest => {
+                    let here: BTreeSet<_> = row.modifiers.iter().map(target).collect();
+                    let dropped: BTreeSet<_> = earlier
+                        .iter()
+                        .flat_map(|r| &r.modifiers)
+                        .map(target)
+                        .filter(|k| !here.contains(k))
+                        .collect();
+                    for (kind, _, _) in dropped {
+                        let at = format!("thresholds[{i}].modifiers");
+                        let message = format!(
+                            "drops `{kind:?}` that an earlier row had; in `highest` mode rows are totals"
+                        );
+                        self.warn(t, key, &at, message);
+                    }
+                }
             }
         }
     }
@@ -490,4 +875,20 @@ impl Check<'_> {
             self.bad(p.table, &p.entry, &p.path, p.message);
         }
     }
+}
+
+/// How many of the matched items can be worn together: distinct slots, except that weapons count once per
+/// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
+/// that can never be reached.
+fn worn_together(items: &[&EquipmentData]) -> usize {
+    let mut slots = BTreeSet::new();
+    let mut styles = BTreeSet::new();
+    for e in items {
+        if e.slot == EquipSlot::Weapon {
+            styles.insert(e.combat_style);
+        } else {
+            slots.insert(e.slot);
+        }
+    }
+    slots.len() + styles.len()
 }

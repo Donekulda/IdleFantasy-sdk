@@ -1,0 +1,31 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "skills"
+title = "Skills proposals"
+summary = "Proposals for replacing Android skill code (XP curve, tool efficiency) with the SDK."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "xp-table.md"
+title = "Proposal: XpTable"
+summary = "Origin of the Android level 1-99 XP curve and how if-core skills::xp replaces it (literal table, binary search, Level newtype, all five Android functions exported)."
+status = "draft"
+decision = "adapted"
+fidelity = "faithful"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/simulator/XpTable.kt",
+  "app/src/test/kotlin/com/fantasyidler/simulator/XpTableTest.kt",
+]
+reference = "acb5e30"
+
+[[documents]]
+path = "tool-efficiency.md"
+title = "Proposal: ToolEfficiency"
+summary = "Origin of the Android tool tier efficiency and crafting duration helpers and how if-core modifiers::tool replaces them (scope-driven tier bonus on skill-scoped tool_efficiency modifiers)."
+status = "draft"
+decision = "adapted"
+fidelity = "adapted"
+origin = ["app/src/main/kotlin/com/fantasyidler/util/ToolEfficiency.kt"]
+reference = "acb5e30"

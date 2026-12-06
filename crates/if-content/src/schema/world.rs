@@ -3,7 +3,7 @@ use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
-use super::Key;
+use super::{EnemySpawn, Key};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
@@ -180,18 +180,128 @@ pub struct ArenaTrainer {
     pub requires: Requirement,
 }
 
+/// What a prestige node grants. The set is **closed**: an unknown key in content is a load error, because
+/// every effect needs engine support anyway. The 31 keys are those of Android's `PrestigeBoosts`
+/// (`PrestigeBoosts.kt:23-53`); the value semantics are described in the prestige proposals.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PrestigeEffect {
+    XpPct,
+    YieldPct,
+    FlowRate,
+    FlowIntervalReduction,
+    CombatStatFlat,
+    SessionFloorMin,
+    CapeScaling,
+    BonusRollPct,
+    CoinPct,
+    CropRotationPct,
+    CropRotationAlways,
+    ToolEffPct,
+    SuccessChancePct,
+    ReclaimPct,
+    HealPct,
+    DeathKeepPct,
+    QueueSlot,
+    PetBoostPct,
+    BlessingDurationPct,
+    BlessingCostPct,
+    PotionBonusFlat,
+    InputSavePct,
+    BuilderDiscountPct,
+    SlayerPointsPct,
+    SellPricePct,
+    DoubleHitPct,
+    SecondChance,
+    ForetellSlots,
+    SlayerMultiTask,
+    UnlockRecipe,
+    PerLevelBonus,
+}
+
+impl PrestigeEffect {
+    /// Every effect, in the order of Android's constants.
+    pub const ALL: [PrestigeEffect; 31] = [
+        Self::XpPct,
+        Self::YieldPct,
+        Self::FlowRate,
+        Self::FlowIntervalReduction,
+        Self::CombatStatFlat,
+        Self::SessionFloorMin,
+        Self::CapeScaling,
+        Self::BonusRollPct,
+        Self::CoinPct,
+        Self::CropRotationPct,
+        Self::CropRotationAlways,
+        Self::ToolEffPct,
+        Self::SuccessChancePct,
+        Self::ReclaimPct,
+        Self::HealPct,
+        Self::DeathKeepPct,
+        Self::QueueSlot,
+        Self::PetBoostPct,
+        Self::BlessingDurationPct,
+        Self::BlessingCostPct,
+        Self::PotionBonusFlat,
+        Self::InputSavePct,
+        Self::BuilderDiscountPct,
+        Self::SlayerPointsPct,
+        Self::SellPricePct,
+        Self::DoubleHitPct,
+        Self::SecondChance,
+        Self::ForetellSlots,
+        Self::SlayerMultiTask,
+        Self::UnlockRecipe,
+        Self::PerLevelBonus,
+    ];
+
+    /// The key used in content files (and Android).
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::XpPct => "xp_pct",
+            Self::YieldPct => "yield_pct",
+            Self::FlowRate => "flow_rate",
+            Self::FlowIntervalReduction => "flow_interval_reduction",
+            Self::CombatStatFlat => "combat_stat_flat",
+            Self::SessionFloorMin => "session_floor_min",
+            Self::CapeScaling => "cape_scaling",
+            Self::BonusRollPct => "bonus_roll_pct",
+            Self::CoinPct => "coin_pct",
+            Self::CropRotationPct => "crop_rotation_pct",
+            Self::CropRotationAlways => "crop_rotation_always",
+            Self::ToolEffPct => "tool_eff_pct",
+            Self::SuccessChancePct => "success_chance_pct",
+            Self::ReclaimPct => "reclaim_pct",
+            Self::HealPct => "heal_pct",
+            Self::DeathKeepPct => "death_keep_pct",
+            Self::QueueSlot => "queue_slot",
+            Self::PetBoostPct => "pet_boost_pct",
+            Self::BlessingDurationPct => "blessing_duration_pct",
+            Self::BlessingCostPct => "blessing_cost_pct",
+            Self::PotionBonusFlat => "potion_bonus_flat",
+            Self::InputSavePct => "input_save_pct",
+            Self::BuilderDiscountPct => "builder_discount_pct",
+            Self::SlayerPointsPct => "slayer_points_pct",
+            Self::SellPricePct => "sell_price_pct",
+            Self::DoubleHitPct => "double_hit_pct",
+            Self::SecondChance => "second_chance",
+            Self::ForetellSlots => "foretell_slots",
+            Self::SlayerMultiTask => "slayer_multi_task",
+            Self::UnlockRecipe => "unlock_recipe",
+            Self::PerLevelBonus => "per_level_bonus",
+        }
+    }
+}
+
 /// One purchasable node of a prestige skill tree.
 ///
 /// `value` is the TOTAL granted at that node, not an increment (the engine takes the maximum purchased
-/// value per path). `effect` is one of `xp_pct`, `yield_pct`, `flow_rate`, `flow_interval_reduction`,
-/// `combat_stat_flat`, `session_floor_min`, `cape_scaling`, `bonus_roll_pct`, `coin_pct`,
-/// `crop_rotation_pct`, `crop_rotation_always`, `double_hit_pct`, `second_chance`, `foretell_slots`,
-/// `slayer_multi_task`, `unlock_recipe`, `per_level_bonus`.
+/// value per path). `effect` is one of the closed [`PrestigeEffect`] set.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PrestigeNodeData {
     pub id: Key,
     pub cost: u32,
-    pub effect: String,
+    pub effect: PrestigeEffect,
     #[serde(default)]
     pub value: f64,
     /// Lowercase race keys this node is locked to; absent means all races.
@@ -255,4 +365,45 @@ fn note_chance() -> f64 {
 
 fn note_threshold() -> u32 {
     5
+}
+
+/// The Infinite Tower (`tower.json`, a single object). Tower-specific on purpose: a second endless mode would get
+/// its own table. Floors use the fixed tier enemies up to `scaling.start_floor`; beyond it the last tier's enemies
+/// keep scaling smoothly up to `scaling.end_floor`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TowerData {
+    /// Chance per tick of meeting an enemy.
+    pub encounter_rate: f64,
+    pub recommended_level: TowerLevelRule,
+    /// Ascending by `from_floor`; the first starts at floor 1. A floor uses the last tier with
+    /// `from_floor <= floor`.
+    pub tiers: Vec<TowerTier>,
+    pub scaling: TowerScalingData,
+}
+
+/// `recommended_level = min(floor * per_floor, cap)`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TowerLevelRule {
+    pub per_floor: u32,
+    pub cap: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TowerTier {
+    pub from_floor: u32,
+    pub enemy_spawns: Vec<EnemySpawn>,
+}
+
+/// Floor scaling of the enemies beyond `start_floor`. The multipliers are stored as the *extra* over 1.0
+/// (`hp_mult = 1 + progress * hp_extra`) so that Android's `f32` operation order is reproduced exactly.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct TowerScalingData {
+    /// No scaling up to and including this floor.
+    pub start_floor: u32,
+    /// Full scaling from this floor on.
+    pub end_floor: u32,
+    /// Extra hit points at full scaling (9.0 is x10).
+    pub hp_extra: f32,
+    /// Extra attack and defence at full scaling (0.3 is +30%).
+    pub stat_extra: f32,
 }

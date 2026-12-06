@@ -1,0 +1,12 @@
+[package]
+name = "if-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Idle Fantasy rules: pure, deterministic game maths (levels, prestige, modifiers, simulators)."
+
+[dependencies]
+if-content = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

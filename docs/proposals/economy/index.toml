@@ -1,0 +1,18 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "economy"
+title = "Economy proposals"
+summary = "Proposals for replacing Android economy code (Mercantile ladder, later shop and market) with the SDK."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "mercantile-perks.md"
+title = "Proposal: MercantilePerks"
+summary = "Origin of the Android Mercantile trade ladder and how if-core economy::mercantile replaces it."
+status = "draft"
+decision = "adapted"
+fidelity = "faithful"
+origin = ["app/src/main/kotlin/com/fantasyidler/simulator/MercantilePerks.kt"]
+reference = "acb5e30"

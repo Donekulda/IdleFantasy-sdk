@@ -22,3 +22,19 @@ origin = [
   "app/src/main/assets/data/",
 ]
 reference = "acb5e30"
+
+[[documents]]
+path = "modifiers.md"
+title = "Proposal: Modifiers"
+summary = "Origin of the scattered Android multipliers, bonuses and caps and how an if-core modifiers skeleton (kinds, sources, fixed composition order) replaces them."
+status = "draft"
+decision = "adapted"
+fidelity = "reinterpreted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/BoostRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/ChurchRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/TownRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/ShopViewModel.kt",
+]
+reference = "acb5e30"

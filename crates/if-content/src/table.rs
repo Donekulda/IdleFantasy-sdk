@@ -23,6 +23,7 @@ pub enum Table {
     Bosses,
     Mercenaries,
     Equipment,
+    EquipmentSets,
     Blessings,
     SlayerTasks,
     SmithingRecipes,
@@ -43,6 +44,7 @@ pub enum Table {
     CarnivalPrizes,
     TownBuildings,
     HouseTiles,
+    Tower,
     TradeRoutes,
     PrestigeTrees,
 }
@@ -87,7 +89,7 @@ impl Shape {
 }
 
 impl Table {
-    pub const ALL: [Table; 41] = [
+    pub const ALL: [Table; 43] = [
         Self::ItemCategories,
         Self::Skills,
         Self::Ores,
@@ -107,6 +109,7 @@ impl Table {
         Self::Bosses,
         Self::Mercenaries,
         Self::Equipment,
+        Self::EquipmentSets,
         Self::Blessings,
         Self::SlayerTasks,
         Self::SmithingRecipes,
@@ -127,6 +130,7 @@ impl Table {
         Self::CarnivalPrizes,
         Self::TownBuildings,
         Self::HouseTiles,
+        Self::Tower,
         Self::TradeRoutes,
         Self::PrestigeTrees,
     ];
@@ -153,6 +157,7 @@ impl Table {
             Self::Bosses => "bosses",
             Self::Mercenaries => "mercenaries",
             Self::Equipment => "equipment",
+            Self::EquipmentSets => "equipment_sets",
             Self::Blessings => "blessings",
             Self::SlayerTasks => "slayer_tasks",
             Self::SmithingRecipes => "smithing_recipes",
@@ -173,6 +178,7 @@ impl Table {
             Self::CarnivalPrizes => "carnival_prizes",
             Self::TownBuildings => "town_buildings",
             Self::HouseTiles => "house_tiles",
+            Self::Tower => "tower",
             Self::TradeRoutes => "trade_routes",
             Self::PrestigeTrees => "prestige_trees",
         }
@@ -205,6 +211,7 @@ impl Table {
             Self::Bosses => File("raid_bosses.json"),
             Self::Mercenaries => List("mercenaries.json"),
             Self::Equipment => File("equipment.json"),
+            Self::EquipmentSets => File("equipment_sets.json"),
             Self::Blessings => List("blessings.json"),
             Self::SlayerTasks => File("slayer_tasks.json"),
             Self::SmithingRecipes => File("recipes/smithing.json"),
@@ -225,6 +232,7 @@ impl Table {
             Self::CarnivalPrizes => File("carnival_prizes.json"),
             Self::TownBuildings => File("buildings.json"),
             Self::HouseTiles => Single("house_tiles.json"),
+            Self::Tower => Single("tower.json"),
             Self::TradeRoutes => Family("trade_routes"),
             Self::PrestigeTrees => KeyedList("prestige_paths.json"),
         }

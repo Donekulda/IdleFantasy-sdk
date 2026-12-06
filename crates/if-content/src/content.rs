@@ -40,6 +40,7 @@ pub struct Content {
     pub bosses: KeyMap<Key, BossData>,
     pub mercenaries: Vec<MercenaryData>,
     pub equipment: KeyMap<Key, EquipmentData>,
+    pub equipment_sets: KeyMap<Key, EquipmentSetData>,
     pub blessings: Vec<BlessingData>,
     pub slayer_tasks: KeyMap<Key, SlayerTaskData>,
     pub smithing_recipes: KeyMap<Key, SmithingRecipe>,
@@ -60,6 +61,7 @@ pub struct Content {
     pub carnival_prizes: KeyMap<Key, CarnivalPrize>,
     pub town_buildings: KeyMap<Key, TownBuildingData>,
     pub house_tiles: HouseTilesData,
+    pub tower: TowerData,
     /// Trade routes sorted by `level_required`.
     pub trade_routes: Vec<TradeRouteData>,
     /// Prestige trees keyed by skill.
@@ -145,6 +147,7 @@ impl Content {
             Bosses => self.bosses.contains_key(key),
             Mercenaries => self.mercenaries.iter().any(|m| m.id == key),
             Equipment => self.equipment.contains_key(key),
+            EquipmentSets => self.equipment_sets.contains_key(key),
             Blessings => self.blessings.iter().any(|b| b.key == key),
             SlayerTasks => self.slayer_tasks.contains_key(key),
             SmithingRecipes => self.smithing_recipes.contains_key(key),
@@ -165,7 +168,7 @@ impl Content {
             TownBuildings => self.town_buildings.contains_key(key),
             TradeRoutes => self.trade_routes.iter().any(|r| r.id == key),
             PrestigeTrees => self.prestige_trees.contains_key(key),
-            PetArena | HouseTiles => false,
+            PetArena | HouseTiles | Tower => false,
         }
     }
 
@@ -207,6 +210,7 @@ impl Content {
             bosses: l.map(Table::Bosses)?,
             mercenaries: values(l.list(Table::Mercenaries, |m: &MercenaryData| m.id.clone())?),
             equipment: l.map(Table::Equipment)?,
+            equipment_sets: l.map(Table::EquipmentSets)?,
             blessings: values(l.list(Table::Blessings, |b: &BlessingData| b.key.clone())?),
             slayer_tasks: l.map(Table::SlayerTasks)?,
             smithing_recipes: l.map(Table::SmithingRecipes)?,
@@ -235,6 +239,7 @@ impl Content {
             carnival_prizes: l.map(Table::CarnivalPrizes)?,
             town_buildings: l.map(Table::TownBuildings)?,
             house_tiles: l.single(Table::HouseTiles)?,
+            tower: l.single(Table::Tower)?,
             trade_routes: l
                 .family(Table::TradeRoutes, |r: &TradeRouteData| r.id.clone())?
                 .into_inner()
