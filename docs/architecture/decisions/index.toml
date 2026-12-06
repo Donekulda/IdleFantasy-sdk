@@ -24,3 +24,9 @@ path = "0003-equipment-modifiers-tags-and-sets.md"
 title = "ADR 0003: Equipment modifiers, tags and sets as content"
 summary = "Generic gear modifiers with legacy fields folded at load, scope-driven tool efficiency, open tags next to closed traits, the equipment_sets table, add/mul composition with 9-decimal rounding."
 status = "stable"
+
+[[documents]]
+path = "0004-keep-the-workspace-split.md"
+title = "ADR 0004: Keep the workspace split"
+summary = "Keep if-content and if-core as separate crates under a facade; domains stay modules; new crates only when their first code exists."
+status = "stable"
