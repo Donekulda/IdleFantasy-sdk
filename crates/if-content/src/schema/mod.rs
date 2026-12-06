@@ -9,6 +9,7 @@ mod modifiers;
 mod quests;
 mod registry;
 mod seasonal;
+mod sets;
 mod skills;
 mod world;
 
@@ -18,6 +19,7 @@ pub use modifiers::*;
 pub use quests::*;
 pub use registry::*;
 pub use seasonal::*;
+pub use sets::*;
 pub use skills::*;
 pub use world::*;
 

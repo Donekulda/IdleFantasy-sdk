@@ -23,6 +23,7 @@ pub enum Table {
     Bosses,
     Mercenaries,
     Equipment,
+    EquipmentSets,
     Blessings,
     SlayerTasks,
     SmithingRecipes,
@@ -88,7 +89,7 @@ impl Shape {
 }
 
 impl Table {
-    pub const ALL: [Table; 42] = [
+    pub const ALL: [Table; 43] = [
         Self::ItemCategories,
         Self::Skills,
         Self::Ores,
@@ -108,6 +109,7 @@ impl Table {
         Self::Bosses,
         Self::Mercenaries,
         Self::Equipment,
+        Self::EquipmentSets,
         Self::Blessings,
         Self::SlayerTasks,
         Self::SmithingRecipes,
@@ -155,6 +157,7 @@ impl Table {
             Self::Bosses => "bosses",
             Self::Mercenaries => "mercenaries",
             Self::Equipment => "equipment",
+            Self::EquipmentSets => "equipment_sets",
             Self::Blessings => "blessings",
             Self::SlayerTasks => "slayer_tasks",
             Self::SmithingRecipes => "smithing_recipes",
@@ -208,6 +211,7 @@ impl Table {
             Self::Bosses => File("raid_bosses.json"),
             Self::Mercenaries => List("mercenaries.json"),
             Self::Equipment => File("equipment.json"),
+            Self::EquipmentSets => File("equipment_sets.json"),
             Self::Blessings => List("blessings.json"),
             Self::SlayerTasks => File("slayer_tasks.json"),
             Self::SmithingRecipes => File("recipes/smithing.json"),

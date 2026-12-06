@@ -26,6 +26,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.quests();
     v.world();
     v.tower();
+    v.equipment_sets();
     v.seasonal();
     v.requirements();
     ValidationReport {
@@ -245,20 +246,27 @@ impl Check<'_> {
         }
     }
 
-    /// Gear boost rules (V20): one entry per effective (kind, scope, op), a usable `op`, matching scope fields,
-    /// known skills, values inside the kind's range, `base`/`max` only on heirlooms.
-    fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
-        let t = Table::Equipment;
+    /// The rules for one list of gear boosts (V20; also used for set rows, V23): one entry per effective (kind,
+    /// scope, op), a usable `op`, matching scope fields, known skills, values inside the kind's range, and
+    /// `base`/`max` only where `heirloom` is true.
+    fn modifier_list(
+        &mut self,
+        t: Table,
+        key: &str,
+        prefix: &str,
+        list: &[GearModifier],
+        heirloom: bool,
+    ) {
         let mut seen = BTreeSet::new();
-        for (i, m) in e.modifiers.iter().enumerate() {
-            let at = |field: &str| format!("modifiers[{i}].{field}");
+        for (i, m) in list.iter().enumerate() {
+            let at = |field: &str| format!("{prefix}[{i}].{field}");
             let op = m.effective_op();
             if op.is_none() {
                 let message = format!("kind `{:?}` has no default `op`; state one", m.kind);
                 self.bad(t, key, &at("op"), message);
             }
             if !seen.insert((m.kind, m.skill.clone(), m.stat, op)) {
-                let message = "duplicate modifier (same kind, scope and op) on one item";
+                let message = "duplicate modifier (same kind, scope and op) in one list";
                 self.bad(t, key, &at("kind"), message);
             }
             match (m.kind, &m.skill, m.stat) {
@@ -307,7 +315,7 @@ impl Check<'_> {
                 }
             }
             if scaled {
-                if e.heirloom_skill.is_none() {
+                if !heirloom {
                     self.bad(
                         t,
                         key,
@@ -321,6 +329,13 @@ impl Check<'_> {
                 }
             }
         }
+    }
+
+    /// Gear boost rules (V20) for one item: the modifier list rules plus the heirloom base-stat warnings.
+    fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
+        let t = Table::Equipment;
+        let heirloom = e.heirloom_skill.is_some();
+        self.modifier_list(t, key, "modifiers", &e.modifiers, heirloom);
         if let Some(b) = &e.heirloom_base {
             let stats = [
                 ("attack_bonus", b.attack_bonus, Some(e.attack_bonus)),
@@ -670,6 +685,137 @@ impl Check<'_> {
         }
     }
 
+    /// Equipment set rules (V23). Errors: an unknown item, a selector with neither or both of `items` and
+    /// `tags`, no thresholds, `pieces` of 0 or not strictly increasing, a row that needs more pieces than the
+    /// selector can match worn together, a row without modifiers, and any modifier-list error (V20). Warnings:
+    /// a tag no item carries (mods may add some), and rows that look like a mistake for the set's `stacking`.
+    fn equipment_sets(&mut self) {
+        let c = self.c;
+        let t = Table::EquipmentSets;
+        for (k, set) in &c.equipment_sets {
+            let selector = &set.selector;
+            let matched: Vec<&EquipmentData> =
+                match (selector.items.is_empty(), selector.tags.is_empty()) {
+                    (true, true) => {
+                        self.bad(t, k, "selector", "a selector needs `items` or `tags`");
+                        Vec::new()
+                    }
+                    (false, false) => {
+                        self.bad(
+                            t,
+                            k,
+                            "selector",
+                            "a selector is either `items` or `tags`, not both",
+                        );
+                        Vec::new()
+                    }
+                    (false, true) => {
+                        let mut found = Vec::new();
+                        for (i, item) in selector.items.iter().enumerate() {
+                            match c.equipment.get(item) {
+                                Some(e) => found.push(e),
+                                None => {
+                                    let at = format!("selector.items[{i}]");
+                                    self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
+                                }
+                            }
+                        }
+                        found
+                    }
+                    (true, false) => {
+                        let mut every_tag_exists = true;
+                        for (i, tag) in selector.tags.iter().enumerate() {
+                            if !c.equipment.values().any(|e| e.has_tag(tag)) {
+                                every_tag_exists = false;
+                                let at = format!("selector.tags[{i}]");
+                                self.warn(t, k, &at, format!("no item carries the tag `{tag}`"));
+                            }
+                        }
+                        let all: Vec<_> = c
+                            .equipment
+                            .values()
+                            .filter(|e| selector.tags.iter().all(|tag| e.has_tag(tag)))
+                            .collect();
+                        if all.is_empty() && every_tag_exists {
+                            self.warn(t, k, "selector.tags", "no item carries all of these tags");
+                        }
+                        all
+                    }
+                };
+            let capacity = worn_together(&matched);
+            if set.thresholds.is_empty() {
+                self.bad(t, k, "thresholds", "a set needs at least one threshold");
+            }
+            for (i, row) in set.thresholds.iter().enumerate() {
+                let at = |field: &str| format!("thresholds[{i}].{field}");
+                if row.pieces == 0 {
+                    self.bad(t, k, &at("pieces"), "pieces must be at least 1");
+                } else if i > 0 && row.pieces <= set.thresholds[i - 1].pieces {
+                    self.bad(t, k, &at("pieces"), "pieces must increase strictly");
+                }
+                if !matched.is_empty() && row.pieces as usize > capacity {
+                    let message = format!(
+                        "needs {} pieces but the selector matches at most {capacity} worn together",
+                        row.pieces
+                    );
+                    self.bad(t, k, &at("pieces"), message);
+                }
+                if row.modifiers.is_empty() {
+                    self.bad(
+                        t,
+                        k,
+                        &at("modifiers"),
+                        "a threshold needs at least one modifier",
+                    );
+                }
+                let prefix = format!("thresholds[{i}].modifiers");
+                self.modifier_list(t, k, &prefix, &row.modifiers, false);
+            }
+            self.stacking_warnings(k, set);
+        }
+    }
+
+    /// Warnings that depend on how the rows of a set combine.
+    fn stacking_warnings(&mut self, key: &str, set: &EquipmentSetData) {
+        let t = Table::EquipmentSets;
+        let target = |m: &GearModifier| (m.kind, m.skill.clone(), m.stat);
+        for (i, row) in set.thresholds.iter().enumerate().skip(1) {
+            let earlier = &set.thresholds[..i];
+            match set.stacking {
+                SetStacking::Cumulative => {
+                    for (j, m) in row.modifiers.iter().enumerate() {
+                        let repeated = earlier.iter().flat_map(|r| &r.modifiers).any(|o| {
+                            target(o) == target(m)
+                                && o.effective_op() == m.effective_op()
+                                && o.value == m.value
+                        });
+                        if repeated {
+                            let at = format!("thresholds[{i}].modifiers[{j}]");
+                            let message = "repeats a lower row's modifier unchanged; in `cumulative` mode it would apply twice";
+                            self.warn(t, key, &at, message);
+                        }
+                    }
+                }
+                SetStacking::Highest => {
+                    let here: BTreeSet<_> = row.modifiers.iter().map(target).collect();
+                    let dropped: BTreeSet<_> = earlier
+                        .iter()
+                        .flat_map(|r| &r.modifiers)
+                        .map(target)
+                        .filter(|k| !here.contains(k))
+                        .collect();
+                    for (kind, _, _) in dropped {
+                        let at = format!("thresholds[{i}].modifiers");
+                        let message = format!(
+                            "drops `{kind:?}` that an earlier row had; in `highest` mode rows are totals"
+                        );
+                        self.warn(t, key, &at, message);
+                    }
+                }
+            }
+        }
+    }
+
     fn recipe_exists(&self, key: &str) -> bool {
         let c = self.c;
         c.smithing_recipes.contains_key(key)
@@ -729,4 +875,20 @@ impl Check<'_> {
             self.bad(p.table, &p.entry, &p.path, p.message);
         }
     }
+}
+
+/// How many of the matched items can be worn together: distinct slots, except that weapons count once per
+/// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
+/// that can never be reached.
+fn worn_together(items: &[&EquipmentData]) -> usize {
+    let mut slots = BTreeSet::new();
+    let mut styles = BTreeSet::new();
+    for e in items {
+        if e.slot == EquipSlot::Weapon {
+            styles.insert(e.combat_style.as_deref());
+        } else {
+            slots.insert(e.slot);
+        }
+    }
+    slots.len() + styles.len()
 }
