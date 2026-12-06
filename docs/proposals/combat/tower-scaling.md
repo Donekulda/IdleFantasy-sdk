@@ -228,8 +228,8 @@ above `u32::MAX` (decision 3).
 
 - **Deferred, explicitly open: where the dungeon spec is assembled.** `recommended_level` and `encounter_rate` are returned
   here; the dungeon simulator proposal decides the `DungeonSpec` shape. Align names when that proposal exists.
-- **Content copy (a validator check on first run, not a decision).** The 17 tier enemy keys were checked for four of them
-  only; the first validator run reports the rest.
+- **Content copy (resolved 2026-12-06).** `content/tower.json` is written and the validator confirms that all 17 tier
+  enemy keys exist in `enemies.json`; the shipped tiers also weigh to 100 each (a test, not a rule).
 - **Documents outside `proposals/` that should change:** `docs/proposals/core/content-types.md` (add `tower.json` to the
   content table and validator rule V22); `docs/design/content-and-text.md` (the `tower` table, single-object, replaceable
   as a whole by layers); `docs/domains/combat/rules.md` (tower rules once implemented); `docs/design/bindings.md`
@@ -249,3 +249,4 @@ above `u32::MAX` (decision 3).
   warning tying the 10x HP scaling to `void_sovereign` is **rejected** (balance comment, not a rule; see Alternatives) and
   its open question is removed. (10) The `DungeonSpec` shape stays deferred to the dungeon simulator proposal; the check of
   the 17 tier enemy keys is a validator check on the first run, not a decision.
+- `2026-12-06` — implemented in `if-content` (not yet in `if-core`): the `tower` table, `content/tower.json` and validator rule V22. The 17 tier enemy keys all resolve. The scaling functions (`floor_plan`, `scale_enemy`) are still to be written, so the decision stays `adapted`.
