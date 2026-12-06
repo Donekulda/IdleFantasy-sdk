@@ -18,6 +18,39 @@ Question (open since 2026-12-06): is the split worth it while only two crates ex
 about 3 000 in `if-core`)? Decision: **keep the workspace**, recorded in
 [ADR 0004](../architecture/decisions/0004-keep-the-workspace-split.md).
 
+### Presentation in points
+
+**1. What it is**
+- The SDK is one Cargo workspace; clients depend on one facade crate, `sdk`.
+- Code lives in `crates/`: `if-content` (data), `if-core` (rules); `if-text`, `if-save`, `if-ffi` are planned.
+- Direction: `if-ffi -> sdk -> if-save -> if-core -> if-content`. No cycles; nothing depends on `if-ffi`.
+
+**2. The question**
+- Two crates, about 8 000 lines: is a workspace worth it, or should it be one crate with modules?
+
+**3. Why keep the split**
+- The compiler enforces the layering; a single crate relies on convention.
+- `if-content` stands alone: validators, loaders and mod tools skip the simulators. It needs only `serde`, `serde_json`, `thiserror`.
+- `uniffi` and the legacy Android formats stay out of builds that do not need them.
+- Two contracts stay visible: the content schema (data, mod authors) and the rules API (code, clients).
+- Faster rebuilds and a quick `cargo test -p if-content` loop. Today the difference is under a second, so this is a future gain.
+
+**4. What it costs**
+- More `pub` surface: everything `if-core` needs from `if-content` must be public.
+- A manifest, a version and a workspace entry for every crate.
+- Moving types across crates is harder; orphan rules decide where some `impl` blocks live.
+- Two of five planned crates have no code yet.
+- Cross-crate calls need `#[inline]` or thin LTO on hot rules.
+
+**5. What we rejected**
+- One crate for everything: loses enforced layering and standalone content tooling.
+- One crate per domain: the modifier stack spans all domains, so the crates would form a web. Domains are modules.
+
+**6. Decision ([ADR 0004](../architecture/decisions/0004-keep-the-workspace-split.md))**
+- Keep the workspace; the facade `sdk` stays the only client dependency.
+- Create `if-text`, `if-save` and `if-ffi` when their first real code arrives.
+- Revisit if no build uses `if-content` without `if-core` once `if-save` exists.
+
 ### For the split
 
 - **Enforced dependency direction.** `if-content` cannot call into rules, and `if-core` cannot reach a save format or FFI
