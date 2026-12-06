@@ -43,6 +43,7 @@ pub enum Table {
     CarnivalPrizes,
     TownBuildings,
     HouseTiles,
+    Tower,
     TradeRoutes,
     PrestigeTrees,
 }
@@ -87,7 +88,7 @@ impl Shape {
 }
 
 impl Table {
-    pub const ALL: [Table; 41] = [
+    pub const ALL: [Table; 42] = [
         Self::ItemCategories,
         Self::Skills,
         Self::Ores,
@@ -127,6 +128,7 @@ impl Table {
         Self::CarnivalPrizes,
         Self::TownBuildings,
         Self::HouseTiles,
+        Self::Tower,
         Self::TradeRoutes,
         Self::PrestigeTrees,
     ];
@@ -173,6 +175,7 @@ impl Table {
             Self::CarnivalPrizes => "carnival_prizes",
             Self::TownBuildings => "town_buildings",
             Self::HouseTiles => "house_tiles",
+            Self::Tower => "tower",
             Self::TradeRoutes => "trade_routes",
             Self::PrestigeTrees => "prestige_trees",
         }
@@ -225,6 +228,7 @@ impl Table {
             Self::CarnivalPrizes => File("carnival_prizes.json"),
             Self::TownBuildings => File("buildings.json"),
             Self::HouseTiles => Single("house_tiles.json"),
+            Self::Tower => Single("tower.json"),
             Self::TradeRoutes => Family("trade_routes"),
             Self::PrestigeTrees => KeyedList("prestige_paths.json"),
         }

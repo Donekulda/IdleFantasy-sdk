@@ -1,0 +1,117 @@
+{
+  "encounter_rate": 0.65,
+  "recommended_level": {
+    "per_floor": 2,
+    "cap": 200
+  },
+  "tiers": [
+    {
+      "from_floor": 1,
+      "enemy_spawns": [
+        {
+          "enemy": "goblin",
+          "weight": 40
+        },
+        {
+          "enemy": "skeleton",
+          "weight": 30
+        },
+        {
+          "enemy": "zombie",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "from_floor": 21,
+      "enemy_spawns": [
+        {
+          "enemy": "orc_warrior",
+          "weight": 40
+        },
+        {
+          "enemy": "dark_wizard",
+          "weight": 30
+        },
+        {
+          "enemy": "bandit",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "from_floor": 41,
+      "enemy_spawns": [
+        {
+          "enemy": "cave_troll",
+          "weight": 35
+        },
+        {
+          "enemy": "shadow_beast",
+          "weight": 35
+        },
+        {
+          "enemy": "demon",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "from_floor": 61,
+      "enemy_spawns": [
+        {
+          "enemy": "forge_demon",
+          "weight": 35
+        },
+        {
+          "enemy": "shadow_assassin",
+          "weight": 35
+        },
+        {
+          "enemy": "abyssal_leech",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "from_floor": 81,
+      "enemy_spawns": [
+        {
+          "enemy": "void_stalker",
+          "weight": 35
+        },
+        {
+          "enemy": "void_guardian",
+          "weight": 35
+        },
+        {
+          "enemy": "abyssal_lord",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "from_floor": 101,
+      "enemy_spawns": [
+        {
+          "enemy": "void_archon",
+          "weight": 35
+        },
+        {
+          "enemy": "eternal_sentinel",
+          "weight": 35
+        },
+        {
+          "enemy": "abyssal_lord",
+          "weight": 30
+        }
+      ]
+    }
+  ],
+  "scaling": {
+    "start_floor": 100,
+    "end_floor": 250,
+    "hp_extra": 9.0,
+    "stat_extra": 0.3
+  }
+}

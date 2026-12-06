@@ -25,6 +25,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.combat();
     v.quests();
     v.world();
+    v.tower();
     v.seasonal();
     v.requirements();
     ValidationReport {
@@ -224,7 +225,7 @@ impl Check<'_> {
         }
     }
 
-    /// Tag rules: a tag is a non-empty string without surrounding whitespace (error); repeating a tag on one
+    /// Tag rules (V21): a tag is a non-empty string without surrounding whitespace (error); repeating a tag on one
     /// item is a warning.
     fn tags(&mut self, key: &str, e: &EquipmentData) {
         let t = Table::Equipment;
@@ -244,7 +245,7 @@ impl Check<'_> {
         }
     }
 
-    /// Gear boost rules (V18): one entry per effective (kind, scope, op), a usable `op`, matching scope fields,
+    /// Gear boost rules (V20): one entry per effective (kind, scope, op), a usable `op`, matching scope fields,
     /// known skills, values inside the kind's range, `base`/`max` only on heirlooms.
     fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
         let t = Table::Equipment;
@@ -596,6 +597,75 @@ impl Check<'_> {
             }
             for (i, l) in u.loot.iter().enumerate() {
                 self.item(t, "", &format!("ultimate.loot[{i}].item"), &l.item);
+            }
+        }
+    }
+
+    /// Tower rules (V22): the tiers start at floor 1 and ascend, every spawn is a known enemy with weight >= 1, and
+    /// the scaling window and multipliers make sense.
+    fn tower(&mut self) {
+        let c = self.c;
+        let t = Table::Tower;
+        let tower = &c.tower;
+        if !(tower.encounter_rate > 0.0 && tower.encounter_rate <= 1.0) {
+            self.bad(t, "", "encounter_rate", "must be in (0, 1]");
+        }
+        if tower.recommended_level.per_floor == 0 || tower.recommended_level.cap == 0 {
+            self.bad(
+                t,
+                "",
+                "recommended_level",
+                "`per_floor` and `cap` must be at least 1",
+            );
+        }
+        if tower
+            .tiers
+            .first()
+            .is_none_or(|first| first.from_floor != 1)
+        {
+            self.bad(
+                t,
+                "",
+                "tiers[0].from_floor",
+                "the first tier must start at floor 1",
+            );
+        }
+        for (i, tier) in tower.tiers.iter().enumerate() {
+            if i > 0 && tier.from_floor <= tower.tiers[i - 1].from_floor {
+                let at = format!("tiers[{i}].from_floor");
+                self.bad(t, "", &at, "tiers must start at strictly increasing floors");
+            }
+            if tier.enemy_spawns.is_empty() {
+                self.bad(
+                    t,
+                    "",
+                    &format!("tiers[{i}].enemy_spawns"),
+                    "a tier needs at least one spawn",
+                );
+            }
+            for (j, spawn) in tier.enemy_spawns.iter().enumerate() {
+                let at = format!("tiers[{i}].enemy_spawns[{j}]");
+                if !c.enemies.contains_key(&spawn.enemy) {
+                    let message = format!("unknown enemy `{}`", spawn.enemy);
+                    self.bad(t, "", &format!("{at}.enemy"), message);
+                }
+                if spawn.weight == 0 {
+                    self.bad(t, "", &format!("{at}.weight"), "weight must be at least 1");
+                }
+            }
+        }
+        let s = tower.scaling;
+        if s.start_floor >= s.end_floor {
+            self.bad(t, "", "scaling.start_floor", "must be below `end_floor`");
+        }
+        for (name, v) in [("hp_extra", s.hp_extra), ("stat_extra", s.stat_extra)] {
+            if !v.is_finite() || v < 0.0 {
+                self.bad(
+                    t,
+                    "",
+                    &format!("scaling.{name}"),
+                    "must be a finite number, not negative",
+                );
             }
         }
     }

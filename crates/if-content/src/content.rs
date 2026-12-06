@@ -60,6 +60,7 @@ pub struct Content {
     pub carnival_prizes: KeyMap<Key, CarnivalPrize>,
     pub town_buildings: KeyMap<Key, TownBuildingData>,
     pub house_tiles: HouseTilesData,
+    pub tower: TowerData,
     /// Trade routes sorted by `level_required`.
     pub trade_routes: Vec<TradeRouteData>,
     /// Prestige trees keyed by skill.
@@ -165,7 +166,7 @@ impl Content {
             TownBuildings => self.town_buildings.contains_key(key),
             TradeRoutes => self.trade_routes.iter().any(|r| r.id == key),
             PrestigeTrees => self.prestige_trees.contains_key(key),
-            PetArena | HouseTiles => false,
+            PetArena | HouseTiles | Tower => false,
         }
     }
 
@@ -235,6 +236,7 @@ impl Content {
             carnival_prizes: l.map(Table::CarnivalPrizes)?,
             town_buildings: l.map(Table::TownBuildings)?,
             house_tiles: l.single(Table::HouseTiles)?,
+            tower: l.single(Table::Tower)?,
             trade_routes: l
                 .family(Table::TradeRoutes, |r: &TradeRouteData| r.id.clone())?
                 .into_inner()

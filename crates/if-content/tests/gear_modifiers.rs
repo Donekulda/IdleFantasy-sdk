@@ -1,4 +1,4 @@
-//! Gear boosts: the modifier vocabulary, folding of the legacy `*_efficiency` fields and validator rule V18.
+//! Gear boosts: the modifier vocabulary, folding of the legacy `*_efficiency` fields and validator rule V20.
 
 use if_content::{
     CombatStat, Content, EquipmentData, GearModifier, ModifierKind, ModifierOp, ModifierValue,

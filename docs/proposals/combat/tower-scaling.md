@@ -152,7 +152,7 @@ above `u32::MAX` (decision 3).
 - **Content:** new file `tower.json`; example sketch (values from `TowerScaling.kt:14-21,28-33`, `QueuedSessionStarter.kt:1320-1321`):
   `{"encounter_rate": 0.65, "recommended_level": {"per_floor": 2, "cap": 200}, "tiers": [{"from_floor": 1, "enemy_spawns":
   [{"enemy": "goblin", "weight": 40}, ...]}, {"from_floor": 21, ...}, ...{"from_floor": 101, ...}], "scaling":
-  {"start_floor": 100, "end_floor": 250, "hp_extra": 9.0, "stat_extra": 0.3}}`. Validator rules (new, V17 tower):
+  {"start_floor": 100, "end_floor": 250, "hp_extra": 9.0, "stat_extra": 0.3}}`. Validator rules (V22 tower, implemented in `if-content`; the first draft said V17, which the requirement rules took):
   first tier starts at floor 1, `from_floor` strictly increasing, every spawn enemy exists in `enemies.json`, `weight >= 1`,
   `start_floor < end_floor`, `hp_extra >= 0`, and the 17 distinct spawn enemies are the ones Android hard-codes
   (all present in `enemies.json`: checked for `goblin`, `abyssal_lord`, `eternal_sentinel`, `void_archon`; the rest
@@ -231,7 +231,7 @@ above `u32::MAX` (decision 3).
 - **Content copy (a validator check on first run, not a decision).** The 17 tier enemy keys were checked for four of them
   only; the first validator run reports the rest.
 - **Documents outside `proposals/` that should change:** `docs/proposals/core/content-types.md` (add `tower.json` to the
-  content table and validator rule V17); `docs/design/content-and-text.md` (the `tower` table, single-object, replaceable
+  content table and validator rule V22); `docs/design/content-and-text.md` (the `tower` table, single-object, replaceable
   as a whole by layers); `docs/domains/combat/rules.md` (tower rules once implemented); `docs/design/bindings.md`
   (saturating conversion of floor numbers).
 

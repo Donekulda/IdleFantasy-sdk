@@ -3,7 +3,7 @@ use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
-use super::Key;
+use super::{EnemySpawn, Key};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
@@ -365,4 +365,45 @@ fn note_chance() -> f64 {
 
 fn note_threshold() -> u32 {
     5
+}
+
+/// The Infinite Tower (`tower.json`, a single object). Tower-specific on purpose: a second endless mode would get
+/// its own table. Floors use the fixed tier enemies up to `scaling.start_floor`; beyond it the last tier's enemies
+/// keep scaling smoothly up to `scaling.end_floor`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TowerData {
+    /// Chance per tick of meeting an enemy.
+    pub encounter_rate: f64,
+    pub recommended_level: TowerLevelRule,
+    /// Ascending by `from_floor`; the first starts at floor 1. A floor uses the last tier with
+    /// `from_floor <= floor`.
+    pub tiers: Vec<TowerTier>,
+    pub scaling: TowerScalingData,
+}
+
+/// `recommended_level = min(floor * per_floor, cap)`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TowerLevelRule {
+    pub per_floor: u32,
+    pub cap: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TowerTier {
+    pub from_floor: u32,
+    pub enemy_spawns: Vec<EnemySpawn>,
+}
+
+/// Floor scaling of the enemies beyond `start_floor`. The multipliers are stored as the *extra* over 1.0
+/// (`hp_mult = 1 + progress * hp_extra`) so that Android's `f32` operation order is reproduced exactly.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct TowerScalingData {
+    /// No scaling up to and including this floor.
+    pub start_floor: u32,
+    /// Full scaling from this floor on.
+    pub end_floor: u32,
+    /// Extra hit points at full scaling (9.0 is x10).
+    pub hp_extra: f32,
+    /// Extra attack and defence at full scaling (0.3 is +30%).
+    pub stat_extra: f32,
 }

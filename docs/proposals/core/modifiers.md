@@ -294,7 +294,7 @@ pub fn gear_modifiers<'c>(equipped: impl IntoIterator<Item = (&'c ItemId, &'c Eq
   therefore imports unchanged; the legacy fields are not written back. The combat stat fields (`attack_bonus`, ...) stay plain
   fields; `combat_stat` modifiers add on top of them.
 
-  **Validator rules (provisional V18, reject unless marked warn):** duplicate `(kind, skill/stat scope, op)` within one item;
+  **Validator rules (V20, implemented; reject unless marked warn):** duplicate `(kind, skill/stat scope, op)` within one item;
   unknown `kind` or unknown skill key; an heirloom modifier with only one of `base`/`max`; a `value` outside the kind's allowed
   range (`KindSpec::value_range`; negatives are legal where the range allows them); `op` missing on a kind without a default;
   `stat` missing on `combat_stat` or present on another kind; `skill` on `combat_stat`; both `value` and `base`/`max`; a legacy
@@ -441,7 +441,7 @@ pub fn gear_modifiers<'c>(equipped: impl IntoIterator<Item = (&'c ItemId, &'c Eq
 - **Documents outside `proposals/` that should change:** `docs/sdk/overview.md:36` (point to this proposal) and
   `docs/domains/glossary.md` for the term "modifier"; `docs/proposals/core/content-types.md` (the `EquipmentData` row: `slot` as
   closed `EquipSlot` (the only slot enum), new `tags`, `modifiers`, no `heirloom_slot`, legacy `*_efficiency` folded at load; the new `equipment_sets.json`
-  table; validator rules V18 gear modifiers and V19 sets, numbers provisional); `docs/design/content-and-text.md` (folding of
+  table; validator rules V20 gear modifiers, V21 tags, V22 tower and V23 sets; V17-V19 are the requirement rules); `docs/design/content-and-text.md` (folding of
   legacy fields, keys-only text for modifier kinds, closed `traits` versus open `tags`); `docs/design/engine-api.md` (the
   `ModifierBreakdown` and `SetView` views); `docs/design/bindings.md` (saturating conversion of unsigned values);
   `docs/design/index.toml` (registers the new design document, done); `docs/domains/*/rules.md` get per-kind formulas when

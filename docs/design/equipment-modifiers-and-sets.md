@@ -168,7 +168,7 @@ returns the whole list (`Engine.setViews(): List<SetView>` in Kotlin; unsigned c
 
 ## Validator
 
-Provisional rule id **V19** (equipment sets). Gear boost rules (V18) are in `proposals/core/modifiers.md`; set rows are checked
+Rule id **V23** (equipment sets; V17-V19 are the requirement rules, V20 gear boosts, V21 tags, V22 the tower). Gear boost rules (V20) are in `proposals/core/modifiers.md`; set rows are checked
 with the same per-list rules (known kind and skill, value range, no duplicate `(kind, scope, op)` within one row).
 
 **Reject:**
