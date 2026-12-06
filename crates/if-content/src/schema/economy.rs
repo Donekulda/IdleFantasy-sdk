@@ -1,4 +1,5 @@
 use crate::KeyMap;
+use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
@@ -20,6 +21,9 @@ pub struct MarketplaceItem {
     pub stock: Stock,
     #[serde(default)]
     pub mercantile_level_required: u32,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Marketplace stock: the JSON holds either the string `"unlimited"` or a number.
@@ -58,6 +62,9 @@ pub struct CarnivalPrize {
     pub xp_amount: u64,
     #[serde(default)]
     pub requirements: KeyMap<Key, u32>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -76,6 +83,9 @@ pub struct TradeRouteData {
     pub coin_cost: u32,
     pub xp_ranges: KeyMap<u32, XpRange>,
     pub coin_ranges: KeyMap<u32, CoinRange>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -90,6 +100,9 @@ pub struct TownBuildingTierData {
     pub coin_cost: u64,
     pub materials: KeyMap<Key, u32>,
     pub bonuses: KeyMap<Key, f64>,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 /// Rectangle on the house atlas, in pixels.
@@ -139,6 +152,9 @@ pub struct HouseTileDef {
     pub materials: KeyMap<Key, u32>,
     #[serde(default)]
     pub xp: u64,
+    /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
+    #[serde(default, skip_serializing_if = "Requirement::is_always")]
+    pub requires: Requirement,
 }
 
 fn center() -> String {
