@@ -1,0 +1,35 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "prestige"
+title = "Prestige proposals"
+summary = "Proposals for replacing Android prestige code (points, tree boosts) with the SDK."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "prestige-points.md"
+title = "Proposal: PrestigePoints"
+summary = "Origin of the Android prestige-point award and how if-core skills::prestige replaces it (new points total with the lifetime cap applied)."
+status = "draft"
+decision = "adapted"
+fidelity = "faithful"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/simulator/PrestigePoints.kt",
+  "app/src/test/kotlin/com/fantasyidler/simulator/PrestigePointsTest.kt",
+]
+reference = "acb5e30"
+
+[[documents]]
+path = "prestige-boosts.md"
+title = "Proposal: PrestigeBoosts"
+summary = "Origin of the Android prestige tree math (effect totals, points, caps, flow multiplier) and how if-core skills::prestige replaces it with a typed effect enum and a PrestigeProgress input."
+status = "draft"
+decision = "adapted"
+fidelity = "faithful"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/simulator/PrestigeBoosts.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/json/PrestigeData.kt",
+  "app/src/main/assets/data/prestige_paths.json",
+]
+reference = "acb5e30"

@@ -18,3 +18,9 @@ path = "0002-content-model-layers-and-text.md"
 title = "ADR 0002: Content model, layers, requirements and text"
 summary = "No order in content, layered content with mod overrides, requirement expressions, trait-bound data, SDK-owned content and Fluent text."
 status = "stable"
+
+[[documents]]
+path = "0003-equipment-modifiers-tags-and-sets.md"
+title = "ADR 0003: Equipment modifiers, tags and sets as content"
+summary = "Generic gear modifiers with legacy fields folded at load, scope-driven tool efficiency, open tags next to closed traits, the equipment_sets table, add/mul composition with 9-decimal rounding."
+status = "stable"
