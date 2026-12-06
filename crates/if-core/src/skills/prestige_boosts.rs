@@ -126,7 +126,7 @@ impl<'c> PrestigeBoosts<'c> {
         p: &PrestigeProgress<'_>,
     ) -> BTreeMap<String, BTreeMap<PrestigeEffect, f64>> {
         let mut out = BTreeMap::new();
-        for (skill, _) in self.trees.iter() {
+        for skill in self.trees.keys() {
             let active = self.active_nodes(p, skill);
             let effects: BTreeSet<PrestigeEffect> = active.iter().map(|a| a.node.effect).collect();
             if !effects.is_empty() {
@@ -217,8 +217,8 @@ impl<'c> PrestigeBoosts<'c> {
     /// Per skill the cape scaling (whole numbers), kept only above 1.
     pub fn cape_scaling_by_skill(&self, p: &PrestigeProgress<'_>) -> BTreeMap<String, u32> {
         self.trees
-            .iter()
-            .map(|(skill, _)| {
+            .keys()
+            .map(|skill| {
                 let v = self.effect_total(p, skill, PrestigeEffect::CapeScaling);
                 (skill.clone(), v as u32) // truncates, saturates, NaN is 0
             })

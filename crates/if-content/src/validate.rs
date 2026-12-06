@@ -885,7 +885,7 @@ fn worn_together(items: &[&EquipmentData]) -> usize {
     let mut styles = BTreeSet::new();
     for e in items {
         if e.slot == EquipSlot::Weapon {
-            styles.insert(e.combat_style.as_deref());
+            styles.insert(e.combat_style);
         } else {
             slots.insert(e.slot);
         }

@@ -6,7 +6,7 @@
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use if_content::{EquipSlot, EquipmentData, ModifierValue};
+use if_content::{CombatStyle, EquipSlot, EquipmentData, ModifierValue};
 
 use crate::skills::xp::{Level, MAX_LEVEL, level_for_xp, xp_for_level};
 
@@ -119,14 +119,13 @@ pub fn owned_heirloom_keys<'c, V>(
 pub fn heirloom_for_skill<'c, K: AsRef<str> + 'c>(
     equipped: impl IntoIterator<Item = (&'c K, &'c EquipmentData)>,
     skill: &str,
-    style: Option<&str>,
+    style: Option<CombatStyle>,
 ) -> Option<&'c str> {
     equipped
         .into_iter()
         .filter(|(_, eq)| eq.heirloom_skill.as_deref() == Some(skill))
         .filter(|(_, eq)| {
-            eq.slot != EquipSlot::Weapon
-                || style.is_some_and(|s| eq.combat_style.as_deref() == Some(s))
+            eq.slot != EquipSlot::Weapon || style.is_some_and(|s| eq.combat_style == Some(s))
         })
         .map(|(key, _)| key.as_ref())
         .min()

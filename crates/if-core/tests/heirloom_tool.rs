@@ -3,7 +3,7 @@
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 
-use if_content::{Content, EquipmentData, ModifierKind, ModifierValue};
+use if_content::{CombatStyle, Content, EquipmentData, ModifierKind, ModifierValue};
 use if_core::modifiers::heirloom::{
     self, GATE_LEVEL, HeirloomInputs, heirloom_for_skill, owned_heirloom_keys, resolve,
     resolve_all, scale_fraction, xp_cap,
@@ -153,11 +153,11 @@ fn owned_keys_and_the_credited_heirloom() {
         Some("heirloom_pickaxe")
     );
     assert_eq!(
-        heirloom_for_skill(e.iter().copied(), "attack", Some("attack")),
+        heirloom_for_skill(e.iter().copied(), "attack", Some(CombatStyle::Attack)),
         Some("heirloom_blade")
     );
     assert_eq!(
-        heirloom_for_skill(e.iter().copied(), "attack", Some("strength")),
+        heirloom_for_skill(e.iter().copied(), "attack", Some(CombatStyle::Strength)),
         None
     );
     assert_eq!(heirloom_for_skill(e.iter().copied(), "attack", None), None);

@@ -181,6 +181,43 @@ pub struct BossPet {
     pub chance: f64,
 }
 
+/// The fighting style of a weapon item: the **closed** vocabulary of `equipment.json` `combat_style`. It names the
+/// combat skill the weapon trains; melee is split in two (`attack` and `strength`), so a loadout can hold one weapon
+/// per style. An unknown value is a load error.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CombatStyle {
+    Attack,
+    Strength,
+    Ranged,
+    Magic,
+}
+
+impl CombatStyle {
+    /// Every style.
+    pub const ALL: [CombatStyle; 4] = [Self::Attack, Self::Strength, Self::Ranged, Self::Magic];
+
+    /// The key used in content files (and Android).
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Attack => "attack",
+            Self::Strength => "strength",
+            Self::Ranged => "ranged",
+            Self::Magic => "magic",
+        }
+    }
+}
+
+/// How a hireable mercenary fights (`mercenaries.json` `combat_style`): the **closed** vocabulary, where melee is one
+/// style (unlike [`CombatStyle`], a mercenary has no separate attack and strength weapons).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MercenaryStyle {
+    Melee,
+    Ranged,
+    Magic,
+}
+
 /// Where an item is worn or held: the **closed** vocabulary of `equipment.json` `slot`. It names the kind of
 /// item, not a position in a player's loadout (a loadout has four weapon positions, one per combat style, but
 /// every weapon item has the slot `weapon`; the combat style tells them apart).
@@ -265,7 +302,7 @@ pub struct EquipmentData {
     pub display_name: String,
     pub slot: EquipSlot,
     #[serde(default)]
-    pub combat_style: Option<String>,
+    pub combat_style: Option<CombatStyle>,
     #[serde(default)]
     pub description: String,
     #[serde(default)]
@@ -415,7 +452,7 @@ pub struct MercenaryData {
     pub emoji: String,
     /// `cheap`, `seasoned` or `elite`: display grouping only.
     pub tier: String,
-    pub combat_style: String,
+    pub combat_style: MercenaryStyle,
     pub attack_level: u32,
     pub strength_level: u32,
     pub defense_level: u32,
