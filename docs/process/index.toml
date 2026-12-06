@@ -18,3 +18,8 @@ path = "testing.md"
 title = "Testing"
 summary = "Continuous integration; later parity, property and scenario testing."
 status = "draft"
+
+[[folders]]
+path = "design-reviews"
+index = "design-reviews/index.toml"
+title = "Design reviews"

@@ -1,0 +1,14 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "design-reviews"
+title = "Design reviews"
+summary = "Question-by-question records of design reviews with the authors: options, recommendations, choices and reasons."
+layer = "meta"
+parent = "../index.toml"
+
+[[documents]]
+path = "2026-12-05-content-model.md"
+title = "Design review: content model, layers, requirements and text"
+summary = "The review behind ADR 0002: every question asked, the options with pros and cons, the recommendation, the authors' choice and why."
+status = "stable"

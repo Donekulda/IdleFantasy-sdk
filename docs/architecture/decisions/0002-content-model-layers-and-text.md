@@ -7,7 +7,9 @@
 Phase 0 ported the Android game data (`assets/data`, `data/json/*.kt`) into the `if-content` crate. The porting
 proposal [`content-types`](../../proposals/core/content-types.md) and the first implementation disagreed on
 ordering, integer types, the XP table and loading. A design review with the authors (2026-12-04/05) settled those
-points and, beyond them, how content is owned, extended by mods, gated by requirements and translated.
+points and, beyond them, how content is owned, extended by mods, gated by requirements and translated. Every
+question, the options considered and the reasons for each choice are recorded in the
+[design review](../../process/design-reviews/2026-12-05-content-model.md).
 
 Findings that drove the decisions:
 
