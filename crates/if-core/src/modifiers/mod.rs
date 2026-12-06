@@ -5,9 +5,11 @@
 //! Bonuses screen and the simulation cannot disagree. No clock and no RNG: timed sources are decided by whoever
 //! builds the stack.
 
+mod gear;
 mod kind;
 mod stack;
 
+pub use gear::gear_modifiers;
 pub use if_content::{CombatStat, ModifierKind, ModifierOp};
 pub use kind::{KindSpec, ValueUnit, kind_spec};
 pub use stack::{
