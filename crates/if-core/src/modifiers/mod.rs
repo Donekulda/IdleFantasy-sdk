@@ -6,9 +6,11 @@
 //! builds the stack.
 
 mod gear;
+pub mod heirloom;
 mod kind;
 mod sets;
 mod stack;
+pub mod tool;
 
 pub use gear::gear_modifiers;
 pub use if_content::{CombatStat, ModifierKind, ModifierOp};

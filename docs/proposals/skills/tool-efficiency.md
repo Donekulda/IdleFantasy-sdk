@@ -302,3 +302,4 @@ unchanged. Worked example: efficiency 2.0 with tier difference 2 gives `2.0 x (1
   the stack unchanged. Worked example: 2.0 with tier difference 2 = `2.0 x (1 + 0.25 x 2) = 3.0`, not 6.0. Heirloom tools keep
   their own rule: the tier requirement is the wielder's level in the item's `heirloom_skill`, capped at the gate level (85),
   applied to the heirloom's skill-scoped modifier; global heirloom modifiers get no tier bonus. ADR 0003 records the model.
+- `2026-12-06` — implemented `if-core::modifiers::tool`: `TOOL_TIERS`, `tier_index`, `ToolQuery`, `tool_efficiency`, `tool_modifiers` (tier-adjusted `Gear` `Mul` terms, paired with `gear_modifiers(.., Some(skill))`) and `craft_duration_efficiency` (smithing, cooking, firemaking; product over all equipped tools). Scope-driven, `f32` in Kotlin's order; a planner stack of tool 2.0 (tier diff 2) and a global 1.5 resolves 4.5. Heirloom pickaxe cases (11.8125, 6.5625, 5.25) are tests.

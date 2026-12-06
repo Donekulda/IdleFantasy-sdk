@@ -363,6 +363,22 @@ pub struct HeirloomBase {
     pub efficiency: f32,
 }
 
+impl Default for HeirloomBase {
+    /// All stats 0, efficiency 1.0: what an item without `heirloom_base` starts from.
+    fn default() -> Self {
+        Self {
+            attack_bonus: 0,
+            strength_bonus: 0,
+            defense_bonus: 0,
+            ranged_attack_bonus: 0,
+            ranged_strength_bonus: 0,
+            magic_attack_bonus: 0,
+            magic_damage_bonus: 0,
+            efficiency: 1.0,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SpellData {
     pub display_name: String,

@@ -331,3 +331,4 @@ only on negative ties, which are irrelevant for the shipped content and document
   heirloom must have `heirloom_skill`; no `heirloom_slot` rule. The weapon-slot stamp at session start stays as in Android
   (fighting style filter). Heirloom mirror-target stamping home stays open (sessions proposal). Gear model rationale:
   ADR 0003.
+- `2026-12-06` — implemented `if-core::modifiers::heirloom`: `GATE_LEVEL`, `xp_cap`, `level`, `scale_fraction` (`f32`, Kotlin's operation order), `resolve` (returns `Cow`, so a non-heirloom is not copied; every `base`/`max` modifier lerps with the same factor and becomes a plain value), `resolve_all` (heirlooms only), `owned_heirloom_keys`, `heirloom_for_skill` (item data, lower key on a tie; the style is a string until `combat_style` is closed). `HeirloomBase` gained a `Default` (stats 0, efficiency 1.0). Parity cases of `HeirloomStatsTest` in `crates/if-core/tests/heirloom_tool.rs`.
