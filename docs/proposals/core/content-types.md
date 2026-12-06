@@ -491,3 +491,8 @@ pub struct ContentIssue { pub rule: &'static str, pub file: String, pub key: Str
   one skill type with `Option<GatheringData>`; duplicate keys inside a file are errors, overrides happen only
   between layers. Added: SDK ownership of the content (no further Android imports), layers and mods, requirement
   expressions, traits, Fluent text. Deviation 5 and the `gathering_skills` table are rejected.
+- `2026-12-05` — layers implemented ([content and text](../../design/content-and-text.md)): `Table` lists every
+  table and its storage shape; `Content::load(base, mods)` merges layers (whole-entry replacement, `null` removal,
+  family removal by file stem, id lists merged by id without removal, single-object files replaced whole);
+  `layer.json` manifests with `ignore` patterns; `Content::origin` provenance and the layer in every error and
+  validation issue. `ContentSource::list(dir)` became `files()`; sources report `SourceError`.

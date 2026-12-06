@@ -16,8 +16,8 @@ status = "draft"
 [[documents]]
 path = "testing.md"
 title = "Testing"
-summary = "Parity, property and scenario testing."
-status = "planned"
+summary = "Continuous integration; later parity, property and scenario testing."
+status = "draft"
 
 [[folders]]
 path = "design-reviews"

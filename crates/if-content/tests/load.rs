@@ -37,20 +37,20 @@ fn from_dir_matches_embedded() {
 
 #[test]
 fn custom_source_is_accepted() {
-    use if_content::{ContentSource, EmbeddedContent};
+    use if_content::{ContentSource, EmbeddedContent, SourceError};
     use std::borrow::Cow;
 
     /// Serves the embedded files but replaces one, as a client-side source would.
     struct Patched;
     impl ContentSource for Patched {
-        fn read(&self, path: &str) -> Result<Cow<'static, str>, ContentError> {
+        fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
             if path == "gems.json" {
                 return Ok(Cow::Borrowed("{}"));
             }
             EmbeddedContent.read(path)
         }
-        fn list(&self, dir: &str) -> Result<Vec<String>, ContentError> {
-            EmbeddedContent.list(dir)
+        fn files(&self) -> Result<Vec<String>, SourceError> {
+            EmbeddedContent.files()
         }
     }
 
@@ -83,7 +83,7 @@ fn validate_reports_file_and_key_of_a_broken_reference() {
 
     let issues = c.validate().errors;
     assert_eq!(issues.len(), 2, "{issues:?}");
-    assert!(issues.iter().all(|i| i.file == file));
+    assert!(issues.iter().all(|i| i.file == file && i.layer == "base"));
     assert!(
         issues
             .iter()
@@ -146,7 +146,7 @@ mod loading_errors {
         fs::remove_file(dir.join("ores.json")).unwrap();
         let err = Content::from_dir(&dir).unwrap_err();
         assert!(
-            matches!(err, ContentError::Missing { ref path } if path == "ores.json"),
+            matches!(err, ContentError::Missing { ref layer, ref path } if path == "ores.json" && layer == "base"),
             "{err}"
         );
         let _ = fs::remove_dir_all(dir);
