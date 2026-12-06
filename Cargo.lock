@@ -16,6 +16,7 @@ dependencies = [
 name = "if-core"
 version = "0.1.0"
 dependencies = [
+ "if-content",
  "serde_json",
 ]
 
