@@ -181,12 +181,89 @@ pub struct BossPet {
     pub chance: f64,
 }
 
+/// Where an item is worn or held: the **closed** vocabulary of `equipment.json` `slot`. It names the kind of
+/// item, not a position in a player's loadout (a loadout has four weapon positions, one per combat style, but
+/// every weapon item has the slot `weapon`; the combat style tells them apart).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EquipSlot {
+    Weapon,
+    Head,
+    Body,
+    Legs,
+    Boots,
+    Shield,
+    Necklace,
+    Ring,
+    Cape,
+    Signet,
+    Pickaxe,
+    Axe,
+    FishingRod,
+    Hoe,
+    Hammer,
+    Tinderbox,
+    GrapplingHook,
+    FryingPan,
+    Lockpick,
+}
+
+impl EquipSlot {
+    /// Every slot.
+    pub const ALL: [EquipSlot; 19] = [
+        Self::Weapon,
+        Self::Head,
+        Self::Body,
+        Self::Legs,
+        Self::Boots,
+        Self::Shield,
+        Self::Necklace,
+        Self::Ring,
+        Self::Cape,
+        Self::Signet,
+        Self::Pickaxe,
+        Self::Axe,
+        Self::FishingRod,
+        Self::Hoe,
+        Self::Hammer,
+        Self::Tinderbox,
+        Self::GrapplingHook,
+        Self::FryingPan,
+        Self::Lockpick,
+    ];
+
+    /// The key used in content files (and Android).
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Weapon => "weapon",
+            Self::Head => "head",
+            Self::Body => "body",
+            Self::Legs => "legs",
+            Self::Boots => "boots",
+            Self::Shield => "shield",
+            Self::Necklace => "necklace",
+            Self::Ring => "ring",
+            Self::Cape => "cape",
+            Self::Signet => "signet",
+            Self::Pickaxe => "pickaxe",
+            Self::Axe => "axe",
+            Self::FishingRod => "fishing_rod",
+            Self::Hoe => "hoe",
+            Self::Hammer => "hammer",
+            Self::Tinderbox => "tinderbox",
+            Self::GrapplingHook => "grappling_hook",
+            Self::FryingPan => "frying_pan",
+            Self::Lockpick => "lockpick",
+        }
+    }
+}
+
 /// Equipment, tools, capes and heirlooms (`equipment.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EquipmentData {
     pub name: Key,
     pub display_name: String,
-    pub slot: String,
+    pub slot: EquipSlot,
     #[serde(default)]
     pub combat_style: Option<String>,
     #[serde(default)]
