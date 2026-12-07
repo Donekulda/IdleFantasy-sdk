@@ -29,3 +29,14 @@ Proposal: [tower-scaling](../../proposals/combat/tower-scaling.md). Code: `sim::
 - `scale_enemy`: HP (at least 1), attack and strength bonuses and the four defences are multiplied and truncated toward zero; levels
   stay. Below the scaling start the enemy is returned unchanged.
 - Strength label: `round((hp_mult - 1) * 100)`.
+
+## Armour recipes
+
+Proposal: [light-armour](../../proposals/combat/light-armour.md). Code: `if-content` validator rules V24 and V25.
+
+- V24 (error): every crafting recipe of kind `ranged_armour` or `magic_armour` has an equipment entry with the same key, the recipe's
+  `combat_style`, a head, body, legs or boots slot and an offence bonus above 0 for that style (56 pieces in the shipped content).
+- V25 (warning): every input of an armour or `material` recipe has a source: an enemy drop, a dungeon rare drop, gathering or thieving
+  loot, a tree log, a rune or a crafting recipe.
+- The two damage comparisons of Android's `LightArmorTest` (ranger in serpentskin and mage in arcane robes out-damage plate) wait for
+  the combat simulator.

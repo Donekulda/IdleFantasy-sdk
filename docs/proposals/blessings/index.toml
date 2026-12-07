@@ -1,0 +1,21 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "blessings"
+title = "Blessings proposals"
+summary = "Proposals for replacing Android church blessing and bonus-attribution code with the SDK."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "coin-bonus-attribution.md"
+title = "Proposal: Coin bonus attribution and blessing XP percent"
+summary = "Origin of splitCoinBonus and blessingXpPercent (issue #1941) and how if-core modifiers::attribution replaces them with per-source portions."
+status = "draft"
+decision = "implemented"
+fidelity = "faithful"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/HomeViewModel.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/SkillsViewModel.kt",
+]
+reference = "acb5e303"

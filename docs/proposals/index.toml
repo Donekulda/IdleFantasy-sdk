@@ -36,6 +36,11 @@ index = "combat/index.toml"
 title = "Combat proposals"
 
 [[folders]]
+path = "blessings"
+index = "blessings/index.toml"
+title = "Blessings proposals"
+
+[[folders]]
 path = "economy"
 index = "economy/index.toml"
 title = "Economy proposals"

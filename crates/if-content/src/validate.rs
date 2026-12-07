@@ -27,6 +27,8 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.world();
     v.tower();
     v.equipment_sets();
+    v.armour_recipes();
+    v.armour_materials();
     v.seasonal();
     v.requirements();
     ValidationReport {
@@ -816,6 +818,84 @@ impl Check<'_> {
         }
     }
 
+    /// Armour recipe rules (V24, port of Android `LightArmorTest` "every hide and robe recipe makes wearable armour of its
+    /// style"). Every crafting recipe of kind `ranged_armour` or `magic_armour` needs an equipment entry with the same key
+    /// whose `combat_style` is the recipe's style, whose slot is head, body, legs or boots, and whose offence bonus for that
+    /// style is above 0. Each failure is its own error, on the equipment entry.
+    fn armour_recipes(&mut self) {
+        let c = self.c;
+        let t = Table::Equipment;
+        for (k, r) in &c.crafting_recipes {
+            let Some(style) = armour_style(&r.kind) else {
+                continue;
+            };
+            let Some(item) = c.equipment.get(k) else {
+                let message = format!("armour recipe `{k}` has no equipment entry");
+                self.bad(Table::CraftingRecipes, k, "", message);
+                continue;
+            };
+            if item.combat_style != Some(style) {
+                let message = format!(
+                    "`{k}` is a {} recipe, so it must have combat_style {style:?}",
+                    r.kind
+                );
+                self.bad(t, k, "combat_style", message);
+            }
+            if !ARMOUR_SLOTS.contains(&item.slot) {
+                let message = format!("`{k}` is armour but sits in slot {:?}", item.slot);
+                self.bad(t, k, "slot", message);
+            }
+            let (field, offence) = match style {
+                CombatStyle::Ranged => ("ranged_attack_bonus", item.ranged_attack_bonus),
+                _ => ("magic_attack_bonus", item.magic_attack_bonus),
+            };
+            if offence.unwrap_or(0) <= 0 {
+                let message = format!("`{k}` needs a {style:?} offence bonus above 0");
+                self.bad(t, k, field, message);
+            }
+        }
+    }
+
+    /// Armour material rules (V25, port of Android `LightArmorTest` "every armour material can be obtained"). Warning: an
+    /// input of an armour or `material` recipe that no enemy drop (`drop_table`, `always_drops`), dungeon rare drop,
+    /// gathering or thieving loot, rune or crafting recipe provides. Broader than Android, which reads only enemy
+    /// `drop_table`, runes and recipe keys; mods may source a material elsewhere, so it is not an error.
+    fn armour_materials(&mut self) {
+        let c = self.c;
+        let mut sources: BTreeSet<&str> = BTreeSet::new();
+        for e in c.enemies.values() {
+            sources.extend(e.drop_table.iter().map(|d| d.item.as_str()));
+            sources.extend(e.always_drops.iter().map(|d| d.item.as_str()));
+        }
+        for d in c.dungeons.values() {
+            sources.extend(d.rare_drops.iter().map(|d| d.item.as_str()));
+        }
+        for g in c.skills.values().filter_map(|s| s.gathering.as_ref()) {
+            for table in g.drop_tables.values() {
+                sources.extend(table.iter().map(|d| d.item.as_str()));
+            }
+        }
+        for npc in c.thieving_npcs.values() {
+            sources.extend(npc.loot_table.iter().map(|l| l.item.as_str()));
+        }
+        sources.extend(c.trees.values().map(|t| t.log_name.as_str()));
+        sources.extend(c.runes.keys().map(String::as_str));
+        sources.extend(c.crafting_recipes.keys().map(String::as_str));
+        for (k, r) in &c.crafting_recipes {
+            if armour_style(&r.kind).is_none() && r.kind != "material" {
+                continue;
+            }
+            for material in r.materials.keys() {
+                if !sources.contains(material.as_str()) {
+                    let path = format!("materials.{material}");
+                    let message =
+                        format!("`{material}` has no drop, gathering, rune or recipe source");
+                    self.warn(Table::CraftingRecipes, k, &path, message);
+                }
+            }
+        }
+    }
+
     fn recipe_exists(&self, key: &str) -> bool {
         let c = self.c;
         c.smithing_recipes.contains_key(key)
@@ -880,6 +960,23 @@ impl Check<'_> {
 /// How many of the matched items can be worn together: distinct slots, except that weapons count once per
 /// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
 /// that can never be reached.
+/// Recipe kinds that make armour lines, and the combat style each must produce.
+fn armour_style(kind: &str) -> Option<CombatStyle> {
+    match kind {
+        "ranged_armour" => Some(CombatStyle::Ranged),
+        "magic_armour" => Some(CombatStyle::Magic),
+        _ => None,
+    }
+}
+
+/// Slots a hide or robe piece may occupy.
+const ARMOUR_SLOTS: [EquipSlot; 4] = [
+    EquipSlot::Head,
+    EquipSlot::Body,
+    EquipSlot::Legs,
+    EquipSlot::Boots,
+];
+
 fn worn_together(items: &[&EquipmentData]) -> usize {
     let mut slots = BTreeSet::new();
     let mut styles = BTreeSet::new();
