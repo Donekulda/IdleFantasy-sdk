@@ -149,3 +149,29 @@ fn hand_derived_void_archon_at_floor_175() {
     );
     assert_eq!(got, (138, 92, 92, 80, 115, 115));
 }
+
+/// Parity with the Kotlin dump described in `fixtures/android/README.md` ("Tower scaling dump"). Ignored until
+/// `fixtures/android/tower_scaling.json` is generated from the Android code.
+#[test]
+#[ignore = "needs fixtures/android/tower_scaling.json from the Android reference"]
+fn tower_hp_scaling_matches_the_android_dump() {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/android/tower_scaling.json"
+    );
+    let raw = std::fs::read_to_string(path)
+        .expect("generate the dump first, see fixtures/android/README.md");
+    let dump: serde_json::Value = serde_json::from_str(&raw).unwrap();
+    let c = Content::embedded().unwrap();
+    let floors = dump["hp_mult"].as_object().unwrap();
+    assert_eq!(floors.len(), 301, "floors 0..=300");
+    for (floor, expected) in floors {
+        let floor: u32 = floor.parse().unwrap();
+        let expected: f32 = expected.to_string().parse().unwrap();
+        assert_eq!(
+            hp_scaling_mult(&c.tower, floor).to_bits(),
+            expected.to_bits(),
+            "floor {floor}"
+        );
+    }
+}
