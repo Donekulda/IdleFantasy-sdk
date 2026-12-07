@@ -127,7 +127,8 @@ continue the series of `currencies.md` (D27-D45) and `light-armour.md`.
   (stones apply even when the piece is not worn, not owned or no longer exists); the reason is bounded power (see Deviations).
 - **D17** Embedding state is keyed by the **host key** (as in Android). There are no per-instance items.
 - **D18** Not implemented in the Phase 2 branch. This is a design proposal for content (Phase 1 style), state (Phase 3) and commands
-  (Phase 5).
+  (Phase 5). Order of work (final, 2026-12-07, F7): content reference tooling, then variables/curves/modifier activation, then
+  sockets and sigils, then currencies and shops.
 - **D19** `accepts` is a list of sigil tags; empty means any sigil. The Elder pieces use empty.
 - **D20** The most specific target wins per item (an `elder_essence` drop gets the amethyst bonus only, not emerald as well). Stones
   with the same target stack linearly (`1 + n * 5%`). Each (kind, target) pair becomes **one** `Mul(1 + sum of percents)` term from
@@ -139,10 +140,60 @@ continue the series of `currencies.md` (D27-D45) and `light-armour.md`.
 - **D24** When the last copy of a host leaves the inventory, its sigils return to the inventory and the engine emits a
   `SigilsReturned` event.
 - **D25** A sigil entry has `on_elder_isle` (default `true` = applies everywhere). All six Elder stones keep the default, as in Android.
-- **D35** A sigil effect can target an item, a currency, or "all loot". "All loot" = every item plus every currency whose
-  `loot_scalable` flag (`currencies.md`) is `true`. Currencies: `coins` false (ruby uses the `Coins` modifier kind),
+- **D35** A sigil effect can target an item, a currency, or "all loot". "All loot" = every item (except pets and heirlooms, F3) plus
+  every currency whose `loot_scalable` flag (`currencies.md`) is `true`, and it applies only in settlements whose kind declares loot
+  scaling (F2). Currencies: `coins` false (ruby uses the `Coins` modifier kind),
   `slayer_points` false, `carnival_ticket` true, `elder_essence` true (amethyst wins for essence by D20). The ticket consequences are
   resolved under "Carnival tickets and `loot_scalable`" below.
+
+### Decided (2026-12-07)
+
+Final decisions of the authors, all accepted; they replace the open questions they answered and override any earlier wording in this
+document. Labelled F1-F7 so they do not collide with the D-series of the sibling proposals.
+
+- **F1 Loot quantity vocabulary.** `ModifierKind::LootQuantity` and `ModifierScope::Loot` are added to the closed modifier vocabulary.
+  To-do for `core/modifiers.md`: add the kind (percent kind, default op Add, stochastic rounding through `sigil_scaled_qty`, never below
+  the input quantity), the scope `Loot(LootKey)`, and the source `ModifierSource::Sigil`. Rank 45 stays provisional (F7).
+- **F2 What "all loot" scales: settlement kinds.** The emerald (and every other all-loot) multiplier applies to **session loot**
+  (rolled by a `Collect` settlement) and **farming harvests** (crop yield). It does **not** apply to quest and guild reward items,
+  house refunds, returned seeds, or XP-only redemptions (carnival tickets spent for XP, slayer points). Android scales all of these
+  today (`QuestsViewModel.kt:223-227`, `GuildDetailViewModel.kt:134,164`, `HouseRepository.kt:692-696`,
+  `FarmingRepository.kt:172-176` including the returned seed), so quest and guild rewards, house refunds and returned seeds are a
+  documented **deviation** (Deviation 5). It is implemented as an engine **settlement kind**, not a per-item flag:
+
+  ```rust
+  // if-core: economy (sketch)
+  pub enum SettlementKind { SessionLoot, Harvest, Reward, Refund }
+  impl SettlementKind {
+      /// Whether sigil `LootQuantity` scaling applies to the items this kind pays out.
+      /// SessionLoot and Harvest: true. Reward and Refund: false.
+      pub const fn scales_loot_with_sigils(self) -> bool { todo!() }
+  }
+  ```
+
+  `loot_multiplier` is asked only when the kind says so; the returned seed of a harvest is a `Refund` part of the settlement and is not
+  scaled even though the crop yield of the same harvest is. XP (sapphire) and coin (ruby) factors are not governed by the kind (F4).
+- **F3 Stones count as loot; pets and heirlooms never do.** The six stone items are ordinary items for the all-loot target: the
+  Elder gems drop from enemies (`elder_ruby`, `elder_sapphire`, `elder_diamond`; `app/src/main/assets/data/enemies.json:4063,4122,4181`)
+  and Android scales them with emerald (parity). The Diamond stone scales `elder_bone`, not the `elder_diamond` item, so
+  `elder_diamond` takes emerald. Pets and heirlooms are **never** scaled, and the exclusion is **derived from content** (membership in
+  the pets table, the heirloom flag of the item), not a hard-coded key list. Android splits pets out before collect
+  (`app/src/main/kotlin/com/fantasyidler/ui/viewmodel/HomeViewModel.kt:1110,1213,1288,1390,1409,1721`) and `grantItems` sets heirlooms
+  to 1 (`app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt:248`). The exact content field that marks a heirloom is
+  `unverified` here (the item schema was not re-read).
+- **F4 Ruby applies to every settled coin source.** A deliberate deviation: Android's session-coin path
+  (`HomeViewModel.kt:1403-1408`) skips ruby; the SDK does not (Deviation 6).
+- **F5 Carnival tickets.** `carnival_ticket` keeps `loot_scalable = true`, but scaling applies only to loot rolled by a `Collect`
+  settlement (kind `SessionLoot`), never to Grants or awards. Mini-game awards and the monument touch boon stay unscaled, as today.
+- **F6 Client text.** The Android UI says "+5% loot chance" but the code scales **quantity**. The SDK client text says "+5% loot"
+  (the `sigil.elder_emerald.desc` text; text itself lives in the localisation tables, not here).
+- **F7 Interplay with modifier activation (`core/modifier-activation.md`, being written in parallel).** Sigil terms use
+  `ModifierSource::Sigil` at rank 45 (provisional). A sigil is active while its host is active; for equipment the host stage is
+  `equipped`. A sigil term is built with `Origin::Earned` and carries its `on_elder_isle` field (default `true`). Sigil terms carry an
+  **origin pointer** `(table, key)` (here `("sigils", stone key)`) and an optional `desc_key` in the aggregated modifier registry.
+  The exact registry field names belong to `modifier-activation.md` and are `unverified` here. **Sockets are not built in the Phase 2
+  branch.** Order of work: content reference tooling, then variables/curves/modifier activation, then sockets and sigils, then
+  currencies and shops.
 
 ### Shape
 
@@ -234,8 +285,9 @@ pub struct ClaimedTargets { items: BTreeSet<ItemId>, currencies: BTreeSet<Curren
 
 /// The quantity multiplier for one loot entry: the Mul-resolved LootQuantity stack of the entry's own target when that target is
 /// claimed by ANY sigil entry in content (even with no such stone embedded: then 1.0), else the AllLoot stack when the entry is an item or
-/// a loot_scalable currency, else 1.0. Feeds `economy::sigil::sigil_scaled_qty(qty, mult, u)`.
-pub fn loot_multiplier(stack: &ModifierStack, claimed: &ClaimedTargets, key: LootKey, ctx: ModifierContext) -> f64;
+/// a loot_scalable currency, else 1.0. Pets and heirlooms (content-derived, F3) always give 1.0. Called only when
+/// `SettlementKind::scales_loot_with_sigils()` is true (F2). Feeds `economy::sigil::sigil_scaled_qty(qty, mult, u)`.
+pub fn loot_multiplier(stack: &ModifierStack, claimed: &ClaimedTargets, key: LootKey, kind: SettlementKind, ctx: ModifierContext) -> f64;
 ```
 
 #### Behaviour
@@ -246,7 +298,9 @@ pub fn loot_multiplier(stack: &ModifierStack, claimed: &ClaimedTargets, key: Loo
    Five stones of the same colour therefore give `Mul(1.25)`, exactly Android's `1.0 + 5 * 0.05` (computed as `1.0 + n * 0.05` in
    `f64`, same operation order, so the bits match). The group is never split into `Add` terms because the stack sums every `Add`
    term before it multiplies (`modifiers/stack.rs`, the compose rule at `:134`); the Android factor is applied **after** boost,
-   blessing and prestige multiply, not added to them.
+   blessing and prestige multiply, not added to them. The term carries an origin pointer `("sigils", stone key)` (a group built from
+   several different stones carries one pointer per contributing stone, or none: registry detail in `modifier-activation.md`) and an
+   optional `desc_key` (the stone's `description` key) in the aggregated modifier registry (F7).
 2. **Origin.** `Origin::Earned`: Android applies the sigil factors to ironmen (`PlayerRepository.kt:270,:1235,:1262`). Whether the
    stones can be bought by an ironman is the `ironman_allowed` flag of the Elder Isle shop offer (`currencies.md`, D36-D37), not of the
    sigil.
@@ -254,13 +308,16 @@ pub fn loot_multiplier(stack: &ModifierStack, claimed: &ClaimedTargets, key: Loo
    the context says the player is on the Isle (`ModifierContext::on_elder_isle`). The six stones keep `true`, so the Isle behaves as
    in Android: sapphire and ruby and the loot stones apply there. The Isle's own level factor (`elderLevelXpMult`,
    `PlayerRepository.kt:54-55`) is not a sigil and is outside this proposal.
-4. **Active hosts (D16).** `sigil_terms` reads the embedding state and, per host: for equipment, the host must be currently equipped
-   (not merely owned); a future skill host is always active. A host that is not active contributes no terms, but its sigils stay
+4. **Active hosts (D16, F7).** `sigil_terms` reads the embedding state and, per host: a sigil is active while its host is active; for
+   equipment the host stage is `equipped` (not merely owned); a future skill host is always active (the activation model is
+   `core/modifier-activation.md`). A host that is not active contributes no terms, but its sigils stay
    embedded (the state is unchanged), so equipping the piece again restores the bonus.
 5. **Loot targets (D20, D35).** For one loot entry the resolver picks, in this order: (a) the entry's own target (`Item(key)` for an
    item, `Currency(key)` for a currency key) **if any sigil entry in content names it**, even when no such stone is embedded; the
    multiplier is then that group's term or `1.0`; (b) otherwise the `AllLoot` group when the entry is an item, or a currency with
-   `loot_scalable = true`; (c) otherwise `1.0`. Rule (a) is what Android does: `scaleLootWithSigils` selects the multiplier by key
+   `loot_scalable = true`; (c) otherwise `1.0`. Before (a): an entry that is a pet or a heirloom (content-derived, F3) is `1.0`, and
+   the whole resolver runs only for settlement kinds that scale loot (F2: `SessionLoot`, `Harvest`). The Elder stones themselves are
+   ordinary items under (b) (F3). Rule (a) is what Android does: `scaleLootWithSigils` selects the multiplier by key
    (`PlayerRepository.kt:351-356`), so `ancient_sigil` never takes the emerald bonus even when no topaz stone is embedded. Its
    consequence for mods: a mod that ships a new sigil targeting item X exempts X from emerald in every pack that loads it.
    The multiplier `m` is passed to `sigil_scaled_qty(qty, m, u)`; the engine draws `u` once per entry whose multiplier is not `1.0`,
@@ -298,16 +355,20 @@ code (traced from `CarnivalRepository.kt:55-58`, `CarnivalViewModel.kt:292,332,3
 | Active mini-games (ring toss and the others) | `awardTickets` then `playerRepo.addItem("carnival_ticket", n)` (`CarnivalRepository.kt:56-57`); `addItem` has no sigil code (the only sigil references in `PlayerRepository.kt` are the lines listed under Origin) | no |
 | Monument daily touch boon `carnival_ticket x10` | `playerRepo.addItemsUnlocked(boon)` (`MonumentRepository.kt:141-143`) | no |
 
-Recommendation (stated as the proposal): keep `loot_scalable = true` for `carnival_ticket`, and apply `loot_multiplier` **only to loot
-rolled by a settlement** (`Command::Collect`), never to Grants (shop, quest, minigame award, monument touch, claim). With that rule:
+Decided (F5, F2): keep `loot_scalable = true` for `carnival_ticket`, and apply `loot_multiplier` **only to loot rolled by a
+`Collect` settlement** (kind `SessionLoot`), never to Grants or awards (shop, quest, minigame award, monument touch, claim). With
+that rule:
 
 - queued-session tickets stay scaled (parity), active mini-game awards and monument tickets stay unscaled (parity), so no ticket award
   starts or stops being scaled provided the SDK models the mini-game result and the monument touch as Grants (as `currencies.md` D33
   does) and the carnival simulator's frames as loot;
-- the rule has a side effect that is **not** parity: quest, guild and similar rewards are scaled in Android because they are passed
-  through the same `applySessionResults` (`GuildDetailViewModel.kt:134,164` passes `rewards.items`; `QuestsViewModel.kt:223`;
-  `FarmingRepository.kt:83,172` for harvests). In the SDK they are Grants and stop being scaled. This is Deviation 5; the alternative
-  (a `scales_with_loot` flag on grants) is under Alternatives.
+- the settlement-kind rule (F2) has a side effect that is **not** parity: quest, guild and similar rewards are scaled in Android
+  because they are passed through the same `applySessionResults` (`GuildDetailViewModel.kt:134,164` passes `rewards.items`;
+  `QuestsViewModel.kt:223-227`). In the SDK they are `Reward` settlements and stop being scaled; house refunds
+  (`HouseRepository.kt:692-696`) and the returned seed of a harvest (`FarmingRepository.kt:172-176`) are `Refund` and stop being
+  scaled too. Farming **crop yield** stays scaled (`Harvest`). This is Deviation 5; a per-grant flag was considered and rejected
+  (Alternatives).
+- carnival tickets spent as XP-only redemptions (`CarnivalRepository.kt:46`) pay no loot and are outside the rule (F2).
 
 ### Engine integration
 
@@ -380,8 +441,10 @@ pub struct EffectView { pub kind: ModifierKind, pub skill: Option<SkillId>, pub 
 
 #### Validator rules
 
-Ids continue after the V26-V35 of `currencies.md` (V24 and V25 belong to `combat/light-armour.md`); if a proposal ahead of this one
-is not accepted first, shift these.
+Ids continue after the V26-V35 of `currencies.md` (V24 and V25 belong to `combat/light-armour.md`). Checked 2026-12-07 against every
+proposal under `docs/proposals/`: `currencies.md` uses exactly V26-V35 and no other proposal uses V36 or above, so V36-V41 do not
+collide and are kept. Should a proposal accepted ahead of this one claim them, shift these to V42 and up. The F-decisions add no rule:
+the settlement kinds are an engine enum and the pet/heirloom exclusion reads existing content.
 
 | Id | Severity | Rule |
 |---|---|---|
@@ -435,15 +498,18 @@ is not accepted first, shift these.
    (`:351-356`). It is listed here only so the integrator does not read "most specific wins" as "most specific among embedded
    stones". The sole difference is that the claimed set is derived from content, so a mod that adds a stone targeting item X
    exempts X from emerald.
-5. **Grants are not scaled by emerald (D35 recommendation).** Quest, guild and similar reward items pass through `applySessionResults`
-   in Android and are scaled by emerald (`GuildDetailViewModel.kt:134,164`, `QuestsViewModel.kt:223`). In the SDK only rolled loot
-   (a `Collect` settlement) is scaled. Reason: a Grant is an authored fixed amount; "+5% of a quest reward" is a side effect of the shared
-   Kotlin function, not a design choice; the rule also makes the ticket parity exact (table above). Player-visible effect: with
-   emerald stones, quest and guild reward item counts no longer carry the bonus.
-6. **Ruby applies to every settled coin source (Android skips one).** Android adds the coins of a generic skill session through
+5. **Rewards, refunds and returned seeds are not scaled by emerald (F2, decided).** Quest and guild reward items, house refunds and the
+   returned seed of a harvest pass through the shared Kotlin collect functions in Android and are scaled by emerald
+   (`QuestsViewModel.kt:223-227`, `GuildDetailViewModel.kt:134,164`, `HouseRepository.kt:692-696`, `FarmingRepository.kt:172-176`). In
+   the SDK only settlements whose kind scales loot (`SessionLoot`, `Harvest`) apply the factor; `Reward` and `Refund` do not. Reason:
+   a reward is an authored fixed amount, a refund gives back what was spent, and a returned seed scaled above its cost would be a
+   free profit loop; "+5% of a quest reward" is a side effect of the shared Kotlin function, not a design choice. Player-visible
+   effect: with emerald stones, quest and guild reward item counts, house refunds and returned seeds no longer carry the bonus.
+   Crop yield and session loot keep it (parity).
+6. **Ruby applies to every settled coin source (Android skips one; F4, decided).** Android adds the coins of a generic skill session through
    `addCoins(coinsFromItems * boostRepo.coinMultiplier)` without the ruby factor (`HomeViewModel.kt:1403-1408`); every coin the SDK
    settles goes through the `Coins` stack, which carries the ruby term. Player-visible effect: those coins grow by up to +40% with
-   eight rubies. Reason: one rule, no per-path exceptions; whether the Android omission is intended is `unverified`.
+   eight rubies. Reason: one rule, no per-path exceptions (a deliberate deviation).
 7. **A single stack, not copies of the rule.** Android counts sapphires in `sigilBonusesFrom` (`:333`), in `isleXpMult` (`:63`) and in
    `sigilXpMult` (`HomeViewModel.kt:2267-2268`); the SDK has one derivation and every preview reads the same stack. Values are
    identical, so there is no player-visible change; the cost is on the Android side (see Call-site changes).
@@ -451,6 +517,11 @@ is not accepted first, shift these.
    first and mutates once. Not visible to the player except that a failure leaves nothing changed.
 9. **Sigil factors compose in rank order.** `(withPet * boost * sigil)` in Android versus the stack's rank order; the maths is the same
    product and only the last bit can differ before the final truncation (Behaviour 6).
+10. **Client text says "+5% loot" (F6).** Android's emerald description reads "+5% loot chance" while the code scales quantity
+    (`PlayerRepository.kt:335,:347-359`; display text in `ElderArmorMasterViewModel.kt:96-103`). The SDK text key describes what the code
+    does. Player-visible effect: the wording only.
+11. **Pets and heirlooms are excluded by content (F3).** Not a deviation in effect (Android splits pets out before collect and sets
+    heirlooms to 1), listed so the integrator knows the exclusion moves from Kotlin call sites into the engine and into content.
 
 ### Alternatives
 
@@ -463,11 +534,11 @@ is not accepted first, shift these.
   (D16, D24).
 - **Emit one `Add` term per stone.** Simpler builder, but the stack sums `Add` terms with the other sources, so the sigil factor would no
   longer be an independent multiplier on top of boost and blessing; rejected by D20.
-- **A `scales_with_loot` flag on `Grant`** so quest and guild rewards keep the emerald bonus. Keeps Deviation 5 away at the price of a
-  flag on every grant; recommended against, but the authors may prefer it.
+- **A `scales_with_loot` flag on `Grant` or per item** so quest and guild rewards keep the emerald bonus. Keeps Deviation 5 away at the
+  price of a flag on every grant; **rejected** by the authors (F2): the settlement kind declares whether sigil loot scaling applies.
 - **A separate `LootQuantity` stack instead of a new `ModifierKind`.** Less change to the closed modifier vocabulary, but then sigils
   cannot share the validator (V20) and the trace. Alternatively reuse `Yield` (percent, add); that kind is rounded by `roundToInt` for
-  prestige yield in Android and would need a second rounding mode; not chosen.
+  prestige yield in Android and would need a second rounding mode; not chosen. **Decided (F1):** the new kind and scope are added.
 
 ### Replaces (adoption)
 
@@ -477,7 +548,9 @@ is not accepted first, shift these.
   - **Step 3 (collect/settlement and modifiers):** the sigil factors on XP, coins and loot move into the engine's collect and the
     modifier stack (`ModifierSource::Sigil`, `LootQuantity`, `ModifierScope::Loot`). Kotlin keeps the embedding state in
     `PlayerFlags.embeddedSigils` and hands it to the engine in the snapshot (dual state). Needs: the modifier stack wired (rank 45),
-    `Command::Collect`, `economy::sigil::sigil_scaled_qty` (implemented), the `Rng` port, `currencies.md` `loot_scalable`.
+    `Command::Collect`, `economy::sigil::sigil_scaled_qty` (implemented), the `Rng` port, `currencies.md` `loot_scalable`,
+    `SettlementKind` (F2) on the collect, quest, guild, house and farming settlements, and the modifier-activation model (F7).
+    Sockets and sigils are not built in the Phase 2 branch (F7).
     At this step the equipped set is part of the snapshot, so D16 holds; `SigilsReturned` (D24) cannot fire because Kotlin still owns
     the inventory: a host sold in Kotlin leaves a dormant entry (not equipped, so no effect) until step 4.
   - **Step 4 (whole engine):** `EmbedSigil` / `RemoveSigil`, the views, `SigilsReturned`, the state in `GameState.sigils`, and the
@@ -567,8 +640,10 @@ interface Engine {
     bonuses until the piece is equipped again; the stones are not lost.
   - A piece that is sold or lost returns its stone to the inventory with a notice (Deviation 3). Android keeps the stone embedded
     and active.
-  - Quest, guild and similar reward items no longer receive the emerald bonus (Deviation 5).
+  - Quest and guild reward items, house refunds and the returned seed of a harvest no longer receive the emerald bonus (Deviation 5).
+    Session loot and crop yield keep it; pets and heirlooms are never scaled (as today).
   - Coins from generic session item maps now receive the ruby bonus (Deviation 6).
+  - The emerald stone reads "+5% loot" instead of "+5% loot chance" (Deviation 10).
   - The XP, coin and loot numbers for worn pieces with stones are otherwise identical to Android (+5% per stone, linear, 0..8 stones,
     most specific target wins, `ancient_sigil` unaffected by emerald even without a topaz).
   - The Elder Armour Master screen shows each piece as active or dormant and keeps the same layout otherwise.
@@ -604,6 +679,12 @@ New checks (Rust, with a Kotlin harness over `sigilBonusesFrom` for the numeric 
   and **no** topaz stays at `qty` (the Android case at `PlayerRepository.kt:351-356`); `elder_bone` takes diamond only; a plain item
   (`oak_log`) takes emerald; `coins` never takes emerald; `carnival_ticket` (`loot_scalable = true`) takes emerald, `slayer_points`
   (`false`) does not.
+- **Settlement kinds and exclusions (F2, F3, F5).** With eight emerald stones: a `SessionLoot` and a `Harvest` settlement scale an
+  ordinary item and the `elder_ruby` / `elder_sapphire` / `elder_diamond` items (`enemies.json:4063,4122,4181`); `elder_diamond` is
+  scaled by emerald, not by the Diamond stone; a `Reward` (quest, guild) and a `Refund` (house refund, returned seed) are unchanged; a
+  pet and a heirloom item are never scaled in any kind; a `Grant` of `carnival_ticket` (mini-game, monument touch) is unchanged while
+  a queued carnival `SessionLoot` is scaled (subject to the `unverified` carnival collect path). The pet and heirloom exclusion is
+  tested by adding a pet and a heirloom to a fixture content pack, not by key.
 - **Scaling rounding is pinned.** The multiplier passed to `sigil_scaled_qty` for `(qty = 1, 3 topaz)` is `1.15` and the extra roll
   comes from the settlement `Rng` in sorted-by-key order, once per entry whose multiplier is not `1.0` (statistical: the mean of
   100_000 settlements of `qty = 1` is `1.15 +- 0.005`; no entry is drawn for multiplier `1.0`).
@@ -629,13 +710,10 @@ New checks (Rust, with a Kotlin harness over `sigilBonusesFrom` for the numeric 
 
 ## Open questions
 
-- **New `ModifierKind::LootQuantity` and `ModifierScope::Loot`.** The sketch adds one kind and one scope to the closed vocabulary of
-  `core/modifiers.md`. Alternatives: reuse `Yield` (different rounding), or a separate loot stack. Needs a decision in the modifiers
-  proposal; rank 45 stays provisional until the pets and potions proposals fix their ranks (D22).
-- **Grants are not scaled (Deviation 5).** Accept that quest, guild and similar reward items stop receiving the emerald bonus, or add a
-  `scales_with_loot` flag to grants? Recommended: accept the deviation.
-- **Ruby on the generic coin path (Deviation 6).** Is `HomeViewModel.kt:1403-1408` an Android omission (ruby should apply) or intended?
-  The proposal applies ruby everywhere.
+Answered by "Decided (2026-12-07)" and no longer open: the `LootQuantity` / `Loot` vocabulary (F1), grants and rewards not scaled (F2,
+Deviation 5), ruby on every coin source (F4, Deviation 6), the `loot_scalable` choice for carnival tickets (F5). Still open:
+
+- **Rank 45 stays provisional** until the pets and potions proposals fix their ranks (D22, F7).
 - **Equipped items versus the inventory.** "Owns the host" and "last copy leaves the inventory" assume a helper `owns(host)` over
   inventory plus equipped slots; whether equipped items stay in the inventory map is decided in `state-model.md` (not read for this
   proposal): `unverified`.
@@ -652,13 +730,20 @@ New checks (Rust, with a Kotlin harness over `sigilBonusesFrom` for the numeric 
   (`EmbedSigil`, `RemoveSigil`, `SigilsReturned`, the `sockets` and `sigils` views); `docs/sdk/crate-layout.md` (Android to Rust table:
   the sigil functions of `PlayerRepository`, `ElderArmorMasterViewModel`); `docs/proposals/core/content-types.md` (rule table V36-V41,
   `sigils.json`, `Sockets`); `docs/proposals/core/modifiers.md` (`ModifierSource::Sigil` rank 45, `LootQuantity`, `ModifierScope::Loot`);
-  `docs/proposals/core/currencies.md` (the `loot_scalable` open question is answered here: keep `true` for `carnival_ticket`, loot only);
+  `docs/proposals/core/currencies.md` (the `loot_scalable` open question is answered here: keep `true` for `carnival_ticket`, loot only,
+  F5);
+  **to-do (F1):** `docs/proposals/core/modifiers.md` must add `ModifierKind::LootQuantity`, `ModifierScope::Loot` and
+  `ModifierSource::Sigil` to its closed vocabulary; `docs/proposals/core/modifier-activation.md` (being written) must carry the sigil
+  activation, origin pointer and `desc_key` of F7; the settlement proposals for quests, guild, house and farming must name their
+  `SettlementKind` (F2);
   `docs/proposals/economy/sigil-scaled-qty.md` (its multiplier now comes from `loot_multiplier`);
   `docs/proposals/blessings/coin-bonus-attribution.md` (the ruby term is the Sigil source at rank 45, Origin Earned);
   `docs/architecture/decisions/0003-equipment-modifiers-tags-and-sets.md` (the "deferred" list names sigils).
 - **Facts not verified:** the exact collect function of skill `"carnival"`; per-call-site arguments of the four `apply*` functions; the
   Elder Isle shop entries after `ElderIsleShopScreen.kt:114`; whether Android sells or otherwise loses Elder pieces (so how often a
-  ghost stone exists); `xpMultiplier`'s return type and the exact floating point association in `PlayerRepository.kt:270,:1235`;
+  ghost stone exists); the content field that marks a heirloom and the registry field names of `modifier-activation.md`; whether
+  `FarmingRepository.kt:172-176` returns the seed through the same function as the yield (read from the decision text only, not
+  re-read); `xpMultiplier`'s return type and the exact floating point association in `PlayerRepository.kt:270,:1235`;
   `state-model.md` handling of equipped items.
 
 ## Decision log
@@ -666,3 +751,11 @@ New checks (Rust, with a Kotlin harness over `sigilBonusesFrom` for the numeric 
 - `2026-12-07` — open: proposal written against Android `acb5e303`. Decisions D13-D25 and D35 (listed under "Decided design") were
   accepted by the authors before writing and are recorded as the design, not as questions; the open questions above cover only what
   those decisions leave unspecified. Validator ids V36-V41 continue after `currencies.md` (V26-V35).
+- `2026-12-07` — open: the authors' final decisions F1-F7 applied (section "Decided (2026-12-07)"): `LootQuantity` / `Loot` vocabulary
+  (to-do in `modifiers.md`); loot scaling by settlement kind (`SessionLoot`, `Harvest` scale; `Reward`, `Refund` do not), a documented
+  deviation for quest and guild rewards, house refunds and returned seeds; stones count as loot, pets and heirlooms never, derived
+  from content; ruby on every coin source (deviation); carnival tickets scaled only in `Collect` loot; client text "+5% loot";
+  alignment with the modifier-activation design (`Sigil` rank 45 provisional, `Origin::Earned`, `on_elder_isle`, origin pointer,
+  `desc_key`); sockets not built in Phase 2, order of work fixed. Validator ids re-checked: V36-V41 kept, no collision. The decision
+  value stays `open` because nothing is implemented. Earlier text was changed in place where a decision replaced it
+  (D35, Behaviour 1/4/5, carnival section, Deviations 5/6/10/11, Alternatives, Open questions).

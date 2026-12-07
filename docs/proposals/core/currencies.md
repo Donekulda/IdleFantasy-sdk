@@ -188,6 +188,22 @@ All items below were accepted by the authors before this document was written; t
 - **D44** A `Scale` limit applies to the base grant first (truncated); modifiers (blessing, pet, sigil) apply after it. This matches
   Android: `base * softCapMult` truncated at `HomeViewModel.kt:1108`, then the multipliers at collect (`PlayerRepository.kt:1262`).
 - **D45** A limit counter increments when the grant is **settled** (a won kill, at collect).
+- **D46** (2026-12-07, second round; all accepted) Offers carry a closed `OfferEffect` enum for non-item grants and an optional
+  `max_owned` requirement; `buy_discount: bool` per offer decides the Mercantile discount; non-shop sinks carry their own `Cost`
+  fields; elder isle currencies are hidden from the mainland wallet view; `loot_scalable` is fixed per currency (see Shape). The
+  detail is under "Decided (2026-12-07)" at the end of this document.
+- **D47** **At this stage there is no debt mechanic.** A player can never spend more than they have: every spend is checked and
+  atomic and fails with `NotEnough { part, need, have }` with nothing changed; balances never go negative. See Out of scope below.
+
+### Out of scope of this proposal
+
+- **Debt, overdraft, negative balances.** Not designed, not prepared in the types: no signed amounts, no negative `Grant` or
+  `CostPart` values, no overdraft or credit-limit fields on `Wallet` or `CurrencyData`. A debt mechanic is a far-future ToDo to be
+  designed separately; `Wallet::spend` is the single place where it would be added.
+- A generic `ViewQuery` implementation (recorded as a requirement, built in Phase 5).
+- Anything in the Phase 2 branch: nothing of this proposal is built there (D31).
+- The marketplace, carnival prizes and Night Market shop steps (one proposal each), prestige points and seasonal tokens (D27).
+- Enforcement of `marketplace.json` `stock` (ignored for now, see Decided).
 
 ### Shape
 
@@ -213,11 +229,13 @@ pub enum CurrencyScope { Global, ElderIsle }
   "elder_essence":  { "display_name": "currency.elder_essence",  "scope": "elder_isle", "loot_scalable": true  } }
 ```
 
-`coins` is `loot_scalable = false` because coins have their own modifier kind (`ModifierKind::Coins`, blessing and sigil terms,
-`crates/if-core/src/modifiers/kind.rs:42`); Android also strips coins out of the item map before `scaleLootWithSigils`
-(`HomeViewModel.kt:1003`). `elder_essence` and `carnival_ticket` are `true`: Android scales `elder_essence` by `essenceMult`
-(`PlayerRepository.kt:352`) and any other key, tickets included, by `lootMult` (`:355`) when they come through a session item
-map (whether every ticket source goes through that path was not checked: `unverified`; `awardTickets` does not scale).
+Decided values: `coins = false`, `slayer_points = false`, `carnival_ticket = true`, `elder_essence = true`. `coins` is `false`
+because coins have their own modifier kind (`ModifierKind::Coins`, blessing and sigil terms, `crates/if-core/src/modifiers/kind.rs:42`);
+Android also strips coins out of the item map before `scaleLootWithSigils` (`HomeViewModel.kt:1003`). Android scales `elder_essence`
+by `essenceMult` (`PlayerRepository.kt:352`) and any other key, tickets included, by `lootMult` (`:355`) when they come through a
+session item map. **Scaling applies only to loot rolled by a Collect settlement, never to `Grant`s or awards** (quest rewards,
+minigame results via `awardTickets`, the Monument touch boon): this matches Android, where `awardTickets` does not scale. Whether every
+ticket source outside the Carnival simulator output goes through the session item map was not checked: `unverified`.
 
 ```rust
 // if-content: schema/cost.rs
@@ -254,8 +272,20 @@ pub struct OfferData {
     pub ironman_allowed: Option<bool>,         // None = the shop's value
     pub requires: Requirement,                 // ADR 0002 gate
     pub limit: Option<Limit>,
+    pub effect: Option<OfferEffect>,           // non-item grant, closed enum (Decided 1)
+    pub max_owned: Option<u32>,                // requirement: refused while the player owns this many of the granted item
+    pub buy_discount: bool,                    // Mercantile BuyPrice stack applies to the coin parts; default false (Decided 4)
+}
+/// Closed set; a new effect is a code change, not content.
+pub enum OfferEffect {
+    XpLamp { amount: u64 },                    // skill chosen by the client at purchase
+    GrantPet, SkipSlayerTask, SkipBountyCooldowns, SkipMinigameCooldown,
+    // ... completed when the carnival and Night Market steps are written
 }
 ```
+
+`max_owned` is a **requirement** (checked at quote and buy time against the current inventory), not a `Limit`: a lifetime limit would
+also block re-buying after the item is lost or sold. The Slayer equipment offers use `max_owned = Some(1)` (`SlayerViewModel.kt:327`).
 
 ```rust
 // if-core: economy/wallet.rs
@@ -352,8 +382,9 @@ pub enum Command {
     // economy (replaces `Buy { item, qty }` and `Sell { items }`; the item-only forms become offers of the marketplace shop)
     Buy { shop: ShopId, offer: OfferId, alternative: u8, qty: u32, expected: Cost },
     Sell { items: Vec<(ItemId, u32)>, expected_total: u64 },
-    // `Spend` is the same atomic wallet operation for non-shop sinks (monument, town, house, mercenary, bounty reroll);
-    // those commands call it internally, it is not a client command.
+    // `Spend` is the same atomic wallet operation (`Wallet::spend`) for non-shop sinks (monument, town, house, mercenary, bounty
+    // reroll); those commands call it internally, it is not a client command. Their `Cost` lives on their own content rows, no ShopId.
+    // `Wallet::spend` is the only place a future debt mechanic would be added (D47); no signed types now.
 }
 pub enum CommandError {
     NotEnough(NotEnough),                       // D34, replaces NotEnoughCoins { need, have }
@@ -365,11 +396,11 @@ pub enum CommandError {
 
 - **Events:** `Event::CurrencyChanged { id, delta: i128, balance: u64 }` is not proposed (too chatty: the collect summary and the
   view already carry it); settlements put wallet gains into their existing summary (`CollectSummary.currencies`). One new notice:
-  `Notice::LimitReached`. Decision for the authors: see Open questions.
+  `Notice::LimitReached`. Whether this notice is wanted at all is not decided (see Open questions).
 - **Views:**
 
 ```rust
-v.wallet();                                  // WalletView { balances: Vec<(CurrencyId, u64)> } only currencies in scope for the current realm are `visible`
+v.wallet();                                  // WalletView { balances: Vec<(CurrencyId, u64)> }; `elder_isle` currencies are hidden (visible = false) on the mainland
 v.shop(shop_id, query: ViewQuery);           // ShopView { offers: Vec<OfferView> }, each OfferView carries its Quote(s) and LimitStatus
 v.sell_quote(&[(ItemId, u32)]);              // SellQuote
 ```
@@ -405,7 +436,7 @@ the schema as documented inputs, and the converted `Cost` / `Grant` is what the 
 | Old field | Schema location (type) | Android JSON / source | Becomes |
 |---|---|---|---|
 | `MarketplaceItem.price` | `if-content/src/schema/economy.rs:20` (`u32`) | `marketplace.json` | `Cost[Currency coins price]`, `buy_discount = true` |
-| `MarketplaceItem.stock` | `economy.rs:21` (`Stock`) | `marketplace.json` | `Limit { Lifetime, n, Block }` for `Limited(n)`; `Unlimited` none. Android never enforces it (see Origin), so shipped content should keep `Unlimited` semantics: open question |
+| `MarketplaceItem.stock` | `economy.rs:21` (`Stock`) | `marketplace.json` | **Ignored for now** (Decided 2): Android never enforces it (see Origin). It folds into `Limit { Lifetime, n, Block }` only after the number of `Limited` entries in the shipped data has been checked (to-do) |
 | `CarnivalPrize.ticket_cost` | `economy.rs:57` (`u32`) | `carnival_prizes.json` | `Cost[Currency carnival_ticket n]` |
 | `TradeRouteData.coin_cost` | `economy.rs:83` (`u32`) | `trade_routes/*.json` | `Cost[Currency coins n]` |
 | `TradeRouteData.coin_ranges` | `economy.rs:85` (`KeyMap<u32, CoinRange{u32,u32}>`) | `trade_routes/*.json` | `Grant[Currency coins Range]` per level key |
@@ -422,22 +453,23 @@ the schema as documented inputs, and the converted `Cost` / `Grant` is what the 
 | `MercenaryData.hire_cost` | `combat.rs:463` (`u64`) | `mercenaries.json` | `Cost[Currency coins n]` |
 | `ArenaTrainer.reward_coins` | `world.rs:175` (`u64`) | `pet_arena.json` | `Grant[Currency coins Fixed(n)]` |
 | `SeasonalRewardTierData.coins` | `seasonal.rs:127` (`u64`) | `seasonal_events.json` | `Grant[Currency coins Fixed(n)]` |
-| `NightMarketOfferData.coin_cost` | `seasonal.rs:143` (`u64`) | `seasonal_events.json` | `Cost[Currency coins n]`; `limit: Option<u32>` becomes `Limit { Lifetime, n, Block }`; `effect` stays an offer effect (open question) |
+| `NightMarketOfferData.coin_cost` | `seasonal.rs:143` (`u64`) | `seasonal_events.json` | `Cost[Currency coins n]`; `limit: Option<u32>` becomes `Limit { Lifetime, n, Block }`; `effect` becomes an `OfferEffect` (Decided 1) |
 | Slayer `SHOP_ITEMS.cost` | Kotlin `SlayerScreen.kt:80-88` | hard-coded | `shops.json` `slayer` offers (see Content) |
 | Elder Isle `ShopEntry.cost` | Kotlin `ElderIsleShopScreen.kt:58-...` | hard-coded | `shops.json` `elder_isle` offers |
 | `PrestigeNodeData.cost` | `world.rs:303` (`u32`) | `prestige_paths.json` | **Unchanged** (prestige points are not a currency, D27) |
 | `RACE_CHANGE_COST_COINS`, `RACE_CHANGE_TOKEN_ITEM` | Kotlin `PlayerRepository.kt:1745-1746` | constants | offer `race_change` with `costs: [[Item race_change_token x1], [Currency coins 10_000_000]]` |
 | `XP_BOOST_COST`, weekly limit | Kotlin `PlayerRepository.kt:1738,1308` | constants | offer `xp_boost_48h`, `costs: [[coins 2_500_000]]`, `Limit { Weekly, 1, Block }` |
 | `BOUNTY_REROLL_COST`, `BOSS_TOKENS_PER_DAY` | Kotlin `SeasonalEventRepository.kt:420-421` | constants | offer cost `[coins 50_000]`; `Limit { Daily, 25, Block }` |
-| `SLAYER_SKIP_COST` | Kotlin `SlayerRepository.kt:99` | constant | offer in the `slayer` shop with `grants: []` and an effect (open question) |
+| `SLAYER_SKIP_COST` | Kotlin `SlayerRepository.kt:99` | constant | offer in the `slayer` shop with `grants: []` and `effect: SkipSlayerTask` |
 
 The `u32`/`u64` mix of the existing fields disappears from the engine: a `CostPart::Currency` is always `u64`, a `CostPart::Item`
 always `u32`. The legacy reader widens `u32` to `u64` (lossless) and rejects an item quantity that does not fit `u32`.
 
 ### Validator rules
 
-Ids continue after V25 (`docs/proposals/combat/light-armour.md` takes V24 and V25 as the next free ids; if that proposal is not
-taken first, shift these):
+Ids continue after V25 (V24 and V25 are the light-armour rules, implemented in `crates/if-content/src/validate.rs`, see
+`docs/proposals/combat/light-armour.md`). Checked 2026-12-07 against `docs/`: V26-V35 collide with nothing; `core/sockets-and-sigils.md`
+continues with V36-V41. The `max_owned` and `buy_discount` fields need no rule of their own beyond V27 (an offer has a cost):
 
 | Id | Severity | Rule |
 |---|---|---|
@@ -446,7 +478,7 @@ taken first, shift these):
 | V28 | error | A `Grant` amount is invalid: `Range` with `min > max`; an item amount does not fit `u32`; a `Fixed` or `Range` is all zero. |
 | V29 | error | A shop item (an item that is a marketplace entry or sellable) has no `sell_value`. Warning for items sold only through `Sell` that no shop lists: they still need one, but mods may leave it out and then cannot be sold (`sell_value: null` = unsellable, explicit). |
 | V30 | error | A currency key is also an item key in `items.json` or `UNLISTED_ITEMS` (`crates/if-content/src/schema/registry.rs:43-49` loses `coins` and `carnival_ticket` there; they are currencies now). |
-| V31 | error | A cost currency of scope `elder_isle` appears in an offer of a `Mainland` shop (or the reverse for a grant of a non-loot source: warning). |
+| V31 | error | A cost currency of scope `elder_isle` appears in an offer of a `Mainland` shop (or the reverse for a grant of a non-loot source: warning). Together with the hidden mainland wallet view this keeps isle currencies out of mainland shops (Decided 5). |
 | V32 | error | `Limit.count == 0`, or `Scale(f)` with `f` not finite or outside `[0, 1)`. |
 | V33 | warning | A buy offer's sell-back is not below its buy price: for every item with both `sell_value` and a marketplace price, `sell_value * max_possible_sell_mult >= price * min_possible_buy_mult`. Shows the D41 clamp is the only thing preventing a coin loop. |
 | V34 | error | `ironman_allowed = false` on a shop while an offer inside it sets `true`, or the shop is the only source of an item that a quest of an ironman-allowed path requires (the second half is not computable from content alone and is not part of the rule: `unverified` need). |
@@ -509,7 +541,11 @@ taken first, shift these):
 9. **Slayer shop gets validated prices**: the cost is looked up from content, not passed by `SlayerViewModel` (`:296,324`). A
    cheater (or a stale UI) can no longer buy a 400-point helmet for 1 point by passing `cost = 1`.
 10. **"Already owned" check** (`SlayerViewModel.kt:327-330`) is not expressible as a `Limit` (a lifetime limit would also block
-    re-buying after the item is lost or sold). It is an open question.
+    re-buying after the item is lost or sold). It becomes the `max_owned` requirement of the offer (Decided 1); same player-visible
+    behaviour.
+11. **No debt (D47).** Not a deviation from Android (Android also refuses, `PlayerRepository.kt:623-629`), but a recorded limit: balances
+    are unsigned and spends never overdraw; a debt mechanic is future work (below).
+12. **`marketplace.json` `stock` stays unenforced** (Decided 2), as in Android; no player-visible change.
 
 ### Alternatives
 
@@ -625,6 +661,8 @@ fun economyBossCoinScale(used: UInt, count: UInt, scale: Double, base: ULong): U
   - Slayer shop and Elder Isle shop items cannot be bought at a manipulated price (not reachable through the UI today).
   - An offer shows how many purchases or full-coin kills are left and when they reset (D43); Android shows full-coin kills left only
     for bosses (`BossInfoSheet.kt:84`).
+  - Carnival ticket awards stay unscaled (`awardTickets`); only tickets that come in as loot of a Collect settlement scale with the sigil
+    loot multiplier (`loot_scalable`), as today.
   - No other change; `none` for balances.
 - **Data migration:**
   - Room needs no change until step 4. At step 3 the wallet snapshot is built per operation from `Player.coins`, `PlayerFlags.slayerPoints`
@@ -684,33 +722,56 @@ against both implementations).
 
 ## Open questions
 
-- **Offer effects and non-item grants.** Slayer XP lamps (a skill picked at purchase, `SlayerViewModel.kt:296-322`), carnival `xp_lamp` and
-  `pet` prizes (`CarnivalRepository.kt:29-31,41-52`), the Night Market `effect` (`seasonal.rs:137-151`), the Slayer task skip and the
-  pet-on-monument-stage grant are not `Currency`/`Item` grants (D33). Proposed: `OfferData.effect: Option<OfferEffect>` with a closed enum
-  (`XpLamp { amount }`, `GrantPet`, `SkipSlayerTask`, `SkipBountyCooldowns`, `SkipMinigameCooldown`, ...). The first shops step needs it for
-  the two lamps.
-- **"Already owned" purchases.** Slayer equipment is refused while one is in the inventory (`SlayerViewModel.kt:327`); proposed
-  `OfferData.max_owned: Option<u32>` as a requirement, not a `Limit`.
-- **`marketplace.json` `stock`** is parsed but never enforced by Android. Fold it as `Lifetime Block` (a behaviour change if any shipped value
-  is `Limited`) or ignore it? Count of `Limited` entries in the shipped file was not checked: `unverified`.
-- **Where non-shop sinks (monument, town, house, mercenary, bounty reroll) take their cost from.** They are not shops; proposed:
-  `Cost` fields on their own content rows with the same `Wallet::spend`, no `ShopId`.
-- **Which coin parts take the Mercantile discount** (`buy_discount` flag per offer). Android applies it to marketplace prices only
-  (`ShopViewModel.kt:338-339`); hire and build costs have their own discounts (`TownRepositoryDiscountTest`). Confirm the flag is the right
-  place, or that discount kinds should be named by the offer (`BuyPrice` vs `BuildCost`, `ModifierKind` has no build kind today).
-- **`loot_scalable` for `carnival_ticket`:** some ticket sources scale with the loot multiplier, others do not (`awardTickets`). Keeping
-  `true` changes minigame ticket awards for players with an Emerald stone if they are routed through the settlement. Needs a decision
-  together with `core/sockets-and-sigils.md`.
-- **Scope enforcement of `elder_isle` currencies.** Validator V31 forbids charging essence in a mainland shop; should essence also be
-  hidden from `wallet()` on the mainland (`visible = false`, as sketched) or always shown (Android's HomeScreen shows it only in the
-  isle block, `HomeScreen.kt:694`)?
+## Decided (2026-12-07)
+
+Accepted by the authors; they replace the earlier open questions of the same names.
+
+1. **Offer effects and "already owned".** `OfferData.effect: Option<OfferEffect>`, a closed enum for non-item grants: `XpLamp { amount }`
+   (slayer lamps, `SlayerViewModel.kt:296-322`; carnival `xp_lamp`, `CarnivalRepository.kt:29-31,41-52`), `GrantPet`, `SkipSlayerTask`,
+   `SkipBountyCooldowns`, `SkipMinigameCooldown`, further members as the Night Market (`seasonal.rs:137-151`) and carnival steps need
+   them. `OfferData.max_owned: Option<u32>` covers "already owned" refusals (slayer equipment, `SlayerViewModel.kt:327`); it is a
+   requirement, not a `Limit`.
+2. **`marketplace.json` `stock`:** ignored for now, as Android does. It folds into `Lifetime Block` only after the number of `Limited`
+   entries in the shipped data has been checked. **To-do:** count `Limited` entries (not checked: `unverified`).
+3. **Non-shop sinks** (monument, town, house, mercenary, bounty reroll) carry their own `Cost` fields on their content rows and pay
+   through the same `Wallet::spend`. No `ShopId` for them.
+4. **`buy_discount: bool` per offer** decides whether the Mercantile discount applies. Android applies it to marketplace prices only
+   (`ShopViewModel.kt:338-339`).
+5. **Isle currencies stay hidden from the mainland wallet view** (Android's HomeScreen shows essence only in the isle block,
+   `HomeScreen.kt:694`), and V31 forbids charging them in a mainland shop.
+6. **`loot_scalable`:** `carnival_ticket = true`, `elder_essence = true`, `coins = false`, `slayer_points = false`. Scaling applies only to
+   loot rolled by a Collect settlement, never to Grants or awards (see `core/sockets-and-sigils.md`, updated in parallel).
+7. **No debt mechanic at this stage** (D47, Out of scope). Every spend is checked and atomic and fails with
+   `NotEnough { part, need, have }`; balances never go negative.
+8. **Prices and views** (D38-D45 restated and confirmed): the engine computes a `Quote` (final costs and grants after modifiers, rounding,
+   floors, clamps); `Buy`/`Sell` carry the expected quote and fail with `QuoteChanged` when it differs; sell price `<=` buy price `- 1` is
+   an invariant covered by a property test; rounding mode and minimum live in `KindSpec` (buy/sell truncate, min 1; blessing cost round
+   half up, min 1); `sell_value` is a content field generated once from Android's key-pattern heuristic and required for sellable items;
+   `Limit { window, count, on_exceed }` with `LimitStatus { used, count, resets_at }` in views; a `Scale` limit applies to the base grant
+   first (truncated), then modifiers; counters increment at settlement; windows use the player's daily reset hour. A generic list query
+   `ViewQuery { sort: Vec<(SortKey, Direction)>, filter: Vec<Filter> }` is a recorded requirement (each list declares its supported keys;
+   the choice is client state, never saved; unrelated to the canonical RNG draw order), built in Phase 5.
+9. **Order of work:** content reference tooling, then variables/curves/modifier activation, then sockets and sigils, then currencies and
+   shops. Nothing here is built in the Phase 2 branch.
+
+### Future work
+
+- Debt mechanic (negative balances, credit): far future, designed separately; to be added only inside `Wallet::spend`. Until then no
+  negative amounts, overdraft fields or signed types.
+- Fold `marketplace.json` `stock` into `Lifetime Block` after the `Limited` count is checked.
+- Marketplace, carnival prizes and Night Market shop steps; the full `OfferEffect` member list.
+- `ViewQuery` implementation (Phase 5).
+
+## Open questions
+
+- **Notice for limit refusals.** Whether `Notice::LimitReached` is wanted in addition to `CommandError::LimitReached` is not decided.
 - **Documents outside `proposals/` that should change:** `docs/sdk/state-model.md` (`coins: u64` and `slayer.points` become `wallet`;
   invariant "items and coins never go negative" becomes "wallet and inventory never underflow"); `docs/sdk/engine-api.md`
   (`NotEnoughCoins` becomes `NotEnough`, `Buy`/`Sell` shapes, `ViewQuery`); `docs/sdk/sessions-and-time.md` (limit windows use `ResetClock`);
   `docs/sdk/crate-layout.md` (Android to Rust table: `PlayerRepository` coin functions, `CarnivalRepository`, `SlayerRepository` shop part);
   `docs/proposals/core/content-types.md` (rule table V26-V35, `currencies.json`, `shops.json`); `crates/if-content/src/schema/registry.rs:43-49`
   (`UNLISTED_ITEMS` loses `coins`, `carnival_ticket`); `docs/proposals/core/modifiers.md` (`KindSpec` rounding, `Origin::Purchased` on
-  offers); `docs/proposals/core/sockets-and-sigils.md` (`loot_scalable`); `docs/proposals/prestige/prestige-points.md` (stays derived).
+  offers); `docs/proposals/core/sockets-and-sigils.md` (`loot_scalable`, being updated in parallel); `docs/proposals/prestige/prestige-points.md` (stays derived).
 - **Facts not verified:** Elder Isle shop entries after line 100 of `ElderIsleShopScreen.kt`; what each save-slot and house/town test asserts
   about coins; the exact `@SerialName` of the boss-coin and seasonal-token flags; whether every carnival ticket source bypasses
   `scaleLootWithSigils`; the number of `Limited` marketplace stocks. The caller's line hints for `ShopViewModel.kt:300-348` were checked
@@ -721,3 +782,9 @@ against both implementations).
 - `2026-12-07` — open: proposal written against Android `acb5e303`. Decisions D27-D34, D36-D45 (listed under "Decided design") were
   accepted by the authors before writing and are recorded as the design, not as questions; the open questions above cover only what those
   decisions leave unspecified.
+- `2026-12-07` — open: second round of author decisions applied (all accepted): `OfferEffect` and `max_owned`; `stock` ignored for now
+  (count of `Limited` entries is a to-do); non-shop sinks carry own `Cost`; `buy_discount` per offer; isle currencies hidden on the
+  mainland; `loot_scalable` fixed (ticket and essence true, coins and slayer points false, Collect loot only); explicit no-debt statement
+  (D47, Out of scope, Future work); Quote/Limit/ViewQuery restated; order of work recorded. Validator ids V26-V35 kept (V24/V25 are the
+  implemented light-armour rules, V36-V41 belong to sockets-and-sigils; no collision). Resolved open questions moved to "Decided
+  (2026-12-07)"; the decision stays `open`.
