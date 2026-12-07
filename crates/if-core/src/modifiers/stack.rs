@@ -15,6 +15,8 @@ pub enum ModifierSource {
     Boost2x,
     PostPrestigeBoost,
     Blessing,
+    /// The Golden Goose pet's coin bonus. Rank 35 is provisional until the pets proposal.
+    Pet,
     Prestige,
     Gear,
 }
@@ -25,6 +27,7 @@ impl ModifierSource {
             Self::Boost2x => 10,
             Self::PostPrestigeBoost => 20,
             Self::Blessing => 30,
+            Self::Pet => 35,
             Self::Prestige => 40,
             Self::Gear => 50,
         }
@@ -571,12 +574,13 @@ mod tests {
             ModifierSource::Boost2x,
             ModifierSource::PostPrestigeBoost,
             ModifierSource::Blessing,
+            ModifierSource::Pet,
             ModifierSource::Prestige,
             ModifierSource::Gear,
         ]
         .iter()
         .map(|s| s.rank())
         .collect();
-        assert_eq!(ranks, [10, 20, 30, 40, 50]);
+        assert_eq!(ranks, [10, 20, 30, 35, 40, 50]);
     }
 }

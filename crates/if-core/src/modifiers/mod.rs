@@ -5,6 +5,7 @@
 //! Bonuses screen and the simulation cannot disagree. No clock and no RNG: timed sources are decided by whoever
 //! builds the stack.
 
+mod attribution;
 mod gear;
 pub mod heirloom;
 mod kind;
@@ -12,6 +13,7 @@ mod sets;
 mod stack;
 pub mod tool;
 
+pub use attribution::{CoinAttribution, SourcePortion, attribute_coins, blessing_xp_percent};
 pub use gear::gear_modifiers;
 pub use if_content::{CombatStat, ModifierKind, ModifierOp};
 pub use kind::{KindSpec, ValueUnit, kind_spec};

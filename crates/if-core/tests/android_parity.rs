@@ -1,4 +1,5 @@
-//! Phase 1 exit criterion: every case of the Android `XpTableTest`, `PrestigePointsTest` and `HeirloomStatsTest`
+//! Phase 1 exit criterion: every case of the Android `XpTableTest`, `PrestigePointsTest`, `HeirloomStatsTest` and
+//! `BonusAttributionTest`
 //! (`inspiration/android` @ `acb5e303`), one Rust test per Kotlin test, same numbers. Real content stands in for the
 //! Kotlin fixtures (`heirloom_blade`: 9/12 to 128/143; `heirloom_pickaxe`: 1.25 to 5.25).
 
@@ -9,6 +10,7 @@ use if_core::modifiers::heirloom::{
     self, HeirloomInputs, owned_heirloom_keys, resolve, resolve_all,
 };
 use if_core::modifiers::tool::{ToolQuery, tool_efficiency};
+use if_core::modifiers::{ModifierContext, ModifierSource, attribute_coins, blessing_xp_percent};
 use if_core::skills::prestige::points_for_xp;
 use if_core::skills::xp::{
     Level, level_for_xp, next_level_threshold, progress_fraction, xp_for_level, xp_to_next_level,
@@ -229,3 +231,68 @@ fn heirloom_owned_keys_picks_only_owned_heirlooms() {
 
 // `slotForSkill` has no counterpart by design: the SDK derives the credited item from content
 // (`heirloom_for_skill`, covered in `heirloom_tool.rs`), see the heirloom-stats proposal.
+
+// ---- BonusAttributionTest ----
+
+/// Kotlin `splitCoinBonus(combined, blessingMult, petMult)`: (blessing portion, pet portion).
+fn split_coin_bonus(combined: i64, blessing: f32, pet: f32) -> (i64, i64) {
+    let a = attribute_coins(
+        combined,
+        &[
+            (ModifierSource::Blessing, blessing),
+            (ModifierSource::Pet, pet),
+        ],
+    );
+    (a.portions[0].amount, a.portions[1].amount)
+}
+
+#[test]
+fn bonus_pet_only_bonus_is_not_attributed_to_blessing() {
+    // No blessing (1.0x) + Golden Goose pet (+10%): blessing portion 0, pet portion 100.
+    assert_eq!(split_coin_bonus(1000, 1.0, 1.1), (0, 100));
+}
+
+#[test]
+fn bonus_blessing_only_bonus_carries_no_pet_portion() {
+    assert_eq!(split_coin_bonus(1000, 1.1, 1.0), (100, 0));
+}
+
+#[test]
+fn bonus_split_preserves_todays_displayed_total() {
+    let cases: [(i64, f32, f32); 6] = [
+        (1000, 1.0, 1.0),
+        (1000, 1.0, 1.1),
+        (1000, 1.5, 1.0),
+        (1000, 1.5, 1.25),
+        (999, 1.37, 1.1),
+        (0, 1.5, 1.1),
+    ];
+    for (combined, blessing, pet) in cases {
+        // Kotlin: (combined.toDouble() * (blessing * pet)).toLong(), the product formed in f32.
+        let legacy_total = (combined as f64 * f64::from(blessing * pet)) as i64;
+        let (b, p) = split_coin_bonus(combined, blessing, pet);
+        assert_eq!(
+            combined + b + p,
+            legacy_total,
+            "total {combined} {blessing} {pet}"
+        );
+    }
+}
+
+#[test]
+fn bonus_isle_and_ironman_run_predictions_at_base_blessing_percent() {
+    let normal = ModifierContext::default();
+    let isle = ModifierContext {
+        on_elder_isle: true,
+        ..normal
+    };
+    let ironman = ModifierContext {
+        ironman: true,
+        ..normal
+    };
+    assert_eq!(blessing_xp_percent(&isle, 1.5), 0);
+    assert_eq!(blessing_xp_percent(&ironman, 1.5), 0);
+    assert_eq!(blessing_xp_percent(&normal, 1.5), 50);
+    // Float 1.05f truncates to 4 without rounding; the display must read 5%.
+    assert_eq!(blessing_xp_percent(&normal, 1.05), 5);
+}
