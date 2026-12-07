@@ -210,8 +210,9 @@ pub struct Sockets {
 
 // if-content: schema/sigils.rs  (table `sigils.json`, key = item key of the stone, D13)
 pub struct SigilData {
+    pub doc: String,                    // author-facing English documentation, required (V55); never shown to players
     pub name: Key,                      // text key (like EquipmentSetData::name); content stores keys only
-    pub description: Key,               // text key; replaces the English literal in the ViewModel
+    pub description: Key,               // PLAYER-facing text key; replaces the English literal in the ViewModel (not `doc`)
     #[serde(default)]
     pub tags: Vec<Tag>,                 // matched against Sockets::accepts
     pub effects: Vec<SigilEffect>,      // at least one (V41)
@@ -240,17 +241,17 @@ pub enum LootTarget {
 ```jsonc
 // content/sigils.json (base layer): the six shipped stones. Percent values are percentage points, like GearModifier.
 {
-  "elder_sapphire": { "name": "sigil.elder_sapphire.name", "description": "sigil.elder_sapphire.desc", "tags": ["elder", "gem"],
+  "elder_sapphire": { "doc": "XP multiplier: +5% per stone to all XP, applied after boosts, blessing and prestige.", "name": "sigil.elder_sapphire.name", "description": "sigil.elder_sapphire.desc", "tags": ["elder", "gem"],
                       "effects": [ { "kind": "xp", "value": 5 } ] },
-  "elder_ruby":     { "name": "sigil.elder_ruby.name",     "description": "sigil.elder_ruby.desc",     "tags": ["elder", "gem"],
+  "elder_ruby":     { "doc": "Coin multiplier: +5% per stone to every settled coin source.", "name": "sigil.elder_ruby.name",     "description": "sigil.elder_ruby.desc",     "tags": ["elder", "gem"],
                       "effects": [ { "kind": "coins", "value": 5 } ] },
-  "elder_emerald":  { "name": "sigil.elder_emerald.name",  "description": "sigil.elder_emerald.desc",  "tags": ["elder", "gem"],
+  "elder_emerald":  { "doc": "Loot multiplier: +5% per stone to ordinary loot quantity (not essence, ancient sigils or elder bones).", "name": "sigil.elder_emerald.name",  "description": "sigil.elder_emerald.desc",  "tags": ["elder", "gem"],
                       "effects": [ { "kind": "loot_quantity", "value": 5, "target": "all_loot" } ] },
-  "elder_amethyst": { "name": "sigil.elder_amethyst.name", "description": "sigil.elder_amethyst.desc", "tags": ["elder", "gem"],
+  "elder_amethyst": { "doc": "Elder essence multiplier: +5% per stone to elder_essence.", "name": "sigil.elder_amethyst.name", "description": "sigil.elder_amethyst.desc", "tags": ["elder", "gem"],
                       "effects": [ { "kind": "loot_quantity", "value": 5, "target": { "currency": "elder_essence" } } ] },
-  "elder_topaz":    { "name": "sigil.elder_topaz.name",    "description": "sigil.elder_topaz.desc",    "tags": ["elder", "gem"],
+  "elder_topaz":    { "doc": "Ancient sigil multiplier: +5% per stone to ancient_sigil.", "name": "sigil.elder_topaz.name",    "description": "sigil.elder_topaz.desc",    "tags": ["elder", "gem"],
                       "effects": [ { "kind": "loot_quantity", "value": 5, "target": { "item": "ancient_sigil" } } ] },
-  "elder_diamond":  { "name": "sigil.elder_diamond.name",  "description": "sigil.elder_diamond.desc",  "tags": ["elder", "gem"],
+  "elder_diamond":  { "doc": "Elder bone multiplier: +5% per stone to elder_bone.", "name": "sigil.elder_diamond.name",  "description": "sigil.elder_diamond.desc",  "tags": ["elder", "gem"],
                       "effects": [ { "kind": "loot_quantity", "value": 5, "target": { "item": "elder_bone" } } ] }
 }
 // content/equipment.json: each of the 8 Elder pieces (elder_helm, elder_platebody, elder_platelegs, elder_boots, elder_cape,
@@ -759,3 +760,5 @@ Deviation 5), ruby on every coin source (F4, Deviation 6), the `loot_scalable` c
   `desc_key`); sockets not built in Phase 2, order of work fixed. Validator ids re-checked: V36-V41 kept, no collision. The decision
   value stays `open` because nothing is implemented. Earlier text was changed in place where a decision replaced it
   (D35, Behaviour 1/4/5, carnival section, Deviations 5/6/10/11, Alternatives, Open questions).
+- `2026-12-07` — naming rule applied: `SigilData.doc` is the required author-facing field (V55, `core/content-reference.md`); `description`
+  stays the player-facing text key.

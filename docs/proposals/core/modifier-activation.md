@@ -89,12 +89,12 @@ All items were accepted by the authors on 2026-12-07; they are the proposal, not
 - **M9 Limits.** `stack_max` is a limiter: **required** on any entry with a repeating row; counts above it clamp (never an error).
   The validator also enforces a content-wide hard ceiling, the global variable `max_stacks`, so a mod cannot write 10^9. Curve
   evaluation is closed form (O(1)) or a binary search for table forms (O(log k)) and **never loops over stacks**.
-- **M10 Curves.** A new table `curves.json`; each curve is an object with its own id and a `description`; a milestone entry points
+- **M10 Curves.** A new table `curves.json`; each curve is an object with its own id and a required author-facing `doc`; a milestone entry points
   at a curve by id. A curve maps stacks `n` to a scale `s`: for `add` entries `total = value * s`; for `mul` entries
   `factor = 1 + (value - 1) * s`; with no curve `s = n` (linear). Allowed forms use only `+ - * /`: `linear`, `table` (step or
   piecewise-linear points) and `diminishing` `n / (n + k)`. No `exp`/`ln`/`pow` (their last digits differ between platforms and
   would desync saves and replays).
-- **M11 Variables.** A new table `variables.json` of named numbers with a `description` each. Mods can override through content
+- **M11 Variables.** A new table `variables.json` of named numbers with a required author-facing `doc` each. Mods can override through content
   layers. Resolved at **load** (zero runtime cost). Referenced as `{ "var": "name" }` in numeric fields of milestones, curves and
   modifier values. **Flat**: no expressions, no variable referring to another. Live game state (max health, copies owned) is **not**
   a variable but a named predicate/measure from the closed vocabulary.
@@ -153,8 +153,8 @@ pub enum Dep { InventoryKey(ItemId), Stat(StatKey), Flag(Key), Level(SkillSel) }
 impl Predicate { pub fn deps(&self, owner: &ItemId) -> Vec<Dep>; }
 
 // if-content: tables
-pub struct VariableData { pub value: f64, pub description: Key /* text key */ }          // variables.json, flat
-pub struct CurveData { pub description: Key, pub curve: CurveForm }                      // curves.json, key = curve id
+pub struct VariableData { pub value: f64, pub doc: String /* author-facing English, never shown to players */ }  // variables.json, flat
+pub struct CurveData { pub doc: String, pub curve: CurveForm }                              // curves.json, key = curve id
 pub enum CurveForm {
     Linear { slope: Num },                                                     // s = slope * n
     Table { mode: TableMode, points: Vec<(u32, Num)> },                        // strictly increasing n
@@ -257,12 +257,12 @@ pub fn curve_scale(curve: Option<&CurveData>, n: u32) -> f64;               // O
 
 ```jsonc
 // variables.json
-{ "max_stacks": { "value": 100, "description": "variable.max_stacks.desc" },
-  "lucky_charm_every": { "value": 50, "description": "variable.lucky_charm_every.desc" } }
+{ "max_stacks": { "value": 100, "doc": "Hard ceiling for the stacks of any milestone entry; stack_max may not exceed it." },
+  "lucky_charm_every": { "value": 50, "doc": "Copies of the lucky charm needed per stack." } }
 
 // curves.json
-{ "soft_cap":  { "description": "curve.soft_cap.desc",  "curve": { "diminishing": { "k": 20 } } },
-  "tiers":     { "description": "curve.tiers.desc",     "curve": { "table": { "mode": "step",
+{ "soft_cap":  { "doc": "Diminishing returns: the first stacks count most (n / (n + 20)).", "curve": { "diminishing": { "k": 20 } } },
+  "tiers":     { "doc": "Step curve: 1 at 1 stack, 2 at 5 stacks, 4 at 20 stacks.",        "curve": { "table": { "mode": "step",
                     "points": [[1, 1], [5, 2], [20, 4]] } } } }
 
 // equipment.json - an owned charm with a threshold row: +10% XP in mining while owned, one stack once max health >= 100
@@ -305,7 +305,7 @@ Ids continue after V26-V35 (`core/currencies.md`) and V36-V41 (`core/sockets-and
 | V50 | error | A `has_in_inventory` / `max_health` leaf has a zero `amount`, a non-finite value, or an item key that is not in the item universe (the `self` entity needs no key). |
 | V51 | error | Curve form errors: `table` with no points, with non-increasing `n`, or a non-finite `s`; `diminishing` with `k <= 0`; `linear` with a non-finite slope; an unknown form (no `exp`/`ln`/`pow` form exists). |
 | V52 | error | A `mul` milestone entry whose factor `1 + (value - 1) * s` is not positive for `s` at `stack_max` (a table is checked at its points and at `stack_max`); an `add` entry whose total is not finite. |
-| V53 | error | A `variables.json` or `curves.json` entry has no `description`. |
+| V53 | error | A `variables.json` or `curves.json` entry has no `doc` (author-facing English; the player-facing `desc_key` is separate). |
 | V54 | warning | A `desc_key` is not a valid text key shape or is missing from the English table; an `owned` or `exists` entry on an item with `Scaled` values (they count at `base`, M5). |
 
 ### Determinism & time
@@ -318,8 +318,8 @@ Ids continue after V26-V35 (`core/currencies.md`) and V36-V41 (`core/sockets-and
 ### Text
 
 - `desc_key`: a localization key per entry (`modifier.<item>.<n>`), never a string. When absent the client builds the line from the
-  kind, value and the origin item's display name. Variable and curve descriptions are text keys too
-  (`variable.<name>.desc`, `curve.<id>.desc`). Stage names for the Bonuses screen: `modifier_stage_<name>` (client resources).
+  kind, value and the origin item's display name. Variables and curves carry an author-facing `doc` (plain English, never a text
+  key, never shown to players; decided 2026-12-07), not a `desc_key`. Stage names for the Bonuses screen: `modifier_stage_<name>` (client resources).
 
 ### Persistence
 
@@ -435,3 +435,5 @@ stack stay unaffected.
 
 - `2026-12-07` - open: proposal written. Design items M1-M13 were accepted by the authors on 2026-12-07 before writing and are
   recorded as the design, not as questions. Validator ids V42-V54 continue after `core/sockets-and-sigils.md` (V36-V41).
+- `2026-12-07` — naming rule applied: variables and curves use `doc` (author-facing, required, V53); `desc_key` stays the player-facing
+  text key of a modifier entry.

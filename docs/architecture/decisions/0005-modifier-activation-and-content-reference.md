@@ -49,6 +49,8 @@ Details live in the proposals [`core/modifier-activation`](../../proposals/core/
   vetting). The SDK produces a static reference (tables, types, fields) and a dynamic one (what the loaded content defines,
   mods included); a ratcheting test requires new fields to be documented, and the generated files are committed and checked for
   staleness in CI.
+- Naming: `doc` is the author-facing, English, required documentation field of new dynamic-table entries (never shown to
+  players, never a text key); `description` / `desc_key` are the player-facing text keys.
 
 ## Consequences
 

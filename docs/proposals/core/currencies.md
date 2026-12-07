@@ -212,6 +212,7 @@ All items below were accepted by the authors before this document was written; t
 pub struct CurrencyId(Key);                    // typed key, equals the JSON key
 
 pub struct CurrencyData {
+    pub doc: String,                           // author-facing English documentation, required (V55); never shown to players
     pub display_name: TextRef,                 // never a string (content-and-text)
     pub scope: CurrencyScope,                  // Global | ElderIsle
     pub cap: Option<u64>,                      // earning saturates here; None = u64::MAX
@@ -223,10 +224,10 @@ pub enum CurrencyScope { Global, ElderIsle }
 
 ```jsonc
 // content/currencies.json (base layer)
-{ "coins":          { "display_name": "currency.coins",          "scope": "global",     "loot_scalable": false },
-  "slayer_points":  { "display_name": "currency.slayer_points",  "scope": "global",     "loot_scalable": false },
-  "carnival_ticket":{ "display_name": "currency.carnival_ticket","scope": "global",     "loot_scalable": true  },
-  "elder_essence":  { "display_name": "currency.elder_essence",  "scope": "elder_isle", "loot_scalable": true  } }
+{ "coins":          { "doc": "Main money. Multiplied by blessing, pet and ruby sigils; not loot-scalable (ruby uses the Coins kind).", "display_name": "currency.coins",          "scope": "global",     "loot_scalable": false },
+  "slayer_points":  { "doc": "Earned from slayer tasks, spent in the Slayer shop.",                                                  "display_name": "currency.slayer_points",  "scope": "global",     "loot_scalable": false },
+  "carnival_ticket":{ "doc": "Carnival prize money; scaled by the Emerald sigil when rolled as Collect loot.",                        "display_name": "currency.carnival_ticket","scope": "global",     "loot_scalable": true  },
+  "elder_essence":  { "doc": "Elder Isle money; only chargeable in Isle shops; Amethyst sigil target.",                               "display_name": "currency.elder_essence",  "scope": "elder_isle", "loot_scalable": true  } }
 ```
 
 Decided values: `coins = false`, `slayer_points = false`, `carnival_ticket = true`, `elder_essence = true`. `coins` is `false`
@@ -260,12 +261,14 @@ pub struct Limit { pub window: LimitWindow, pub count: u32, pub on_exceed: OnExc
 // if-content: schema/shop.rs  (table `shops.json`)
 pub struct ShopId(Key);  pub struct OfferId(Key);
 pub struct ShopData {
+    pub doc: String,                           // author-facing English documentation, required (V55)
     pub display_name: TextRef,
     pub realm: Realm,                          // Mainland | ElderIsle; an elder_isle currency is only chargeable in an ElderIsle shop
     pub ironman_allowed: bool,                 // default for the offers below
     pub offers: KeyMap<OfferId, OfferData>,
 }
 pub struct OfferData {
+    pub doc: String,                           // author-facing English documentation, required (V55)
     pub display_name: TextRef,
     pub costs: Vec<Cost>,                      // ALTERNATIVES; the client picks an index, at least one entry
     pub grants: Vec<Grant>,                    // all granted together
@@ -788,3 +791,5 @@ Accepted by the authors; they replace the earlier open questions of the same nam
   (D47, Out of scope, Future work); Quote/Limit/ViewQuery restated; order of work recorded. Validator ids V26-V35 kept (V24/V25 are the
   implemented light-armour rules, V36-V41 belong to sockets-and-sigils; no collision). Resolved open questions moved to "Decided
   (2026-12-07)"; the decision stays `open`.
+- `2026-12-07` — naming rule applied: currencies, shops and offers carry a required author-facing `doc` (V55, defined in
+  `core/content-reference.md`); `display_name` stays the player-facing text key.

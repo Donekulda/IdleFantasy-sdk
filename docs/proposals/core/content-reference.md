@@ -84,9 +84,9 @@ authors autocomplete and hover text for free through `$schema` / a settings mapp
    Output as Markdown and as JSON Schema files.
 2. **Dynamic part** (from the loaded content, mods included): what is actually defined: global variables
    (`variables.json`), curves (`curves.json`), activation stages, modifier kinds, tags, currencies, sigils. Each
-   entry carries its own `description` field in the content, so the table definitions introduced by
-   `core/modifier-activation.md`, `core/currencies.md` and `core/sockets-and-sigils.md` must make `description`
-   required on every entry (an entry with a missing description is a validation issue, not a silent default).
+   entry carries its own author-facing `doc` field in the content (see *Naming*), so the table definitions introduced by
+   `core/modifier-activation.md`, `core/currencies.md` and `core/sockets-and-sigils.md` make `doc`
+   required on every entry (an entry with a missing `doc` is a validation issue, not a silent default).
    `core/modifier-activation.md`, `variables.json` and `curves.json` do not exist in the repository at the time of
    writing (`unverified`; names as given by the authors).
 
@@ -106,12 +106,12 @@ pub struct TableDoc {
     pub shape: ShapeDoc,             // file or folder, File | KeyedList | List | Family | Single
     pub path: String,                // Shape::path()
     pub entry_type: String,          // TypeDoc name
-    pub description: String,
+    pub doc: String,
 }
 
 pub struct TypeDoc {
     pub name: String,
-    pub description: String,
+    pub doc: String,
     pub kind: TypeKind,              // Struct { fields } | Enum { variants } | Alias | Custom
 }
 
@@ -120,7 +120,7 @@ pub struct FieldDoc {
     pub name: String,                // JSON key, after serde rename
     pub ty: TypeRef,                 // primitive | type name | list | map<key, value> | optional
     pub required: bool,
-    pub description: String,         // from `///`; never empty once the field is out of the baseline
+    pub doc: String,                 // from `///`; never empty once the field is out of the baseline
     pub unit: Option<String>,        // "seconds", "ticks", "percent", "xp", "coins" ...
     pub default: Option<serde_json::Value>,
     pub allowed: Option<Allowed>,    // Enum(Vec<String>) | Range { min, max } | Reference { table: Table } | Pattern(String)
@@ -140,7 +140,7 @@ pub struct DefinedContent {
 
 pub struct DefinedEntry {
     pub key: String,
-    pub description: String,         // the entry's own `description` field
+    pub doc: String,                 // the entry's own `doc` field
     pub layer: String,               // name of the layer that defined (or last overrode) it
     pub overrides: Vec<String>,      // earlier layers it replaced
 }
@@ -203,8 +203,21 @@ n/a. No commands, events or views. The reference is not part of `Engine`.
 ### Content
 
 No change to the content schema, with one requirement on **new** tables: every entry of the new dynamic tables
-(variables, curves, activation stages, modifier kinds, tags, currencies, sigils) carries a required `description`.
+(variables, curves, activation stages, modifier kinds, tags, currencies, sigils) carries a required `doc`.
 Existing tables keep their shape; documentation is backfilled as doc comments (see Enforcement).
+
+### Naming: `doc` and `description` (decided 2026-12-07)
+
+Two different things must never share a name:
+
+- **`doc`**: author-facing documentation, plain English, written in the content entry (or taken from a `///` comment for the
+  static part). It is required on every entry of the new dynamic tables, appears in the generated reference, is never shown to
+  players and is never a localisation key.
+- **`description` / `desc_key`**: player-facing text, always a **text key** into the localisation tables (ADR 0002), shown in the
+  game UI (for example a sigil's tooltip or a modifier line in the Bonuses screen).
+
+Validator rule **V55** (error): an entry of `currencies.json`, a shop or offer of `shops.json`, or an entry of `sigils.json` has no
+`doc` (V53 in `core/modifier-activation.md` is the same rule for `variables.json` and `curves.json`).
 
 ### Determinism & time
 
@@ -213,7 +226,7 @@ in the output (the commit is the version), no RNG, no clock. This is what makes 
 
 ### Text
 
-The reference is author-facing English documentation, not player text; it uses no localisation keys. `description`
+The reference is author-facing English documentation, not player text; it uses no localisation keys. `doc`
 fields on dynamic entries are author documentation and are not shown to players. Player-facing names stay text
 references (see `docs/design/content-and-text.md`).
 
@@ -232,7 +245,7 @@ None. No save fields; Android saves are unaffected.
 - Backfilling is done domain by domain. Descriptions are drafted from the Android code and surrounding context and
   **reviewed by a person**; an agent must not invent descriptions where the meaning is not traceable. Where
   meaning is unclear the field stays in the baseline and the question goes to the authors.
-- The dynamic part is checked the same way: a defined entry without `description` is a validation issue in
+- The dynamic part is checked the same way: a defined entry without `doc` is a validation issue (V55 below, V53 for variables and curves) in
   `Content::validate` for new tables (and fails the content tests for the base layer).
 
 ### Drift test and CI
@@ -300,8 +313,8 @@ Reinterpreted, so these tests define the new behaviour (no Android tests apply):
 - Convention for `unit`, `allowed` and `since`: doc-comment keywords or derive attributes?
 - Whether `docs/design/content-and-text.md` and `docs/sdk/crate-layout.md` (desktop repo) should mention the
   reference tooling and the `reference` feature; this proposal does not edit them.
-- `core/modifier-activation.md`, `variables.json` and `curves.json` are not in the repository yet; their
-  `description` requirement must be written into those proposals when they land.
+- `core/modifier-activation.md`, `core/currencies.md` and `core/sockets-and-sigils.md` carry the `doc` requirement (decided
+  2026-12-07); `variables.json` and `curves.json` are not in the repository yet.
 - Where `docs/reference/` is listed (a new `index.toml` in that folder, plus the parent) is for the implementing
   branch; this proposal registers nothing.
 - Whether Android's own JSON (`app/src/main/assets/data/`) should get the same schema for editor support
@@ -318,3 +331,5 @@ Reinterpreted, so these tests define the new behaviour (no Android tests apply):
   parts, IO-free `Content::reference()` plus an `fs` example, ratchet baseline, committed `docs/reference/` with a
   CI staleness check, first in the order of work) were accepted by the authors on 2026-12-07; the proposal itself
   awaits a decision.
+- `2026-12-07` — naming rule decided: `doc` is the author-facing field, `description`/`desc_key` stay player-facing text keys; `doc`
+  required on the new dynamic tables (V53 variables and curves, V55 currencies, shops, offers and sigils).
