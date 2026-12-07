@@ -16,3 +16,13 @@ decision = "adapted"
 fidelity = "faithful"
 origin = ["app/src/main/kotlin/com/fantasyidler/simulator/MercantilePerks.kt"]
 reference = "acb5e30"
+
+[[documents]]
+path = "sigil-scaled-qty.md"
+title = "Proposal: sigilScaledQty"
+summary = "Origin of the Android Sigil Stone loot quantity scaling and how a pure if-core economy function replaces it."
+status = "draft"
+decision = "implemented"
+fidelity = "faithful"
+origin = ["app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt"]
+reference = "acb5e303"

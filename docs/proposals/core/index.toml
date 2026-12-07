@@ -38,3 +38,34 @@ origin = [
   "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/ShopViewModel.kt",
 ]
 reference = "acb5e30"
+
+[[documents]]
+path = "currencies.md"
+title = "Proposal: Currencies, costs, grants, quotes and limits"
+summary = "Origin of Android's four balance storage patterns (coins, Slayer points, carnival tickets, Elder essence), its ViewModel-side price maths and ad hoc daily limits, and how a data-defined wallet with Cost, Grant, Quote and Limit types replaces them."
+status = "draft"
+decision = "open"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/ShopViewModel.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/SlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/CarnivalRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/SeasonalEventRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/ChurchRepository.kt",
+]
+reference = "acb5e303"
+
+[[documents]]
+path = "sockets-and-sigils.md"
+title = "Proposal: Sockets and sigils"
+summary = "Origin of Android's Elder Sigil Stones (embeddedSigils, SigilBonuses, embed and remove) and how a generic socket system (a sigils table, a shared Sockets property on any host, Sigil modifier terms) replaces them."
+status = "draft"
+decision = "open"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/ElderArmorMasterViewModel.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/PlayerModels.kt",
+]
+reference = "acb5e303"

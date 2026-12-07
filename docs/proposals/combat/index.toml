@@ -29,3 +29,13 @@ decision = "adapted"
 fidelity = "adapted"
 origin = ["app/src/main/kotlin/com/fantasyidler/simulator/TowerScaling.kt"]
 reference = "acb5e30"
+
+[[documents]]
+path = "light-armour.md"
+title = "Proposal: LightArmorTest"
+summary = "Origin of the Android hide and robe armour test and its split: two content checks become if-content validator rules V24 and V25, the two DPS comparisons wait for the Phase 4 combat simulator."
+status = "draft"
+decision = "adapted"
+fidelity = "adapted"
+origin = ["app/src/test/kotlin/com/fantasyidler/simulator/LightArmorTest.kt"]
+reference = "acb5e303"

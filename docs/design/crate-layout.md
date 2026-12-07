@@ -57,7 +57,7 @@ about 3 000 in `if-core`)? Decision: **keep the workspace**, recorded in
   type; a violation fails to compile instead of surviving review. In a single crate the same rule is only a convention
   (`pub(crate)` and discipline) that erodes.
 - **`if-content` is useful alone.** The validators, the loader and any translation or content-mod tool depend on the types
-  and rules V00 to V23 without compiling the simulators. Its only dependencies are `serde`, `serde_json` and `thiserror`.
+  and rules V00 to V25 without compiling the simulators. Its only dependencies are `serde`, `serde_json` and `thiserror`.
 - **Heavy or risky dependencies stay out of other builds.** `uniffi` (`if-ffi`) and the legacy Android formats (`if-save`)
   would otherwise be compiled, versioned and audited for the desktop client, tests and tools that never use them. This is
   the strongest reason, and it only applies once those crates exist.
