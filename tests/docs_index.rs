@@ -86,6 +86,9 @@ fn check_folder(dir: &Path, problems: &mut Vec<String>) {
             .expect("file name")
             .to_string_lossy()
             .into_owned();
+        if name.starts_with('.') {
+            continue; // hidden folders hold tool configuration, not documentation
+        }
         if path.is_dir() {
             subdirs.push(name);
         } else if name.ends_with(".md") {
