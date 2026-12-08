@@ -10,8 +10,8 @@ parent = "../index.toml"
 [[documents]]
 path = "glossary.md"
 title = "Glossary"
-summary = "Shared terminology across domains."
-status = "planned"
+summary = "Shared terminology across domains: spheres and effects, policy, game time, chances."
+status = "draft"
 
 [[folders]]
 path = "skills"

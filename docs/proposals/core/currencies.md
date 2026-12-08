@@ -793,3 +793,9 @@ Accepted by the authors; they replace the earlier open questions of the same nam
   (2026-12-07)"; the decision stays `open`.
 - `2026-12-07` — naming rule applied: currencies, shops and offers carry a required author-facing `doc` (V55, defined in
   `core/content-reference.md`); `display_name` stays the player-facing text key.
+- `2026-12-08` — revised by the pre-Phase 3 grilling (decision stays `open`): D36 now reads "ironman and realm rules are written as
+  `requires` (with an `InSphere` leaf) on the source or as policy rules of the Ironman and realm spheres"; `ironman_allowed` and `Realm`
+  fields give way to that (`Realm` becomes the realm sphere group). `Grant` gains `Effect { effect, op: Apply | Extend | Refresh | Upgrade }`,
+  so any granting source can apply, extend or upgrade effects. A new currency `time_essence` (offline time turned into warp time) is
+  planned; the bare word "essence" is not used, Elder essence is `elder_essence`. Designs to come in `core/spheres-and-effects` and
+  `core/game-clock`.

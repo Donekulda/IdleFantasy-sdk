@@ -204,3 +204,6 @@ pub fn blessing_xp_percent(ctx: &ModifierContext, church_mult: f32) -> i32 { tod
 - `2026-12-07` — implemented: `if-core::modifiers::attribution` (`attribute_coins` for N sources, `blessing_xp_percent`) and `ModifierSource::Pet` (rank 35).
   The four `BonusAttributionTest` cases are in `crates/if-core/tests/android_parity.rs`. Wiring the terms into a settlement (step 3) and the
   Kotlin reference sweep fixtures are still to do.
+- `2026-12-08` — the `Origin::Purchased` naming quirk is superseded: the ironman exclusion of the blessing and pet terms becomes a policy
+  rule of the Ironman sphere (`core/spheres-and-effects`, to come), and `blessing_xp_percent` asks that policy instead of its own
+  `ironman || on_elder_isle` check. The blessing itself becomes an effect (one active per effect group). Decision value unchanged.
