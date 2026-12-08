@@ -24,6 +24,10 @@ pub fn level(item_xp: u64) -> Level {
 }
 
 /// `((level - 1) / (MAX_LEVEL - 1)) * (clamp(skill_level, 1, GATE_LEVEL) / GATE_LEVEL)`, in `f32`, in that order.
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "Kotlin parity: `toFloat()`; both values are at most GATE_LEVEL, so the casts are exact"
+)]
 pub fn scale_fraction(item_xp: u64, skill_level: u32) -> f32 {
     let item_fraction = f32::from(level(item_xp).get() - 1) / f32::from(MAX_LEVEL - 1);
     let gate_fraction = skill_level.clamp(1, GATE_LEVEL) as f32 / GATE_LEVEL as f32;
@@ -31,10 +35,19 @@ pub fn scale_fraction(item_xp: u64, skill_level: u32) -> f32 {
 }
 
 /// `base + (max - base) * f`, rounded (`roundToInt()` differs only on negative ties).
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: the stat is lerped in Float and rounded back with `roundToInt()`"
+)]
 fn lerp_stat(base: i32, max: i32, f: f32) -> i32 {
     (base as f32 + (max - base) as f32 * f).round() as i32
 }
 
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: modifier values are lerped in Float"
+)]
 fn lerp_value(base: f64, max: f64, f: f32) -> f64 {
     let (b, m) = (base as f32, max as f32);
     f64::from(b + (m - b) * f)

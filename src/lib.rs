@@ -1,5 +1,3 @@
-#![forbid(unsafe_code)]
-
 //! Idle Fantasy SDK facade: re-exports the workspace crates so clients depend on `sdk` alone.
 
 pub use if_content as content;

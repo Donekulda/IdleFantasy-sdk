@@ -86,11 +86,13 @@ mod tests {
         e
     }
 
-    fn resolve(kind: ModifierKind, scope: ModifierScope, terms: Vec<Modifier>) -> f64 {
+    fn resolve(kind: ModifierKind, scope: &ModifierScope, terms: Vec<Modifier>) -> f64 {
         let mut stack = ModifierStack::new();
-        terms.into_iter().for_each(|t| stack.push(t));
+        for t in terms {
+            stack.push(t);
+        }
         stack
-            .resolve(kind, &scope, None, &ModifierContext::default())
+            .resolve(kind, scope, None, &ModifierContext::default())
             .value
     }
 
@@ -134,7 +136,7 @@ mod tests {
         let it = item(json!([{ "kind": "xp", "value": 5 }]));
         let v = resolve(
             ModifierKind::Xp,
-            ModifierScope::Skill("mining".into()),
+            &ModifierScope::Skill("mining".into()),
             gear_modifiers([("p", &it)], None),
         );
         assert_eq!(v, 1.05);
@@ -179,7 +181,7 @@ mod tests {
         });
         let v = resolve(
             ModifierKind::ToolEfficiency,
-            ModifierScope::Skill("mining".into()),
+            &ModifierScope::Skill("mining".into()),
             terms,
         );
         assert_eq!(v, 4.5);

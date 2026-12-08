@@ -79,6 +79,11 @@ fn the_floor_dungeon_numbers() {
 }
 
 #[test]
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    reason = "the expected stats mirror the Kotlin Float scaling and `toInt()`"
+)]
 fn enemies_scale_one_at_a_time_from_floor_101() {
     let c = Content::embedded().unwrap();
     let archon = &c.enemies["void_archon"];

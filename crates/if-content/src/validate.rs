@@ -1,5 +1,10 @@
 //! Cross-reference validation: every key one file uses to point at another must resolve.
 
+#![allow(
+    clippy::wildcard_imports,
+    reason = "the schema module re-exports every content type"
+)]
+
 use std::collections::BTreeSet;
 
 use crate::schema::*;
@@ -449,7 +454,7 @@ impl Check<'_> {
                     self.bad(t, k, field, format!("unknown dungeon `{dn}`"));
                 }
             }
-            if (d.note_texts.len() as u32) < d.note_threshold {
+            if u32::try_from(d.note_texts.len()).unwrap_or(u32::MAX) < d.note_threshold {
                 let message = "fewer note texts than `note_threshold`";
                 self.bad(t, k, "note_texts", message);
             }
@@ -508,6 +513,10 @@ impl Check<'_> {
         }
     }
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one flat pass over the world tables, one block per table"
+    )]
     fn world(&mut self) {
         let c = self.c;
         for (k, p) in &c.carnival_prizes {
@@ -714,12 +723,11 @@ impl Check<'_> {
                     (false, true) => {
                         let mut found = Vec::new();
                         for (i, item) in selector.items.iter().enumerate() {
-                            match c.equipment.get(item) {
-                                Some(e) => found.push(e),
-                                None => {
-                                    let at = format!("selector.items[{i}]");
-                                    self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
-                                }
+                            if let Some(e) = c.equipment.get(item) {
+                                found.push(e);
+                            } else {
+                                let at = format!("selector.items[{i}]");
+                                self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
                             }
                         }
                         found

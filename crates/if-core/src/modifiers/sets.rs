@@ -220,6 +220,10 @@ impl<'c> SetIndex<'c> {
         let mut modifiers = Vec::new();
         for ((at, pieces), &met) in counted.iter().zip(met) {
             let set = &self.sets[*at];
+            #[expect(
+                clippy::cast_possible_truncation,
+                reason = "a set has at most one piece per equipment slot"
+            )]
             let n = pieces.len() as u32;
             let reached: Vec<usize> = (0..set.data.thresholds.len())
                 .filter(|&i| set.data.thresholds[i].pieces <= n)
@@ -461,7 +465,7 @@ mod tests {
         c
     }
 
-    fn worn<'c>(c: &'c Content, n: usize) -> Vec<EquippedItem<'c>> {
+    fn worn(c: &Content, n: usize) -> Vec<EquippedItem<'_>> {
         const POS: [&str; 3] = ["head", "body", "legs"];
         c.equipment
             .iter()
@@ -473,7 +477,9 @@ mod tests {
 
     fn xp_total(terms: Vec<Modifier>) -> f64 {
         let mut s = ModifierStack::new();
-        terms.into_iter().for_each(|t| s.push(t));
+        for t in terms {
+            s.push(t);
+        }
         s.resolve(
             ModifierKind::Xp,
             &ModifierScope::Skill("mining".into()),

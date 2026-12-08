@@ -1,3 +1,8 @@
+#![allow(
+    clippy::wildcard_imports,
+    reason = "the schema module re-exports every content type"
+)]
+
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -125,6 +130,10 @@ impl Content {
     }
 
     /// Whether `table` has an entry `key`. Single-object tables have no keyed entries.
+    #[allow(
+        clippy::enum_glob_use,
+        reason = "one arm per table; the table names are the point"
+    )]
     pub fn contains(&self, table: Table, key: &str) -> bool {
         use Table::*;
         match table {
@@ -314,15 +323,12 @@ impl Loader<'_> {
         value: Option<T>,
         origin: Origin,
     ) {
-        match value {
-            Some(v) => {
-                self.record(table, &key, Some(origin));
-                map.insert(key, v);
-            }
-            None => {
-                self.record(table, &key, None);
-                map.remove(&key);
-            }
+        if let Some(v) = value {
+            self.record(table, &key, Some(origin));
+            map.insert(key, v);
+        } else {
+            self.record(table, &key, None);
+            map.remove(&key);
         }
     }
 
@@ -411,12 +417,11 @@ impl Loader<'_> {
                     path: Cow::Borrowed(path),
                 };
                 self.record(table, &k, Some(origin));
-                match index.get(&k) {
-                    Some(&i) => list[i].1 = value,
-                    None => {
-                        index.insert(k.clone(), list.len());
-                        list.push((k, value));
-                    }
+                if let Some(&i) = index.get(&k) {
+                    list[i].1 = value;
+                } else {
+                    index.insert(k.clone(), list.len());
+                    list.push((k, value));
                 }
             }
         }
@@ -442,6 +447,10 @@ impl Loader<'_> {
     }
 
     /// Every `.json` file a layer carries must belong to a table (or be ignored).
+    #[expect(
+        clippy::case_sensitive_file_extension_comparisons,
+        reason = "content file names are lower case by contract"
+    )]
     fn check_unknown_files(&self) -> Result<(), ContentError> {
         for l in &self.layers {
             if let Some(path) = l

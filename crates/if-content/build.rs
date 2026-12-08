@@ -1,6 +1,7 @@
 //! Generates the table of embedded content files (`<sdk>/content/**/*.json`) as `include_str!` entries.
 
 use std::env;
+use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -36,10 +37,12 @@ fn main() {
     let mut code = String::from("pub(crate) static EMBEDDED_FILES: &[(&str, &str)] = &[\n");
     for (rel, path) in &files {
         let abs = path.canonicalize().unwrap();
-        code.push_str(&format!(
-            "    ({rel:?}, include_str!({:?})),\n",
+        writeln!(
+            code,
+            "    ({rel:?}, include_str!({:?})),",
             abs.to_string_lossy()
-        ));
+        )
+        .expect("write to a String");
     }
     code.push_str("];\n");
     fs::write(

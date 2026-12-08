@@ -2,6 +2,10 @@
 // Total XP needed to be AT level N is entry N - 1 (level 1 = 0 XP).
 use super::xp::TABLE_LEN;
 
+#[expect(
+    clippy::unreadable_literal,
+    reason = "generated table: plain integers match the generator output and the Android fixture"
+)]
 pub(super) const XP_TABLE: [u64; TABLE_LEN] = [
     0, 83, 174, 276, 388, 512, 650, 801, 969, 1154, 1358, 1584, 1833, 2107, 2411, 2746, 3115, 3523,
     3973, 4470, 5018, 5624, 6291, 7028, 7842, 8740, 9730, 10824, 12031, 13363, 14833, 16456, 18247,

@@ -21,6 +21,10 @@ fn xp(value: f64) -> Value {
     json!({ "kind": "xp", "skill": "mining", "value": value })
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "test helper: callers build the JSON inline"
+)]
 fn named(items: Value, thresholds: Value) -> Value {
     json!({ "name": "set_test", "selector": { "items": items }, "thresholds": thresholds })
 }
@@ -218,6 +222,10 @@ fn tagged() -> Content {
     c
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "test helper: callers build the JSON inline"
+)]
 fn tag_set(tags: Value) -> Value {
     json!({ "name": "n", "selector": { "tags": tags },
         "thresholds": [{ "pieces": 1, "modifiers": [xp(1.0)] }] })

@@ -24,7 +24,7 @@ fn single_drop_gains_an_extra_only_below_the_fraction() {
 #[test]
 fn result_is_the_whole_part_or_one_more_and_never_below_base() {
     // 2 * 1.25 = 2.5, exact in binary: an extra below 0.5.
-    for u in [0.0, 0.25, 0.49, 0.4999999] {
+    for u in [0.0, 0.25, 0.49, 0.499_999_9] {
         assert_eq!(sigil_scaled_qty(2, 1.25, u), 3, "u = {u}");
     }
     for u in [0.5, 0.51, 0.75, 0.999] {
@@ -44,7 +44,7 @@ fn whole_multiples_need_no_roll() {
 fn large_stacks_keep_the_full_percentage() {
     // 200 * 1.10 = 220.00000000000003: the fraction is 2.842170943040401e-14.
     let fraction = 200.0_f64 * 1.10 - 220.0;
-    assert_eq!(fraction, 2.842170943040401e-14);
+    assert_eq!(fraction, 2.842_170_943_040_401e-14);
     assert_eq!(sigil_scaled_qty(200, 1.10, 0.0), 221);
     assert_eq!(sigil_scaled_qty(200, 1.10, 1e-14), 221);
     assert_eq!(sigil_scaled_qty(200, 1.10, fraction), 220);
@@ -69,17 +69,17 @@ proptest! {
         stones in 0u32..=8,
         u in 0.0f64..1.0,
     ) {
-        let mult = 1.0 + 0.05 * stones as f64;
+        let mult = 1.0 + 0.05 * f64::from(stones);
         let got = sigil_scaled_qty(qty, mult, u);
-        let scaled = qty as f64 * mult;
+        let scaled = f64::from(qty) * mult;
         prop_assert!(got >= qty);
-        prop_assert!(got as f64 >= scaled.floor());
-        prop_assert!(got as f64 <= scaled.floor() + 1.0);
+        prop_assert!(f64::from(got) >= scaled.floor());
+        prop_assert!(f64::from(got) <= scaled.floor() + 1.0);
     }
 
     #[test]
     fn a_larger_roll_never_gives_more(qty in 0u32..100_000, stones in 0u32..=8, a in 0.0f64..1.0, b in 0.0f64..1.0) {
-        let mult = 1.0 + 0.05 * stones as f64;
+        let mult = 1.0 + 0.05 * f64::from(stones);
         let (lo, hi) = if a <= b { (a, b) } else { (b, a) };
         prop_assert!(sigil_scaled_qty(qty, mult, lo) >= sigil_scaled_qty(qty, mult, hi));
     }

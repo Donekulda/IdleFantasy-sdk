@@ -12,6 +12,10 @@ pub const TIER_LEVELS: [u32; 5] = [20, 40, 60, 80, MAX_LEVEL as u32];
 pub const PCT_PER_TIER: u32 = 5;
 
 /// Percent (0..=25) that shop buy prices drop and sell prices rise at `level`.
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "counts at most TIER_LEVELS.len() = 5 tiers"
+)]
 pub fn trade_pct(level: u32) -> u32 {
     TIER_LEVELS.iter().filter(|&&tier| level >= tier).count() as u32 * PCT_PER_TIER
 }
@@ -49,6 +53,6 @@ mod tests {
 
     #[test]
     fn the_last_tier_is_the_level_cap() {
-        assert_eq!(TIER_LEVELS[TIER_LEVELS.len() - 1], MAX_LEVEL as u32);
+        assert_eq!(TIER_LEVELS[TIER_LEVELS.len() - 1], u32::from(MAX_LEVEL));
     }
 }

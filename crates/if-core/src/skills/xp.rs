@@ -22,8 +22,12 @@ impl Level {
     pub const MAX: Level = Level(MAX_LEVEL);
 
     /// Clamps any value into `1..=MAX_LEVEL`, like Android's `coerceIn(1, 99)`.
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "clamped to 1..=MAX_LEVEL, which fits in u8"
+    )]
     pub fn new(level: u32) -> Level {
-        Level(level.clamp(1, MAX_LEVEL as u32) as u8)
+        Level(level.clamp(1, u32::from(MAX_LEVEL)) as u8)
     }
 
     pub fn get(self) -> u8 {
@@ -33,7 +37,7 @@ impl Level {
 
 impl From<Level> for u32 {
     fn from(level: Level) -> u32 {
-        level.0 as u32
+        u32::from(level.0)
     }
 }
 
@@ -48,6 +52,10 @@ pub fn xp_for_level(level: Level) -> u64 {
 }
 
 /// The level reached with `xp` total XP; XP past the cap stays banked at [`MAX_LEVEL`].
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "a partition point of the table is at most TABLE_LEN = MAX_LEVEL, which fits in u8"
+)]
 pub fn level_for_xp(xp: u64) -> Level {
     let reached = XP_TABLE.partition_point(|&threshold| threshold <= xp);
     Level(reached.max(1) as u8)
@@ -74,6 +82,10 @@ pub fn next_level_threshold(xp: u64) -> u64 {
 }
 
 /// Progress through the current level as a fraction in `0.0..=1.0`; 1.0 at the cap.
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "Kotlin parity: Android divides `toFloat()` values; f32 precision is all a progress bar needs"
+)]
 pub fn progress_fraction(xp: u64) -> f32 {
     let level = level_for_xp(xp);
     if level == Level::MAX {
@@ -102,7 +114,7 @@ mod tests {
 
     #[test]
     fn thresholds_strictly_increase_across_the_whole_range() {
-        for n in 2..=MAX_LEVEL as u32 {
+        for n in 2..=u32::from(MAX_LEVEL) {
             assert!(xp_for_level(lvl(n)) > xp_for_level(lvl(n - 1)), "level {n}");
         }
     }
@@ -117,7 +129,7 @@ mod tests {
 
     #[test]
     fn level_for_xp_is_the_inverse_of_xp_for_level_at_every_threshold() {
-        for n in 1..=MAX_LEVEL as u32 {
+        for n in 1..=u32::from(MAX_LEVEL) {
             assert_eq!(level_for_xp(xp_for_level(lvl(n))), lvl(n));
         }
     }
@@ -158,6 +170,12 @@ mod tests {
     }
 
     /// The literal must equal the Android formula (same f64 operations, same order).
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Kotlin parity: the Android formula uses the same f64 casts; k < 99 and the sum is positive"
+    )]
     fn table_from_formula() -> [u64; TABLE_LEN] {
         let mut table = [0u64; TABLE_LEN];
         let mut accumulator = 0.0_f64;
@@ -180,7 +198,7 @@ mod tests {
                 .unwrap();
         let levels = fixture["levels"].as_object().unwrap();
         assert_eq!(levels.len(), TABLE_LEN);
-        for n in 1..=MAX_LEVEL as u32 {
+        for n in 1..=u32::from(MAX_LEVEL) {
             let expected = levels[&n.to_string()].as_u64().unwrap();
             assert_eq!(xp_for_level(lvl(n)), expected, "level {n}");
         }

@@ -10,10 +10,15 @@
 /// ignored when `qty * mult` is a whole number. The comparison is strict (`u < fraction`), as in Kotlin. The result
 /// is never below `qty`, and the function never panics: an infinite multiplier saturates at `u32::MAX` and a NaN one
 /// returns `qty`.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "Kotlin parity: the saturating `as u32` stands in for `toInt()`"
+)]
 pub fn sigil_scaled_qty(qty: u32, mult: f64, u: f64) -> u32 {
-    let scaled = qty as f64 * mult;
+    let scaled = f64::from(qty) * mult;
     // `as` saturates at `u32::MAX` and maps NaN to 0, like Kotlin's `toInt()` (up to the narrower range, see the proposal).
     let whole = scaled as u32;
-    let extra = u32::from(u < scaled - whole as f64);
+    let extra = u32::from(u < scaled - f64::from(whole));
     whole.saturating_add(extra).max(qty)
 }

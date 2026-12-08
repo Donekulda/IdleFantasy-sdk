@@ -3,6 +3,10 @@
 use if_content::{Content, EquipmentData};
 use serde_json::json;
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "test helper: callers build the JSON inline"
+)]
 fn item(extra: serde_json::Value) -> EquipmentData {
     let mut v = json!({ "name": "x", "display_name": "X", "slot": "head" });
     v.as_object_mut()

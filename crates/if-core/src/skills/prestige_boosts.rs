@@ -165,7 +165,7 @@ impl<'c> PrestigeBoosts<'c> {
     /// Race key to the skills that have a node locked to it, both sorted.
     pub fn race_proficiencies(&self) -> BTreeMap<String, Vec<String>> {
         let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-        for (skill, tree) in self.trees.iter() {
+        for (skill, tree) in self.trees {
             for node in tree.paths.iter().flat_map(|p| &p.nodes) {
                 for race in node.races.iter().flatten() {
                     out.entry(race.clone()).or_default().insert(skill.clone());
@@ -192,6 +192,10 @@ impl<'c> PrestigeBoosts<'c> {
     }
 
     /// The longest automatic path.
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "a path has a handful of nodes"
+    )]
     pub fn auto_tier_count(tree: Option<&PrestigeSkillTreeData>) -> u32 {
         tree.map_or(0, |t| {
             t.paths
@@ -215,6 +219,11 @@ impl<'c> PrestigeBoosts<'c> {
     }
 
     /// Per skill the cape scaling (whole numbers), kept only above 1.
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Kotlin parity: the saturating `as u32` stands in for `toInt()`"
+    )]
     pub fn cape_scaling_by_skill(&self, p: &PrestigeProgress<'_>) -> BTreeMap<String, u32> {
         self.trees
             .keys()
@@ -228,6 +237,12 @@ impl<'c> PrestigeBoosts<'c> {
 
     /// The flow-state yield multiplier after `elapsed_ms` of an uninterrupted streak: each full interval adds
     /// `flow_rate` percent, up to [`FLOW_CAP_PCT`].
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Kotlin parity: `toDouble()` of the elapsed time and the saturating `toInt()` of the interval count"
+    )]
     pub fn flow_multiplier(&self, p: &PrestigeProgress<'_>, skill: &str, elapsed_ms: u64) -> f64 {
         let rate = self.effect_total(p, skill, PrestigeEffect::FlowRate);
         if rate <= 0.0 || elapsed_ms == 0 {

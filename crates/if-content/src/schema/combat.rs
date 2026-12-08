@@ -95,6 +95,10 @@ pub struct ChanceDrop {
 
 /// A boss or raid boss (`raid_bosses.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors the flags of raid_bosses.json"
+)]
 pub struct BossData {
     pub id: Key,
     pub display_name: String,

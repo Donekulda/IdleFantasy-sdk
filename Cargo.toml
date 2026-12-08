@@ -5,6 +5,21 @@ members = ["crates/if-content", "crates/if-core"]
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-only"
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Most public functions return values; marking every one `#[must_use]` adds noise without catching bugs.
+must_use_candidate = "allow"
+# Module paths such as `skills::xp::XpTable` read better than shortened names.
+module_name_repetitions = "allow"
+# Error types are documented on the error enums themselves.
+missing_errors_doc = "allow"
+# `assert!(v.is_empty())` reads better than its suggested `assert_eq!(v, [] as [T; 0])`.
+assert_is_empty = "allow"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -19,6 +34,10 @@ name = "sdk"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
 
 [dependencies]
 if-content = { workspace = true }

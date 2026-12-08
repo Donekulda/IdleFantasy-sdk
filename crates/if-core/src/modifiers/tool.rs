@@ -41,6 +41,11 @@ pub struct ToolQuery<'a> {
 }
 
 /// The tier-adjusted value of the item's `tool_efficiency` entries for `skill`, `None` if it has none.
+#[expect(
+    clippy::cast_possible_wrap,
+    clippy::cast_precision_loss,
+    reason = "tier indices are below TOOL_TIERS.len(), so the i64 difference and its f32 are exact"
+)]
 fn adjusted(
     key: &str,
     eq: &EquipmentData,
@@ -81,6 +86,10 @@ fn adjusted(
     })
 }
 
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: modifier values are Float on Android"
+)]
 fn value_f32(v: ModifierValue) -> f32 {
     match v {
         ModifierValue::Fixed(v) | ModifierValue::Scaled { base: v, .. } => v as f32,
