@@ -1,5 +1,10 @@
 //! Tower floors and scaling against the shipped `tower.json` and `enemies.json`.
 
+#![allow(
+    clippy::disallowed_methods,
+    reason = "reads the shipped content files as a fixture"
+)]
+
 use std::borrow::Cow;
 
 use if_content::Content;

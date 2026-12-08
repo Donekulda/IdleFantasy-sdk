@@ -1,5 +1,10 @@
 //! Generates the table of embedded content files (`<sdk>/content/**/*.json`) as `include_str!` entries.
 
+#![allow(
+    clippy::disallowed_methods,
+    reason = "a build script runs at build time, outside the SDK's runtime"
+)]
+
 use std::env;
 use std::fmt::Write as _;
 use std::fs;
