@@ -19,3 +19,9 @@ fn a_client_needs_only_the_sdk_crate() {
         c.equipment.len()
     );
 }
+
+#[test]
+fn the_version_is_the_workspace_version() {
+    assert_eq!(sdk::version(), env!("CARGO_PKG_VERSION"));
+    assert!(!sdk::version().is_empty());
+}
