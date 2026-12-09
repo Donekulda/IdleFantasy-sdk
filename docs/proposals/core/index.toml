@@ -91,3 +91,54 @@ decision = "accepted"
 fidelity = "reinterpreted"
 origin = []
 reference = "acb5e303"
+
+[[documents]]
+path = "spheres-and-effects.md"
+title = "Proposal: Spheres, effects and the policy"
+summary = "Origin of Android's ironman and Elder Isle flags, timed boosts, blessings and potions, and how spheres, an active set of effects and a deny-overrides policy replace them."
+status = "draft"
+decision = "accepted"
+fidelity = "reinterpreted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/BoostRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/ChurchRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/PlayerModels.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/HomeViewModel.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/QueuedSessionStarter.kt",
+  "app/src/main/assets/data/blessings.json",
+]
+reference = "acb5e303"
+
+[[documents]]
+path = "game-clock.md"
+title = "Proposal: Game clock, heartbeat, cycles and offline settlement"
+summary = "Origin of Android's wall-clock time handling, alarms, queue drain and clock trust, and how game time in ticks, a heartbeat, cycle boundaries, warp and configurable offline settlement replace them."
+status = "draft"
+decision = "accepted"
+fidelity = "reinterpreted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/SessionRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/receiver/SessionAlarmReceiver.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/QueuedSessionStarter.kt",
+  "app/src/main/kotlin/com/fantasyidler/simulator/SkillSimulator.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/BuffNotificationScheduler.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/SkillSession.kt",
+]
+reference = "acb5e303"
+
+[[documents]]
+path = "entropy.md"
+title = "Proposal: Chances, entropy and luck intervention"
+summary = "Origin of Android's unseeded rolls and float chances, and how integer chances on a per-save scale, seeded Rolls helpers, entropy and luck intervention replace them."
+status = "draft"
+decision = "accepted"
+fidelity = "reinterpreted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/simulator/SkillSimulator.kt",
+  "app/src/main/kotlin/com/fantasyidler/simulator/CombatSimulator.kt",
+  "app/src/main/kotlin/com/fantasyidler/simulator/PetBattle.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/QueuedSessionStarter.kt",
+]
+reference = "acb5e303"
