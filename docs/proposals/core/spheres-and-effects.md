@@ -494,3 +494,7 @@ pub enum FailReason { Chance }
   tagged and listed once (question 9); `Lasts` uses the `ContentDuration` of `core/game-clock`; `EffectDuration` scope is `Global`
   (`ModifierScope` has no group scope); validator ids V60-V66 assigned after V59 of `core/entropy`; order of work added; the data migration
   of stamps defers to `core/game-clock`.
+- `2026-12-09` — authors' answers (decision value unchanged): the number of blessings active at once is a variable, default 1, replacing
+  the yes/no `group_conflict` (block or replace at the limit is still open). The Elder Isle rule is data: the realm sphere declares what it
+  forbids through parameters with wildcards, for example `forbid: { blessings: "*", ... }`, with exceptions, so the selector additions
+  `except` and `kinds` are kept. Syntax, wildcard range and the full Isle list are open. Tracked in the desktop `docs/sdk/open-decisions.md`.

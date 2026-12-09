@@ -502,3 +502,6 @@ sealed class WarpError { object NotEnoughTimeEssence : WarpError(); object NotAv
   by spheres); `RngPort` renamed to the `Rng` of `core/entropy`; "resets follow warp (decided)" corrected to a proposal; `ContentDuration`
   defined here and used by `Effect.lasts`; the variable `daily_reset_hour` named; additions beyond the decisions tagged and listed once
   (question 8); the session-start snapshot deviation points to its owner.
+- `2026-12-09` — authors' answer (decision value unchanged): `clock_trust` is kept and used. The device clock already gives the time since
+  the last run and so the `time_essence` credit; `clock_trust` limits that credit when the clock cannot be trusted. Still open: a clock set
+  backwards or far forwards, and whether it applies to every game mode or only to ironman. Tracked in the desktop `docs/sdk/open-decisions.md`.
