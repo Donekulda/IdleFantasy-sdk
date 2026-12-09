@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use if_content::{Content, Requirement, RequirementState, Table, Trait};
+use if_content::{Content, GuildId, QuestId, Requirement, RequirementState, SkillId, Table, Trait};
 use serde_json::json;
 
 fn req(v: serde_json::Value) -> Requirement {
@@ -22,17 +22,17 @@ struct Player {
 }
 
 impl RequirementState for Player {
-    fn skill_level(&self, skill: &str) -> u32 {
-        self.skills.get(skill).copied().unwrap_or(1)
+    fn skill_level(&self, skill: &SkillId) -> u32 {
+        self.skills.get(skill.as_str()).copied().unwrap_or(1)
     }
     fn total_level(&self) -> u32 {
         self.skills.values().sum()
     }
     fn combat_level(&self) -> u32 {
-        self.skill_level("attack")
+        self.skill_level(&SkillId::from("attack"))
     }
-    fn guild_level(&self, guild: &str) -> u32 {
-        self.skill_level(guild) / 10
+    fn guild_level(&self, guild: &GuildId) -> u32 {
+        self.skill_level(&SkillId::from(guild.as_str())) / 10
     }
     fn has_flag(&self, flag: &str) -> bool {
         self.flags.contains(flag)
@@ -194,7 +194,7 @@ fn legacy_fields_are_folded() {
         quest.requires,
         Requirement::Entry {
             table: Table::Quests,
-            key: prev
+            key: prev.to_string()
         }
     );
 
@@ -241,7 +241,7 @@ fn legacy_and_explicit_requires_combine() {
     };
     let layer = Mem(only("ores.json", json!({ &key: text[&key] })));
     let c = Content::embedded_with(&[if_content::Layer::new("m", &layer)]).unwrap();
-    let r = &c.ores[&key].requires;
+    let r = &c.ores[key.as_str()].requires;
     assert!(
         matches!(r, Requirement::And(l) if l.len() == 2 && l[0] == Requirement::Flag("vip".into()))
     );
@@ -270,7 +270,10 @@ fn traits_are_folded_and_checked() {
     .unwrap();
     assert_eq!(recipe.traits.known, vec![Trait::TwoHanded]);
     let errors = c.validate().errors;
-    let ours: Vec<_> = errors.iter().filter(|i| i.key.starts_with(&key)).collect();
+    let ours: Vec<_> = errors
+        .iter()
+        .filter(|i| i.key.starts_with(key.as_str()))
+        .collect();
     assert_eq!(ours.len(), 2, "{errors:?}");
     assert!(
         ours.iter()
@@ -323,7 +326,7 @@ fn positive_cycle_is_an_error_and_names_the_path() {
     let mut c = base();
     let mut keys = c.quests.keys().cloned();
     let (a, b) = (keys.next().unwrap(), keys.next().unwrap());
-    let to = |k: &str| json!({ "entry": { "table": "quests", "key": k } });
+    let to = |k: &QuestId| json!({ "entry": { "table": "quests", "key": k.as_str() } });
     c.quests.get_mut(&a).unwrap().requires = req(to(&b));
     // `not(not(x))` is a positive reference again.
     c.quests.get_mut(&b).unwrap().requires = req(json!({ "not": { "not": to(&a) } }));
@@ -347,7 +350,7 @@ fn self_reference_and_xor_count_as_cycles() {
     let mut c = base();
     let mut keys = c.quests.keys().cloned();
     let (a, b) = (keys.next().unwrap(), keys.next().unwrap());
-    let to = |k: &str| json!({ "entry": { "table": "quests", "key": k } });
+    let to = |k: &QuestId| json!({ "entry": { "table": "quests", "key": k.as_str() } });
     c.quests.get_mut(&a).unwrap().requires = req(to(&a));
     c.quests.get_mut(&b).unwrap().requires = req(json!({ "xor": [{ "not": to(&b) }, f("x")] }));
     let cycles = c
@@ -364,7 +367,7 @@ fn mutual_exclusion_is_allowed() {
     let mut c = base();
     let mut keys = c.quests.keys().cloned();
     let (a, b) = (keys.next().unwrap(), keys.next().unwrap());
-    let to = |k: &str| json!({ "entry": { "table": "quests", "key": k } });
+    let to = |k: &QuestId| json!({ "entry": { "table": "quests", "key": k.as_str() } });
     c.quests.get_mut(&a).unwrap().requires = req(json!({ "not": to(&b) }));
     c.quests.get_mut(&b).unwrap().requires = req(json!({ "nor": [to(&a)] }));
     let d = c.dungeons.keys().next().unwrap().clone();

@@ -1,6 +1,8 @@
 //! Gear boosts as modifier terms: the one place where content units become stack units.
 
-use if_content::{EquipmentData, GearModifier, ModifierKind, ModifierOp, ModifierValue};
+use if_content::{
+    EquipmentData, GearModifier, ItemId, ModifierKind, ModifierOp, ModifierValue, SkillId,
+};
 
 use super::kind::{ValueUnit, kind_spec};
 use super::stack::{Modifier, ModifierScope, ModifierSource, Op, Origin, Provenance};
@@ -63,11 +65,11 @@ where
         for m in &item.modifiers {
             let tier_adjusted = m.kind == ModifierKind::ToolEfficiency
                 && working_skill.is_some()
-                && m.skill.as_deref() == working_skill;
+                && m.skill.as_ref().map(SkillId::as_str) == working_skill;
             if tier_adjusted {
                 continue;
             }
-            out.extend(gear_term(m, Provenance::Item(key.as_ref().to_owned())));
+            out.extend(gear_term(m, Provenance::Item(ItemId::from(key.as_ref()))));
         }
     }
     out

@@ -6,7 +6,9 @@
 
 use std::collections::BTreeMap;
 
-use if_content::{Content, EquipmentData, KeyMap, ModifierKind, ModifierOp, ModifierValue};
+use if_content::{
+    Content, EquipmentData, ItemId, KeyMap, ModifierKind, ModifierOp, ModifierValue, SkillId,
+};
 
 use super::heirloom::{self, GATE_LEVEL};
 use super::stack::{Modifier, ModifierScope, ModifierSource, Op, Origin, Provenance};
@@ -35,9 +37,9 @@ pub struct ToolQuery<'a> {
     /// The level the resource needs; `None` gives no tier bonus.
     pub resource_level_required: Option<u32>,
     /// Missing skill is level 1.
-    pub skill_levels: &'a BTreeMap<String, u32>,
+    pub skill_levels: &'a BTreeMap<SkillId, u32>,
     /// Missing item is 0.
-    pub heirloom_xp: &'a BTreeMap<String, u64>,
+    pub heirloom_xp: &'a BTreeMap<ItemId, u64>,
 }
 
 /// The tier-adjusted value of the item's `tool_efficiency` entries for `skill`, `None` if it has none.
@@ -51,10 +53,10 @@ fn adjusted(
     eq: &EquipmentData,
     skill: &str,
     resource: Option<u32>,
-    levels: &BTreeMap<String, u32>,
-    heirloom_xp: &BTreeMap<String, u64>,
+    levels: &BTreeMap<SkillId, u32>,
+    heirloom_xp: &BTreeMap<ItemId, u64>,
 ) -> Option<f32> {
-    let heirloom_skill = eq.heirloom_skill.as_deref();
+    let heirloom_skill = eq.heirloom_skill.as_ref();
     let resolved = match heirloom_skill {
         Some(hs) => {
             let xp = heirloom_xp.get(key).copied().unwrap_or(0);
@@ -65,7 +67,7 @@ fn adjusted(
     };
     let mut entries = resolved.modifiers.iter().filter(|m| {
         m.kind == ModifierKind::ToolEfficiency
-            && m.skill.as_deref() == Some(skill)
+            && m.skill.as_ref().map(SkillId::as_str) == Some(skill)
             && m.effective_op() == Some(ModifierOp::Mul)
     });
     let first = entries.next()?;
@@ -98,7 +100,7 @@ fn value_f32(v: ModifierValue) -> f32 {
 
 /// The efficiency of one item for the skill, 1.0 for no item, an unknown item or an item without a tool entry for
 /// the skill. A tool below the resource's tier is not penalised.
-pub fn tool_efficiency(equipment: &KeyMap<String, EquipmentData>, q: &ToolQuery<'_>) -> f32 {
+pub fn tool_efficiency(equipment: &KeyMap<ItemId, EquipmentData>, q: &ToolQuery<'_>) -> f32 {
     q.item
         .and_then(|key| Some((key, equipment.get(key)?)))
         .and_then(|(key, eq)| {
@@ -118,12 +120,12 @@ pub fn tool_efficiency(equipment: &KeyMap<String, EquipmentData>, q: &ToolQuery<
 /// the skill, one tier-adjusted `Gear` `Mul` term. Pair it with `gear_modifiers(equipped, Some(skill))`, which
 /// leaves exactly those entries out, so nothing is counted twice.
 pub fn tool_modifiers(
-    equipment: &KeyMap<String, EquipmentData>,
+    equipment: &KeyMap<ItemId, EquipmentData>,
     equipped: &[&str],
     skill: &str,
     resource_level_required: Option<u32>,
-    skill_levels: &BTreeMap<String, u32>,
-    heirloom_xp: &BTreeMap<String, u64>,
+    skill_levels: &BTreeMap<SkillId, u32>,
+    heirloom_xp: &BTreeMap<ItemId, u64>,
 ) -> Vec<Modifier> {
     equipped
         .iter()
@@ -140,11 +142,11 @@ pub fn tool_modifiers(
             Some(Modifier {
                 kind: ModifierKind::ToolEfficiency,
                 source: ModifierSource::Gear,
-                scope: ModifierScope::Skill(skill.to_owned()),
+                scope: ModifierScope::Skill(SkillId::from(skill)),
                 op: Op::Mul(f64::from(v)),
                 origin: Origin::Earned,
                 on_elder_isle: true,
-                provenance: Provenance::Item(key.to_owned()),
+                provenance: Provenance::Item(ItemId::from(key)),
             })
         })
         .collect()
@@ -158,8 +160,8 @@ pub fn craft_duration_efficiency(
     skill: &str,
     activity_key: &str,
     equipped: &[&str],
-    skill_levels: &BTreeMap<String, u32>,
-    heirloom_xp: &BTreeMap<String, u64>,
+    skill_levels: &BTreeMap<SkillId, u32>,
+    heirloom_xp: &BTreeMap<ItemId, u64>,
 ) -> f32 {
     let level = match skill {
         "smithing" => content

@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use if_content::{KeyMap, PrestigeEffect, PrestigeNodeData, PrestigeSkillTreeData};
+use if_content::{KeyMap, PrestigeEffect, PrestigeNodeData, PrestigeSkillTreeData, SkillId};
 
 /// The base interval of the flow state in minutes, and the floor the reduction cannot pass.
 pub const FLOW_BASE_INTERVAL_MIN: f64 = 60.0;
@@ -23,11 +23,11 @@ pub struct PrestigeProgress<'a> {
     pub race: &'a str,
     pub ironman: bool,
     /// How often each skill was prestiged.
-    pub skill_prestige: &'a BTreeMap<String, u32>,
+    pub skill_prestige: &'a BTreeMap<SkillId, u32>,
     /// Prestige points earned per skill, over its lifetime.
-    pub points_earned: &'a BTreeMap<String, u32>,
+    pub points_earned: &'a BTreeMap<SkillId, u32>,
     /// The bought nodes per skill.
-    pub owned_nodes: &'a BTreeMap<String, BTreeSet<String>>,
+    pub owned_nodes: &'a BTreeMap<SkillId, BTreeSet<String>>,
 }
 
 /// A node in effect and the path it sits on.
@@ -56,11 +56,11 @@ pub fn node_available_to_race(node: &PrestigeNodeData, race: &str) -> bool {
 /// The trees of a content with the maths over them.
 #[derive(Debug, Clone, Copy)]
 pub struct PrestigeBoosts<'c> {
-    trees: &'c KeyMap<String, PrestigeSkillTreeData>,
+    trees: &'c KeyMap<SkillId, PrestigeSkillTreeData>,
 }
 
 impl<'c> PrestigeBoosts<'c> {
-    pub fn new(trees: &'c KeyMap<String, PrestigeSkillTreeData>) -> Self {
+    pub fn new(trees: &'c KeyMap<SkillId, PrestigeSkillTreeData>) -> Self {
         Self { trees }
     }
 
@@ -124,10 +124,10 @@ impl<'c> PrestigeBoosts<'c> {
     pub fn effect_totals(
         &self,
         p: &PrestigeProgress<'_>,
-    ) -> BTreeMap<String, BTreeMap<PrestigeEffect, f64>> {
+    ) -> BTreeMap<SkillId, BTreeMap<PrestigeEffect, f64>> {
         let mut out = BTreeMap::new();
         for skill in self.trees.keys() {
-            let active = self.active_nodes(p, skill);
+            let active = self.active_nodes(p, skill.as_str());
             let effects: BTreeSet<PrestigeEffect> = active.iter().map(|a| a.node.effect).collect();
             if !effects.is_empty() {
                 out.insert(
@@ -163,8 +163,8 @@ impl<'c> PrestigeBoosts<'c> {
     }
 
     /// Race key to the skills that have a node locked to it, both sorted.
-    pub fn race_proficiencies(&self) -> BTreeMap<String, Vec<String>> {
-        let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    pub fn race_proficiencies(&self) -> BTreeMap<String, Vec<SkillId>> {
+        let mut out: BTreeMap<String, BTreeSet<SkillId>> = BTreeMap::new();
         for (skill, tree) in self.trees {
             for node in tree.paths.iter().flat_map(|p| &p.nodes) {
                 for race in node.races.iter().flatten() {
@@ -224,11 +224,11 @@ impl<'c> PrestigeBoosts<'c> {
         clippy::cast_sign_loss,
         reason = "Kotlin parity: the saturating `as u32` stands in for `toInt()`"
     )]
-    pub fn cape_scaling_by_skill(&self, p: &PrestigeProgress<'_>) -> BTreeMap<String, u32> {
+    pub fn cape_scaling_by_skill(&self, p: &PrestigeProgress<'_>) -> BTreeMap<SkillId, u32> {
         self.trees
             .keys()
             .map(|skill| {
-                let v = self.effect_total(p, skill, PrestigeEffect::CapeScaling);
+                let v = self.effect_total(p, skill.as_str(), PrestigeEffect::CapeScaling);
                 (skill.clone(), v as u32) // truncates, saturates, NaN is 0
             })
             .filter(|(_, v)| *v > 1)

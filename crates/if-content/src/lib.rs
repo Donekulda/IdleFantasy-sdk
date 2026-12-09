@@ -8,6 +8,7 @@
 mod content;
 mod error;
 mod gates;
+mod id;
 mod key_map;
 mod layer;
 mod legacy;

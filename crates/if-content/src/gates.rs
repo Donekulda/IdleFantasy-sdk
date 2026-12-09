@@ -57,7 +57,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for (i, t) in b.tiers.iter().enumerate() {
             push(
                 Table::TownBuildings,
-                k,
+                k.as_str(),
                 format!("tiers[{i}].requires"),
                 &t.requires,
             );
@@ -67,7 +67,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for (k, item) in &category.items {
             push(
                 Table::Marketplace,
-                cat,
+                cat.as_str(),
                 format!("items.{k}.requires"),
                 &item.requires,
             );
@@ -77,7 +77,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for path in &tree.paths {
             for n in &path.nodes {
                 let at = format!("{}.{}.requires", path.key, n.id);
-                push(Table::PrestigeTrees, k, at, &n.requires);
+                push(Table::PrestigeTrees, k.as_str(), at, &n.requires);
             }
         }
     }
