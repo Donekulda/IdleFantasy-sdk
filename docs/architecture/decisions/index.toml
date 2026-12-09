@@ -36,3 +36,21 @@ path = "0005-modifier-activation-and-content-reference.md"
 title = "ADR 0005: Modifier activation, milestones and a generated content reference"
 summary = "Activation stages as a closed enum with names in content, milestones with curves and static variables, one aggregated cached modifier structure with origins, and a generated, ratcheted content reference."
 status = "draft"
+
+[[documents]]
+path = "0007-spheres-effects-and-policy.md"
+title = "ADR 0007: Spheres, effects and the policy"
+summary = "Game modes, realms and events as spheres, timed bonuses as effects in one active set, and a deny-overrides policy with reasons replacing ironman and Elder Isle flags."
+status = "draft"
+
+[[documents]]
+path = "0008-game-clock-and-offline-settlement.md"
+title = "ADR 0008: Game clock, cycles, warp and offline settlement"
+summary = "Game time in ticks driven by a heartbeat, scheduled work at cycle boundaries, and offline settlement as a game-mode trait with segmented, simulate and essence strategies."
+status = "draft"
+
+[[documents]]
+path = "0009-chances-entropy-and-luck.md"
+title = "ADR 0009: Chances, entropy and luck intervention"
+summary = "Integer chances on a per-save scale, seeded Rolls helpers, entropy blending toward a coin flip and a neutral luck intervention on weighted tables."
+status = "draft"
