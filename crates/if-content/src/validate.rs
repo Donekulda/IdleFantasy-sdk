@@ -1009,6 +1009,7 @@ impl Check<'_> {
             }
         }
         self.clock_variables();
+        self.chance_variables();
         for (k, curve) in &c.curves {
             if curve.doc.trim().is_empty() {
                 self.bad(Table::Curves, k, "doc", "must not be empty");
@@ -1032,6 +1033,21 @@ impl Check<'_> {
             });
         }
         self.variable_in_range("offline_efficiency", "0 or more", |n| n >= 0.0);
+    }
+
+    /// V56, for the variables: the scale and the shares of the chance rolls.
+    fn chance_variables(&mut self) {
+        self.variable_in_range("chance_scale", "a whole number from 2 to 2^24", |n| {
+            (2.0..=f64::from(1_u32 << 24)).contains(&n) && n.fract() == 0.0
+        });
+        for name in ["entropy", "chaos_intervention_max"] {
+            self.variable_in_range(name, "between 0 and 1", |n| (0.0..=1.0).contains(&n));
+        }
+        self.variable_in_range(
+            "chaos_intervention_max_extra",
+            "a whole number from 0",
+            |n| (0.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0,
+        );
     }
 
     /// A defined variable `name` must satisfy `ok`; a missing one is left to the code default.

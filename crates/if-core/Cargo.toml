@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 if-content = { workspace = true }
+rand_core = { workspace = true }
+rand_pcg = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 

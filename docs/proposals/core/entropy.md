@@ -465,3 +465,7 @@ New SDK tests:
 - `2026-12-10` — authors' decisions on every former open question (see *Decided (2026-12-10)*). Luck intervention renamed **chaos
   intervention** throughout (fields, kinds, event, variables); 0, 1.0, weight 0 and the rounding roll exempt; per-save day seeds with a
   host-supplied world seed; `encounter_rate` removed; luck as an entity stat moved to the new proposal `core/luck`.
+- `2026-12-10` — Phase 3 landed the `Rng` port, forked streams, `Chance`/`ChanceScale`, `Rolls` (chance, range, fraction,
+  pick with chaos intervention) and the chance variables ([sessions rules](../../domains/sessions/rules.md)). Content
+  chance fields stay floats and convert at the roll boundary until the simulators (Phase 4) consume them; the
+  `chaos_intervention` and `exclusive` content fields and `expected_count` follow with them.
