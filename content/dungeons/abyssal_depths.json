@@ -3,7 +3,6 @@
   "display_name": "Abyssal Depths",
   "description": "Flooded caldera below the volcano. Rarest gathering nodes on the isle, and the sealed chamber of the Last Elder.",
   "recommended_level": 85,
-  "encounter_rate": 0.5,
   "enemy_spawns": [
     {
       "enemy": "abyssal_horror",

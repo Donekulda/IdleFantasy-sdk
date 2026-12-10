@@ -11,6 +11,7 @@ mod registry;
 mod seasonal;
 mod sets;
 mod skills;
+mod variables;
 mod world;
 
 pub use crate::id::*;
@@ -22,6 +23,7 @@ pub use registry::*;
 pub use seasonal::*;
 pub use sets::*;
 pub use skills::*;
+pub use variables::*;
 pub use world::*;
 
 /// A key that has no typed ID: free-form names such as flags, progress ids inside an entry, and the key of an entry in a

@@ -1,0 +1,106 @@
+//! `variables.json` and `curves.json`: values, references between variables, and their validation.
+
+mod common;
+
+use common::{Mem, with_mod};
+use if_content::{Content, CurveForm, Num};
+use serde_json::{Value, json};
+
+fn var(value: &Value) -> Value {
+    json!({ "value": value, "doc": "test" })
+}
+
+fn load(entries: Value) -> Content {
+    with_mod(&Mem::default().with("variables.json", entries)).unwrap()
+}
+
+fn errors(c: &Content, key: &str) -> Vec<String> {
+    c.validate()
+        .errors
+        .iter()
+        .filter(|i| i.key.starts_with(key))
+        .map(|i| format!("{}: {}", i.key, i.message))
+        .collect()
+}
+
+#[test]
+fn shipped_variables_hold_the_chance_defaults() {
+    let c = Content::embedded().unwrap();
+    assert_eq!(c.variable("chance_scale"), Some(10_000.0));
+    assert_eq!(c.variable("entropy"), Some(0.0));
+    assert_eq!(c.variable("chaos_intervention_max"), Some(0.5));
+    assert_eq!(c.variable("chaos_intervention_max_extra"), Some(1.0));
+    assert_eq!(c.variable("nope"), None);
+}
+
+#[test]
+fn shipped_chaos_curve_is_quadratic_in_a_variable() {
+    let c = Content::embedded().unwrap();
+    let curve = &c.curves.get("chaos_intervention").unwrap().curve;
+    let CurveForm::Quadratic { coefficient } = curve;
+    assert_eq!(
+        coefficient,
+        &Num::Var {
+            var: "chaos_intervention_max".into()
+        }
+    );
+}
+
+#[test]
+fn a_chain_of_variables_resolves_to_the_last_number() {
+    let c = load(json!({
+        "a": var(&json!({ "var": "b" })),
+        "b": var(&json!({ "var": "c" })),
+        "c": var(&json!(7)),
+    }));
+    assert_eq!(c.variable("a"), Some(7.0));
+    assert!(errors(&c, "a").is_empty());
+}
+
+#[test]
+fn a_mod_override_changes_what_refers_to_it() {
+    let c = load(json!({ "chaos_intervention_max": var(&json!(0.25)) }));
+    assert_eq!(c.variable("chaos_intervention_max"), Some(0.25));
+}
+
+#[test]
+fn a_cycle_is_an_error_and_has_no_value() {
+    let c = load(json!({
+        "a": var(&json!({ "var": "b" })),
+        "b": var(&json!({ "var": "a" })),
+    }));
+    assert_eq!(c.variable("a"), None);
+    assert!(
+        errors(&c, "a")[0].contains("cycle"),
+        "{:?}",
+        errors(&c, "a")
+    );
+    assert!(errors(&c, "b")[0].contains("cycle"));
+}
+
+#[test]
+fn a_reference_to_a_missing_variable_is_an_error() {
+    let c = load(json!({ "a": var(&json!({ "var": "missing" })) }));
+    assert_eq!(c.variable("a"), None);
+    assert!(errors(&c, "a")[0].contains("missing"));
+}
+
+#[test]
+fn a_variable_needs_a_doc() {
+    let c = load(json!({ "a": { "value": 1, "doc": " " } }));
+    assert!(errors(&c, "a")[0].contains("doc"));
+}
+
+#[test]
+fn a_curve_needs_a_doc_and_a_known_variable() {
+    let layer = Mem::default().with(
+        "curves.json",
+        json!({ "c": { "doc": "", "curve": { "quadratic": { "coefficient": { "var": "missing" } } } } }),
+    );
+    let c = with_mod(&layer).unwrap();
+    let found = errors(&c, "c").join(" | ");
+    assert!(
+        found.contains("doc") && found.contains("missing"),
+        "{found}"
+    );
+}

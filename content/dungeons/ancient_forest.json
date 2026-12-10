@@ -3,7 +3,6 @@
   "display_name": "Ancient Forest",
   "description": "Overgrown ruins under a canopy of abyssal trees. The Elders' buried library sleeps here.",
   "recommended_level": 30,
-  "encounter_rate": 0.5,
   "enemy_spawns": [
     {
       "enemy": "grove_stalker",

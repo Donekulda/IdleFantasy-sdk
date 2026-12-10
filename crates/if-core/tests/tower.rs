@@ -79,7 +79,6 @@ fn the_floor_dungeon_numbers() {
     assert_eq!(floor_plan(&c.tower, 100).recommended_level, 200);
     assert_eq!(floor_plan(&c.tower, 101).recommended_level, 200);
     assert_eq!(floor_plan(&c.tower, u32::MAX).recommended_level, 200);
-    assert_eq!(floor_plan(&c.tower, 7).encounter_rate, 0.65);
     assert_eq!(floor_plan(&c.tower, 0), floor_plan(&c.tower, 1));
 }
 

@@ -1,0 +1,51 @@
+//! Content naming rules (`docs/design/content-naming.md`): table keys are `snake_case`.
+
+mod common;
+
+use common::{Mem, with_mod};
+use serde_json::json;
+
+fn key_errors(path: &str, entries: serde_json::Value) -> Vec<String> {
+    let layer = Mem::default().with(path, entries);
+    let report = with_mod(&layer).unwrap().validate();
+    report
+        .errors
+        .iter()
+        .filter(|i| i.message.contains("snake_case"))
+        .map(|i| format!("{}:{}:{}", i.layer, i.file, i.key))
+        .collect()
+}
+
+#[test]
+fn a_key_that_is_not_snake_case_is_an_error() {
+    for bad in [
+        "Iron_Ore",
+        "iron-ore",
+        "iron ore",
+        "iron__ore",
+        "_ore",
+        "ore_",
+        "",
+    ] {
+        let errors = key_errors("variables.json", json!({ bad: { "value": 1, "doc": "d" } }));
+        assert_eq!(errors.len(), 1, "key `{bad}` gave {errors:?}");
+    }
+}
+
+#[test]
+fn an_error_names_layer_file_and_key() {
+    let errors = key_errors(
+        "variables.json",
+        json!({ "BadName": { "value": 1, "doc": "d" } }),
+    );
+    assert_eq!(errors, ["my_mod:variables.json:BadName"]);
+}
+
+#[test]
+fn digits_and_single_underscores_are_allowed() {
+    let errors = key_errors(
+        "variables.json",
+        json!({ "tier_2_bonus": { "value": 1, "doc": "d" } }),
+    );
+    assert!(errors.is_empty(), "{errors:?}");
+}

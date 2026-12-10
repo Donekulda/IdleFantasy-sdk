@@ -3,7 +3,6 @@
   "display_name": "Drowned Temple",
   "description": "A sunken temple beneath the sea grotto, its halls filled with brine and ancient sorrow. Drowned cultists drift through the corridors alongside sea spirits and cursed fishermen.",
   "recommended_level": 20,
-  "encounter_rate": 0.28,
   "lore_unlock_only": true,
   "enemy_spawns": [
     {"enemy": "drowned_cultist", "weight": 4},

@@ -458,7 +458,9 @@
       }
     ],
     "bounty_rotation_ms": 3600000,
-    "expedition_dungeon_key": "sunspire",
+    "expedition_dungeon_keys": [
+      "sunspire"
+    ],
     "boss_key": "sol_invictus",
     "minigame": {
       "id": "bonfire_rhythm",

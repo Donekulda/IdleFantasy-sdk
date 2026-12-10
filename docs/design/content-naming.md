@@ -3,7 +3,7 @@
 How names are written in content (JSON tables, variables, curves, ids) and how they map to code. Decided on 2026-12-10 while grilling
 the Phase 3 open questions (desktop `docs/sdk/open-decisions.md`, Q34). Terms come from the [glossary](../domains/glossary.md).
 
-> Status: draft. The rules are decided; the validator check is a todo (Phase 3).
+> Status: draft. The rules are decided; rule 1 is validated for table keys.
 
 ## Rules
 
@@ -21,13 +21,8 @@ the Phase 3 open questions (desktop `docs/sdk/open-decisions.md`, Q34). Terms co
    [`core/modifier-activation`](../proposals/core/modifier-activation.md) M11). An id is a plain string typed by its field; a field that
    can name several kinds writes `table:key`.
 
-## Known slips
-
-- `seasonal_events.json`: one event writes `expedition_dungeon_key` (single) while the others write `expedition_dungeon_keys` (list); the
-  schema accepts both (`crates/if-content/src/schema/seasonal.rs:29-32`). Rule 2 makes the list the only form; fixing it is a content and
-  schema change for its own branch.
-
 ## Enforcement
 
-- Todo: a validator rule that rejects content keys and ids that are not `snake_case`, and a review check against rules 2-5 when a table
-  is added (the content reference lists every field, so the check can run over it).
+- The validator rejects table keys that are not `snake_case` (`Content::validate`, `crates/if-content/src/validate.rs`).
+- Todo: a review check against rules 2-5 when a table is added (the content reference lists every field, so the check
+  can run over it).

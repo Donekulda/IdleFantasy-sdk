@@ -31,7 +31,6 @@ fn base() -> Content {
 #[test]
 fn shipped_tower_matches_the_android_constants() {
     let t = &base().tower;
-    assert_eq!(t.encounter_rate, 0.65);
     assert_eq!(
         (t.recommended_level.per_floor, t.recommended_level.cap),
         (2, 200)
@@ -73,12 +72,10 @@ fn every_tier_weighs_to_one_hundred() {
 #[test]
 fn a_mod_replaces_the_whole_tower() {
     let mut tower = serde_json::to_value(&base().tower).unwrap();
-    tower["encounter_rate"] = json!(0.5);
     tower["tiers"].as_array_mut().unwrap().truncate(2);
     let mut mem = Mem::default();
     mem.0.insert("tower.json".to_owned(), tower.to_string());
     let c = Content::embedded_with(&[Layer::new("my_mod", &mem)]).unwrap();
-    assert_eq!(c.tower.encounter_rate, 0.5);
     assert_eq!(c.tower.tiers.len(), 2);
     assert_eq!(c.origin(Table::Tower, "").unwrap().layer, 1);
     assert!(c.validate().is_ok());
@@ -122,11 +119,6 @@ fn tower_rules_reject_mistakes() {
 
     let e = errors_with(|v| v["scaling"]["hp_extra"] = json!(-1.0));
     assert!(has(&e, "finite number, not negative"), "{e:?}");
-
-    for rate in [json!(0.0), json!(1.5)] {
-        let e = errors_with(|v| v["encounter_rate"] = rate.clone());
-        assert!(has(&e, "must be in (0, 1]"), "{e:?}");
-    }
 
     let e = errors_with(|v| v["recommended_level"]["per_floor"] = json!(0));
     assert!(has(&e, "at least 1"), "{e:?}");

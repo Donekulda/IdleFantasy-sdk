@@ -25,9 +25,7 @@ pub struct SeasonalEventData {
     /// How long a Bounty Board slot waits after a claim before a new task rotates in.
     #[serde(default = "hour_ms")]
     pub bounty_rotation_ms: u64,
-    #[serde(default)]
-    pub expedition_dungeon_key: Option<DungeonId>,
-    /// Multi-dungeon events list every expedition here.
+    /// Every expedition dungeon of the event.
     #[serde(default)]
     pub expedition_dungeon_keys: Vec<DungeonId>,
     #[serde(default)]
@@ -43,17 +41,6 @@ pub struct SeasonalEventData {
     pub banner_text: String,
     #[serde(default)]
     pub banner_icon: Option<String>,
-}
-
-impl SeasonalEventData {
-    /// Every expedition dungeon key, whichever field the JSON used.
-    pub fn expedition_keys(&self) -> Vec<&DungeonId> {
-        if self.expedition_dungeon_keys.is_empty() {
-            self.expedition_dungeon_key.iter().collect()
-        } else {
-            self.expedition_dungeon_keys.iter().collect()
-        }
-    }
 }
 
 fn first_year() -> u32 {

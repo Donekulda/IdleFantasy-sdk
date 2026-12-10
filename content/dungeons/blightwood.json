@@ -3,7 +3,6 @@
   "display_name": "The Blightwood",
   "description": "A rotting forest deep past the Hollowfen, where the Gloomharvest's strongest horrors gather. Part of the Gloomharvest event.",
   "recommended_level": 62,
-  "encounter_rate": 0.38,
   "enemy_spawns": [
     {
       "enemy": "shade_stalker",

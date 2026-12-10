@@ -13,7 +13,7 @@ use crate::error::{ContentError, ValidationReport};
 use crate::layer::{Layer, LayerInfo, OpenLayer};
 use crate::schema::*;
 use crate::source::ContentSource;
-use crate::table::Table;
+use crate::table::{Shape, Table};
 
 /// The whole static game data set, typed. Immutable after loading.
 ///
@@ -71,6 +71,9 @@ pub struct Content {
     pub trade_routes: Vec<TradeRouteData>,
     /// Prestige trees keyed by skill.
     pub prestige_trees: KeyMap<SkillId, PrestigeSkillTreeData>,
+    /// Named numbers other content refers to; read through [`Content::variable`].
+    pub variables: KeyMap<VariableId, VariableData>,
+    pub curves: KeyMap<CurveId, CurveData>,
     layers: Vec<LayerInfo>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
@@ -177,8 +180,52 @@ impl Content {
             TownBuildings => self.town_buildings.contains_key(key),
             TradeRoutes => self.trade_routes.iter().any(|r| r.id == key),
             PrestigeTrees => self.prestige_trees.contains_key(key),
+            Variables => self.variables.contains_key(key),
+            Curves => self.curves.contains_key(key),
             PetArena | HouseTiles | Tower => false,
         }
+    }
+
+    /// The number behind the variable `name`, following references; `None` when the chain does not end in a
+    /// finite number (see [`Content::validate`]).
+    pub fn variable(&self, name: &str) -> Option<f64> {
+        self.resolve_variable(name).ok()
+    }
+
+    /// The value of `num`: the literal, or the variable it refers to.
+    pub fn number(&self, num: &Num) -> Option<f64> {
+        match num {
+            Num::Lit(n) => Some(*n),
+            Num::Var { var } => self.variable(var.as_str()),
+        }
+    }
+
+    pub(crate) fn resolve_variable(&self, name: &str) -> Result<f64, String> {
+        let mut seen = BTreeSet::new();
+        let mut name = name;
+        loop {
+            if !seen.insert(name) {
+                return Err(format!(
+                    "variables refer to each other in a cycle through `{name}`"
+                ));
+            }
+            match self.variables.get(name).map(|v| &v.value) {
+                None => return Err(format!("unknown variable `{name}`")),
+                Some(Num::Lit(n)) if n.is_finite() => return Ok(*n),
+                Some(Num::Lit(_)) => {
+                    return Err(format!("variable `{name}` is not a finite number"));
+                }
+                Some(Num::Var { var }) => name = var.as_str(),
+            }
+        }
+    }
+
+    /// Every keyed entry of every table, with the table it belongs to.
+    pub(crate) fn entry_keys(&self) -> impl Iterator<Item = (Table, &str)> {
+        self.origins
+            .iter()
+            .filter(|(t, _)| !matches!(t.shape(), Shape::Single(_)))
+            .flat_map(|(t, keys)| keys.keys().map(|k| (*t, k.as_str())))
     }
 
     /// Loads the `base` layer, then every mod in `mods` over it.
@@ -257,6 +304,8 @@ impl Content {
             prestige_trees: keyed(l.list(Table::PrestigeTrees, |t: &PrestigeSkillTreeData| {
                 t.skill.clone()
             })?),
+            variables: l.map(Table::Variables)?,
+            curves: l.map(Table::Curves)?,
             layers: Vec::new(),
             origins: BTreeMap::new(),
         };

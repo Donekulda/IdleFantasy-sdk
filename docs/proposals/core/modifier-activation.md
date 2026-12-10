@@ -444,3 +444,6 @@ stack stay unaffected.
   text key of a modifier entry.
 - `2026-12-10` — authors' decisions from the Phase 3 grilling (desktop `docs/sdk/open-decisions.md`, Q32, Q35): variables may refer to
   variables (no arithmetic, cycles rejected by V49); `table:key` where a field names several kinds; the curve form `quadratic` added.
+- `2026-12-10` — Phase 3 landed the first slice only: `variables.json` with references between variables (cycles rejected)
+  and `curves.json` with the `quadratic` form. The other curve forms, `max_stacks`, milestones and activation stages are
+  not implemented; the decision stays `open`.

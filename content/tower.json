@@ -1,5 +1,4 @@
 {
-  "encounter_rate": 0.65,
   "recommended_level": {
     "per_floor": 2,
     "cap": 200

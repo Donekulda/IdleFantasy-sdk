@@ -36,6 +36,8 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.armour_materials();
     v.seasonal();
     v.requirements();
+    v.naming();
+    v.variables_and_curves();
     ValidationReport {
         errors: v.issues,
         warnings: v.warnings,
@@ -670,9 +672,6 @@ impl Check<'_> {
         let c = self.c;
         let t = Table::Tower;
         let tower = &c.tower;
-        if !(tower.encounter_rate > 0.0 && tower.encounter_rate <= 1.0) {
-            self.bad(t, "", "encounter_rate", "must be in (0, 1]");
-        }
         if tower.recommended_level.per_floor == 0 || tower.recommended_level.cap == 0 {
             self.bad(
                 t,
@@ -955,10 +954,10 @@ impl Check<'_> {
         let c = self.c;
         let t = Table::SeasonalEvents;
         for (k, e) in &c.seasonal_events {
-            for dk in e.expedition_keys() {
+            for dk in &e.expedition_dungeon_keys {
                 if !c.dungeons.contains_key(dk) {
                     let message = format!("unknown dungeon `{dk}`");
-                    self.bad(t, k, "expedition_dungeon_key(s)", message);
+                    self.bad(t, k, "expedition_dungeon_keys", message);
                 }
             }
             if let Some(b) = &e.boss_key
@@ -988,6 +987,42 @@ impl Check<'_> {
         }
     }
 
+    /// Every table key is `snake_case` (`docs/design/content-naming.md`, rule 1).
+    fn naming(&mut self) {
+        let c = self.c;
+        for (table, key) in c.entry_keys() {
+            // A removed entry keeps its origin; only entries that exist are checked.
+            if c.contains(table, key) && !is_snake_case(key) {
+                self.bad(table, key, "", "must be snake_case");
+            }
+        }
+    }
+
+    fn variables_and_curves(&mut self) {
+        let c = self.c;
+        for (k, v) in &c.variables {
+            if v.doc.trim().is_empty() {
+                self.bad(Table::Variables, k, "doc", "must not be empty");
+            }
+            if let Err(message) = c.resolve_variable(k.as_str()) {
+                self.bad(Table::Variables, k, "value", message);
+            }
+        }
+        for (k, curve) in &c.curves {
+            if curve.doc.trim().is_empty() {
+                self.bad(Table::Curves, k, "doc", "must not be empty");
+            }
+            let CurveForm::Quadratic { coefficient } = &curve.curve;
+            let problem = match coefficient {
+                Num::Lit(n) => (!n.is_finite()).then(|| "must be a finite number".to_owned()),
+                Num::Var { var } => c.resolve_variable(var.as_str()).err(),
+            };
+            if let Some(message) = problem {
+                self.bad(Table::Curves, k, "curve.quadratic.coefficient", message);
+            }
+        }
+    }
+
     /// V17-V19: requirement references, positive cycles, traits.
     fn requirements(&mut self) {
         let c = self.c;
@@ -1006,6 +1041,16 @@ impl Check<'_> {
 /// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
 /// that can never be reached.
 /// Recipe kinds that make armour lines, and the combat style each must produce.
+/// Lower-case ASCII words and digits joined by single underscores.
+fn is_snake_case(key: &str) -> bool {
+    key.split('_').all(|word| {
+        !word.is_empty()
+            && word
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    })
+}
+
 fn armour_style(kind: &str) -> Option<CombatStyle> {
     match kind {
         "ranged_armour" => Some(CombatStyle::Ranged),

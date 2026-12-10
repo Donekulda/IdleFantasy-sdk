@@ -137,6 +137,10 @@ id_type! {
     BuildingId,
     /// A house piece (`house_tiles.json` `items`).
     HouseItemId,
+    /// A named number (`variables.json`).
+    VariableId,
+    /// A curve (`curves.json`).
+    CurveId,
     /// A trade route (`trade_routes/*.json`).
     TradeRouteId,
     /// An agility course (`agility_courses.json`).

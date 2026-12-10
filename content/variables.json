@@ -1,0 +1,6 @@
+{
+  "chance_scale": { "value": 10000, "doc": "Number of units in a certain chance; chances are integers on this scale. Fixed per save." },
+  "entropy": { "value": 0, "doc": "How far chances are pulled toward one half and weights toward their mean, from 0 to 1." },
+  "chaos_intervention_max": { "value": 0.5, "doc": "Chance of chaos intervention at full entropy." },
+  "chaos_intervention_max_extra": { "value": 1, "doc": "Most extra outcomes chaos intervention adds to one pick." }
+}
