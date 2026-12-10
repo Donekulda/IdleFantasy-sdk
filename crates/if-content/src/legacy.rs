@@ -70,8 +70,8 @@ fn skill(skill: &str, level: u32) -> Option<Requirement> {
     })
 }
 
-fn entry(table: Table, key: &Option<Key>) -> Option<Requirement> {
-    key.as_ref().map(|key| Requirement::Entry {
+fn entry(table: Table, key: Option<&Key>) -> Option<Requirement> {
+    key.map(|key| Requirement::Entry {
         table,
         key: key.clone(),
     })
@@ -124,6 +124,10 @@ impl EquipmentData {
 }
 
 impl Content {
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one flat list of legacy field folds, one macro call each"
+    )]
     pub(crate) fn fold_legacy(&mut self) {
         macro_rules! by_skill {
             ($($map:ident . $field:ident => $skill:literal),* $(,)?) => {$(
@@ -185,8 +189,8 @@ impl Content {
             fold(
                 &mut q.requires,
                 [
-                    entry(Table::Quests, &q.requires_previous),
-                    entry(Table::Dungeons, &q.requires_dungeon_unlock),
+                    entry(Table::Quests, q.requires_previous.as_ref()),
+                    entry(Table::Dungeons, q.requires_dungeon_unlock.as_ref()),
                 ],
             );
         }
@@ -252,7 +256,7 @@ impl Content {
                 &mut d.requires,
                 [
                     skill(&d.skill, d.level_required),
-                    entry(Table::Dungeons, &d.requires_previous_unlock),
+                    entry(Table::Dungeons, d.requires_previous_unlock.as_ref()),
                 ],
             );
         }

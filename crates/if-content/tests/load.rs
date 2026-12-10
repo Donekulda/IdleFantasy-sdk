@@ -1,3 +1,8 @@
+#![allow(
+    clippy::disallowed_methods,
+    reason = "tests build and edit content directories on disk"
+)]
+
 use if_content::{Content, ContentError, Stock};
 
 fn embedded() -> Content {

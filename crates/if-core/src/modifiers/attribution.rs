@@ -34,8 +34,13 @@ pub struct CoinAttribution {
 ///
 /// Arithmetic follows Kotlin: `f32` product, widened to `f64` for the multiplication, truncated toward zero (`as i64`
 /// saturates and maps NaN to 0, like `toLong`).
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: `toDouble()` of the coins and the saturating `toLong()` of the product"
+)]
 pub fn attribute_coins(combined: i64, terms: &[(ModifierSource, f32)]) -> CoinAttribution {
-    let paid = |product: f32| (combined as f64 * product as f64) as i64;
+    let paid = |product: f32| (combined as f64 * f64::from(product)) as i64;
     let mut product = 1.0_f32;
     let mut before = paid(product);
     let portions = terms
@@ -64,6 +69,10 @@ pub fn attribute_coins(combined: i64, terms: &[(ModifierSource, f32)]) -> CoinAt
 /// Android: `((churchMult - 1) * 100).roundToInt()`. Rounding matters: `1.05f - 1` is `0.04999995`, so truncation would show
 /// 4 where the player expects 5. Kotlin's `roundToInt` throws on NaN; here NaN gives 0 (the church multiplier is always
 /// finite, so the case is unreachable).
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: `roundToInt()`; the percentage of a finite multiplier fits in i32"
+)]
 pub fn blessing_xp_percent(ctx: &ModifierContext, church_mult: f32) -> i32 {
     if ctx.ironman || ctx.on_elder_isle {
         0
@@ -106,6 +115,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "mirrors the Kotlin `toLong()`"
+    )]
     fn three_sources_add_up_to_the_total() {
         let terms = [
             (BLESSING, 1.5),
@@ -118,7 +131,7 @@ mod tests {
             a.total
         );
         let product = 1.5_f32 * 1.1 * 1.25;
-        assert_eq!(a.total, (999.0_f64 * product as f64) as i64);
+        assert_eq!(a.total, (999.0_f64 * f64::from(product)) as i64);
     }
 
     #[test]
@@ -153,6 +166,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "the narrowing round trip is what is tested"
+    )]
     fn f32_factors_survive_the_trip_through_the_stacks_f64() {
         for factor in [1.05_f32, 1.1, 1.37, 1.25, 1.5, 1.0 + 0.08 * 1.5] {
             assert_eq!(f64::from(factor) as f32, factor);

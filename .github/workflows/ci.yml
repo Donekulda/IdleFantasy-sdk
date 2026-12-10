@@ -24,3 +24,12 @@ jobs:
       - run: cargo test --workspace
       # The SDK must build without the embedded content and without file access.
       - run: cargo build -p if-content --no-default-features
+
+  # The oldest toolchain the SDK promises to build on; keep the version in sync with `rust-version` in Cargo.toml.
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets

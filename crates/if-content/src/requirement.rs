@@ -107,6 +107,7 @@ impl Requirement {
     }
 
     /// `and` of `self` and `more`, flattening nested `and`s and dropping always-met operands.
+    #[must_use]
     pub fn and(self, more: impl IntoIterator<Item = Requirement>) -> Self {
         let mut all = Vec::new();
         for r in std::iter::once(self).chain(more) {
@@ -288,6 +289,8 @@ impl<'de> Deserialize<'de> for Requirement {
                 Ok(Requirement::And(list))
             }
 
+            #[allow(clippy::enum_glob_use, reason = "one arm per requirement tag")]
+            #[expect(clippy::items_after_statements, reason = "one arm per requirement tag")]
             fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Requirement, A::Error> {
                 let Some(tag) = map.next_key::<String>()? else {
                     return Err(de::Error::custom(
@@ -352,24 +355,24 @@ impl Serialize for Requirement {
         match self {
             Self::And(_) => unreachable!("serialized as a list above"),
             Self::Or(l) | Self::Nand(l) | Self::Nor(l) | Self::Xor(l) => {
-                map.serialize_entry(tag, l)?
+                map.serialize_entry(tag, l)?;
             }
             Self::Not(r) => map.serialize_entry(tag, r)?,
             Self::AtLeast { n, of } | Self::AtMost { n, of } => {
-                map.serialize_entry(tag, &ThresholdRef { n: *n, of })?
+                map.serialize_entry(tag, &ThresholdRef { n: *n, of })?;
             }
             Self::SkillLevel { skill, level } => {
-                map.serialize_entry(tag, &LevelRef("skill", skill, *level))?
+                map.serialize_entry(tag, &LevelRef("skill", skill, *level))?;
             }
             Self::GuildLevel { guild, level } => {
-                map.serialize_entry(tag, &LevelRef("guild", guild, *level))?
+                map.serialize_entry(tag, &LevelRef("guild", guild, *level))?;
             }
             Self::TotalLevel(n) | Self::CombatLevel(n) | Self::Badges(n) => {
-                map.serialize_entry(tag, n)?
+                map.serialize_entry(tag, n)?;
             }
             Self::Flag(flag) => map.serialize_entry(tag, flag)?,
             Self::Entry { table, key } => {
-                map.serialize_entry(tag, &EntryRefOut { table: *table, key })?
+                map.serialize_entry(tag, &EntryRefOut { table: *table, key })?;
             }
         }
         map.end()

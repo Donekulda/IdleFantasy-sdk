@@ -1,5 +1,3 @@
-#![forbid(unsafe_code)]
-
 //! Static Idle Fantasy game data: typed JSON schema, loading and cross-reference validation.
 //!
 //! [`Content`] is immutable once loaded; share it as `Arc<Content>`. Load it with [`Content::embedded`]

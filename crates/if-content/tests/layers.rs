@@ -13,6 +13,10 @@ use serde_json::{Value, json};
 struct Mem(BTreeMap<String, String>);
 
 impl Mem {
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "test helper: callers build the JSON inline"
+    )]
     fn with(mut self, path: &str, value: Value) -> Self {
         self.0.insert(path.to_owned(), value.to_string());
         self

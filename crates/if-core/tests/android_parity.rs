@@ -152,12 +152,16 @@ fn heirloom_item_xp_is_capped_at_the_level_99_threshold() {
 }
 
 #[test]
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "modifier values are Float on Android"
+)]
 fn heirloom_tool_efficiency_lerps_between_base_and_max() {
     let c = Content::embedded().unwrap();
-    let p = &c.equipment["heirloom_pickaxe"];
+    let pickaxe = &c.equipment["heirloom_pickaxe"];
     let mining = |item_xp: u64| -> f32 {
-        let r = resolve(p, item_xp, 85);
-        let m = r
+        let resolved = resolve(pickaxe, item_xp, 85);
+        let m = resolved
             .modifiers
             .iter()
             .find(|m| {
@@ -176,7 +180,7 @@ fn heirloom_tool_efficiency_lerps_between_base_and_max() {
     // the same number through the public tool-efficiency query
     let levels: BTreeMap<String, u32> = [("mining".to_owned(), 85)].into();
     let heirloom_xp: BTreeMap<String, u64> = [("heirloom_pickaxe".to_owned(), l99())].into();
-    let e = tool_efficiency(
+    let efficiency = tool_efficiency(
         &c.equipment,
         &ToolQuery {
             item: Some("heirloom_pickaxe"),
@@ -186,7 +190,7 @@ fn heirloom_tool_efficiency_lerps_between_base_and_max() {
             heirloom_xp: &heirloom_xp,
         },
     );
-    assert!((e - 5.25).abs() < 0.001, "{e}");
+    assert!((efficiency - 5.25).abs() < 0.001, "{efficiency}");
 }
 
 #[test]
@@ -258,6 +262,11 @@ fn bonus_blessing_only_bonus_carries_no_pet_portion() {
 }
 
 #[test]
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    reason = "the legacy total mirrors Kotlin's `toDouble()` and `toLong()`"
+)]
 fn bonus_split_preserves_todays_displayed_total() {
     let cases: [(i64, f32, f32); 6] = [
         (1000, 1.0, 1.0),

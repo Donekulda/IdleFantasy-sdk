@@ -1,7 +1,7 @@
 //! [`Table`]: every content table, with the file (or folder) it is read from. The single source of truth for
 //! recognised file names, provenance keys and references to entries of another table.
 
-/// One content table. [`Table::name`] is the snake_case name of the matching [`Content`](crate::Content) field.
+/// One content table. [`Table::name`] is the `snake_case` name of the matching [`Content`](crate::Content) field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Table {
     ItemCategories,
@@ -77,6 +77,10 @@ impl Shape {
     }
 
     /// Whether the layer-relative `path` holds data of this table.
+    #[expect(
+        clippy::case_sensitive_file_extension_comparisons,
+        reason = "content file names are lower case by contract"
+    )]
     pub fn recognises(self, path: &str) -> bool {
         match self {
             Self::Family(dir) => path
@@ -135,7 +139,7 @@ impl Table {
         Self::PrestigeTrees,
     ];
 
-    /// The snake_case name, equal to the [`Content`](crate::Content) field (`"quests"`, `"town_buildings"`).
+    /// The `snake_case` name, equal to the [`Content`](crate::Content) field (`"quests"`, `"town_buildings"`).
     pub fn name(self) -> &'static str {
         match self {
             Self::ItemCategories => "item_categories",
@@ -189,6 +193,10 @@ impl Table {
         Self::ALL.into_iter().find(|t| t.name() == name)
     }
 
+    #[allow(
+        clippy::enum_glob_use,
+        reason = "one arm per table; the shape names are the point"
+    )]
     pub fn shape(self) -> Shape {
         use Shape::*;
         match self {
