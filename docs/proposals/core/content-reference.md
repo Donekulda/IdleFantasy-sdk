@@ -1,6 +1,6 @@
 # Proposal: Content reference (generated schema and description of all content)
 
-- **Decision:** open
+- **Decision:** accepted
 - **Fidelity:** reinterpreted
 - **Reference:** IdleFantasy-android @ `acb5e30` (the commit used by `core/content-types.md`; no Android code is analysed here)
 
@@ -333,3 +333,5 @@ Reinterpreted, so these tests define the new behaviour (no Android tests apply):
   awaits a decision.
 - `2026-12-07` — naming rule decided: `doc` is the author-facing field, `description`/`desc_key` stay player-facing text keys; `doc`
   required on the new dynamic tables (V53 variables and curves, V55 currencies, shops, offers and sigils).
+- `2026-12-08` — accepted (pre-Phase 3 grilling): built first in the ADR 0005 order of work; vetting `schemars` (dependency-vetting
+  skill) is the first step. Does not block Phase 3.

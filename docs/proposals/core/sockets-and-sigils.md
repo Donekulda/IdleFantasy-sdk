@@ -762,3 +762,6 @@ Deviation 5), ruby on every coin source (F4, Deviation 6), the `loot_scalable` c
   (D35, Behaviour 1/4/5, carnival section, Deviations 5/6/10/11, Alternatives, Open questions).
 - `2026-12-07` — naming rule applied: `SigilData.doc` is the required author-facing field (V55, `core/content-reference.md`); `description`
   stays the player-facing text key.
+- `2026-12-08` — D25 revised by the pre-Phase 3 grilling (decision stays `open`): the per-entry `on_elder_isle` field is replaced by a tag
+  (for example `mainland_only`) that the Elder Isle realm sphere blocks; stones without the tag keep applying on the Isle. Design to come in
+  `core/spheres-and-effects`.

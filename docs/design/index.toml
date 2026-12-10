@@ -54,3 +54,9 @@ path = "bindings.md"
 title = "Bindings"
 summary = "Native Rust use and generated bindings for other platforms."
 status = "planned"
+
+[[documents]]
+path = "content-naming.md"
+title = "Content naming"
+summary = "Naming rules for content: snake_case ids and keys, plural lists, unit and boolean suffixes, glossary names, variable and id references."
+status = "draft"
