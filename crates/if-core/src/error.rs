@@ -10,7 +10,12 @@
 
 use thiserror::Error;
 
+use crate::state::StateError;
+
 /// Why a command was refused. Variants arrive with the modules whose rules can refuse a command.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 #[non_exhaustive]
-pub enum CommandError {}
+pub enum CommandError {
+    #[error(transparent)]
+    State(#[from] StateError),
+}

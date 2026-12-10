@@ -74,6 +74,8 @@ pub struct Content {
     /// Named numbers other content refers to; read through [`Content::variable`].
     pub variables: KeyMap<VariableId, VariableData>,
     pub curves: KeyMap<CurveId, CurveData>,
+    /// Every key an inventory can hold, collected once at load.
+    items: BTreeSet<ItemId>,
     layers: Vec<LayerInfo>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
@@ -184,6 +186,15 @@ impl Content {
             Curves => self.curves.contains_key(key),
             PetArena | HouseTiles | Tower => false,
         }
+    }
+
+    pub(crate) fn items(&self) -> &BTreeSet<ItemId> {
+        &self.items
+    }
+
+    /// Whether `item` is something an inventory can hold.
+    pub fn has_item(&self, item: &str) -> bool {
+        self.items.contains(item)
     }
 
     /// The number behind the variable `name`, following references; `None` when the chain does not end in a
@@ -306,6 +317,7 @@ impl Content {
             })?),
             variables: l.map(Table::Variables)?,
             curves: l.map(Table::Curves)?,
+            items: BTreeSet::new(),
             layers: Vec::new(),
             origins: BTreeMap::new(),
         };
@@ -314,6 +326,7 @@ impl Content {
         content.layers = l.layers.into_iter().map(|l| l.info).collect();
         content.origins = l.origins;
         content.fold_legacy();
+        content.items = crate::validate::item_universe(&content);
         Ok(content)
     }
 }

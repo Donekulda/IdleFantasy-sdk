@@ -1,0 +1,14 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "state"
+title = "Player state"
+summary = "Skills, inventory, equipment and coins held in a save."
+layer = "rules"
+parent = "../index.toml"
+
+[[documents]]
+path = "rules.md"
+title = "Rules and formulas"
+summary = "Rules of the player state as implemented by the SDK."
+status = "draft"

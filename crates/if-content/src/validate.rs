@@ -21,7 +21,7 @@ struct Check<'a> {
 pub(crate) fn run(c: &Content) -> ValidationReport {
     let mut v = Check {
         c,
-        items: item_universe(c),
+        items: c.items().clone(),
         issues: Vec::new(),
         warnings: Vec::new(),
     };
@@ -45,7 +45,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
 }
 
 /// Every key an inventory can hold.
-fn item_universe(c: &Content) -> BTreeSet<ItemId> {
+pub(crate) fn item_universe(c: &Content) -> BTreeSet<ItemId> {
     let mut s: BTreeSet<ItemId> = UNLISTED_ITEMS.iter().map(|s| ItemId::from(*s)).collect();
     // Recipe keys are recipe ids; in these tables the key is also the item the recipe makes.
     let made = |keys: Vec<&RecipeId>| -> Vec<ItemId> {
