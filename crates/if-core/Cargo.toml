@@ -9,8 +9,14 @@ description = "Idle Fantasy rules: pure, deterministic game maths (levels, prest
 [lints]
 workspace = true
 
+[features]
+default = ["luck"]
+# The luck mechanics (SDK proposal `core/luck`). Nothing is built yet; the switch is reserved.
+luck = []
+
 [dependencies]
 if-content = { workspace = true }
+log = { workspace = true }
 rand_core = { workspace = true }
 rand_pcg = { workspace = true }
 serde = { workspace = true }

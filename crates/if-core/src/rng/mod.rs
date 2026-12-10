@@ -10,7 +10,8 @@ mod seed;
 
 pub use chance::{Chance, ChanceError, ChanceScale, ChanceVars, Converted, Entropy};
 pub use rolls::{
-    ChaosSetting, Picks, Rolls, WeightedEntry, WeightedTable, blend_chance, chaos_chance,
+    ChanceRoll, ChaosSetting, Favours, Picks, Rolls, WeightedEntry, WeightedTable, blend_chance,
+    chaos_chance,
 };
 pub use seed::{Domain, RngState, SeededRng};
 

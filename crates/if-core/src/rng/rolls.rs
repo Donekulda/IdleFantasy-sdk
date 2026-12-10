@@ -23,6 +23,21 @@ pub fn chaos_chance(e: Entropy, max: Chance, scale: ChanceScale) -> Chance {
     Chance::from_units(u32::try_from(units).unwrap_or(u32::MAX), scale)
 }
 
+/// Which side of a roll its success helps (`core/luck`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Favours {
+    First,
+    Second,
+}
+
+/// A yes/no roll as a rule declares it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ChanceRoll {
+    pub chance: Chance,
+    /// Whom luck would help; `None` for rolls luck never touches. Reserved: no rule reads it yet.
+    pub favours: Option<Favours>,
+}
+
 /// How a table takes part in chaos intervention.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum ChaosSetting {
@@ -82,6 +97,11 @@ impl<'a> Rolls<'a> {
     /// Yes or no, blended by entropy. Never and always draw nothing.
     pub fn chance(&mut self, p: Chance) -> bool {
         self.plain(blend_chance(p, self.entropy, self.scale))
+    }
+
+    /// A declared roll. Luck is not built, so this is [`chance`](Rolls::chance).
+    pub fn roll(&mut self, roll: ChanceRoll) -> bool {
+        self.chance(roll.chance)
     }
 
     fn plain(&mut self, p: Chance) -> bool {

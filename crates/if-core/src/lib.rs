@@ -5,6 +5,7 @@
 
 pub mod economy;
 pub mod error;
+pub mod integrity;
 pub mod modifiers;
 pub mod rng;
 pub mod sim;

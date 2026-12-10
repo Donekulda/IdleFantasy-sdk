@@ -9,8 +9,8 @@
 use if_content::Content;
 use if_core::economy::sigil::sigil_scaled_qty;
 use if_core::rng::{
-    Chance, ChanceScale, ChanceVars, ChaosSetting, Domain, Entropy, Rng, RngState, Rolls,
-    SeededRng, WeightedEntry, WeightedTable, blend_chance, chaos_chance,
+    Chance, ChanceRoll, ChanceScale, ChanceVars, ChaosSetting, Domain, Entropy, Favours, Rng,
+    RngState, Rolls, SeededRng, WeightedEntry, WeightedTable, blend_chance, chaos_chance,
 };
 use proptest::prelude::*;
 
@@ -285,5 +285,21 @@ proptest! {
         let mut rng = SeededRng::fork(seed, Domain::Session, 0);
         let n = rolls(&mut rng, 0).range(min, max);
         prop_assert!(n >= min && n <= max);
+    }
+}
+
+#[test]
+fn a_declared_roll_draws_like_its_chance_until_luck_exists() {
+    let mut a = SeededRng::fork(8, Domain::Session, 0);
+    let mut b = a.clone();
+    for favours in [None, Some(Favours::First), Some(Favours::Second)] {
+        let roll = ChanceRoll {
+            chance: chance(3_000),
+            favours,
+        };
+        assert_eq!(
+            rolls(&mut a, 0).roll(roll),
+            rolls(&mut b, 0).chance(roll.chance)
+        );
     }
 }

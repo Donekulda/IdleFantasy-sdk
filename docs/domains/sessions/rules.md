@@ -34,3 +34,10 @@ Code: `crates/if-core/src/rng/`. Source: [`core/entropy`](../../proposals/core/e
   up to the table's limit and the encounter's shared cap. An extra from an exclusive group already picked is dropped.
 - Not built: converting content chance fields at load (callers convert with `Chance::from_f64`), the table fields in
   content, `expected_count`.
+
+## Luck and integrity
+
+- Luck is reserved only: the modifier kinds `luck` and `anti_luck`, whom a roll favours, and the Cargo feature `luck`.
+- `crates/if-core/src/integrity.rs` ([ADR 0010](../../architecture/decisions/0010-save-integrity-module.md)) holds the
+  verdict (only `Verified` keeps Ironman) and the backward-clock signal. Open: whether `clock_trust` binds every game
+  mode or only Ironman, and what a far-forward clock means; until decided a signal changes no verdict.

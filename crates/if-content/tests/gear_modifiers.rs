@@ -44,9 +44,9 @@ fn a_modifier_has_a_value_or_a_base_max_pair() {
 
 #[test]
 fn kinds_and_ops_are_closed() {
-    assert!(modifier(json!({ "kind": "luck", "value": 1 })).is_err());
+    assert!(modifier(json!({ "kind": "speed", "value": 1 })).is_err());
     assert!(modifier(json!({ "kind": "xp", "op": "pow", "value": 1 })).is_err());
-    assert_eq!(ModifierKind::ALL.len(), 16);
+    assert_eq!(ModifierKind::ALL.len(), 20);
     let defaults: Vec<_> = ModifierKind::ALL
         .into_iter()
         .filter(|k| k.default_op().is_some())
