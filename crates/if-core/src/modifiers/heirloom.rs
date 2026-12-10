@@ -6,7 +6,7 @@
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use if_content::{CombatStyle, EquipSlot, EquipmentData, ModifierValue};
+use if_content::{CombatStyle, EquipSlot, EquipmentData, ItemId, ModifierValue, SkillId};
 
 use crate::skills::xp::{Level, MAX_LEVEL, level_for_xp, xp_for_level};
 
@@ -93,20 +93,20 @@ pub fn resolve(eq: &EquipmentData, item_xp: u64, skill_level: u32) -> Cow<'_, Eq
 #[derive(Debug, Clone, Copy)]
 pub struct HeirloomInputs<'a> {
     /// The wielder's skill levels; a missing skill is level 1.
-    pub levels: &'a BTreeMap<String, u32>,
+    pub levels: &'a BTreeMap<SkillId, u32>,
     /// Item XP by item key; a missing item has 0.
-    pub heirloom_xp: &'a BTreeMap<String, u64>,
+    pub heirloom_xp: &'a BTreeMap<ItemId, u64>,
 }
 
 /// Every heirloom of the content, resolved. Only these entries are returned, not a copy of the whole table.
 pub fn resolve_all<'c>(
-    equipment: impl IntoIterator<Item = (&'c String, &'c EquipmentData)>,
+    equipment: impl IntoIterator<Item = (&'c ItemId, &'c EquipmentData)>,
     inputs: HeirloomInputs<'_>,
 ) -> Vec<(&'c str, EquipmentData)> {
     equipment
         .into_iter()
         .filter_map(|(key, eq)| {
-            let skill = eq.heirloom_skill.as_deref()?;
+            let skill = eq.heirloom_skill.as_ref()?;
             let xp = inputs.heirloom_xp.get(key).copied().unwrap_or(0);
             let lvl = inputs.levels.get(skill).copied().unwrap_or(1);
             Some((key.as_str(), resolve(eq, xp, lvl).into_owned()))
@@ -116,8 +116,8 @@ pub fn resolve_all<'c>(
 
 /// The heirlooms among the inventory keys (a boss must not roll one the player already owns).
 pub fn owned_heirloom_keys<'c, V>(
-    equipment: impl IntoIterator<Item = (&'c String, &'c EquipmentData)>,
-    inventory: &BTreeMap<String, V>,
+    equipment: impl IntoIterator<Item = (&'c ItemId, &'c EquipmentData)>,
+    inventory: &BTreeMap<ItemId, V>,
 ) -> BTreeSet<&'c str> {
     equipment
         .into_iter()
@@ -136,7 +136,7 @@ pub fn heirloom_for_skill<'c, K: AsRef<str> + 'c>(
 ) -> Option<&'c str> {
     equipped
         .into_iter()
-        .filter(|(_, eq)| eq.heirloom_skill.as_deref() == Some(skill))
+        .filter(|(_, eq)| eq.heirloom_skill.as_ref().map(SkillId::as_str) == Some(skill))
         .filter(|(_, eq)| {
             eq.slot != EquipSlot::Weapon || style.is_some_and(|s| eq.combat_style == Some(s))
         })

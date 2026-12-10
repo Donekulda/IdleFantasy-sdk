@@ -36,3 +36,33 @@ path = "0005-modifier-activation-and-content-reference.md"
 title = "ADR 0005: Modifier activation, milestones and a generated content reference"
 summary = "Activation stages as a closed enum with names in content, milestones with curves and static variables, one aggregated cached modifier structure with origins, and a generated, ratcheted content reference."
 status = "draft"
+
+[[documents]]
+path = "0006-typed-ids.md"
+title = "ADR 0006: Typed IDs"
+summary = "One newtype per kind of content entry over a private Arc<str>, Borrow<str>, transparent serde, validated at the boundaries; table to ID kind mapping."
+status = "stable"
+
+[[documents]]
+path = "0007-spheres-effects-and-policy.md"
+title = "ADR 0007: Spheres, effects and the policy"
+summary = "Game modes, realms and events as spheres, timed bonuses as effects in one active set, and a deny-overrides policy with reasons replacing ironman and Elder Isle flags."
+status = "draft"
+
+[[documents]]
+path = "0008-game-clock-and-offline-settlement.md"
+title = "ADR 0008: Game clock, cycles, warp and offline settlement"
+summary = "Game time in ticks driven by a heartbeat, scheduled work at cycle boundaries, and offline settlement as a game-mode trait with segmented, simulate and essence strategies."
+status = "draft"
+
+[[documents]]
+path = "0009-chances-entropy-and-luck.md"
+title = "ADR 0009: Chances, entropy and chaos intervention"
+summary = "Integer chances on a per-save scale, seeded Rolls helpers, entropy blending toward a coin flip and a neutral chaos intervention on weighted tables."
+status = "draft"
+
+[[documents]]
+path = "0010-save-integrity-module.md"
+title = "ADR 0010: Save integrity as one SDK module"
+summary = "Signature checks, the verified/unverified/tampered verdict, Ironman demotion and clock checks live in the if-core integrity module, called by every save ingress."
+status = "draft"

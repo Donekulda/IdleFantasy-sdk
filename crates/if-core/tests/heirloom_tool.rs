@@ -3,7 +3,9 @@
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 
-use if_content::{CombatStyle, Content, EquipmentData, ModifierKind, ModifierValue};
+use if_content::{
+    CombatStyle, Content, EquipmentData, ItemId, ModifierKind, ModifierValue, SkillId,
+};
 use if_core::modifiers::heirloom::{
     self, GATE_LEVEL, HeirloomInputs, heirloom_for_skill, owned_heirloom_keys, resolve,
     resolve_all, scale_fraction, xp_cap,
@@ -18,15 +20,15 @@ fn content() -> Content {
     Content::embedded().unwrap()
 }
 
-type Levels = BTreeMap<String, u32>;
-type Xp = BTreeMap<String, u64>;
+type Levels = BTreeMap<SkillId, u32>;
+type Xp = BTreeMap<ItemId, u64>;
 
 fn lv(pairs: &[(&str, u32)]) -> Levels {
-    pairs.iter().map(|(k, v)| ((*k).to_owned(), *v)).collect()
+    pairs.iter().map(|(k, v)| (SkillId::from(*k), *v)).collect()
 }
 
 fn xp(pairs: &[(&str, u64)]) -> Xp {
-    pairs.iter().map(|(k, v)| ((*k).to_owned(), *v)).collect()
+    pairs.iter().map(|(k, v)| (ItemId::from(*k), *v)).collect()
 }
 
 fn eff(c: &Content, item: &str, skill: &str, resource: Option<u32>, l: &Levels, x: &Xp) -> f32 {
@@ -134,14 +136,14 @@ fn resolve_all_returns_only_the_heirlooms() {
 #[test]
 fn owned_keys_and_the_credited_heirloom() {
     let c = content();
-    let inv: BTreeMap<String, u32> = [("heirloom_blade", 1), ("bronze_pickaxe", 1), ("log", 5)]
+    let inv: BTreeMap<ItemId, u32> = [("heirloom_blade", 1), ("bronze_pickaxe", 1), ("log", 5)]
         .into_iter()
-        .map(|(k, v)| (k.to_owned(), v))
+        .map(|(k, v)| (ItemId::from(k), v))
         .collect();
     let owned = owned_heirloom_keys(c.equipment.iter(), &inv);
     assert_eq!(owned.into_iter().collect::<Vec<_>>(), ["heirloom_blade"]);
 
-    let worn = |keys: &[&str]| -> Vec<(&String, &EquipmentData)> {
+    let worn = |keys: &[&str]| -> Vec<(&ItemId, &EquipmentData)> {
         c.equipment
             .iter()
             .filter(|(k, _)| keys.contains(&k.as_str()))
@@ -267,7 +269,7 @@ fn a_global_tool_entry_gets_no_tier_bonus_and_stays_in_gear_modifiers() {
     .unwrap();
     let (l, x) = (Levels::new(), Xp::new());
     assert!(tool_modifiers(&c.equipment, &[key.as_str()], "mining", Some(1), &l, &x).is_empty());
-    assert_eq!(eff(&c, &key, "mining", Some(1), &l, &x), 1.0);
+    assert_eq!(eff(&c, key.as_str(), "mining", Some(1), &l, &x), 1.0);
     let kept = gear_modifiers([(key.as_str(), &c.equipment[&key])], Some("mining"));
     assert_eq!(kept.len(), 1);
 }

@@ -17,7 +17,7 @@ fn keys(c: &Content, floor: u32) -> Vec<(String, u32)> {
     floor_plan(&c.tower, floor)
         .spawns
         .iter()
-        .map(|s| (s.enemy.clone(), s.weight))
+        .map(|s| (s.enemy.to_string(), s.weight))
         .collect()
 }
 

@@ -42,7 +42,7 @@
 //! (`GameDataRepository.kt:348-351`); equipment `two_handed` is [`Trait::TwoHanded`]
 //! (`InventoryViewModel.kt:347-363`).
 
-use crate::schema::{EquipmentData, GearModifier, Key, ModifierKind, ModifierValue};
+use crate::schema::{EquipmentData, GearModifier, ModifierKind, ModifierValue, SkillId};
 use crate::table::Table;
 use crate::{Content, Requirement, Trait};
 
@@ -65,15 +65,15 @@ const COMBAT_SKILLS: [&str; 6] = [
 
 fn skill(skill: &str, level: u32) -> Option<Requirement> {
     (level > 1).then(|| Requirement::SkillLevel {
-        skill: skill.to_owned(),
+        skill: SkillId::from(skill),
         level,
     })
 }
 
-fn entry(table: Table, key: Option<&Key>) -> Option<Requirement> {
+fn entry(table: Table, key: Option<&impl AsRef<str>>) -> Option<Requirement> {
     key.map(|key| Requirement::Entry {
         table,
-        key: key.clone(),
+        key: key.as_ref().to_owned(),
     })
 }
 
@@ -114,7 +114,7 @@ impl EquipmentData {
             };
             self.modifiers.push(GearModifier {
                 kind: ModifierKind::ToolEfficiency,
-                skill: Some(skill.to_owned()),
+                skill: Some(SkillId::from(skill)),
                 stat: None,
                 op: None,
                 value,
@@ -163,7 +163,7 @@ impl Content {
         for e in self.equipment.values_mut() {
             fold(
                 &mut e.requires,
-                e.requirements.iter().map(|(s, l)| skill(s, *l)),
+                e.requirements.iter().map(|(s, l)| skill(s.as_str(), *l)),
             );
             if e.two_handed {
                 e.traits.add_default(Trait::TwoHanded);
@@ -181,7 +181,7 @@ impl Content {
                     )
                 })
             } else {
-                skill(&q.skill, q.level_required)
+                skill(q.skill.as_str(), q.level_required)
             };
             fold(&mut q.requires, [gate]);
         }
@@ -255,7 +255,7 @@ impl Content {
             fold(
                 &mut d.requires,
                 [
-                    skill(&d.skill, d.level_required),
+                    skill(d.skill.as_str(), d.level_required),
                     entry(Table::Dungeons, d.requires_previous_unlock.as_ref()),
                 ],
             );

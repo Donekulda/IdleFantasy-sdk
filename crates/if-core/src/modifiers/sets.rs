@@ -10,8 +10,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use if_content::{
-    CombatStat, Content, EquipmentData, EquipmentSetData, Explanation, ModifierKind, ModifierOp,
-    RequirementState, SetSelector, SetStacking,
+    CombatStat, Content, EquipmentData, EquipmentSetData, Explanation, ItemId, ModifierKind,
+    ModifierOp, RequirementState, SetSelector, SetStacking, SkillId,
 };
 
 use super::gear::gear_term;
@@ -22,14 +22,14 @@ use super::stack::{Modifier, Provenance};
 #[derive(Debug, Clone, Copy)]
 pub struct EquippedItem<'c> {
     pub pos: &'c str,
-    pub id: &'c str,
+    pub id: &'c ItemId,
     pub data: &'c EquipmentData,
 }
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct GearModifierView {
     pub kind: ModifierKind,
-    pub skill: Option<String>,
+    pub skill: Option<SkillId>,
     pub stat: Option<CombatStat>,
     pub op: ModifierOp,
     /// Content units (percentage points for percent kinds); a `base`/`max` pair shows its `base`.
@@ -57,7 +57,7 @@ pub struct SetView<'c> {
     pub name: &'c str,
     pub stacking: SetStacking,
     pub pieces_counted: u32,
-    pub pieces_matched: Vec<(&'c str, &'c str)>,
+    pub pieces_matched: Vec<(&'c str, &'c ItemId)>,
     /// The `pieces` of the highest threshold ("3 of 6").
     pub pieces_max: u32,
     pub thresholds: Vec<ThresholdView>,
@@ -109,7 +109,7 @@ impl<'c> SetIndex<'c> {
         for (key, data) in &content.equipment_sets {
             let at = sets.len();
             for item in &data.selector.items {
-                by_item.entry(item).or_default().push(at);
+                by_item.entry(item.as_str()).or_default().push(at);
             }
             if let Some(tag) = data.selector.tags.first() {
                 by_tag.entry(tag).or_default().push(at);
@@ -134,7 +134,7 @@ impl<'c> SetIndex<'c> {
                 .map(|row| row.modifiers.iter().filter_map(view_of).collect())
                 .collect();
             sets.push(IndexedSet {
-                key,
+                key: key.as_str(),
                 data,
                 row_terms,
                 row_views,
@@ -171,7 +171,13 @@ impl<'c> SetIndex<'c> {
     fn candidates(&self, equipped: &[EquippedItem<'_>]) -> BTreeSet<usize> {
         let mut out = BTreeSet::new();
         for e in equipped {
-            out.extend(self.by_item.get(e.id).into_iter().flatten().copied());
+            out.extend(
+                self.by_item
+                    .get(e.id.as_str())
+                    .into_iter()
+                    .flatten()
+                    .copied(),
+            );
             for tag in &e.data.tags {
                 out.extend(self.by_tag.get(tag.as_str()).into_iter().flatten().copied());
             }
@@ -238,7 +244,7 @@ impl<'c> SetIndex<'c> {
             }
             views.push(SetView {
                 key: set.key,
-                name: &set.data.name,
+                name: set.data.name.as_str(),
                 stacking: set.data.stacking,
                 pieces_counted: n,
                 pieces_matched: pieces.iter().map(|p| (p.pos, p.id)).collect(),
@@ -266,7 +272,7 @@ impl<'c> SetIndex<'c> {
 /// relevant set's `requires`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct CacheKey {
-    equipped: Vec<(String, String)>,
+    equipped: Vec<(String, ItemId)>,
     requirements: Vec<(usize, bool)>,
 }
 
@@ -319,7 +325,7 @@ impl<'c> SetCache<'c> {
         let key = CacheKey {
             equipped: equipped
                 .iter()
-                .map(|e| (e.pos.to_owned(), e.id.to_owned()))
+                .map(|e| (e.pos.to_owned(), e.id.clone()))
                 .collect(),
             requirements: counted
                 .iter()
@@ -380,7 +386,7 @@ pub fn set_views<'c>(
 mod tests {
     use super::*;
     use crate::modifiers::{ModifierContext, ModifierScope, ModifierStack};
-    use if_content::Table;
+    use if_content::{GuildId, Table};
     use serde_json::json;
     use std::cell::Cell;
 
@@ -399,7 +405,7 @@ mod tests {
     }
 
     impl RequirementState for State {
-        fn skill_level(&self, skill: &str) -> u32 {
+        fn skill_level(&self, skill: &SkillId) -> u32 {
             self.asked.set(self.asked.get() + 1);
             if skill == "mining" { self.mining } else { 1 }
         }
@@ -409,7 +415,7 @@ mod tests {
         fn combat_level(&self) -> u32 {
             0
         }
-        fn guild_level(&self, _: &str) -> u32 {
+        fn guild_level(&self, _: &GuildId) -> u32 {
             0
         }
         fn has_flag(&self, _: &str) -> bool {
@@ -431,7 +437,7 @@ mod tests {
     /// (highest, by tag).
     fn content() -> Content {
         let mut c = Content::embedded().unwrap();
-        let keys: Vec<String> = c.equipment.keys().take(3).cloned().collect();
+        let keys: Vec<ItemId> = c.equipment.keys().take(3).cloned().collect();
         for k in &keys[..2] {
             c.equipment.get_mut(k).unwrap().tags.push("forager".into());
         }
@@ -605,7 +611,7 @@ mod tests {
     #[test]
     fn irrelevant_gear_never_asks_a_requirement() {
         let mut c = content();
-        let outsider: String = c.equipment.keys().nth(10).unwrap().to_owned();
+        let outsider: ItemId = c.equipment.keys().nth(10).unwrap().clone();
         c.equipment.get_mut(&outsider).unwrap().tags.clear();
         let data = &c.equipment[&outsider];
         let e = [EquippedItem {

@@ -2,6 +2,7 @@
 
 use if_content::{
     CombatStat, Content, EquipmentData, GearModifier, ModifierKind, ModifierOp, ModifierValue,
+    SkillId,
 };
 use serde_json::json;
 
@@ -17,7 +18,7 @@ fn base() -> Content {
 fn a_modifier_has_a_value_or_a_base_max_pair() {
     let fixed = modifier(json!({ "kind": "xp", "skill": "mining", "value": 5 })).unwrap();
     assert_eq!(fixed.kind, ModifierKind::Xp);
-    assert_eq!(fixed.skill.as_deref(), Some("mining"));
+    assert_eq!(fixed.skill.as_ref().map(SkillId::as_str), Some("mining"));
     assert_eq!(fixed.value, ModifierValue::Fixed(5.0));
     assert_eq!(fixed.effective_op(), Some(ModifierOp::Add));
 
@@ -109,7 +110,7 @@ fn legacy_efficiency_fields_fold_into_modifiers() {
         assert_eq!(folded.len(), legacy.len(), "{key}");
         for ((skill, max), m) in legacy.iter().zip(&folded) {
             tools += 1;
-            assert_eq!(m.skill.as_deref(), Some(*skill), "{key}");
+            assert_eq!(m.skill.as_ref().map(SkillId::as_str), Some(*skill), "{key}");
             assert_eq!(m.op, None, "{key}");
             match (e.heirloom_skill.is_some(), m.value) {
                 (false, ModifierValue::Fixed(v)) => assert_eq!(v, f64::from(*max), "{key}"),
@@ -130,7 +131,7 @@ fn the_heirloom_pickaxe_scales_from_1_25_to_5_25() {
     let pickaxe = &c.equipment["heirloom_pickaxe"];
     assert_eq!(pickaxe.modifiers.len(), 1);
     let m = &pickaxe.modifiers[0];
-    assert_eq!(m.skill.as_deref(), Some("mining"));
+    assert_eq!(m.skill.as_ref().map(SkillId::as_str), Some("mining"));
     assert_eq!(
         m.value,
         ModifierValue::Scaled {
@@ -234,7 +235,7 @@ fn heirloom_base_above_max_is_a_warning_not_an_error() {
     let warnings: Vec<_> = report
         .warnings
         .iter()
-        .filter(|w| w.key.starts_with(&key))
+        .filter(|w| w.key.starts_with(key.as_str()))
         .map(|w| w.message.as_str())
         .collect();
     assert!(

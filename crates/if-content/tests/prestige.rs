@@ -57,6 +57,6 @@ fn unlock_recipe_needs_an_unlock_and_only_it_may_have_one() {
     let tree = c.prestige_trees.values_mut().next().unwrap();
     let first = &mut tree.paths[0].nodes[0];
     first.effect = PrestigeEffect::XpPct;
-    first.unlock = Some("anything".to_owned());
+    first.unlock = Some("anything".into());
     assert!(messages(&c).iter().any(|m| m.contains("only valid on")));
 }

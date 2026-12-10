@@ -3,16 +3,19 @@ use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
-use super::{Key, one};
+use super::{
+    DungeonId, GuildDailyQuestId, GuildId, GuildQuestId, ItemId, Key, QuestId, QuestTemplateId,
+    SkillId, one,
+};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct QuestData {
-    pub id: Key,
+    pub id: QuestId,
     pub name: String,
-    pub skill: Key,
+    pub skill: SkillId,
     pub tier: u32,
     #[serde(default)]
-    pub requires_previous: Option<Key>,
+    pub requires_previous: Option<QuestId>,
     #[serde(rename = "type")]
     pub kind: String,
     pub target: Key,
@@ -21,7 +24,7 @@ pub struct QuestData {
     pub rewards: QuestRewards,
     /// Hidden until this combat dungeon is unlocked.
     #[serde(default)]
-    pub requires_dungeon_unlock: Option<Key>,
+    pub requires_dungeon_unlock: Option<DungeonId>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -34,15 +37,15 @@ pub struct QuestRewards {
     #[serde(default)]
     pub xp: u32,
     #[serde(default)]
-    pub items: KeyMap<Key, u32>,
+    pub items: KeyMap<ItemId, u32>,
 }
 
 /// A daily quest template (`daily_quests.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DailyQuestTemplate {
-    pub id: Key,
+    pub id: QuestTemplateId,
     pub display_name: String,
-    pub skill: Key,
+    pub skill: SkillId,
     #[serde(rename = "type")]
     pub kind: String,
     pub target: Key,
@@ -67,15 +70,15 @@ pub struct GuildQuestRewards {
     #[serde(default)]
     pub xp_skill: String,
     #[serde(default)]
-    pub items: KeyMap<Key, u32>,
+    pub items: KeyMap<ItemId, u32>,
     #[serde(default)]
     pub reputation: u32,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GuildQuestData {
-    pub id: Key,
-    pub guild: Key,
+    pub id: GuildQuestId,
+    pub guild: GuildId,
     pub guild_level_required: u32,
     pub name: String,
     #[serde(rename = "type")]
@@ -91,8 +94,8 @@ pub struct GuildQuestData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct GuildDailyTemplate {
-    pub id: Key,
-    pub guild: Key,
+    pub id: GuildDailyQuestId,
+    pub guild: GuildId,
     pub guild_level_min: u32,
     pub guild_level_max: u32,
     pub name: String,

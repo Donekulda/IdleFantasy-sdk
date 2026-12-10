@@ -3,16 +3,19 @@ use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
-use super::{GearModifier, Key, Tag, one_f32};
+use super::{
+    BossId, DungeonId, EnemyId, GearModifier, ItemId, Key, MercenaryId, PetId, SeasonalEventId,
+    SkillId, Tag, one_f32,
+};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EnemyData {
-    pub name: Key,
+    pub name: EnemyId,
     pub display_name: String,
     pub hp: u32,
     pub combat_stats: EnemyCombatStats,
     pub defensive_stats: EnemyDefensiveStats,
-    pub xp_drops: KeyMap<Key, u32>,
+    pub xp_drops: KeyMap<SkillId, u32>,
     #[serde(default)]
     pub drop_table: Vec<DropEntry>,
     #[serde(default)]
@@ -40,7 +43,7 @@ pub struct EnemyDefensiveStats {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DropEntry {
-    pub item: Key,
+    pub item: ItemId,
     pub chance: f64,
     pub quantity_min: u32,
     pub quantity_max: u32,
@@ -48,14 +51,14 @@ pub struct DropEntry {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AlwaysDrop {
-    pub item: Key,
+    pub item: ItemId,
     pub quantity: u32,
 }
 
 /// A combat dungeon (`dungeons/*.json`), keyed by `name`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DungeonData {
-    pub name: Key,
+    pub name: DungeonId,
     pub display_name: String,
     pub description: String,
     pub recommended_level: u32,
@@ -74,7 +77,7 @@ pub struct DungeonData {
     pub lore_hint: Option<String>,
     /// Only listed while the matching seasonal event is active.
     #[serde(default)]
-    pub event_key: Option<Key>,
+    pub event_key: Option<SeasonalEventId>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -82,14 +85,14 @@ pub struct DungeonData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EnemySpawn {
-    pub enemy: Key,
+    pub enemy: EnemyId,
     pub weight: u32,
 }
 
 /// Item with a drop chance and no quantity range (dungeon/boss rare drops, skill drop tables).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ChanceDrop {
-    pub item: Key,
+    pub item: ItemId,
     pub chance: f64,
 }
 
@@ -100,7 +103,7 @@ pub struct ChanceDrop {
     reason = "mirrors the flags of raid_bosses.json"
 )]
 pub struct BossData {
-    pub id: Key,
+    pub id: BossId,
     pub display_name: String,
     pub emoji: String,
     pub description: String,
@@ -109,7 +112,7 @@ pub struct BossData {
     pub hp: u32,
     pub combat_stats: BossCombatStats,
     pub defensive_stats: BossDefensiveStats,
-    pub xp_rewards: KeyMap<Key, u32>,
+    pub xp_rewards: KeyMap<SkillId, u32>,
     pub common_loot: BossCommonLoot,
     pub rare_drops: Vec<ChanceDrop>,
     #[serde(default)]
@@ -117,7 +120,7 @@ pub struct BossData {
     #[serde(default)]
     pub tags: Vec<String>,
     #[serde(default)]
-    pub event_key: Option<Key>,
+    pub event_key: Option<SeasonalEventId>,
     /// Unlocked by completing the Grand Monument.
     #[serde(default)]
     pub requires_monument: bool,
@@ -168,7 +171,7 @@ pub struct BossDefensiveStats {
 pub struct BossCommonLoot {
     pub coins_min: u32,
     pub coins_max: u32,
-    pub items: KeyMap<Key, Range>,
+    pub items: KeyMap<ItemId, Range>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -179,7 +182,7 @@ pub struct Range {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BossPet {
-    pub id: Key,
+    pub id: PetId,
     pub display_name: String,
     pub emoji: String,
     pub chance: f64,
@@ -302,7 +305,7 @@ impl EquipSlot {
 /// Equipment, tools, capes and heirlooms (`equipment.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EquipmentData {
-    pub name: Key,
+    pub name: ItemId,
     pub display_name: String,
     pub slot: EquipSlot,
     #[serde(default)]
@@ -324,7 +327,7 @@ pub struct EquipmentData {
     #[serde(default)]
     pub magic_damage_bonus: Option<i32>,
     #[serde(default)]
-    pub requirements: KeyMap<Key, u32>,
+    pub requirements: KeyMap<SkillId, u32>,
     #[serde(default)]
     pub infinite_runes: Option<String>,
     #[serde(default)]
@@ -357,7 +360,7 @@ pub struct EquipmentData {
     pub two_handed: bool,
     /// Marks an heirloom and names the skill whose XP levels it.
     #[serde(default)]
-    pub heirloom_skill: Option<Key>,
+    pub heirloom_skill: Option<SkillId>,
     /// Item-level-1 stats; the plain fields hold the level-99 potential.
     #[serde(default)]
     pub heirloom_base: Option<HeirloomBase>,
@@ -423,7 +426,7 @@ impl Default for HeirloomBase {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SpellData {
     pub display_name: String,
-    pub rune_type: Key,
+    pub rune_type: ItemId,
     pub magic_level_required: u32,
     pub max_hit: u32,
     pub rune_cost: u32,
@@ -451,7 +454,7 @@ pub struct RuneData {
 /// A hireable raid mercenary (`mercenaries.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MercenaryData {
-    pub id: Key,
+    pub id: MercenaryId,
     pub display_name: String,
     pub emoji: String,
     /// `cheap`, `seasoned` or `elite`: display grouping only.

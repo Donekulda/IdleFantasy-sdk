@@ -3,14 +3,16 @@ use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
-use super::{Key, XpRange};
+use super::{
+    BuildingId, CarnivalPrizeId, HouseItemId, ItemId, Key, SkillId, TradeRouteId, XpRange,
+};
 
 /// One shop category of `marketplace.json`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MarketplaceCategory {
     pub category_name: String,
     pub description: String,
-    pub items: KeyMap<Key, MarketplaceItem>,
+    pub items: KeyMap<ItemId, MarketplaceItem>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -51,7 +53,7 @@ impl Stock {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CarnivalPrize {
-    pub key: Key,
+    pub key: CarnivalPrizeId,
     pub display_name: String,
     pub description: String,
     pub ticket_cost: u32,
@@ -61,7 +63,7 @@ pub struct CarnivalPrize {
     #[serde(default)]
     pub xp_amount: u64,
     #[serde(default)]
-    pub requirements: KeyMap<Key, u32>,
+    pub requirements: KeyMap<SkillId, u32>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -76,7 +78,7 @@ pub struct CoinRange {
 /// A mercantile trade route (`trade_routes/*.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TradeRouteData {
-    pub id: Key,
+    pub id: TradeRouteId,
     pub display_name: String,
     pub description: String,
     pub level_required: u32,
@@ -90,7 +92,7 @@ pub struct TradeRouteData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TownBuildingData {
-    pub key: Key,
+    pub key: BuildingId,
     pub tiers: Vec<TownBuildingTierData>,
 }
 
@@ -98,7 +100,7 @@ pub struct TownBuildingData {
 pub struct TownBuildingTierData {
     pub construction_level_required: u32,
     pub coin_cost: u64,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     pub bonuses: KeyMap<Key, f64>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
@@ -132,13 +134,13 @@ pub struct HouseTileDef {
     pub anchor: String,
     /// Key of the rotated variant, when one exists.
     #[serde(default)]
-    pub rotates_to: Option<Key>,
+    pub rotates_to: Option<HouseItemId>,
     /// Hidden from the palette (reached by rotating the partner piece).
     #[serde(default)]
     pub hidden: bool,
     /// Key whose display name this piece borrows.
     #[serde(default)]
-    pub name_key: Option<Key>,
+    pub name_key: Option<HouseItemId>,
     /// Can only be placed on cells covered by a placed table.
     #[serde(default)]
     pub table_only: bool,
@@ -149,7 +151,7 @@ pub struct HouseTileDef {
     #[serde(default)]
     pub coin_cost: u64,
     #[serde(default)]
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     #[serde(default)]
     pub xp: u64,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
@@ -173,7 +175,7 @@ pub struct HouseCostTier {
     #[serde(default)]
     pub coins: u64,
     #[serde(default)]
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     #[serde(default)]
     pub xp: u64,
 }
@@ -186,7 +188,7 @@ pub struct HouseTilesData {
     #[serde(default)]
     pub grounds: KeyMap<Key, HouseSpriteRect>,
     #[serde(default)]
-    pub items: KeyMap<Key, HouseTileDef>,
+    pub items: KeyMap<HouseItemId, HouseTileDef>,
     /// `rooms[0]` is the cost of the second room (the starter room is free).
     #[serde(default)]
     pub rooms: Vec<HouseCostTier>,

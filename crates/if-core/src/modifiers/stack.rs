@@ -2,7 +2,7 @@
 
 use std::cmp::Ordering;
 
-use if_content::{CombatStat, ModifierKind};
+use if_content::{CombatStat, EquipmentSetId, ItemId, ModifierKind, SkillId};
 
 use super::kind::kind_spec;
 
@@ -69,7 +69,7 @@ pub enum Origin {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ModifierScope {
     Global,
-    Skill(String),
+    Skill(SkillId),
     Stat(CombatStat),
 }
 
@@ -78,8 +78,8 @@ pub enum ModifierScope {
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Provenance {
     None,
-    Item(String),
-    SetBonus { set: String, pieces: u32 },
+    Item(ItemId),
+    SetBonus { set: EquipmentSetId, pieces: u32 },
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -433,12 +433,12 @@ mod tests {
             xp(ModifierSource::Prestige, Op::Add(0.11)),
             xp(ModifierSource::Boost2x, Op::Mul(2.0)),
             Modifier {
-                provenance: Provenance::Item("ring".to_owned()),
+                provenance: Provenance::Item("ring".into()),
                 ..xp(ModifierSource::Gear, Op::Mul(1.7))
             },
             Modifier {
                 provenance: Provenance::SetBonus {
-                    set: "vanguard".to_owned(),
+                    set: "vanguard".into(),
                     pieces: 2,
                 },
                 ..xp(ModifierSource::Gear, Op::Mul(1.2))
@@ -458,12 +458,12 @@ mod tests {
     #[test]
     fn within_gear_items_come_before_sets() {
         let item = Modifier {
-            provenance: Provenance::Item("ring".to_owned()),
+            provenance: Provenance::Item("ring".into()),
             ..xp(ModifierSource::Gear, Op::Add(0.1))
         };
         let set = Modifier {
             provenance: Provenance::SetBonus {
-                set: "a_set".to_owned(),
+                set: "a_set".into(),
                 pieces: 3,
             },
             ..xp(ModifierSource::Gear, Op::Add(0.2))
@@ -472,19 +472,19 @@ mod tests {
         let r = resolve_xp(&stack([set, item, plain]));
         let provenances: Vec<_> = r.trace.iter().map(|t| t.provenance.clone()).collect();
         assert_eq!(provenances[0], Provenance::None);
-        assert_eq!(provenances[1], Provenance::Item("ring".to_owned()));
+        assert_eq!(provenances[1], Provenance::Item("ring".into()));
         assert!(matches!(provenances[2], Provenance::SetBonus { .. }));
     }
 
     #[test]
     fn terms_of_other_scopes_are_skipped_but_traced() {
         let mining = Modifier {
-            scope: ModifierScope::Skill("mining".to_owned()),
+            scope: ModifierScope::Skill("mining".into()),
             ..xp(ModifierSource::Gear, Op::Add(0.5))
         };
         let global = xp(ModifierSource::Gear, Op::Add(0.1));
         let s = stack([mining, global]);
-        let fishing = ModifierScope::Skill("fishing".to_owned());
+        let fishing = ModifierScope::Skill("fishing".into());
         let r = s.resolve(ModifierKind::Xp, &fishing, None, &CTX);
         assert_eq!(r.value, 1.1);
         assert_eq!(r.trace.len(), 2);
@@ -495,7 +495,7 @@ mod tests {
                 .count(),
             1
         );
-        let mining = ModifierScope::Skill("mining".to_owned());
+        let mining = ModifierScope::Skill("mining".into());
         assert_eq!(s.resolve(ModifierKind::Xp, &mining, None, &CTX).value, 1.6);
         // A global query only sees global terms.
         assert_eq!(resolve_xp(&s).value, 1.1);

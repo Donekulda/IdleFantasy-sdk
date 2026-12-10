@@ -3,7 +3,10 @@ use crate::Requirement;
 
 use serde::{Deserialize, Serialize};
 
-use super::{EnemySpawn, Key};
+use super::{
+    BlessingId, CreatureId, DungeonId, EnemySpawn, ItemId, Key, PetId, RecipeId, SkillId,
+    SkillingDungeonId,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
@@ -16,7 +19,7 @@ pub enum BlessingType {
 /// A church blessing (`blessings.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BlessingData {
-    pub key: Key,
+    pub key: BlessingId,
     pub prayer_level_required: u32,
     #[serde(rename = "type")]
     pub kind: BlessingType,
@@ -29,7 +32,7 @@ pub struct BlessingData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PetData {
-    pub id: Key,
+    pub id: PetId,
     pub display_name: String,
     pub emoji: String,
     pub description: String,
@@ -67,7 +70,7 @@ fn sixty_four() -> u32 {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PetArenaData {
     #[serde(default)]
-    pub creatures: KeyMap<Key, ArenaCreature>,
+    pub creatures: KeyMap<CreatureId, ArenaCreature>,
     #[serde(default)]
     pub zones: Vec<ArenaZone>,
     /// In ladder order: each trainer awards the next badge.
@@ -75,7 +78,7 @@ pub struct PetArenaData {
     pub trainers: Vec<ArenaTrainer>,
     /// Treat item key to its effect.
     #[serde(default)]
-    pub treats: KeyMap<Key, ArenaTreat>,
+    pub treats: KeyMap<ItemId, ArenaTreat>,
     /// One enormous foe against an 8-pet team, after all 8 badges.
     #[serde(default)]
     pub ultimate: Option<ArenaUltimate>,
@@ -101,7 +104,7 @@ pub struct ArenaUltimate {
     pub enrage_multiplier: f64,
     #[serde(default = "eight")]
     pub team_size: u32,
-    pub pet_drop: Key,
+    pub pet_drop: PetId,
     pub pet_chance: f64,
     #[serde(default)]
     pub xp_each: u64,
@@ -124,7 +127,7 @@ pub struct ArenaTreat {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ArenaCreature {
-    pub id: Key,
+    pub id: CreatureId,
     pub emoji: String,
     pub battle_type: String,
     pub base_attack: u32,
@@ -143,7 +146,7 @@ pub struct ArenaZone {
     /// Wild creature strength; absent means the pet-battle default.
     #[serde(default)]
     pub strength: Option<f64>,
-    pub creatures: Vec<Key>,
+    pub creatures: Vec<CreatureId>,
     /// Rolled once per battle won.
     #[serde(default)]
     pub loot: Vec<ArenaLoot>,
@@ -154,7 +157,7 @@ pub struct ArenaZone {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ArenaLoot {
-    pub item: Key,
+    pub item: ItemId,
     pub chance: f64,
     #[serde(default = "super::one")]
     pub quantity_min: u32,
@@ -169,12 +172,12 @@ pub struct ArenaTrainer {
     pub badge_emoji: String,
     /// Every creature on the team fights at this level.
     pub level: u32,
-    pub team: Vec<Key>,
+    pub team: Vec<CreatureId>,
     /// One-time reward for the first win.
     #[serde(default)]
     pub reward_coins: u64,
     #[serde(default)]
-    pub reward_items: KeyMap<Key, u32>,
+    pub reward_items: KeyMap<ItemId, u32>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -309,7 +312,7 @@ pub struct PrestigeNodeData {
     pub races: Option<Vec<String>>,
     /// Recipe key unlocked (`unlock_recipe` effect only).
     #[serde(default)]
-    pub unlock: Option<Key>,
+    pub unlock: Option<RecipeId>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -327,22 +330,22 @@ pub struct PrestigePathData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PrestigeSkillTreeData {
-    pub skill: Key,
+    pub skill: SkillId,
     pub paths: Vec<PrestigePathData>,
 }
 
 /// A skilling dungeon / expedition (`skilling_dungeons/*.json`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SkillingDungeonData {
-    pub name: Key,
+    pub name: SkillingDungeonId,
     pub display_name: String,
     pub description: String,
     /// `mining`, `woodcutting` or `fishing`.
-    pub skill: Key,
+    pub skill: SkillId,
     pub level_required: u32,
     /// Combat dungeon that must be unlocked first; absent for tier-1 dungeons.
     #[serde(default)]
-    pub requires_previous_unlock: Option<Key>,
+    pub requires_previous_unlock: Option<DungeonId>,
     pub xp_ranges: KeyMap<u32, super::XpRange>,
     pub drop_tables: KeyMap<u32, Vec<super::ChanceDrop>>,
     #[serde(default = "note_chance")]
@@ -352,7 +355,7 @@ pub struct SkillingDungeonData {
     /// Ordered lore texts, revealed one at a time as notes are found.
     pub note_texts: Vec<String>,
     /// Combat dungeon unlocked when `note_threshold` is reached.
-    pub unlock_dungeon: Key,
+    pub unlock_dungeon: DungeonId,
     pub unlock_message: String,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
