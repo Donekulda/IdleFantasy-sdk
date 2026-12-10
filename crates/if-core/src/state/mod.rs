@@ -9,7 +9,11 @@ mod error;
 mod inventory;
 mod skills;
 
-use if_content::{Content, GuildId, ItemId, RequirementState, SKILLS, SkillId, Table};
+use std::collections::BTreeSet;
+
+use if_content::{
+    Content, EffectId, GuildId, ItemId, Key, RequirementState, SKILLS, SkillId, SphereId, Table,
+};
 use serde::{Deserialize, Serialize};
 
 pub use equipment::{Equipment, LoadoutSlot};
@@ -17,8 +21,10 @@ pub use error::{Resource, StateError};
 pub use inventory::{Inventory, MAX_STACK};
 pub use skills::{Skills, XpOutcome};
 
+use crate::active::{ActiveError, ActiveSet, Applied, Applier, Pouch};
+
 use crate::rng::RngState;
-use crate::time::{SaveStamps, Timestamp};
+use crate::time::{ClockConfig, GameTime, SaveStamps, Timestamp};
 
 /// Everything a save holds about the player.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -29,6 +35,10 @@ pub struct GameState {
     coins: u64,
     stamps: SaveStamps,
     rng: RngState,
+    /// One-off facts (story progress, an unlock), read by requirements.
+    flags: BTreeSet<Key>,
+    active: ActiveSet,
+    pouch: Pouch,
 }
 
 impl GameState {
@@ -41,6 +51,9 @@ impl GameState {
             coins: 0,
             stamps: SaveStamps::new(now),
             rng: RngState::new(master_seed),
+            flags: BTreeSet::new(),
+            active: ActiveSet::new_game(),
+            pouch: Pouch::default(),
         }
     }
 
@@ -66,6 +79,18 @@ impl GameState {
 
     pub fn rng(&self) -> &RngState {
         &self.rng
+    }
+
+    pub fn active(&self) -> &ActiveSet {
+        &self.active
+    }
+
+    pub fn pouch(&self) -> &Pouch {
+        &self.pouch
+    }
+
+    pub fn set_flag(&mut self, flag: &str) {
+        self.flags.insert(flag.to_owned());
     }
 
     /// Records a save at `now`.
@@ -165,6 +190,90 @@ impl GameState {
         self.equipment.take(slot)
     }
 
+    /// Enters a sphere. A realm replaces the realm; the game mode never changes.
+    pub fn enter_sphere(
+        &mut self,
+        content: &Content,
+        sphere: &SphereId,
+        now: GameTime,
+    ) -> Result<(), ActiveError> {
+        // The set is taken out so that requirements can read the rest of the state.
+        let mut active = std::mem::take(&mut self.active);
+        let result = active.enter(content, sphere, now, self);
+        self.active = active;
+        result
+    }
+
+    /// Applies an effect, or refuses it by policy or group limit. `param` is the skill a boost is for.
+    pub fn apply_effect(
+        &mut self,
+        content: &Content,
+        effect: &EffectId,
+        now: GameTime,
+        clock: &ClockConfig,
+        param: Option<Key>,
+        by: Applier,
+    ) -> Result<Applied, ActiveError> {
+        self.active.apply(content, effect, now, clock, param, by)
+    }
+
+    /// Ends the effects whose time is up at a cycle boundary, and returns them.
+    pub fn expire_effects(&mut self, clock: &ClockConfig, now: GameTime) -> Vec<EffectId> {
+        self.active.expire(clock, now)
+    }
+
+    /// Ends the effects that last for the session.
+    pub fn end_session_effects(&mut self) -> Vec<EffectId> {
+        self.active.end_session()
+    }
+
+    /// Spends one charge; true when that ended the effect.
+    pub fn use_charge(&mut self, effect: &EffectId) -> bool {
+        self.active.use_charge(effect)
+    }
+
+    /// Moves `qty` potions from the inventory into pouch `slot`; what was there goes back.
+    pub fn pouch_put(
+        &mut self,
+        content: &Content,
+        slot: usize,
+        item: &ItemId,
+        qty: u32,
+    ) -> Result<(), ActiveError> {
+        self.pouch.check_slot(slot)?;
+        if !crate::active::is_potion(content, item) {
+            return Err(ActiveError::NotAPotion { item: item.clone() });
+        }
+        self.inventory.remove(item, qty)?;
+        if let Some((old, n)) = self
+            .pouch
+            .replace(slot, (qty > 0).then(|| (item.clone(), qty)))
+        {
+            // It came out of the inventory, so there is room for its stack.
+            self.inventory.give_back(&old, n);
+        }
+        Ok(())
+    }
+
+    /// Returns the potions of pouch `slot` to the inventory.
+    pub fn pouch_clear(&mut self, slot: usize) -> Result<(), ActiveError> {
+        self.pouch.check_slot(slot)?;
+        if let Some((item, n)) = self.pouch.replace(slot, None) {
+            self.inventory.give_back(&item, n);
+        }
+        Ok(())
+    }
+
+    /// Locks the pouch for a combat session and returns what the session may use, in use order.
+    pub fn begin_combat(&mut self) -> Vec<(ItemId, u32)> {
+        self.pouch.lock()
+    }
+
+    /// Removes the potions the session used and unlocks the pouch.
+    pub fn settle_combat(&mut self, used: &[(ItemId, u32)]) {
+        self.pouch.settle(used);
+    }
+
     /// `(max((attack + strength) / 2, ranged, magic) * 0.65 + (defense + hitpoints) / 4)`, rounded down, as Android.
     pub fn combat_level(&self) -> u32 {
         let level = |name: &str| u32::from(self.skills.level(&SkillId::from(name)).get());
@@ -185,7 +294,7 @@ impl GameState {
     }
 }
 
-/// Guilds, flags, entries and badges arrive with their own units: until then nothing gated on them is met.
+/// Guilds, entries and badges arrive with their own units: until then nothing gated on them is met.
 impl RequirementState for GameState {
     fn skill_level(&self, skill: &SkillId) -> u32 {
         u32::from(self.skills.level(skill).get())
@@ -203,8 +312,8 @@ impl RequirementState for GameState {
         0
     }
 
-    fn has_flag(&self, _: &str) -> bool {
-        false
+    fn has_flag(&self, flag: &str) -> bool {
+        self.flags.contains(flag)
     }
 
     fn has_entry(&self, _: Table, _: &str) -> bool {

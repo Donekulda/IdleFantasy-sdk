@@ -38,6 +38,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.requirements();
     v.naming();
     v.variables_and_curves();
+    v.spheres_and_effects();
     ValidationReport {
         errors: v.issues,
         warnings: v.warnings,
@@ -1032,6 +1033,9 @@ impl Check<'_> {
                 (1.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
             });
         }
+        self.variable_in_range("blessing_limit", "a whole number from 1", |n| {
+            (1.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+        });
         self.variable_in_range("offline_efficiency", "0 or more", |n| n >= 0.0);
     }
 
@@ -1061,6 +1065,68 @@ impl Check<'_> {
                 "value",
                 format!("must be {expected}"),
             );
+        }
+    }
+
+    /// V60 (sphere inheritance), V63 (duration), V65 (stacks) and the modifier lists of spheres and effects.
+    fn spheres_and_effects(&mut self) {
+        let c = self.c;
+        for (k, s) in &c.spheres {
+            let t = Table::Spheres;
+            if s.doc.trim().is_empty() {
+                self.bad(t, k, "doc", "must not be empty");
+            }
+            let mut seen = BTreeSet::new();
+            let mut todo: Vec<&SphereId> = s.extends.iter().collect();
+            while let Some(parent) = todo.pop() {
+                if parent == k {
+                    self.bad(t, k, "extends", "a sphere cannot extend itself");
+                    break;
+                }
+                match c.spheres.get(parent) {
+                    None => self.bad(t, k, "extends", format!("unknown sphere `{parent}`")),
+                    Some(p) if seen.insert(parent) => todo.extend(&p.extends),
+                    Some(_) => {}
+                }
+            }
+            self.modifier_list(t, k, "modifiers", &s.modifiers, false);
+            self.rules(t, k, &s.rules);
+        }
+        for (k, e) in &c.effects {
+            let t = Table::Effects;
+            if e.doc.trim().is_empty() {
+                self.bad(t, k, "doc", "must not be empty");
+            }
+            if matches!(
+                e.lasts,
+                Lasts::Seconds(0) | Lasts::Minutes(0) | Lasts::Hours(0) | Lasts::Charges(0)
+            ) {
+                self.bad(t, k, "lasts", "must be positive");
+            }
+            if (e.refresh == Refresh::Stack) != (e.stack_max >= 1) {
+                self.bad(
+                    t,
+                    k,
+                    "stack_max",
+                    "is set exactly when `refresh` is `stack`",
+                );
+            }
+            self.modifier_list(t, k, "modifiers", &e.modifiers, false);
+            self.rules(t, k, &e.rules);
+        }
+    }
+
+    fn rules(&mut self, t: Table, key: &(impl AsRef<str> + ?Sized), rules: &[PolicyRule]) {
+        for (i, rule) in rules.iter().enumerate() {
+            let wrong = rule
+                .selector
+                .sources
+                .values()
+                .any(|items| matches!(items, SourceItems::All(star) if star != "*"));
+            if wrong {
+                let path = format!("rules[{i}].selector.sources");
+                self.bad(t, key, &path, "a source takes `\"*\"` or a list of ids");
+            }
         }
     }
 

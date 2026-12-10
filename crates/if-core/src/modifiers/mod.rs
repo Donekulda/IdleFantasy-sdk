@@ -15,6 +15,7 @@ pub mod tool;
 
 pub use attribution::{CoinAttribution, SourcePortion, attribute_coins, blessing_xp_percent};
 pub use gear::gear_modifiers;
+pub(crate) use gear::term;
 pub use if_content::{CombatStat, ModifierKind, ModifierOp};
 pub use kind::{KindSpec, ValueUnit, kind_spec};
 pub use sets::{

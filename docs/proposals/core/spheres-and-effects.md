@@ -504,3 +504,8 @@ Answers of the authors to the former Open questions 1-9 (grilling of 2026-12-09/
   sources, blessing limit refuses with an explicit `replace`, allow rules kept with `overridable` denies, pouch lock confirmed, signature
   demotion in the SDK `integrity` module, Ironman copied from Android, all proposed additions kept except `group_conflict`. "Forbid" is
   not used; the term is **deny**. Luck intervention renamed chaos intervention (`core/entropy`).
+- `2026-12-10` — Phase 3 landed `spheres.json` (`standard`, `mainland`, `elder_isle`), an empty `effects.json`, the active
+  set, the policy and a one-slot potion pouch ([state rules](../../domains/state/rules.md)). The Isle deny list is written
+  by source and kind: capes and heirlooms are not separately selectable, so gear keeps only its non-listed kinds. Not built:
+  the `ironman` sphere, blessings as effects, upgrade chains and effect requirements, consumable and container traits, a
+  pouch item, `fail_chance`, calendar windows, V61, V62, V64, V66, and removal of `Origin`/`on_elder_isle` from the stack.

@@ -74,6 +74,8 @@ pub struct Content {
     /// Named numbers other content refers to; read through [`Content::variable`].
     pub variables: KeyMap<VariableId, VariableData>,
     pub curves: KeyMap<CurveId, CurveData>,
+    pub spheres: KeyMap<SphereId, SphereData>,
+    pub effects: KeyMap<EffectId, EffectData>,
     /// Every key an inventory can hold, collected once at load.
     items: BTreeSet<ItemId>,
     layers: Vec<LayerInfo>,
@@ -184,6 +186,8 @@ impl Content {
             PrestigeTrees => self.prestige_trees.contains_key(key),
             Variables => self.variables.contains_key(key),
             Curves => self.curves.contains_key(key),
+            Spheres => self.spheres.contains_key(key),
+            Effects => self.effects.contains_key(key),
             PetArena | HouseTiles | Tower => false,
         }
     }
@@ -317,6 +321,8 @@ impl Content {
             })?),
             variables: l.map(Table::Variables)?,
             curves: l.map(Table::Curves)?,
+            spheres: l.map(Table::Spheres)?,
+            effects: l.map(Table::Effects)?,
             items: BTreeSet::new(),
             layers: Vec::new(),
             origins: BTreeMap::new(),
