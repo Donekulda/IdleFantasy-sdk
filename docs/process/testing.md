@@ -60,6 +60,8 @@ time arrives through the `Clock` port, randomness through the `Rng` port and fil
 `ContentSource`. The root `clippy.toml` lists the forbidden methods and types under `disallowed-methods` and
 `disallowed-types`, each with the reason, and `cargo clippy ... -D warnings` enforces it.
 
+CI also greps the crate sources for clock and global RNG calls, as a second net that no `#[allow]` silences.
+
 Code that legitimately needs one of them opts out on the narrowest item:
 
 ```rust
@@ -92,10 +94,12 @@ on the narrowest item; an unfulfilled `expect` is itself an error, so a stale on
 
 | Job | Step | Command |
 | --- | --- | --- |
+| `check` | No clock or global RNG in the crate sources | `grep` (see Determinism check) |
 | `check` | Formatting | `cargo fmt --all --check` |
 | `check` | Lints, warnings denied | `cargo clippy --workspace --all-targets -- -D warnings` |
 | `check` | Tests, including the docs index test | `cargo test --workspace` |
 | `check` | Build without default features | `cargo build -p if-content --no-default-features` |
+| `check` | The workspace without the `luck` feature | `cargo build --no-default-features` |
 | `msrv` | Minimum Rust version | `cargo check --workspace --all-targets` on the `rust-version` toolchain |
 
 Run the same commands locally before opening a pull request.

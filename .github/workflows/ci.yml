@@ -18,12 +18,16 @@ jobs:
         with:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
+      - name: No wall clock or global RNG in the SDK crates
+        run: "! grep -rnE 'SystemTime::now|Instant::now|thread_rng|rand::random|OsRng|getrandom' crates/*/src"
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       # Includes `embedded_content_validates`: the shipped base content must validate clean.
       - run: cargo test --workspace
       # The SDK must build without the embedded content and without file access.
       - run: cargo build -p if-content --no-default-features
+      # The whole workspace without the `luck` feature.
+      - run: cargo build --no-default-features
 
   # The oldest toolchain the SDK promises to build on; keep the version in sync with `rust-version` in Cargo.toml.
   msrv:
