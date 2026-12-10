@@ -1,6 +1,10 @@
 //! Idle Fantasy rules: pure, deterministic game maths with no IO, clock or global RNG.
 
+// State and content lookups return errors; see the `error` module.
+#![cfg_attr(not(test), deny(clippy::unwrap_used))]
+
 pub mod economy;
+pub mod error;
 pub mod modifiers;
 pub mod sim;
 pub mod skills;
