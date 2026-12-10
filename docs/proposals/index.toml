@@ -44,3 +44,8 @@ title = "Blessings proposals"
 path = "economy"
 index = "economy/index.toml"
 title = "Economy proposals"
+
+[[folders]]
+path = "state"
+index = "state/index.toml"
+title = "State proposals"
