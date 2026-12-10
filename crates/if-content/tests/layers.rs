@@ -146,7 +146,7 @@ fn id_lists_merge_by_id() {
     let c = with_mod(&m).unwrap();
     let b = base();
     assert_eq!(c.mercenaries.len(), b.mercenaries.len() + 1);
-    assert_eq!(c.mercenaries[0].id, id, "replaced in place");
+    assert_eq!(c.mercenaries[0].id.as_str(), id, "replaced in place");
     assert_eq!(c.mercenaries[0].hire_cost, 1);
     assert_eq!(c.mercenaries.last().unwrap().id, "new_merc");
     assert_eq!(c.origin(Table::Mercenaries, &id).unwrap().layer, 1);

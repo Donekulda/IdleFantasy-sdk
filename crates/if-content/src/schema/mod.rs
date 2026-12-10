@@ -13,6 +13,7 @@ mod sets;
 mod skills;
 mod world;
 
+pub use crate::id::*;
 pub use combat::*;
 pub use economy::*;
 pub use modifiers::*;
@@ -23,7 +24,8 @@ pub use sets::*;
 pub use skills::*;
 pub use world::*;
 
-/// Key of a game object (item, enemy, skill, ...): the `snake_case` key used in the JSON files.
+/// A key that has no typed ID: free-form names such as flags, progress ids inside an entry, and the key of an entry in a
+/// table that is only known at run time (`Requirement::Entry`). Entries of known tables use the typed IDs of ADR 0006.
 pub type Key = String;
 
 /// A free-form descriptive tag on an entry (open vocabulary, unlike the closed `traits`).

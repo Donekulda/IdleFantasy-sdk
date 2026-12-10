@@ -16,7 +16,7 @@ use std::fmt;
 use serde::de::{self, Deserialize, Deserializer, IgnoredAny, MapAccess, SeqAccess, Visitor};
 use serde::ser::{Serialize, SerializeMap, Serializer};
 
-use crate::schema::Key;
+use crate::schema::{GuildId, Key, SkillId};
 use crate::table::Table;
 
 /// A boolean expression over player state. Operators short-circuit when evaluated.
@@ -45,7 +45,7 @@ pub enum Requirement {
     },
     /// The skill's level is at least `level`.
     SkillLevel {
-        skill: Key,
+        skill: SkillId,
         level: u32,
     },
     /// The sum of all skill levels is at least this.
@@ -54,7 +54,7 @@ pub enum Requirement {
     CombatLevel(u32),
     /// The guild's level is at least `level`. Guild keys are skill keys and combat guild keys.
     GuildLevel {
-        guild: Key,
+        guild: GuildId,
         level: u32,
     },
     /// The player state carries this flag (story progress, a one-off event, ...).
@@ -77,10 +77,10 @@ impl Default for Requirement {
 
 /// The player state a [`Requirement`] is evaluated against. Implemented by the engine (Phase 3) and by tests.
 pub trait RequirementState {
-    fn skill_level(&self, skill: &str) -> u32;
+    fn skill_level(&self, skill: &SkillId) -> u32;
     fn total_level(&self) -> u32;
     fn combat_level(&self) -> u32;
-    fn guild_level(&self, guild: &str) -> u32;
+    fn guild_level(&self, guild: &GuildId) -> u32;
     fn has_flag(&self, flag: &str) -> bool;
     fn has_entry(&self, table: Table, key: &str) -> bool;
     fn badges(&self) -> u32;
@@ -252,13 +252,13 @@ struct ThresholdJson {
 
 #[derive(serde::Deserialize)]
 struct SkillLevelJson {
-    skill: Key,
+    skill: SkillId,
     level: u32,
 }
 
 #[derive(serde::Deserialize)]
 struct GuildLevelJson {
-    guild: Key,
+    guild: GuildId,
     level: u32,
 }
 
@@ -362,10 +362,10 @@ impl Serialize for Requirement {
                 map.serialize_entry(tag, &ThresholdRef { n: *n, of })?;
             }
             Self::SkillLevel { skill, level } => {
-                map.serialize_entry(tag, &LevelRef("skill", skill, *level))?;
+                map.serialize_entry(tag, &LevelRef("skill", skill.as_str(), *level))?;
             }
             Self::GuildLevel { guild, level } => {
-                map.serialize_entry(tag, &LevelRef("guild", guild, *level))?;
+                map.serialize_entry(tag, &LevelRef("guild", guild.as_str(), *level))?;
             }
             Self::TotalLevel(n) | Self::CombatLevel(n) | Self::Badges(n) => {
                 map.serialize_entry(tag, n)?;

@@ -35,7 +35,7 @@ fn check(value: Value) -> (Vec<String>, Vec<String>) {
 }
 
 fn check_in(mut c: Content, value: Value) -> (Vec<String>, Vec<String>) {
-    c.equipment_sets.insert("test_set".to_owned(), set(value));
+    c.equipment_sets.insert("test_set".into(), set(value));
     let r = c.validate();
     let text = |v: Vec<if_content::ValidationIssue>| v.into_iter().map(|i| i.message).collect();
     (text(r.errors), text(r.warnings))
@@ -277,7 +277,7 @@ fn stacking_specific_warnings() {
 fn an_entry_requirement_can_point_at_a_set() {
     let mut c = base();
     c.equipment_sets.insert(
-        "test_set".to_owned(),
+        "test_set".into(),
         set(named(
             json!(["bronze_med_helmet"]),
             json!([{ "pieces": 1, "modifiers": [xp(1.0)] }]),

@@ -2,13 +2,13 @@ use crate::KeyMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::{Key, emoji_fire};
+use super::{BossId, DungeonId, ItemId, Key, PetId, SeasonalEventId, SkillId, emoji_fire};
 
 /// A yearly seasonal event template (`seasonal_events.json`). `id` is the series key; the calendar
 /// (engine side) stamps out each year's dated run, so the runtime-only fields of Android are not here.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SeasonalEventData {
-    pub id: Key,
+    pub id: SeasonalEventId,
     pub display_name: String,
     /// `spring`, `summer`, `autumn` or `winter` (meteorological, UTC).
     pub season: String,
@@ -26,12 +26,12 @@ pub struct SeasonalEventData {
     #[serde(default = "hour_ms")]
     pub bounty_rotation_ms: u64,
     #[serde(default)]
-    pub expedition_dungeon_key: Option<Key>,
+    pub expedition_dungeon_key: Option<DungeonId>,
     /// Multi-dungeon events list every expedition here.
     #[serde(default)]
-    pub expedition_dungeon_keys: Vec<Key>,
+    pub expedition_dungeon_keys: Vec<DungeonId>,
     #[serde(default)]
-    pub boss_key: Option<Key>,
+    pub boss_key: Option<BossId>,
     #[serde(default)]
     pub minigame: Option<SeasonalMinigameConfig>,
     #[serde(default)]
@@ -47,7 +47,7 @@ pub struct SeasonalEventData {
 
 impl SeasonalEventData {
     /// Every expedition dungeon key, whichever field the JSON used.
-    pub fn expedition_keys(&self) -> Vec<&Key> {
+    pub fn expedition_keys(&self) -> Vec<&DungeonId> {
         if self.expedition_dungeon_keys.is_empty() {
             self.expedition_dungeon_key.iter().collect()
         } else {
@@ -80,7 +80,7 @@ pub struct SeasonalBountyTaskData {
     pub hint: String,
     /// Skill the task is done in; absent for `kill` tasks, which route via the expedition dungeon.
     #[serde(default)]
-    pub skill: Option<Key>,
+    pub skill: Option<SkillId>,
 }
 
 /// A seasonal minigame; `type` is `whack` (default) or `sequence`.
@@ -126,9 +126,9 @@ pub struct SeasonalRewardTierData {
     #[serde(default)]
     pub coins: u64,
     #[serde(default)]
-    pub items: KeyMap<Key, u32>,
+    pub items: KeyMap<ItemId, u32>,
     #[serde(default)]
-    pub pet_id: Option<Key>,
+    pub pet_id: Option<PetId>,
     /// Grants the 48h XP boost for free.
     #[serde(default)]
     pub xp_boost: bool,
@@ -145,7 +145,7 @@ pub struct NightMarketOfferData {
     #[serde(default)]
     pub limit: Option<u32>,
     #[serde(default)]
-    pub items: KeyMap<Key, u32>,
+    pub items: KeyMap<ItemId, u32>,
     #[serde(default)]
     pub effect: Option<String>,
 }

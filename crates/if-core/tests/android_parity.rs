@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use if_content::{Content, ModifierKind, ModifierValue};
+use if_content::{Content, ItemId, ModifierKind, ModifierValue, SkillId};
 use if_core::modifiers::heirloom::{
     self, HeirloomInputs, owned_heirloom_keys, resolve, resolve_all,
 };
@@ -165,7 +165,8 @@ fn heirloom_tool_efficiency_lerps_between_base_and_max() {
             .modifiers
             .iter()
             .find(|m| {
-                m.kind == ModifierKind::ToolEfficiency && m.skill.as_deref() == Some("mining")
+                m.kind == ModifierKind::ToolEfficiency
+                    && m.skill.as_ref().map(SkillId::as_str) == Some("mining")
             })
             .expect("mining tool_efficiency entry");
         match m.value {
@@ -178,8 +179,8 @@ fn heirloom_tool_efficiency_lerps_between_base_and_max() {
     let mid = mining(xp(50));
     assert!(mid > 1.25 && mid < 5.25, "{mid}");
     // the same number through the public tool-efficiency query
-    let levels: BTreeMap<String, u32> = [("mining".to_owned(), 85)].into();
-    let heirloom_xp: BTreeMap<String, u64> = [("heirloom_pickaxe".to_owned(), l99())].into();
+    let levels: BTreeMap<SkillId, u32> = [("mining".into(), 85)].into();
+    let heirloom_xp: BTreeMap<ItemId, u64> = [("heirloom_pickaxe".into(), l99())].into();
     let efficiency = tool_efficiency(
         &c.equipment,
         &ToolQuery {
@@ -203,8 +204,8 @@ fn heirloom_non_heirloom_items_pass_through_resolve_untouched() {
 #[test]
 fn heirloom_resolve_all_only_replaces_heirloom_entries() {
     let c = Content::embedded().unwrap();
-    let levels: BTreeMap<String, u32> = [("attack".to_owned(), 85)].into();
-    let heirloom_xp: BTreeMap<String, u64> = [("heirloom_blade".to_owned(), l99())].into();
+    let levels: BTreeMap<SkillId, u32> = [("attack".into(), 85)].into();
+    let heirloom_xp: BTreeMap<ItemId, u64> = [("heirloom_blade".into(), l99())].into();
     let all = resolve_all(
         c.equipment.iter(),
         HeirloomInputs {
@@ -224,11 +225,8 @@ fn heirloom_resolve_all_only_replaces_heirloom_entries() {
 #[test]
 fn heirloom_owned_keys_picks_only_owned_heirlooms() {
     let c = Content::embedded().unwrap();
-    let inv: BTreeMap<String, u32> = [
-        ("heirloom_blade".to_owned(), 1),
-        ("bronze_pickaxe".to_owned(), 3),
-    ]
-    .into();
+    let inv: BTreeMap<ItemId, u32> =
+        [("heirloom_blade".into(), 1), ("bronze_pickaxe".into(), 3)].into();
     let owned = owned_heirloom_keys(c.equipment.iter(), &inv);
     assert_eq!(owned.into_iter().collect::<Vec<_>>(), ["heirloom_blade"]);
 }

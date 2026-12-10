@@ -5,7 +5,7 @@ use std::ops::RangeInclusive;
 
 use serde::{Deserialize, Serialize};
 
-use super::Key;
+use super::SkillId;
 
 /// What a modifier changes. The set is **closed**; an unknown kind in content is a load error.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -107,7 +107,7 @@ pub enum ModifierValue {
 #[serde(try_from = "RawGearModifier", into = "RawGearModifier")]
 pub struct GearModifier {
     pub kind: ModifierKind,
-    pub skill: Option<Key>,
+    pub skill: Option<SkillId>,
     /// Required for `combat_stat`, forbidden for every other kind (checked by the validator).
     pub stat: Option<CombatStat>,
     /// Omitted only where the kind has a default ([`ModifierKind::default_op`]).
@@ -127,7 +127,7 @@ impl GearModifier {
 struct RawGearModifier {
     kind: ModifierKind,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    skill: Option<Key>,
+    skill: Option<SkillId>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     stat: Option<CombatStat>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
