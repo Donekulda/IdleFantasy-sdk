@@ -9,8 +9,8 @@
   form of a length of time. The active set, effects, spheres and the events of leaving the active set are
   [`core/spheres-and-effects`](spheres-and-effects.md); chances, the `Rng` port helpers and streams are [`core/entropy`](entropy.md). Those
   are linked, not restated here.
-- **Marking:** anything this proposal adds beyond the decisions of 2026-12-08 is tagged **proposed addition, authors decide** where it
-  appears and listed once under Open questions 8.
+- **Marking:** anything this proposal added beyond the decisions of 2026-12-08 was tagged **proposed addition**; the authors decided
+  every one on 2026-12-10 (see *Decided (2026-12-10)*).
 
 ## Origin
 
@@ -121,8 +121,8 @@ pub struct GameTime(pub u64);
 /// A length of game time in ticks. Content never writes ticks; it writes game seconds, minutes or hours.
 pub struct GameSpan(pub u64);
 /// The content form of a length of time: `{ "seconds": n }`, `{ "minutes": n }` or `{ "hours": n }`. Owned here; effects, offers and
-/// every other table that carries a duration use it. Converted once with the save's ratio (hours are a proposed addition to the decided
-/// seconds and minutes, Open question 8).
+/// every other table that carries a duration use it. Converted once with the save's ratio (hours kept on 2026-12-10 next to the decided
+/// seconds and minutes).
 pub enum ContentDuration { Seconds(u64), Minutes(u64), Hours(u64) }
 impl ContentDuration { pub fn to_span(self, cfg: &ClockConfig) -> GameSpan { todo!() } }
 
@@ -144,7 +144,8 @@ pub struct Heartbeat {
 pub struct Rate(pub u32);
 
 impl Heartbeat {
-    /// Game time at wall time `now`, never below the anchor (a wall clock that moved backwards holds the game clock and re-anchors).
+    /// Game time at wall time `now`. While the app runs, game time follows the monotonic clock and never stops; real time is only
+    /// compared at load and wake-up, where a negative gap counts as zero (decided 2026-12-10).
     pub fn game_now(&mut self, cfg: &ClockConfig, clock: &dyn Clock, trust: Option<&ClockTrust>) -> GameTime { todo!() }
     /// Earliest wall time at which game time reaches `t`; rounds up so a wake-up is never early.
     pub fn wall_at(&self, cfg: &ClockConfig, t: GameTime) -> Timestamp { todo!() }
@@ -172,11 +173,20 @@ pub fn advance(state: &mut GameState, content: &Content, clock: &dyn Clock) -> V
 pub fn next_wakeup(state: &GameState, content: &Content) -> Option<Wakeup> { todo!() }
 
 pub enum Edge { Start, End }
-pub struct ClockTrust { pub tolerance: GameSpan }   // proposed addition: from the trait clock_trust on the game-mode sphere
-/// Trait offline_settlement. The three strategies are decided; `continue_last` is a proposed addition (Open question 8).
+pub struct ClockTrust { pub tolerance: GameSpan }   // kept (2026-12-09): from the trait clock_trust on the game-mode sphere
+/// Trait offline_settlement. The three strategies are decided; `continue_last` kept (2026-12-10), default false.
 pub enum SettlementStrategy { Segmented { continue_last: bool }, Simulate { continue_last: bool }, Essence }
 pub struct OfflineSettlement { pub span: GameSpan, pub segments: Vec<Segment>, pub dropped_by_cap: GameSpan }
 pub struct Segment { pub from: GameTime, pub to: GameTime, pub set_version: u64 }
+/// Decided 2026-12-10: which clock each reward-limiting category follows. One content variable per category, default `Real` (Android).
+/// A change takes effect at that category's next refresh. A validation server is not a third kind: it is a real-time source behind
+/// the `Clock` port.
+pub enum ClockKind { Game, Real }
+pub enum ClockCategory { DailyQuests, GuildDailies, WeeklyQuests, SeasonalBountyRefresh, BountyRefillCooldown, DailyLimits,
+                         PurchaseLimits, EventWindows }
+/// Stored in the save (decided 2026-12-10): the real time of the previous save and of the current save. Time away is
+/// `now - current`; a negative value counts as zero and is reported to the `integrity` module (ADR 0010).
+pub struct SaveStamps { pub previous: Timestamp, pub current: Timestamp }
 /// `rng` is the stream forked for the settlement (`core/entropy`: `fork(master, domain, counter)`); `segmented` never touches it.
 pub fn settle_offline(state: &mut GameState, content: &Content, span: GameSpan, rng: &mut impl Rng) -> OfflineSettlement { todo!() }
 ```
@@ -192,8 +202,12 @@ pub fn settle_offline(state: &mut GameState, content: &Content, span: GameSpan, 
   `game_now = anchor_game + (now - anchor_wall) * ticks_per_game_second * rate / (1000 * 1000)` with `Rate` in parts per thousand,
   integer, floor, `u128` intermediate. A game second is a wall second at rate 1.0. The anchor lives in the save and is re-stamped at every
   rate change, so the floor never accumulates drift.
-- **Game ticks only move forward.** If `now < anchor_wall` (the player set the clock back, a time zone bug), the game clock holds and the
-  anchor is re-stamped to the new wall value; no time is lost afterwards and none is invented. A forward jump is paid out; that is the
+- **Game ticks only move forward, and the game clock always runs** (decided 2026-12-10). While the app runs, game time follows the
+  `monotonic` reading, which the player cannot change. Real time is used for three things only: the save stamps (previous and current
+  save), the resets and windows whose category is `Real`, and the time away measured at load and at wake-up (on phones the monotonic
+  clock may pause during sleep, so a wake-up is treated like a load). If real time is earlier than the last save stamp (the clock was
+  set back, a time zone bug), the time away is zero, the anchor is re-stamped and the event is reported to `integrity`; no time is lost
+  afterwards and none is invented. A forward jump is paid out; that is the
   same as Android for a normal character, and ironman is protected by the trust trait below.
 
 ### Cycles and scheduled work
@@ -226,11 +240,13 @@ pub fn settle_offline(state: &mut GameState, content: &Content, span: GameSpan, 
 ### Warp
 
 - A **warp** is a temporary multiplier on the heartbeat rate (`Rate`), paid for with the currency `time_essence` (never "essence" alone).
-  Everything runs on the same game clock, so sessions, effects and charges speed up together (resets: Open question 3); frames are not re-simulated,
+  Everything runs on the same game clock, so sessions, effects and charges speed up together (resets: only categories set to `Game`, see Resets and calendar); frames are not re-simulated,
   their wall-time pacing for the live view just compresses.
 - Starting a warp re-stamps the anchor and pushes `WarpEnd` at the game time where the paid time runs out (closed form: balance divided by
   the cost per game second, a content variable). Ending, or running out of `time_essence`, re-anchors at rate 1.0. `next_wakeup()` converts
-  with the new rate. The cost curve and the allowed multipliers are content (`variables.json`); see Open questions.
+  with the new rate. The cost, the allowed multiplier and the offline-to-essence rate are content variables, each starting as
+  `{ "var": "ticks_per_game_second" }` (decided 2026-12-10; **starting values only, to be revisited after `core/currencies` is built and
+  after playtesting**). There is no maximum duration: the `time_essence` balance is the only limit.
 - Warp does not exist in the first build: Phase 3 runs rate 1.0 only; the anchor already stores `rate`.
 
 ### Offline settlement
@@ -241,10 +257,9 @@ chose at save creation (the base content ships the default sphere; `core/spheres
 - **Part A, the plan (no new rule).** The running session and the queue keep their Android semantics: each queue entry starts at the exact
   end of its predecessor and is simulated with the active set at that tick (above). The Android queue drain, its `catchUpMs` budget,
   `actualChargeMs` and the `backdateMs` parameters disappear because the scheduler's clock is the budget.
-- **Part B, the span after the plan** (the Part A/B split and `continue_last` are a proposed addition: the decisions name the strategies
-  but not how they combine with the queue, Open question 8). If the span between the end of the last plan entry and `game_now` is positive and the sphere's
+- **Part B, the span after the plan** (the Part A/B split and `continue_last` kept on 2026-12-10). If the span between the end of the last plan entry and `game_now` is positive and the sphere's
   strategy continues the last activity (`continue_last`), the strategy pays it. Without `continue_last` the span is idle, exactly as in
-  Android. Whether the base sphere continues is an author decision (Open question 1).
+  Android. The base sphere does not continue (`continue_last: false`, decided 2026-12-10); modes and mods may turn it on.
 
 Strategies, **built in this order**:
 
@@ -252,25 +267,27 @@ Strategies, **built in this order**:
    boundary), nowhere else. Each segment is computed in **closed form** from the rates of its start (the same expected-value functions the
    simulators expose; XP and drops per game minute at `level_at_start`-style frozen inputs). **Level-ups inside a segment do not cut it**:
    the segment pays at the rates it started with, which under-pays slightly and keeps the cost one evaluation per segment. The result is
-   reduced by `offline_efficiency`. Fractions are carried from segment to segment and floored once at the end; no randomness.
+   multiplied by the offline efficiency. Fractions are carried from segment to segment and floored once at the end; no randomness.
 2. **`simulate`.** The same segments, but each one gets a **stochastic draw** (a single draw per segment from a stream forked for the
-   settlement; the closed-form count of trials is `Rolls::expected_count` of [`core/entropy`](entropy.md), whose open question says whether
-   entropy and luck intervention apply to an expectation) and **no efficiency reduction**. It is not tick by tick.
-3. **`essence`.** The span is not paid out; it becomes `time_essence` (a content variable converts game minutes to essence), which the
-   player spends on warps. Needs warp.
+   settlement; the closed-form count of trials is `Rolls::expected_count` of [`core/entropy`](entropy.md), with entropy, luck and chaos
+   intervention applied as expected values, decided 2026-12-10) and multiplied by the offline efficiency like every strategy. It is not tick by tick.
+3. **`essence`.** The span is not paid out; it becomes `time_essence` (a content variable converts game seconds to essence, starting value
+   `{ "var": "ticks_per_game_second" }`), after the offline efficiency is applied, which the player spends on warps. Needs warp.
 
-- **`offline_cap`** is a content variable (game minutes; a higher content layer may override it) raised by the modifier kind `OfflineCap`
+- **`offline_cap`** is an optional content variable, **unset by default** (no cap, as Android; decided 2026-12-10) (game minutes; a higher content layer may override it) raised by the modifier kind `OfflineCap`
   (an additive term); it is not a code constant and there is no host-side `EngineConfig`. It bounds the span of Part B (and of the
   `essence` conversion); the excess is dropped and reported (`dropped_by_cap`). It does not bound Part A, which is bounded by the queue
   length as in Android.
-- **`offline_efficiency`** is a content variable (a fraction) raised or lowered by the modifier kind `OfflineEfficiency` and applied by
-  `segmented` only.
+- **`offline_efficiency`** (decided 2026-12-10): the authors' variable is the **base**, default 1.0; the save's own modifiers (kind
+  `OfflineEfficiency`, `add` and `mul` over the resolved stack) raise or lower it, above 1.0 too; the result is never below 0. It applies
+  to every strategy. Order: time away -> `clock_trust` limit -> `offline_cap` (if set) -> x efficiency -> paid out or converted to
+  `time_essence`.
 - A session started during settlement uses the active set at its own start (like `level_at_start`); `segmented` uses the per-segment sets.
   Both read the same active-set versions (decisions are cached per version, `core/spheres-and-effects`).
 
 ### Clock trust
 
-- **Proposed addition (Open question 8):** becomes the trait `clock_trust { tolerance_seconds }` on a game-mode sphere (Android: the ironman
+- **Kept (2026-12-09):** becomes the trait `clock_trust { tolerance_seconds }` on a game-mode sphere (Android: the ironman
   check, 120 s tolerance, `SessionRepository.kt:240-248,527`); `tolerance_seconds` defaults to the variable `clock_skew_tolerance_seconds`
   (120). The heartbeat stamps `anchor_mono` and `anchor_boot` with every anchor (everyone, as Android stamps
   everyone) and, when the trait is active and the boot id is unchanged, caps the wall delta: `delta = min(wall_delta, mono_delta +
@@ -285,10 +302,14 @@ Strategies, **built in this order**:
 - Daily, weekly, guild and bounty resets keep the **frozen `next_reset_at`** rule (D42 of `core/currencies`): computed once from the wall
   calendar (the `Clock` port's `utc_offset_at` and the variable `daily_reset_hour`) when the set is generated, so a time zone change cannot reset
   early. The stored value is a `GameTime`: the wall instant is converted with the heartbeat at generation. Resets are `Work::ResetDue`
-  and run at cycle boundaries. Proposed (Open question 3; the plan decides only that expiry is in game time): a warp brings them closer
-  together with everything else.
+  and run at cycle boundaries. Decided 2026-12-10: each reward-limiting category has its own `ClockKind` variable (daily quests, guild
+  dailies, weekly quests, seasonal bounty refresh, bounty refill cooldown, daily limits, purchase limits, event windows), default `Real`
+  (Android). Activity (sessions, effects, charges, quest progress) always uses game time. A `Real` reset is a wall instant re-converted
+  whenever the rate changes, so warp does not bring it closer; a `Game` reset follows warp. The switch exists so authors can test which
+  combination players prefer; an idle game should not need to force daily visits, and that is a question for playtesting.
 - Event spheres with calendar windows (month/day) are `SphereWindow` work. Whether those windows follow the warp or stay on the wall calendar is
-  not decided; the proposal keeps them on the wall calendar by re-converting their due time whenever the rate changes (Open question 3).
+  the `EventWindows` category (default `Real`: re-converted whenever the rate changes). Set to `Game`, warp reaches later seasons and a
+  save cannot come back, which the authors accept as a test option.
 
 ### Dependencies on unbuilt work and how Phase 3 proceeds
 
@@ -338,16 +359,16 @@ Interleaving with the other Phase 3 proposals (ADR 0008): step 1 needs nothing f
      is exact to the millisecond. Reason: no per-tick work, one wake-up per boundary, deterministic order.
   3. **Time resolution is a tick** (default 100 ms) instead of a millisecond (`SkillSimulator.kt:421`, issue #1486 asks for ms precision).
      Reason: integer game time; precision is a variable of the save.
-  4. **Proposed addition, authors decide (Open question 8): the queue drain is gone**: no catch-up budget (`actualChargeMs`) and no per-entry estimate gate (`estimateDuration`); entries start at
+  4. **Kept (2026-12-10): the queue drain is gone**: no catch-up budget (`actualChargeMs`) and no per-entry estimate gate (`estimateDuration`); entries start at
      the exact end of the previous one and always run, in order. Android skips an entry whose *estimate* does not fit the remaining budget and
      starts it back-dated afterwards. Reason: the scheduler is exact; the estimate gate was a workaround for not having a clock.
-  5. **Proposed addition, authors decide (Open question 8): clock trust caps game time instead of refusing completion**, and is a trait of a
+  5. **Kept (2026-12-09): clock trust caps game time instead of refusing completion**, and is a trait of a
      game-mode sphere, not a hard-coded `ironman` check (that the ironman check leaves code is decided).
-  6. **Offline settlement is a sphere rule with a cap, an efficiency and a strategy** (Android has none of the three). The base values are
-     author decisions (Open questions 1 and 2); with `continue_last = false` and efficiency 1.0 the SDK pays exactly what Android pays.
-  7. **Effects follow warp** (decided: all expiry is game time); **resets follow warp** is proposed (Open question 3). Android has no warp.
-  8. **Proposed addition, authors decide (Open question 8): a wall clock set backwards holds the game clock** and re-anchors; Android keeps
-     comparing the stored `endsAt` with the new wall value.
+  6. **Offline settlement is a sphere rule with a cap, an efficiency and a strategy** (Android has none of the three). The base values were
+     decided on 2026-12-10 (no continue, no cap, base efficiency 1.0): the SDK pays exactly what Android pays.
+  7. **Effects follow warp** (decided: all expiry is game time); resets follow warp only for categories set to `Game` (default `Real`). Android has no warp.
+  8. **Kept and reworded (2026-12-10): a wall clock set backwards gives zero time away**; the game clock keeps running on the monotonic
+     clock and the event goes to `integrity`. Android keeps comparing the stored `endsAt` with the new wall value.
 - **Alternatives:**
   - *Keep wall time as the unit* (Android's way: `Timestamp` ms everywhere, expiry compared with `now`): simplest, but warp, a per-save
     precision, replay and "pause while the app is closed" modes would each need a second time axis. Rejected by the authors.
@@ -461,7 +482,7 @@ sealed class WarpError { object NotEnoughTimeEssence : WarpError(); object NotAv
   5. Ironman: a manipulated clock now slows the whole game down instead of freezing sessions (Deviation 5).
   6. Setting the phone clock back holds game time and loses no progress (Deviation 8).
   7. Warp, `time_essence`, an offline cap, an efficiency, `continue_last` and non-default strategies exist only if the base sphere or a
-     mod turns them on; with the faithful defaults of Open questions 1 and 2 an Android player notices nothing else.
+     mod turns them on; with the faithful defaults decided on 2026-12-10 an Android player notices nothing else.
 - **Data migration:** yes, through `import_android_export`: `SkillSession.startedAt/endsAt` (ms) become game ticks relative to a game origin
   chosen at import so that no stamp maps below zero (`anchor_game = origin + (importWall - earliestStamp)` in ticks); `startElapsedMs` and
   `startBootCount` seed `anchor_mono` and `anchor_boot` (a session whose boot count differs is already fail-open); `xpBoostExpiresAt`,
@@ -469,30 +490,29 @@ sealed class WarpError { object NotEnoughTimeEssence : WarpError(); object NotAv
   boost and blessing stamps becoming active-set entries (`core/spheres-and-effects`). Past expiries are dropped. Room is unchanged until
   step 4; at step 3 Room keeps its ms columns and the wrapper converts per call with the engine's heartbeat anchor.
 
+## Decided (2026-12-10)
+
+1. **`continue_last` defaults to false**: the base game stops when the queue runs out, as Android; `segmented` does nothing for the base game.
+2. **`offline_cap` is optional and unset by default. `offline_efficiency`** is a base variable (default 1.0) that the save's modifiers raise
+   or lower (above 1.0 too, never below 0); it applies to every strategy and to the `time_essence` conversion.
+3. **Clock kind per category**: daily quests, guild dailies, weekly quests, seasonal bounty refresh, bounty refill cooldown, daily limits,
+   purchase limits and event windows each have a variable `game` or `real`, default `real`. A validation server is a real-time source
+   behind the `Clock` port. A switch takes effect at the next refresh.
+4. **Warp values** (cost per game second, multiplier, offline-to-essence rate) start as `{ "var": "ticks_per_game_second" }`; starting
+   values only, revisited after currencies and playtesting. No maximum duration.
+5. **One-minute cycle** accepted; parity compares totals per session, not frames.
+6. **Proposed additions** all kept: the Part A / Part B split and `continue_last`; removing the queue drain; `clock_trust` capping game time;
+   the `hours` form. The backward-clock rule is reworded: the game clock always runs (monotonic while open), the save stores the real time
+   of the previous and current save, a negative time away is zero and reported to `integrity`, and a wake-up is handled like a load.
+7. **Closed-form settlement** uses expected values of entropy, luck and chaos intervention, so being offline does not dodge bad luck.
+
 ## Open questions
 
-1. **Does the base game-mode sphere continue the last activity after the plan ran out (`continue_last`)?** Android does not (progress
-   stops with the queue). Faithful default: `false`, which makes `segmented` a no-op for the base game. Authors decide; the answer also
-   decides what `offline_cap` bounds. Doc to update: `docs/sdk/sessions-and-time.md` (it still describes queue-only catch-up).
-2. **Default values of `offline_cap` and `offline_efficiency`** (Android: no cap, 100%). Authors decide; the proposal assumes 100% and
-   a cap of 12 game hours as placeholders. Also whether `offline_cap` should bound Part A.
-3. **Do event windows (calendar month/day) and daily resets follow warp?** The plan decides only that expiry is in game time. Proposed:
-   resets follow warp (they run on the game clock) and calendar windows stay on the wall calendar by re-converting them at rate changes.
-   Authors decide both. The shape of `CalendarWindow` is in `core/spheres-and-effects`.
-4. **Warp cost model** (essence per game second, allowed multipliers, max duration) and the conversion rate for the `essence` strategy.
-   Authors decide; needs `core/currencies` (`time_essence`).
-5. **Cycle length default of one game minute vs frames of 40 to 60 seconds** (Android frames are 1/60 of the session, not fixed minutes):
-   the cycle is independent of frames; confirm one minute is acceptable for the 40-minute floor.
-6. **Docs to change:** `docs/sdk/sessions-and-time.md` (frame length wording "60 minute-frames", queue catch-up superseded),
-   `docs/sdk/state-model.md` (`ResetClock` in game time), `docs/sdk/engine-api.md` (`Clock` port unchanged, `advance` description).
-7. `unverified`: the exact Room column list consumed by the import for event windows and the seasonal asset names; the grep above
-   counts 182 time reads and was not classified line by line.
-
-8. **Proposed additions, authors decide.** The decisions of 2026-12-08 do not contain these; each is tagged where it appears. Keep, change or
-   drop: (a) the Part A / Part B split and `continue_last` (how a strategy combines with the queue); (b) removing the queue drain, its
-   catch-up budget and its estimate gate (Deviation 4); (c) `clock_trust` as a trait that caps game time instead of refusing completion
-   (Deviation 5); (d) a wall clock moved backwards holds the game clock (Deviation 8); (e) resets following warp (question 3); (f) the `hours`
-   form of `ContentDuration` next to the decided seconds and minutes.
+- **Clock trust scope:** whether `clock_trust` applies to every game mode or only to Ironman, and the exact rule for a clock set far forwards.
+- **Docs to change:** `docs/sdk/sessions-and-time.md` (frame length wording, queue catch-up superseded, save stamps), `docs/sdk/state-model.md`
+  (`ResetClock` per category, `SaveStamps`), `docs/sdk/engine-api.md` (`advance` description, wake-up).
+- `unverified`: the exact Room column list consumed by the import for event windows and the seasonal asset names; the grep above counts 182
+  time reads and was not classified line by line.
 
 ## Decision log
 
@@ -505,3 +525,6 @@ sealed class WarpError { object NotEnoughTimeEssence : WarpError(); object NotAv
 - `2026-12-09` — authors' answer (decision value unchanged): `clock_trust` is kept and used. The device clock already gives the time since
   the last run and so the `time_essence` credit; `clock_trust` limits that credit when the clock cannot be trusted. Still open: a clock set
   backwards or far forwards, and whether it applies to every game mode or only to ironman. Tracked in the desktop `docs/sdk/open-decisions.md`.
+- `2026-12-10` — authors' decisions on every former open question (see *Decided (2026-12-10)*): no `continue_last`, no cap, efficiency as a
+  per-save modifiable base, clock kind per category with real time by default, warp values referencing `ticks_per_game_second`, the game
+  clock always runs and the save keeps the previous and current save stamps, expected values in closed-form settlement.

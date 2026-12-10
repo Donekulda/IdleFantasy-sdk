@@ -51,6 +51,12 @@ status = "draft"
 
 [[documents]]
 path = "0009-chances-entropy-and-luck.md"
-title = "ADR 0009: Chances, entropy and luck intervention"
-summary = "Integer chances on a per-save scale, seeded Rolls helpers, entropy blending toward a coin flip and a neutral luck intervention on weighted tables."
+title = "ADR 0009: Chances, entropy and chaos intervention"
+summary = "Integer chances on a per-save scale, seeded Rolls helpers, entropy blending toward a coin flip and a neutral chaos intervention on weighted tables."
+status = "draft"
+
+[[documents]]
+path = "0010-save-integrity-module.md"
+title = "ADR 0010: Save integrity as one SDK module"
+summary = "Signature checks, the verified/unverified/tampered verdict, Ironman demotion and clock checks live in the if-core integrity module, called by every save ingress."
 status = "draft"

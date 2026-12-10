@@ -1,4 +1,4 @@
-# ADR 0009: Chances, entropy and luck intervention
+# ADR 0009: Chances, entropy and chaos intervention
 
 > Status: accepted (2026-12-08). Design only: nothing here is built yet; see *Consequences* for the order of work.
 
@@ -17,23 +17,24 @@ chance. Details live in the proposal [`core/entropy`](../../proposals/core/entro
 - All rolls are seeded through the `Rng` port, in the `Rolls` helpers; callers never handle entropy.
 - **Entropy** is a variable (default 0) plus the modifier `Entropy`. Chances blend toward a coin flip, `p' = p + (0.5 - p) * e`; weights
   toward the mean; ranges are unaffected. Entropy 0 is the designed chances.
-- **Luck intervention** on every weighted resolution: chance = curve(`e`) (default `max * e^2`, `luck_intervention_max` 50%), one extra
-  draw without replacement, chained up to `luck_intervention_max_extra` (default 1), opt-out per table and `exclusive` groups (the extra
-  is dropped, not redrawn), skipped at entropy 0, modifier `LuckIntervention`. Luck is neutral.
+- **Chaos intervention** (named luck intervention until 2026-12-10) on every weighted resolution: chance = curve(`e`) (default
+  `max * e^2`, `chaos_intervention_max` 50%), one extra draw without replacement, chained up to `chaos_intervention_max_extra` (default
+  1), set per table and `exclusive` groups (the extra is dropped, not redrawn), skipped at entropy 0, modifier `ChaosIntervention`. It is
+  neutral. Luck as a stat of entities is a separate mechanic ([`core/luck`](../../proposals/core/luck.md)).
+- (2026-12-10) Chances of exactly 0 and 1.0, weight 0 and the rounding roll are exempt from entropy. Day generation forks from a world
+  seed that defaults to the save's own and may be supplied by the host.
 
 ## Consequences
 
 - Order of work: Phase 3 builds first `ChanceScale`, `Chance` and the load conversion with a `Defaults` struct, and the seeded `Rng` with
-  `fork`; then the integer blend functions and `Rolls::chance`, `range`, `fraction`, `pick`; then luck intervention and the two modifier
+  `fork`; then the integer blend functions and `Rolls::chance`, `range`, `fraction`, `pick`; then chaos intervention and the two modifier
   kinds; `expected_count` when `simulate` of ADR 0008 is built. It needs neither currencies, sockets nor activation.
 - Validator rules V56-V59 (V55 belongs to the content reference); the `gear_modifiers.rs:46` test changes; `variables.json` gains
-  `chance_scale`, `entropy`, `luck_intervention_max`, `luck_intervention_max_extra`; `curves.json` gains the default luck curve.
+  `chance_scale`, `entropy`, `chaos_intervention_max`, `chaos_intervention_max_extra`; `curves.json` gains the `quadratic` form and the default chaos curve.
+  `encounter_rate` is removed from the schema and content.
 
-### Open questions for the authors
+### Decided on 2026-12-10
 
-All in the proposal's *Open questions*:
-
-- Are exact 0 and exact scale chances (and weight 0) exempt from blending; is the rounding roll a chance.
-- What an extra outcome means for enemy spawn tables; whether `curves.json` gains the `quadratic` form.
-- Entropy and luck in closed-form settlement; shared or per-save day seeds; pet battle replays; the unused `encounter_rate`.
-- The stream mechanism (master seed, `fork`, per-session streams) is a proposed addition beyond the decisions.
+The former open questions are answered in the proposal (*Decided (2026-12-10)*): exemptions above; spawn tables set chaos intervention per
+table and an extra outcome is a reinforcement (shared cap with luck reinforcements); `quadratic` curve form; expected values in closed-form
+settlement; per-save day seeds; imported pet battles show frames only; seeded streams kept; `encounter_rate` removed.

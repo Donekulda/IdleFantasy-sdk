@@ -5,10 +5,10 @@
 - **Reference:** IdleFantasy-android @ `acb5e303`
 - **Owns:** spheres, the active set, the policy, effects (apply, extend, refresh, upgrade, the active-set side of expiry), consumables and
   the pouch. Time (`GameTime`, cycles, heartbeat, warp, offline settlement, the traits `offline_settlement` and `clock_trust`) is
-  [`core/game-clock`](game-clock.md); chances, entropy, luck intervention and the `Rolls` helpers are [`core/entropy`](entropy.md). Those
+  [`core/game-clock`](game-clock.md); chances, entropy, chaos intervention and the `Rolls` helpers are [`core/entropy`](entropy.md). Those
   are linked, not restated here.
-- **Marking:** anything this proposal adds beyond the decisions of 2026-12-08 is tagged **proposed addition, authors decide** where it
-  appears and listed once under Open questions 9.
+- **Marking:** anything this proposal added beyond the decisions of 2026-12-08 was tagged **proposed addition**; the authors decided
+  every one on 2026-12-10 (see *Decided (2026-12-10)*). Tags that remain say **kept (2026-12-10)**.
 
 ## Origin
 
@@ -126,7 +126,7 @@
   - **Stays in Android:** Set Sail / Return button and the isle welcome splash; the character creation sheet (it calls
     `Command::CreateCharacter { game_mode }`); the Church, Shop, Inn, Bonuses and pouch Compose screens and their ViewModels' UI state;
     all text (names come from keys); `BuffNotificationScheduler`, `BuffAlarmReceiver`, `BootReceiver` (driven by `next_wakeup()` and the
-    `LeftActiveSet` event instead of a per-effect alarm); the save signature demotion of imported ironman saves until step 4 (Open questions);
+    `LeftActiveSet` event instead of a per-effect alarm); the save signature check moves into the SDK `integrity` module (decided 2026-12-10, ADR 0010); until it exists the wrapper keeps it;
     Room until step 4.
   - **Kotlin-facing surface** (UniFFI, coarse: one view per screen refresh, one decision query):
 
@@ -138,7 +138,7 @@ data class ActiveEntryView(val source: ActiveRef, val sinceTick: ULong, val unti
                            val endsAtMs: Long?)           // wall estimate at the current heartbeat rate; null without an end
 data class ActiveSetView(val version: ULong, val entries: List<ActiveEntryView>)
 
-// APPLY_EFFECT, TRAVEL, UNEQUIP, USE_ITEM, EDIT_POUCH, HIRE, CHANGE_RACE are proposed additions (Open question 9)
+// APPLY_EFFECT, TRAVEL, UNEQUIP, USE_ITEM, EDIT_POUCH, HIRE, CHANGE_RACE: kept (2026-12-10)
 enum class PolicyAction { APPLY_MODIFIER, APPLY_EFFECT, BUY, SELL, TRADE, EARN, ENTER, TRAVEL, START_ACTIVITY, EQUIP, UNEQUIP,
                           USE_ITEM, EDIT_POUCH, HIRE, CHANGE_RACE }
 data class PolicyQuery(val action: PolicyAction, val table: String, val key: String)
@@ -191,14 +191,14 @@ class Engine {
     1. **Session start snapshot** (Deviation 1): a boost or blessing is measured when the session starts, not when it is collected. A boost
        that ends before collect still pays for sessions started under it; one bought after the start does not apply to that session.
     2. **Expiry up to one cycle late** (default one game minute), never early (`core/game-clock`).
-    3. **Elder Isle:** depends on the rule the authors choose (Open question 1); with option A none for shipped content, with the
-       current SDK behaviour (gear and tool terms apply) tool efficiency would newly apply on the Isle.
-    4. **Potions:** removed when the session settles instead of when it starts (proposed addition, Open question 4); the pouch persists and
+    3. **Elder Isle:** none for shipped content. The Isle denies exactly what Android skips (option A, decided 2026-12-10), written as data:
+       a wildcard deny on modifier sources with `except` and `kinds`. Tool efficiency stays denied there, as in Android.
+    4. **Potions:** removed when the session settles instead of when it starts (decided 2026-12-10); the pouch persists and
        holds several (decided); shipped potions keep `fail_chance` 0, so nothing fails.
     5. **Ironman:** none intended; the table above is reproduced, including DEFENSE blessings and the `aether_hatchling` exception.
        Prediction and payout can no longer disagree.
-    6. **Blessing conflict:** none under the provisional `block` placeholder (Android's `AlreadyActive`); if the authors choose to replace a
-       different active blessing (Open question 2) a player could switch blessings, which Android refuses.
+    6. **Blessing limit:** none by default. At the limit (variable `blessing_limit`, default 1) a different blessing is refused as Android's
+       `AlreadyActive`; new: the player may confirm a replacement, which the client sends as `replace: <blessing id>` (decided 2026-12-10).
   - **Data migration:** needs `import_android_export`. `ironman` -> `Sphere(ironman)` entry (`since` creation, no end), absent -> base
     `standard` game mode; `on_elder_isle` -> `Sphere(elder_isle)` or `Sphere(mainland)`; `xp_boost_expires_at`, `active_blessing_key` +
     `_expires_at`, `prestige_xp_boosts[skill]` -> active-set entries whose `Until::At` is the stamp converted by the migration rule of
@@ -236,13 +236,17 @@ pub struct SphereData {
 }
 
 // if-content: schema/policy.rs
-pub enum RuleEffect { Allow, Deny }
+/// Decided 2026-12-10: a deny is final unless `overridable`; an `Allow` lifts only overridable denies (events over realms, relics,
+/// mods). Ironman denies are not overridable.
+pub enum RuleEffect { Allow, Deny { overridable: bool } }
 /// Closed in code. New actions are code changes. Decided examples: ApplyModifier, Buy, Sell, Trade, Earn, Enter, StartActivity, Equip.
-/// Proposed additions: ApplyEffect, Travel, Unequip, UseItem, EditPouch, Hire, ChangeRace.
+/// Kept (2026-12-10): ApplyEffect, Travel, Unequip, UseItem, EditPouch, Hire, ChangeRace.
 #[non_exhaustive] pub enum Action { ApplyModifier, ApplyEffect, Buy, Sell, Trade, Earn, Enter, Travel, StartActivity, Equip,
                                     Unequip, UseItem, EditPouch, Hire, ChangeRace }
-/// Content. Everything optional is "any". Decided: table, keys, tags, sources. Proposed additions: `kinds`, and `except`, which
-/// subtracts a nested selector (needed for "all pets but one").
+/// Content. Everything optional is "any". Decided: table, keys, tags, sources; kept (2026-12-10): `kinds`, and `except`, which
+/// subtracts a nested selector (needed for "all pets but one"). Content writes a wildcard over sources, for example
+/// `{ "deny": { "sources": { "blessing": "*" }, "except": ["defense_blessing"], "overridable": true } }`: the key names a modifier
+/// source, `"*"` means every item of it, `except` lists ids, `kinds` narrows to modifier kinds. Exact JSON syntax: content reference.
 pub struct Selector {
     pub table: Option<TableName>, pub keys: Vec<Key>, pub tags: Vec<Tag>,
     pub sources: Vec<ModifierSource>,      // for ApplyModifier: the term's source class
@@ -253,24 +257,22 @@ pub struct PolicyRule { pub effect: RuleEffect, pub action: Action, pub selector
 
 // if-content: requirement.rs  new leaves
 //   InSphere(SphereId)      the sphere is in the active set
-//   EffectActive(EffectId)  the effect is in the active set (needed for "boost already running"); proposed addition
+//   EffectActive(EffectId)  the effect is in the active set (needed for "boost already running"); kept (2026-12-10)
 
 // if-content: schema/effect.rs  (table effects.json)
 pub enum Lasts { For(ContentDuration) /* game seconds, minutes or hours, never ticks; type owned by core/game-clock */, Charges(u32), Session }
 pub enum Refresh { Extend, Replace, Stack }
-/// Proposed addition (Open question 2): what applying a member does while another member of the group is active.
-/// The default is NOT decided: `Block` is Android's behaviour and a placeholder, the decision text assumed `Replace`.
-pub enum GroupConflict { Block, Replace }
+// `GroupConflict` dropped (2026-12-10): the group limit is a variable (`blessing_limit`, default 1); at the limit a different member is
+// refused (`ApplyError::GroupFull { active }`) and only `Command::ApplyEffect { replace: Some(id) }` removes the named member first.
 pub struct EffectData {
     pub doc: String, pub display_name: TextRef,
     pub lasts: Lasts,                       // duration resolved at entry (decided); through the stack kind EffectDuration (proposed addition)
-    pub group: Option<GroupKey>,            // at most one active per group
-    pub group_conflict: GroupConflict,      // proposed addition
+    pub group: Option<GroupKey>,            // at most the group limit active (variable, default 1)
     pub refresh: Refresh,                   // when the same effect is applied again while active
     pub stack_max: u32,                     // only for Refresh::Stack, validator: >= 1
     pub upgrades_to: Option<EffectId>,      // tier chain
-    pub requires: Requirement,              // proposed addition: lost -> downgrade along the chain, see Behaviour of effects
-    pub modifier_source: EffectSourceClass, // proposed addition: Boost2x | PostPrestigeBoost | Blessing | Effect, keeps the 2026-12-06 trace order; rank provisional
+    pub requires: Requirement,              // kept (2026-12-10): lost -> downgrade along the chain, see Behaviour of effects
+    pub modifier_source: EffectSourceClass, // kept (2026-12-10): Boost2x | PostPrestigeBoost | Blessing | Effect, keeps the 2026-12-06 trace order; rank provisional
     pub modifiers: Vec<SphereModifier>, pub rules: Vec<PolicyRule>, pub traits: Traits, pub tags: Vec<Tag>,
 }
 
@@ -284,7 +286,7 @@ impl ActiveSet {
     pub fn apply(&mut self, e: &EffectData, id: &EffectId, now: GameTime, lasts: GameSpan, param: Option<Key>) -> Result<Applied, ApplyError>;
 }
 pub enum EffectOp { Apply, Extend(GameSpan), Refresh, Upgrade }
-pub enum EffectRef { Effect(EffectId), ActiveInGroup { group: GroupKey, otherwise: EffectId } }   // proposed addition: the monument touch needs the group form
+pub enum EffectRef { Effect(EffectId), ActiveInGroup { group: GroupKey, otherwise: EffectId } }   // kept (2026-12-10): the monument touch needs the group form
 // core/currencies: GrantPart gains  Effect { target: EffectRef, op: EffectOp }
 
 // if-core: active/policy.rs
@@ -302,8 +304,8 @@ pub struct SourceMask(SmallVec<[u64; 1]>);   // one bit per active source with r
 // removed: Origin, Modifier::origin, Modifier::on_elder_isle, ModifierContext { ironman, on_elder_isle }
 pub struct Modifier { pub kind: ModifierKind, pub source: ModifierSource, pub scope: ModifierScope, pub op: Op,
                       pub provenance: Provenance, pub deny: SourceMask }
-pub enum SkipReason { Sphere(SphereId), OtherScope }             // as decided (Q20), first match in the fixed order of the active set;
-                                                                 // an effect-owned denial cannot be named yet (Open question 9, k)
+pub enum SkipReason { Denied(ActiveSourceId), OtherScope }       // widened 2026-12-10 so an effect that denies a term is named;
+                                                                 // first match in the fixed order of the active set
 impl ModifierStack { pub fn resolve(&self, kind: ModifierKind, scope: &ModifierScope, base: Option<f64>, active: &Policy) -> Resolved { todo!() } }
 
 // traits.rs additions (closed set; each trait names its owner)
@@ -323,8 +325,8 @@ pub enum FailReason { Chance }
     mode (default `standard`) and the realm `mainland`. `Command::Travel` swaps the realm entry; it is refused with a reason while a session
     runs (rule of the base content, `Reason::Locked`).
   - **Policy.** `compile` builds, per active-set version, the ordered rule list (spheres first by kind then key, then effects by `since`),
-    folding `extends`. `decide` returns the first denying rule as `Reason`, else allowed; allowed has no reason unless an explicit allow rule
-    matched. Object access is `requires` met and no active source denies. Decisions are cached by `(action, table, key)` and dropped when
+    folding `extends`. `decide` returns the first final deny as `Reason`; an overridable deny is lifted when any active allow rule matches
+    the same action and thing, else it is returned; otherwise allowed. Allowed has no reason unless an explicit allow rule matched. Object access is `requires` met and no active source denies. Decisions are cached by `(action, table, key)` and dropped when
     `version` changes. Modifier filter: the action `ApplyModifier` is evaluated once per term when it is pushed into a stack, giving a
     `SourceMask` (bit i set when source i denies it); `resolve` skips a term with one AND `mask & active_mask != 0` and finds the sphere for
     the trace only for skipped terms. No per-tick work: everything is keyed on the version.
@@ -335,8 +337,9 @@ pub enum FailReason { Chance }
     inactive effect is an `Apply` with duration `d` (Android `grantXpBoostUnlocked`, `PlayerRepository.kt:1336`); `Refresh` resets to the
     full duration of the current tier; `Upgrade` swaps to `upgrades_to` keeping the remaining time. When an entry's `requires` is lost (the
     prestige of prayer), the engine swaps it for the strongest earlier tier of the chain that is still allowed, keeping `until`, else removes it
-    with `LeftWhy::REQUIREMENT_LOST` (Android `PlayerRepository.kt:1455-1470`). A group member applied while another is active follows
-    `group_conflict` (placeholder `block`, Open question 2).
+    with `LeftWhy::REQUIREMENT_LOST` (Android `PlayerRepository.kt:1455-1470`). A group member applied while the group is at its limit is
+    refused with the active members listed, unless the command names one of them in `replace` (decided 2026-12-10). Automatic sources
+    (queue, `auto_use`, grants) never replace.
   - **Expiry.** Each `Until::At` registers `Work::EffectEnd` in the scheduler of `core/game-clock`; `advance()` removes due entries at the
     cycle boundary, bumps `version` once and emits one `LeftActiveSet`. `next_wakeup()` already includes the earliest one, so the client sets
     one alarm instead of one per boost. `SessionEnd` entries leave when their session settles; `Charges(n)` decrement per use and leave at 0.
@@ -348,11 +351,11 @@ pub enum FailReason { Chance }
     `container` trait in the new slot `EquipSlot::Pouch`; slots = `container.slots` + modifier `PouchSlots`. Contents persist in
     `Equipment.pouch`, order is use priority. While a combat session runs the pouch is read-only (decided; `decide(EditPouch)` returns
     `Reason::Locked(CombatSession)`; the lock is an engine rule, content cannot author it). The combat simulator gets a copy of the pouch and a
-    local effect list at session start, so the whole session is still simulated at start; settlement removes the used potions. Proposed addition
-    (Open question 4): the lock lasts until settlement, and potions leave the pouch at settlement, so a second session cannot count the same
+    local effect list at session start, so the whole session is still simulated at start; settlement removes the used potions. Decided
+    2026-12-10: the lock lasts until settlement, and potions leave the pouch at settlement, so a second session cannot count the same
     potions; the decision only makes the pouch read-only during combat. Failure: `EffectFailed { effect, reason }`, cost consumed, then
-    `on_fail`: an optional fixed `grants` list and/or an optional weighted table of grant lists (picked with `Rolls::pick`, so entropy and luck
-    intervention apply; the table may set `luck_intervention: false` and `exclusive` groups per `core/entropy`). Default: nothing.
+    `on_fail`: an optional fixed `grants` list and/or an optional weighted table of grant lists (picked with `Rolls::pick`, so entropy and chaos
+    intervention apply; the table may switch chaos intervention off and `exclusive` groups per `core/entropy`). Default: nothing.
   - **Views.** `ActiveSetView`, `DecisionView`, the `modifierBreakdown` trace (`skipped: Sphere(id)`), pouch contents in the equipment view.
   - **Events.** `EnteredActiveSet`, `LeftActiveSet`, `EffectFailed`.
 - **Order of work (Phase 3, see ADR 0007):** (1) the types and the `ActiveSet` with spheres only, `Policy::compile` and `decide`, the modifier
@@ -384,8 +387,7 @@ pub enum FailReason { Chance }
     "traits": { "separate_skill_pool": { "pool": "elder" } }, "doc": "Walled-off realm with its own skill pool." } }
 ```
 
-  Tags `ironman_inert` sit on the purchased boost, the XP and coin blessings, caps, the tower bonus; `mainland_only` on whatever the Isle
-  option (Open questions 1) selects. Shipped effects (sketch): `xp_boost_2x` (`lasts` 48 h, `refresh` extend, tags `ironman_inert`, source
+  Tags `ironman_inert` sit on the purchased boost, the XP and coin blessings, caps, the tower bonus; the Isle deny list (decided 2026-12-10) is written on the `elder_isle` realm itself. Shipped effects (sketch): `xp_boost_2x` (`lasts` 48 h, `refresh` extend, tags `ironman_inert`, source
   class `boost_2x`), `post_prestige_boost` (48 h, `replace`, `param` = skill), the blessing tiers (group `blessing`, `upgrades_to` chain,
   `requires` prayer level) and potion effects.
   - Schema deltas against Android: `blessings.json` fields move; new tags; sigil `on_elder_isle` gives way to the tag `mainland_only`.
@@ -412,13 +414,14 @@ pub enum FailReason { Chance }
      `crates/if-core/src/modifiers/stack.rs:200`, the ironman branch of `attribution.rs:68` (`blessing_xp_percent` asks the policy),
      `ironman_allowed` and `Realm` in `core/currencies` (D36), and the sigil `on_elder_isle` (D25, a tag now).
   5. **Blessing conflict.** Android refuses a different blessing while one runs (`AlreadyActive`) and extends only the same one; the decision
-     text assumed a different member replaces the active one. Unresolved: Open question 2. `group_conflict` is a proposed addition.
+     text assumed a different member replaces the active one. Decided 2026-12-10: refuse at the limit, replace only on the player's
+     explicit choice; `group_conflict` dropped.
   6. **Potions.** The pouch with several slots, `auto_use` and `fail_chance` are decided and new. Removing potions at settlement instead of at
-     the start is a proposed addition (Open question 4).
+     the start was decided on 2026-12-10.
   7. **Provisional ranks** of `ModifierSource::Sphere` and `Effect` (and the three kept classes) stay provisional (`core/modifiers`).
-  8. **Proposed additions, authors decide:** the closed action list beyond the decided examples; selector `except` and `kinds`; the leaf
-     `EffectActive`; `modifier_source`; the kind `EffectDuration`; the name `SphereActivation` and `CalendarWindow`; effect `requires` with
-     downgrade; `EffectRef::ActiveInGroup`. All are listed in Open question 9; none is a decision.
+  8. **Additions beyond the 2026-12-08 decisions, kept on 2026-12-10:** the closed action list beyond the decided examples; selector
+     `except` and `kinds`; the leaf `EffectActive`; `modifier_source`; the kind `EffectDuration`; the name `SphereActivation` and
+     `CalendarWindow`; effect `requires` with downgrade; `EffectRef::ActiveInGroup`; the wider `SkipReason`. `group_conflict` was dropped.
 - **Alternatives:**
   - **Keep booleans** (`ironman`, `on_elder_isle`) in a context struct: smallest step, rejected (the decided sphere model).
   - **Policy with allow-overrides / default deny:** gives allow-lists (Isle as a whitelist) but makes every new source need a rule;
@@ -443,47 +446,46 @@ pub enum FailReason { Chance }
     `ui/viewmodel/IsleDirectCombatDurationTest.kt`. `repository/SessionClockTrustTest.kt` belongs to `core/game-clock`. Tests of
     Deviation 1 (collect-time evaluation) are not expected to pass and are replaced by the session-start tests above.
 
+## Decided (2026-12-10)
+
+Answers of the authors to the former Open questions 1-9 (grilling of 2026-12-09/10, desktop `docs/sdk/open-decisions.md`):
+
+1. **Elder Isle rule: A, as data.** The `elder_isle` realm carries a wildcard deny over modifier sources (keys are sources, `"*"` is every
+   item of the source, `except` lists ids, `kinds` narrows to modifier kinds; no tag-driven variant for now). The list copies Android: the
+   2x boost and post-prestige boost, blessings (overridable, so an event or relic may lift it), the Goose pet, pet boost and pet drops,
+   capes and heirlooms, prestige xp / yield / flow, tool efficiency and gem chance, the mainland agility, floor and town duration terms and
+   the mainland quest hooks. Gear, the prestige combat bonus and combat pets keep applying; those combat rows are `unverified` and are
+   checked against Android when the content is written.
+2. **Blessing limit.** The limit is a variable (`blessing_limit`, default 1). At the limit a different blessing is **refused** (Android's
+   `AlreadyActive`) and the refusal lists the active ones with their remaining time; a client hook may ask the player and send the apply
+   again with `replace: <blessing id>`, which removes exactly that one. Automatic sources never replace; the same blessing still extends.
+   `group_conflict` is dropped.
+3. **Allow rules stay**, because an allow is needed when someone other than the deny's author adds an exception (an event over a realm,
+   an item or quest reward, a mod, an allow-list challenge mode). A deny is final unless marked `overridable: true`; an allow lifts only
+   overridable denies. Ironman denies are final.
+4. **Pouch lock until settlement** and potion removal at settlement: confirmed; the lock is an engine reason (`Reason::Locked`), not content.
+5. **Save signature demotion** lives in the SDK module `integrity` of `if-core` (ADR 0010), called by every ingress (native load, Android
+   import, later server sync). A save that cannot be verified is `Unverified`: it loads but loses Ironman, with a notice.
+   `import_android_export` keeps its name (it names the format it reads; it does not exist in code yet).
+6. **`auto_use` interim** accepted: potions are used at the start in pouch order until the combat phase adds health-percentage leaves.
+7. **Interim plan** (former question 7) stands as written.
+8. **Ironman = Android**, all of it: buying, inn workers, the tower bonus, the seasonal XP boost, the monument blessing boon, race change and
+   the prestige point cap blocked; DEFENSE blessings and the Aether Hatchling kept; every other pet blocked. The glossary entry states the
+   principle ("everything bought or granted rather than earned"), this proposal holds the list.
+9. **Proposed additions:** all kept except `group_conflict` (dropped, see 2): selector `except` and `kinds`; `EffectActive`; the extra
+   actions; `modifier_source`; `EffectDuration`; `SphereActivation` and `CalendarWindow`; effect `requires` with downgrade;
+   `EffectRef::ActiveInGroup`; the pouch lock; `SkipReason` widened to `Denied(ActiveSourceId)`. Added on 2026-12-10: `replace` on
+   applying an effect, `overridable` on denies. The ranks of `ModifierSource::Sphere` and `Effect` stay provisional until `core/modifiers`
+   settles them.
+
 ## Open questions
 
-1. **Which Elder Isle rule?** (authors decide.) Android's Isle applies the elder pool, elder level and Sapphire XP scaling, isle sigils and
-   elder Agility session length, and skips 2x boost, post-prestige boost, blessings, Goose, caps, heirlooms, prestige xp/yield/flow, tool
-   efficiency, gem chance, pet boost and drops, mainland agility/floor/town duration and the quest hooks (table in Origin). Options:
-   **A** (faithful): the Isle denies `apply_modifier` for those sources and kinds, gear and combat terms keep applying; **B** (tag-driven):
-   content tags what is `mainland_only` and the Isle denies the tag, untagged terms apply (moddable, includes the new gear terms); **C** (simple):
-   the Isle denies every source except gear and sigils. A is closest to Android; B costs content tagging. Also open: the combat rows marked
-   `unverified` (gear, prestige combat bonus, pets are not gated in combat today).
-2. **Blessing conflict: block or replace?** (research finding, authors decide.) Android never replaces an active blessing with a different
-   one: `ChurchRepository.activateBlessing` refuses with `AlreadyActive` and only extends the same blessing (`ChurchRepository.kt:108-157`,
-   refusal `:110-111`, extension `:144-145`). The decision text of 2026-12-08 ("one active per group", `refresh` extend/replace/stack) assumed
-   that applying a different member replaces the active one. The two disagree. `group_conflict` (`block` | `replace`) is a proposed addition
-   that can express both; until the authors choose, the sketches and parity tests use `block` (= Android) as a placeholder, not as a
-   decision. With `replace` a player can switch blessings and the remaining time of the old one is lost unless the switch is an `Upgrade`.
-3. **Allow rules** never change an outcome while default is allow and deny wins; keep them for traces and a later default-deny sphere, or drop?
-4. **Pouch lock until settlement** (proposed addition; decided is read-only during combat) and potion removal at settlement instead of at
-   start, to prevent counting a potion twice; also the lock as an engine reason rather than content: confirm.
-5. **Save signature demotion** of tampered imported ironman saves (`PlayerRepository.kt:1916-1950`, key is public): keep in the Android wrapper,
-   move into `import_android_export`, or drop.
-6. **`auto_use` needs combat-state Requirement leaves** (health percentage); none exist. Until then `auto_use` is `None` (use at the start in
-   pouch order, as Android).
-7. **Dependencies and interim.** `variables.json` / `curves.json` (`core/modifier-activation`), `Grant` (`core/currencies`), `GameTime`,
-   `ContentDuration` and the scheduler ([`core/game-clock`](game-clock.md)), `Rng`/`Chance`/`Rolls` ([`core/entropy`](entropy.md)) are unbuilt. Phase 3 can start with: `ActiveSet` and `Policy` without
-   effects durations (spheres only), effect durations as constants behind the future variable names, `GameTime(u64)` driven by a manual clock,
-   `Grant::Effect` as a plain `ActiveSet` method, `fail_chance` as an `f64` converted at the scale default 10 000.
-8. **Documents outside `proposals/` that should change:** `domains/glossary.md` Ironman entry (it names blessings, the Goose pet and
-   capes; Android keeps DEFENSE blessings and the Aether Hatchling and also blocks all other pets, buying, workers and the tower bonus);
-   `core/modifiers.md` source list (Effect and Sphere sources, `SkipReason`, the kinds `EffectDuration`, `ApplyFailChance`, `PouchSlots`),
-   `core/currencies.md` (D36 text, `Grant::Effect` payload), `core/sockets-and-sigils.md` (D25 tag name), `docs/sdk/state-model.md`
-   (`Equipment.pouch`), `docs/sdk/engine-api.md` (commands, events, views above).
-9. **Proposed additions, authors decide.** The decisions of 2026-12-08 do not contain these; this proposal adds them and tags each where it
-   appears. Keep, change or drop each: (a) selector `except` ("all pets but one") and selector `kinds`; (b) the Requirement leaf `EffectActive`
-   ("boost already running"); (c) actions beyond the decided examples: `apply_effect`, `travel`, `unequip`, `use_item`, `edit_pouch`, `hire`,
-   `change_race`; (d) `group_conflict` (question 2); (e) `modifier_source` on effects, which keeps the 2026-12-06 trace order of
-   `core/modifiers`; (f) the modifier kind `EffectDuration` (decided: the duration is resolved at entry; the stack is this proposal's way
-   of doing it, `BlessingDuration` is its blessing case); (g) the type name `SphereActivation` (the four kinds are decided) and the fields
-   of `CalendarWindow`, which nothing else defines; (h) effect `requires` with a downgrade along the `upgrades_to` chain (Android's prayer
-   prestige downgrade); (i) `EffectRef::ActiveInGroup` (the monument touch); (j) pouch lock and potion removal at settlement (question 4);
-   (k) effects carry rules (decided) but the decided `SkipReason::Sphere(SphereId)` cannot name an effect that denies a term, and the policy
-   `Reason` already uses `ActiveSourceId`: widen `SkipReason` the same way or forbid `apply_modifier` rules on effects.
+- **Documents outside `proposals/` that should change:** `core/modifiers.md` source list (Effect and Sphere sources, `SkipReason`, the
+  kinds `EffectDuration`, `ApplyFailChance`, `PouchSlots`), `core/currencies.md` (D36 text, `Grant::Effect` payload),
+  `core/sockets-and-sigils.md` (D25 tag name), `docs/sdk/state-model.md` (`Equipment.pouch`), `docs/sdk/engine-api.md` (commands, events,
+  views above, `replace`).
+- **Exact JSON syntax of the wildcard deny** is fixed by the content reference when `spheres.json` is added.
+- **Isle combat rows** (gear, prestige combat bonus, pets in combat) are `unverified` in Android.
 
 ## Decision log
 
@@ -498,3 +500,7 @@ pub enum FailReason { Chance }
   the yes/no `group_conflict` (block or replace at the limit is still open). The Elder Isle rule is data: the realm sphere declares what it
   forbids through parameters with wildcards, for example `forbid: { blessings: "*", ... }`, with exceptions, so the selector additions
   `except` and `kinds` are kept. Syntax, wildcard range and the full Isle list are open. Tracked in the desktop `docs/sdk/open-decisions.md`.
+- `2026-12-10` — authors' decisions on every former open question (see *Decided (2026-12-10)*): Isle rule A as a wildcard deny over
+  sources, blessing limit refuses with an explicit `replace`, allow rules kept with `overridable` denies, pouch lock confirmed, signature
+  demotion in the SDK `integrity` module, Ironman copied from Android, all proposed additions kept except `group_conflict`. "Forbid" is
+  not used; the term is **deny**. Luck intervention renamed chaos intervention (`core/entropy`).

@@ -92,11 +92,15 @@ All items were accepted by the authors on 2026-12-07; they are the proposal, not
 - **M10 Curves.** A new table `curves.json`; each curve is an object with its own id and a required author-facing `doc`; a milestone entry points
   at a curve by id. A curve maps stacks `n` to a scale `s`: for `add` entries `total = value * s`; for `mul` entries
   `factor = 1 + (value - 1) * s`; with no curve `s = n` (linear). Allowed forms use only `+ - * /`: `linear`, `table` (step or
-  piecewise-linear points) and `diminishing` `n / (n + k)`. No `exp`/`ln`/`pow` (their last digits differ between platforms and
+  piecewise-linear points), `diminishing` `n / (n + k)` and, added 2026-12-10 for the chaos intervention curve of `core/entropy`,
+  `quadratic { coefficient }` (`s = coefficient * n * n`). No `exp`/`ln`/`pow` (their last digits differ between platforms and
   would desync saves and replays).
 - **M11 Variables.** A new table `variables.json` of named numbers with a required author-facing `doc` each. Mods can override through content
   layers. Resolved at **load** (zero runtime cost). Referenced as `{ "var": "name" }` in numeric fields of milestones, curves and
-  modifier values. **Flat**: no expressions, no variable referring to another. Live game state (max health, copies owned) is **not**
+  modifier values (and, decided 2026-12-10, in any numeric content field that the content reference marks as referable, such as warp
+  costs). **No expressions**; a variable **may refer to another variable** (`{ "var": "other" }` as its value, decided 2026-12-10), chains
+  are resolved at load and a cycle is an error (V49). IDs are not variables: they stay plain strings typed by their field (ADR 0006); a
+  field that can name entries of several kinds writes `table:key`. Live game state (max health, copies owned) is **not**
   a variable but a named predicate/measure from the closed vocabulary.
 - **M12 Registry and cache.** All modifiers are aggregated into one structure. Each term keeps an origin pointer (table, key, entry
   index), its activation stage, the milestone stacks reached and an optional `desc_key` (a localization key, never a string; if
@@ -209,10 +213,11 @@ pub fn curve_scale(curve: Option<&CurveData>, n: u32) -> f64;               // O
    `Mul(1 + (value - 1) * s)`. Without a curve `s = n as f64`.
 4. **Curves.** `linear`: `s = slope * n`. `table`/`step`: `s` of the last point with `n_i <= n`, 0 before the first point. `table`/
    `piecewise`: between points `s = s0 + (s1 - s0) * (n - n0) / (n1 - n0)`, from an implicit `(0, 0)` before the first point,
-   held at the last point beyond it. Lookup is a binary search (`partition_point`). `diminishing`: `s = n / (n + k)`. Only IEEE
+   held at the last point beyond it. Lookup is a binary search (`partition_point`). `diminishing`: `s = n / (n + k)`. `quadratic`: `s = coefficient * n * n`. Only IEEE
    `+ - * /` on `f64` (no fused operations, no libm calls), so every platform gives the same bits.
-5. **Variables.** Resolved when content (all layers) is merged: every `{ "var": ... }` is replaced by the number. The merged
-   `variables.json` is flat; a value that is not a number is an error. The shipped table contains at least `max_stacks`.
+5. **Variables.** Resolved when content (all layers) is merged: every `{ "var": ... }` is replaced by the number. A variable whose
+   value is another `{ "var": ... }` is followed to a number (depth-first, visited set); a cycle or a value that ends in a non-number is an
+   error. The shipped table contains at least `max_stacks`.
 6. **Source and trace.** The stage selects the source (M4). `Provenance::Item(key)` is kept; the trace step gains the `TermOrigin`,
    `stacks` and `desc_key` through `RegisteredTerm`, so the Bonuses screen can show "Lucky Charm (entry 0), 3 stacks, owned".
    Rank only orders the trace and the sequence of `mul` terms; `add` terms sum regardless of rank.
@@ -301,7 +306,7 @@ Ids continue after V26-V35 (`core/currencies.md`) and V36-V41 (`core/sockets-and
 | V46 | error | `milestones` on an entry with activation `inactive` (dead content), or a `milestones.curve` on an entry without rows. |
 | V47 | error | A repeating row without `stack_max` on its entry; `stack_max` is 0; `stack_max` exceeds the global `max_stacks`. |
 | V48 | error | `per.every` is not a positive integer after variable resolution; `measure` is not in the closed list; an entity is not `self` or `player` / `player.self`. |
-| V49 | error | A `{ "var": ... }` names no variable; a variable is not a finite number; a variable refers to another (value not a plain number); `variables.json` lacks `max_stacks` or it is not a positive integer. |
+| V49 | error | A `{ "var": ... }` names no variable; a variable is not a finite number; variables refer to each other in a cycle, or a chain ends in a value that is not a number; `variables.json` lacks `max_stacks` or it is not a positive integer. |
 | V50 | error | A `has_in_inventory` / `max_health` leaf has a zero `amount`, a non-finite value, or an item key that is not in the item universe (the `self` entity needs no key). |
 | V51 | error | Curve form errors: `table` with no points, with non-increasing `n`, or a non-finite `s`; `diminishing` with `k <= 0`; `linear` with a non-finite slope; an unknown form (no `exp`/`ln`/`pow` form exists). |
 | V52 | error | A `mul` milestone entry whose factor `1 + (value - 1) * s` is not positive for `s` at `stack_max` (a table is checked at its points and at `stack_max`); an `add` entry whose total is not finite. |
@@ -399,7 +404,7 @@ stack stay unaffected.
   `every = 50` does not bump it; (d) equipping an item rebuilds only `Equipment` terms (the `Owned` and `Exists` term vectors keep
   their allocation and identity); (e) blessing expiry through `next_wakeup()` bumps the version once; (f) a registry built
   incrementally equals a registry built from scratch for a random sequence of 1000 state changes (full-rebuild oracle).
-- **Variables.** An override from a higher layer changes the resolved `every`; a variable referring to another is V49; the resolved
+- **Variables.** An override from a higher layer changes the resolved `every`; a chain of variables resolves to the last number; a cycle is V49; the resolved
   numbers contain no `Var` nodes at runtime.
 - **Content.** One positive and one negative fixture per rule V42-V54; the shipped content has no V42-V54 error or warning.
 - **Sigil relation.** A sigil on an equipped host is active, on an unequipped host dormant (D16), independent of any `owned` entry
@@ -437,3 +442,5 @@ stack stay unaffected.
   recorded as the design, not as questions. Validator ids V42-V54 continue after `core/sockets-and-sigils.md` (V36-V41).
 - `2026-12-07` — naming rule applied: variables and curves use `doc` (author-facing, required, V53); `desc_key` stays the player-facing
   text key of a modifier entry.
+- `2026-12-10` — authors' decisions from the Phase 3 grilling (desktop `docs/sdk/open-decisions.md`, Q32, Q35): variables may refer to
+  variables (no arithmetic, cycles rejected by V49); `table:key` where a field names several kinds; the curve form `quadratic` added.

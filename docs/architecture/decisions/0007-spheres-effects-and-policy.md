@@ -17,13 +17,14 @@ Details live in the proposal [`core/spheres-and-effects`](../../proposals/core/s
 - A **sphere** is a named bundle of rules, modifiers and traits the player is in; several at once. Kinds: game mode, realm (exactly one
   active, a group), event. Spheres are content (`spheres.json`); the activation kinds are closed in code (`chosen_at_start`, `travel`,
   timed/calendar, `always`). Ironman and the Elder Isle are content spheres, not flags.
-- An **effect** is a timed or charged bonus (`effects.json`): modifiers, rules, traits, a duration or charges, a `group` (one active per
-  group), `refresh` (extend, replace, stack), `stack_max`, `upgrades_to`. Potions stay items; a `consumable` trait names the effect.
+- An **effect** is a timed or charged bonus (`effects.json`): modifiers, rules, traits, a duration or charges, a `group` (at most the group's limit
+  active; the blessing limit is a variable, default 1), `refresh` (extend, replace, stack), `stack_max`, `upgrades_to`. Potions stay items; a `consumable` trait names the effect.
 - The **active set** is one list of `{ source, since, until?, param? }` with `Until = At(game time) | SessionEnd | Charges(n)`. A session
   uses the set active at its start.
-- The **policy**: rules `{ effect: allow | deny, action, selector }`, default allow, deny overrides, `extends` inheritance, every decision
+- The **policy**: rules `{ effect: allow | deny { overridable }, action, selector }`, default allow, a deny wins unless it is
+  overridable and an allow lifts it, `extends` inheritance, every decision
   carries a reason. Actions are a closed list in code; selectors are content. Decisions are cached per active-set version; the modifier
-  filter (action `apply_modifier`) is compiled to a per-term bitmask. `SkipReason` is `Sphere(SphereId) | OtherScope`.
+  filter (action `apply_modifier`) is compiled to a per-term bitmask. `SkipReason` is `Denied(ActiveSourceId) | OtherScope` (widened 2026-12-10).
 - `Grant::Effect { effect, op: Apply | Extend | Refresh | Upgrade }` lets any granting source apply effects. In combat only potions of
   the equipped pouch are usable; the pouch is read-only during combat; `fail_chance` and failure outcomes are decided.
 
@@ -35,13 +36,10 @@ Details live in the proposal [`core/spheres-and-effects`](../../proposals/core/s
 - Validator rules V60-V66; the kinds `EffectDuration`, `ApplyFailChance`, `PouchSlots` are added to `ModifierKind`.
 - Proposals to update with decision-log entries: `core/modifiers`, `core/currencies`, `core/sockets-and-sigils` (already logged 2026-12-08).
 
-### Open questions for the authors
+### Decided on 2026-12-10
 
-All in the proposal's *Open questions*:
-
-- Which Elder Isle rule: faithful, tag-driven or simple (question 1).
-- Blessing conflict: Android refuses a different blessing (`AlreadyActive`) and only extends the same one; the decision text assumed
-  replace (question 2).
-- Keep allow rules; pouch lock until settlement; save signature demotion; `auto_use` leaves (questions 3-6).
-- The mechanisms added beyond the decisions: selector `except` and `kinds`, `EffectActive`, extra actions, `group_conflict`,
-  `modifier_source`, `EffectDuration`, `SphereActivation` and `CalendarWindow`, effect `requires`, `EffectRef::ActiveInGroup` (question 9).
+The former open questions are answered in the proposal (*Decided (2026-12-10)*): the Elder Isle denies exactly what Android skips, written as a
+wildcard deny over modifier sources with `except` and `kinds`; at the blessing limit a different blessing is refused and replaced only when
+the player names it (`replace`); allow rules stay and lift only overridable denies, Ironman denies are final; the pouch stays locked until
+settlement; the signature demotion lives in the SDK `integrity` module ([ADR 0010](0010-save-integrity-module.md)); Ironman copies Android;
+every added mechanism is kept except `group_conflict`.

@@ -19,8 +19,13 @@ seeded stream used by `simulate` is [ADR 0009](0009-chances-entropy-and-luck.md)
   cycle that has work.
 - **Offline settlement** is a trait on a game-mode sphere (the base sphere sets the default): `segmented` (first), `simulate`
   (segments plus a stochastic draw, no reduction), `essence` (time essence turned into warp; last). Cuts only at active-set changes, rates
-  fixed per segment. `offline_efficiency` (variable and modifier `OfflineEfficiency`) and `offline_cap` (variable with layers and modifier
-  `OfflineCap`) are variables, not constants. Names: `time_essence` and `elder_essence`, never "essence" alone. All expiry is in game time.
+  fixed per segment. `offline_efficiency` is a base variable (default 1.0) that the save's modifiers (`OfflineEfficiency`) raise or lower, above
+  1.0 too, and it applies to every strategy; `offline_cap` (variable with layers and modifier `OfflineCap`) is optional and unset by
+  default. Names: `time_essence` and `elder_essence`, never "essence" alone. All expiry is in game time.
+- (2026-12-10) The game clock always runs; real time is used for the save stamps (previous and current save), for resets and windows of
+  categories set to `real`, and for time away at load and wake-up; a negative time away is zero. Each reward-limiting category (daily,
+  guild and weekly quests, bounty refresh and refill, daily and purchase limits, event windows) has a clock kind `game | real`, default
+  `real`. The base game does not continue after the queue (`continue_last: false`).
 
 ## Consequences
 
@@ -31,13 +36,9 @@ seeded stream used by `simulate` is [ADR 0009](0009-chances-entropy-and-luck.md)
   `ContentDuration` form for every duration in content.
 - Android's queue drain, `backdateMs` plumbing and lazy expiry disappear at adoption step 3; alarms stay in the client, driven by `next_wakeup()`.
 
-### Open questions for the authors
+### Decided on 2026-12-10
 
-All in the proposal's *Open questions*:
-
-- Does the base game mode continue the last activity after the plan ran out (`continue_last`), and the base `offline_cap` and
-  `offline_efficiency` (questions 1-2).
-- Do event windows and daily resets follow warp (question 3); the warp cost model and the `essence` conversion (question 4); cycle length
-  against frames (question 5).
-- The mechanisms added beyond the decisions: the Part A / Part B split, removing the queue drain, `clock_trust` capping game time, a clock
-  set backwards holding game time, the `hours` duration form (question 8).
+The former open questions are answered in the proposal (*Decided (2026-12-10)*): no `continue_last`, no cap, a per-save modifiable
+efficiency, a clock kind per category, warp values starting as references to `ticks_per_game_second` (to be revisited after currencies
+and playtesting) with no maximum duration, a one-minute cycle, and every added mechanism kept. Still open: whether `clock_trust` applies
+to every game mode or only to Ironman.

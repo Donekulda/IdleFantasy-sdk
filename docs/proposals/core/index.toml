@@ -129,8 +129,8 @@ reference = "acb5e303"
 
 [[documents]]
 path = "entropy.md"
-title = "Proposal: Chances, entropy and luck intervention"
-summary = "Origin of Android's unseeded rolls and float chances, and how integer chances on a per-save scale, seeded Rolls helpers, entropy and luck intervention replace them."
+title = "Proposal: Chances, entropy and chaos intervention"
+summary = "Origin of Android's unseeded rolls and float chances, and how integer chances on a per-save scale, seeded Rolls helpers, entropy and chaos intervention replace them."
 status = "draft"
 decision = "accepted"
 fidelity = "reinterpreted"
@@ -141,4 +141,14 @@ origin = [
   "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
   "app/src/main/kotlin/com/fantasyidler/repository/QueuedSessionStarter.kt",
 ]
+reference = "acb5e303"
+
+[[documents]]
+path = "luck.md"
+title = "Proposal: Luck and anti-luck of entities and territories"
+summary = "New mechanic: luck and anti-luck on the player, enemies and territories, compared per roll, damped by anti-luck, acting on chances, random loot and critical hits; switchable at build and run time."
+status = "draft"
+decision = "accepted"
+fidelity = "reinterpreted"
+origin = []
 reference = "acb5e303"
