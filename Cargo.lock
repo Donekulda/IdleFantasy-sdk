@@ -163,6 +163,7 @@ version = "0.1.0"
 dependencies = [
  "if-content",
  "proptest",
+ "serde",
  "serde_json",
  "thiserror",
 ]
