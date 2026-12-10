@@ -100,7 +100,7 @@ impl Traits {
     pub fn food(&self) -> Option<u32> {
         self.known.iter().find_map(|t| match t {
             Trait::Food { heals } => Some(*heals),
-            _ => None,
+            Trait::TwoHanded => None,
         })
     }
 

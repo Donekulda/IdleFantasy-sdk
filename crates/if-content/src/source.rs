@@ -79,6 +79,10 @@ impl DirSource {
 }
 
 #[cfg(feature = "fs")]
+#[allow(
+    clippy::disallowed_methods,
+    reason = "the opt-in `fs` feature is the one place the SDK reads a directory"
+)]
 impl ContentSource for DirSource {
     fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
         std::fs::read_to_string(self.0.join(path))

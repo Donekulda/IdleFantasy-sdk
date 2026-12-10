@@ -1,5 +1,10 @@
 //! Cross-reference validation: every key one file uses to point at another must resolve.
 
+#![allow(
+    clippy::wildcard_imports,
+    reason = "the schema module re-exports every content type"
+)]
+
 use std::collections::BTreeSet;
 
 use crate::schema::*;
@@ -8,7 +13,7 @@ use crate::{Content, ValidationIssue, ValidationReport};
 
 struct Check<'a> {
     c: &'a Content,
-    items: BTreeSet<String>,
+    items: BTreeSet<ItemId>,
     issues: Vec<ValidationIssue>,
     warnings: Vec<ValidationIssue>,
 }
@@ -38,8 +43,12 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
 }
 
 /// Every key an inventory can hold.
-fn item_universe(c: &Content) -> BTreeSet<String> {
-    let mut s: BTreeSet<String> = UNLISTED_ITEMS.iter().map(|s| (*s).to_owned()).collect();
+fn item_universe(c: &Content) -> BTreeSet<ItemId> {
+    let mut s: BTreeSet<ItemId> = UNLISTED_ITEMS.iter().map(|s| ItemId::from(*s)).collect();
+    // Recipe keys are recipe ids; in these tables the key is also the item the recipe makes.
+    let made = |keys: Vec<&RecipeId>| -> Vec<ItemId> {
+        keys.into_iter().map(|k| ItemId::from(k.as_str())).collect()
+    };
     s.extend(c.item_categories.values().flatten().cloned());
     s.extend(c.equipment.keys().cloned());
     s.extend(c.ores.keys().cloned());
@@ -53,13 +62,13 @@ fn item_universe(c: &Content) -> BTreeSet<String> {
         s.insert(r.raw_item.clone());
         s.insert(r.cooked_item.clone());
     }
-    s.extend(c.smithing_recipes.keys().cloned());
-    s.extend(c.fletching_recipes.keys().cloned());
-    s.extend(c.crafting_recipes.keys().cloned());
-    s.extend(c.construction_recipes.keys().cloned());
+    s.extend(made(c.smithing_recipes.keys().collect()));
+    s.extend(made(c.fletching_recipes.keys().collect()));
+    s.extend(made(c.crafting_recipes.keys().collect()));
+    s.extend(made(c.construction_recipes.keys().collect()));
     for k in c.herblore_recipes.keys() {
-        s.insert(k.clone());
-        s.insert(format!("enhanced_{k}"));
+        s.insert(ItemId::from(k.as_str()));
+        s.insert(ItemId::from(format!("enhanced_{k}")));
     }
     for crop in c.crops.values() {
         s.insert(crop.id.clone());
@@ -79,11 +88,12 @@ impl Check<'_> {
     fn issue(
         &self,
         table: Table,
-        entry: &str,
+        entry: &(impl AsRef<str> + ?Sized),
         path: &str,
         message: impl Into<String>,
     ) -> ValidationIssue {
         let c = self.c;
+        let entry = entry.as_ref();
         let (layer, file) = match c.origin(table, entry) {
             Some(o) => (c.layers()[o.layer].name.clone(), o.path.to_string()),
             None => (
@@ -109,29 +119,61 @@ impl Check<'_> {
     }
 
     /// Reports an error: content that cannot be used.
-    fn bad(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+    fn bad(
+        &mut self,
+        table: Table,
+        entry: &(impl AsRef<str> + ?Sized),
+        path: &str,
+        message: impl Into<String>,
+    ) {
         let issue = self.issue(table, entry, path, message);
         self.issues.push(issue);
     }
 
     /// Reports a warning: tolerated for mods, rejected by CI for the shipped base.
-    fn warn(&mut self, table: Table, entry: &str, path: &str, message: impl Into<String>) {
+    fn warn(
+        &mut self,
+        table: Table,
+        entry: &(impl AsRef<str> + ?Sized),
+        path: &str,
+        message: impl Into<String>,
+    ) {
         let issue = self.issue(table, entry, path, message);
         self.warnings.push(issue);
     }
 
-    fn item(&mut self, table: Table, entry: &str, path: &str, item: &str) {
+    fn item(
+        &mut self,
+        table: Table,
+        entry: &(impl AsRef<str> + ?Sized),
+        path: &str,
+        item: &ItemId,
+    ) {
         if !self.items.contains(item) {
             self.bad(table, entry, path, format!("unknown item `{item}`"));
         }
     }
 
-    fn skill(&mut self, table: Table, entry: &str, path: &str, skill: &str) {
+    fn skill(
+        &mut self,
+        table: Table,
+        entry: &(impl AsRef<str> + ?Sized),
+        path: &str,
+        skill: &SkillId,
+    ) {
         self.skill_or(table, entry, path, skill, &[]);
     }
 
     /// A skill key, or one of the `extra` context-specific pseudo values.
-    fn skill_or(&mut self, table: Table, entry: &str, path: &str, skill: &str, extra: &[&str]) {
+    fn skill_or(
+        &mut self,
+        table: Table,
+        entry: &(impl AsRef<str> + ?Sized),
+        path: &str,
+        skill: &(impl AsRef<str> + ?Sized),
+        extra: &[&str],
+    ) {
+        let skill = skill.as_ref();
         if !SKILLS.contains(&skill) && !extra.contains(&skill) {
             self.bad(table, entry, path, format!("unknown skill `{skill}`"));
         }
@@ -140,9 +182,9 @@ impl Check<'_> {
     fn items_of<'m>(
         &mut self,
         table: Table,
-        entry: &str,
+        entry: &(impl AsRef<str> + ?Sized),
         path: &str,
-        map: impl IntoIterator<Item = &'m String>,
+        map: impl IntoIterator<Item = &'m ItemId>,
     ) {
         for item in map {
             self.item(table, entry, &format!("{path}.{item}"), item);
@@ -152,9 +194,9 @@ impl Check<'_> {
     fn skills_of<'m>(
         &mut self,
         table: Table,
-        entry: &str,
+        entry: &(impl AsRef<str> + ?Sized),
         path: &str,
-        map: impl IntoIterator<Item = &'m String>,
+        map: impl IntoIterator<Item = &'m SkillId>,
     ) {
         self.skills_of_or(table, entry, path, map, &[]);
     }
@@ -162,9 +204,9 @@ impl Check<'_> {
     fn skills_of_or<'m>(
         &mut self,
         table: Table,
-        entry: &str,
+        entry: &(impl AsRef<str> + ?Sized),
         path: &str,
-        map: impl IntoIterator<Item = &'m String>,
+        map: impl IntoIterator<Item = &'m SkillId>,
         extra: &[&str],
     ) {
         for skill in map {
@@ -210,7 +252,7 @@ impl Check<'_> {
             self.tags(k, e);
             if let Some(r) = &e.infinite_runes
                 && r != "all"
-                && !c.runes.contains_key(r)
+                && !c.runes.contains_key(r.as_str())
             {
                 self.bad(t, k, "infinite_runes", format!("unknown rune `{r}`"));
             }
@@ -230,7 +272,7 @@ impl Check<'_> {
 
     /// Tag rules (V21): a tag is a non-empty string without surrounding whitespace (error); repeating a tag on one
     /// item is a warning.
-    fn tags(&mut self, key: &str, e: &EquipmentData) {
+    fn tags(&mut self, key: &ItemId, e: &EquipmentData) {
         let t = Table::Equipment;
         let mut seen = BTreeSet::new();
         for (i, tag) in e.tags.iter().enumerate() {
@@ -254,7 +296,7 @@ impl Check<'_> {
     fn modifier_list(
         &mut self,
         t: Table,
-        key: &str,
+        key: &(impl AsRef<str> + ?Sized),
         prefix: &str,
         list: &[GearModifier],
         heirloom: bool,
@@ -334,7 +376,7 @@ impl Check<'_> {
     }
 
     /// Gear boost rules (V20) for one item: the modifier list rules plus the heirloom base-stat warnings.
-    fn gear_modifiers(&mut self, key: &str, e: &EquipmentData) {
+    fn gear_modifiers(&mut self, key: &ItemId, e: &EquipmentData) {
         let t = Table::Equipment;
         let heirloom = e.heirloom_skill.is_some();
         self.modifier_list(t, key, "modifiers", &e.modifiers, heirloom);
@@ -392,7 +434,7 @@ impl Check<'_> {
             let t = Table::FletchingRecipes;
             self.items_of(t, k, "materials", r.materials.keys());
             self.skills_of(t, k, "requirements", r.requirements.keys());
-            if &r.item_name != k {
+            if r.item_name.as_str() != k.as_str() {
                 let message = format!("`{}` differs from the key", r.item_name);
                 self.bad(t, k, "item_name", message);
             }
@@ -449,7 +491,7 @@ impl Check<'_> {
                     self.bad(t, k, field, format!("unknown dungeon `{dn}`"));
                 }
             }
-            if (d.note_texts.len() as u32) < d.note_threshold {
+            if u32::try_from(d.note_texts.len()).unwrap_or(u32::MAX) < d.note_threshold {
                 let message = "fewer note texts than `note_threshold`";
                 self.bad(t, k, "note_texts", message);
             }
@@ -508,6 +550,10 @@ impl Check<'_> {
         }
     }
 
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one flat pass over the world tables, one block per table"
+    )]
     fn world(&mut self) {
         let c = self.c;
         for (k, p) in &c.carnival_prizes {
@@ -714,12 +760,11 @@ impl Check<'_> {
                     (false, true) => {
                         let mut found = Vec::new();
                         for (i, item) in selector.items.iter().enumerate() {
-                            match c.equipment.get(item) {
-                                Some(e) => found.push(e),
-                                None => {
-                                    let at = format!("selector.items[{i}]");
-                                    self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
-                                }
+                            if let Some(e) = c.equipment.get(item) {
+                                found.push(e);
+                            } else {
+                                let at = format!("selector.items[{i}]");
+                                self.bad(t, k, &at, format!("unknown equipment item `{item}`"));
                             }
                         }
                         found
@@ -778,7 +823,7 @@ impl Check<'_> {
     }
 
     /// Warnings that depend on how the rows of a set combine.
-    fn stacking_warnings(&mut self, key: &str, set: &EquipmentSetData) {
+    fn stacking_warnings(&mut self, key: &EquipmentSetId, set: &EquipmentSetData) {
         let t = Table::EquipmentSets;
         let target = |m: &GearModifier| (m.kind, m.skill.clone(), m.stat);
         for (i, row) in set.thresholds.iter().enumerate().skip(1) {
@@ -829,7 +874,7 @@ impl Check<'_> {
             let Some(style) = armour_style(&r.kind) else {
                 continue;
             };
-            let Some(item) = c.equipment.get(k) else {
+            let Some(item) = c.equipment.get(k.as_str()) else {
                 let message = format!("armour recipe `{k}` has no equipment entry");
                 self.bad(Table::CraftingRecipes, k, "", message);
                 continue;
@@ -879,8 +924,8 @@ impl Check<'_> {
             sources.extend(npc.loot_table.iter().map(|l| l.item.as_str()));
         }
         sources.extend(c.trees.values().map(|t| t.log_name.as_str()));
-        sources.extend(c.runes.keys().map(String::as_str));
-        sources.extend(c.crafting_recipes.keys().map(String::as_str));
+        sources.extend(c.runes.keys().map(ItemId::as_str));
+        sources.extend(c.crafting_recipes.keys().map(RecipeId::as_str));
         for (k, r) in &c.crafting_recipes {
             if armour_style(&r.kind).is_none() && r.kind != "material" {
                 continue;
@@ -896,7 +941,7 @@ impl Check<'_> {
         }
     }
 
-    fn recipe_exists(&self, key: &str) -> bool {
+    fn recipe_exists(&self, key: &RecipeId) -> bool {
         let c = self.c;
         c.smithing_recipes.contains_key(key)
             || c.fletching_recipes.contains_key(key)

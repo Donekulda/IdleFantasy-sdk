@@ -16,7 +16,7 @@ status = "draft"
 [[documents]]
 path = "testing.md"
 title = "Testing"
-summary = "Continuous integration; later parity, property and scenario testing."
+summary = "Test kinds and conventions, fixtures, the determinism and docs index checks, the MSRV job and CI."
 status = "draft"
 
 [[folders]]

@@ -16,7 +16,7 @@ use std::fmt;
 use serde::de::{self, Deserialize, Deserializer, IgnoredAny, MapAccess, SeqAccess, Visitor};
 use serde::ser::{Serialize, SerializeMap, Serializer};
 
-use crate::schema::Key;
+use crate::schema::{GuildId, Key, SkillId};
 use crate::table::Table;
 
 /// A boolean expression over player state. Operators short-circuit when evaluated.
@@ -45,7 +45,7 @@ pub enum Requirement {
     },
     /// The skill's level is at least `level`.
     SkillLevel {
-        skill: Key,
+        skill: SkillId,
         level: u32,
     },
     /// The sum of all skill levels is at least this.
@@ -54,7 +54,7 @@ pub enum Requirement {
     CombatLevel(u32),
     /// The guild's level is at least `level`. Guild keys are skill keys and combat guild keys.
     GuildLevel {
-        guild: Key,
+        guild: GuildId,
         level: u32,
     },
     /// The player state carries this flag (story progress, a one-off event, ...).
@@ -77,10 +77,10 @@ impl Default for Requirement {
 
 /// The player state a [`Requirement`] is evaluated against. Implemented by the engine (Phase 3) and by tests.
 pub trait RequirementState {
-    fn skill_level(&self, skill: &str) -> u32;
+    fn skill_level(&self, skill: &SkillId) -> u32;
     fn total_level(&self) -> u32;
     fn combat_level(&self) -> u32;
-    fn guild_level(&self, guild: &str) -> u32;
+    fn guild_level(&self, guild: &GuildId) -> u32;
     fn has_flag(&self, flag: &str) -> bool;
     fn has_entry(&self, table: Table, key: &str) -> bool;
     fn badges(&self) -> u32;
@@ -107,6 +107,7 @@ impl Requirement {
     }
 
     /// `and` of `self` and `more`, flattening nested `and`s and dropping always-met operands.
+    #[must_use]
     pub fn and(self, more: impl IntoIterator<Item = Requirement>) -> Self {
         let mut all = Vec::new();
         for r in std::iter::once(self).chain(more) {
@@ -251,13 +252,13 @@ struct ThresholdJson {
 
 #[derive(serde::Deserialize)]
 struct SkillLevelJson {
-    skill: Key,
+    skill: SkillId,
     level: u32,
 }
 
 #[derive(serde::Deserialize)]
 struct GuildLevelJson {
-    guild: Key,
+    guild: GuildId,
     level: u32,
 }
 
@@ -288,6 +289,8 @@ impl<'de> Deserialize<'de> for Requirement {
                 Ok(Requirement::And(list))
             }
 
+            #[allow(clippy::enum_glob_use, reason = "one arm per requirement tag")]
+            #[expect(clippy::items_after_statements, reason = "one arm per requirement tag")]
             fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Requirement, A::Error> {
                 let Some(tag) = map.next_key::<String>()? else {
                     return Err(de::Error::custom(
@@ -352,24 +355,24 @@ impl Serialize for Requirement {
         match self {
             Self::And(_) => unreachable!("serialized as a list above"),
             Self::Or(l) | Self::Nand(l) | Self::Nor(l) | Self::Xor(l) => {
-                map.serialize_entry(tag, l)?
+                map.serialize_entry(tag, l)?;
             }
             Self::Not(r) => map.serialize_entry(tag, r)?,
             Self::AtLeast { n, of } | Self::AtMost { n, of } => {
-                map.serialize_entry(tag, &ThresholdRef { n: *n, of })?
+                map.serialize_entry(tag, &ThresholdRef { n: *n, of })?;
             }
             Self::SkillLevel { skill, level } => {
-                map.serialize_entry(tag, &LevelRef("skill", skill, *level))?
+                map.serialize_entry(tag, &LevelRef("skill", skill.as_str(), *level))?;
             }
             Self::GuildLevel { guild, level } => {
-                map.serialize_entry(tag, &LevelRef("guild", guild, *level))?
+                map.serialize_entry(tag, &LevelRef("guild", guild.as_str(), *level))?;
             }
             Self::TotalLevel(n) | Self::CombatLevel(n) | Self::Badges(n) => {
-                map.serialize_entry(tag, n)?
+                map.serialize_entry(tag, n)?;
             }
             Self::Flag(flag) => map.serialize_entry(tag, flag)?,
             Self::Entry { table, key } => {
-                map.serialize_entry(tag, &EntryRefOut { table: *table, key })?
+                map.serialize_entry(tag, &EntryRefOut { table: *table, key })?;
             }
         }
         map.end()

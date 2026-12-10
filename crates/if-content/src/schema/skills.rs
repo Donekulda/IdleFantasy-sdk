@@ -3,7 +3,7 @@ use crate::{Requirement, Traits};
 
 use serde::{Deserialize, Serialize};
 
-use super::{ChanceDrop, Key, max_level, one};
+use super::{AgilityCourseId, ChanceDrop, ItemId, Key, SkillId, ThievingNpcId, max_level, one};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct XpRange {
@@ -16,7 +16,7 @@ pub struct XpRange {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(from = "SkillFile", into = "SkillFile")]
 pub struct SkillData {
-    pub name: Key,
+    pub name: SkillId,
     pub display_name: String,
     pub description: String,
     pub max_level: u32,
@@ -33,7 +33,7 @@ pub struct GatheringData {
 /// On-disk shape of a skill file.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct SkillFile {
-    name: Key,
+    name: SkillId,
     display_name: String,
     description: String,
     #[serde(default = "max_level")]
@@ -91,7 +91,7 @@ pub struct OreData {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TreeData {
     pub display_name: String,
-    pub log_name: Key,
+    pub log_name: ItemId,
     pub log_display_name: String,
     pub level_required: u32,
     pub xp_per_log: u32,
@@ -139,7 +139,7 @@ pub struct LogData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AgilityCourseData {
-    pub name: Key,
+    pub name: AgilityCourseId,
     pub display_name: String,
     pub level_required: u32,
     pub xp_per_success: u32,
@@ -152,7 +152,7 @@ pub struct AgilityCourseData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BoneData {
-    pub name: Key,
+    pub name: ItemId,
     pub display_name: String,
     pub description: String,
     pub xp_per_bone: f64,
@@ -171,7 +171,7 @@ fn sixty() -> u32 {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ThievingLootEntry {
-    pub item: Key,
+    pub item: ItemId,
     pub chance: f64,
     #[serde(default = "one")]
     pub min_qty: u32,
@@ -181,7 +181,7 @@ pub struct ThievingLootEntry {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ThievingNpcData {
-    pub key: Key,
+    pub key: ThievingNpcId,
     pub display_name: String,
     pub level_required: u32,
     pub base_xp: u32,
@@ -196,10 +196,10 @@ pub struct ThievingNpcData {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CropData {
-    pub id: Key,
+    pub id: ItemId,
     pub display_name: String,
     pub emoji: String,
-    pub seed_name: Key,
+    pub seed_name: ItemId,
     pub growth_time_hours: u32,
     pub farming_level_required: u32,
     pub planting_xp: u32,
@@ -227,7 +227,7 @@ pub struct SmithingRecipe {
     pub kind: String,
     pub display_name: String,
     pub level_required: u32,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
@@ -239,8 +239,8 @@ pub struct SmithingRecipe {
 /// Cooking recipe (`recipes/cooking.json`): raw to cooked.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CookingRecipe {
-    pub raw_item: Key,
-    pub cooked_item: Key,
+    pub raw_item: ItemId,
+    pub cooked_item: ItemId,
     pub display_name: String,
     pub level_required: u32,
     pub xp_per_item: f64,
@@ -257,13 +257,13 @@ pub struct CookingRecipe {
 /// Fletching recipe (`recipes/fletching.json`): bows, arrows and components.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FletchingRecipe {
-    pub item_name: Key,
+    pub item_name: ItemId,
     pub display_name: String,
     #[serde(rename = "type")]
     pub kind: String,
     pub level_required: u32,
     pub xp_per_item: f64,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     pub output_quantity: u32,
     pub time_per_batch: u32,
     #[serde(default)]
@@ -273,7 +273,7 @@ pub struct FletchingRecipe {
     #[serde(default)]
     pub strength_bonus: Option<i32>,
     #[serde(default)]
-    pub requirements: KeyMap<Key, u32>,
+    pub requirements: KeyMap<SkillId, u32>,
     /// Gate of this entry (ADR 0002); legacy gate fields are folded into it at load.
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
     pub requires: Requirement,
@@ -286,7 +286,7 @@ pub struct CraftingRecipe {
     pub kind: String,
     pub display_name: String,
     pub level_required: u32,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
@@ -300,7 +300,7 @@ pub struct CraftingRecipe {
 pub struct ConstructionRecipe {
     pub display_name: String,
     pub level_required: u32,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     pub output_quantity: u32,
     pub xp_per_item: f64,
     pub time_per_item: u32,
@@ -314,7 +314,7 @@ pub struct ConstructionRecipe {
 pub struct HerbloreRecipe {
     pub display_name: String,
     pub level_required: u32,
-    pub materials: KeyMap<Key, u32>,
+    pub materials: KeyMap<ItemId, u32>,
     #[serde(default = "one")]
     pub output_quantity: u32,
     pub xp_per_item: f64,

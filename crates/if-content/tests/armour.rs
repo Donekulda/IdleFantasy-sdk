@@ -11,7 +11,7 @@ fn recipe_keys(c: &Content, kind: &str) -> Vec<String> {
     c.crafting_recipes
         .iter()
         .filter(|(_, r)| r.kind == kind)
-        .map(|(k, _)| k.clone())
+        .map(|(k, _)| k.to_string())
         .collect()
 }
 
@@ -50,7 +50,7 @@ fn shipped_content_passes_both_rules() {
 fn a_recipe_without_an_equipment_entry_is_an_error() {
     let mut c = base();
     let key = recipe_keys(&c, "ranged_armour").remove(0);
-    c.equipment.remove(&key);
+    c.equipment.remove(key.as_str());
     assert!(has(
         &errors(&c),
         &format!("armour recipe `{key}` has no equipment entry")
@@ -62,20 +62,26 @@ fn the_style_slot_and_offence_are_each_checked() {
     let mut c = base();
     let key = recipe_keys(&c, "ranged_armour").remove(0);
 
-    c.equipment.get_mut(&key).unwrap().combat_style = Some(CombatStyle::Attack);
+    c.equipment.get_mut(key.as_str()).unwrap().combat_style = Some(CombatStyle::Attack);
     assert!(has(&errors(&c), "must have combat_style Ranged"));
 
     let mut c = base();
-    c.equipment.get_mut(&key).unwrap().slot = EquipSlot::Weapon;
+    c.equipment.get_mut(key.as_str()).unwrap().slot = EquipSlot::Weapon;
     assert!(has(&errors(&c), "sits in slot Weapon"));
 
     let mut c = base();
-    c.equipment.get_mut(&key).unwrap().ranged_attack_bonus = None;
+    c.equipment
+        .get_mut(key.as_str())
+        .unwrap()
+        .ranged_attack_bonus = None;
     assert!(has(&errors(&c), "needs a Ranged offence bonus above 0"));
 
     let mut c = base();
     let magic = recipe_keys(&c, "magic_armour").remove(0);
-    c.equipment.get_mut(&magic).unwrap().magic_attack_bonus = Some(0);
+    c.equipment
+        .get_mut(magic.as_str())
+        .unwrap()
+        .magic_attack_bonus = Some(0);
     assert!(has(&errors(&c), "needs a Magic offence bonus above 0"));
 }
 
@@ -83,7 +89,7 @@ fn the_style_slot_and_offence_are_each_checked() {
 fn a_material_with_no_source_is_a_warning_not_an_error() {
     let mut c = base();
     let key = recipe_keys(&c, "ranged_armour").remove(0);
-    let material = c.crafting_recipes[&key]
+    let material = c.crafting_recipes[key.as_str()]
         .materials
         .keys()
         .next()

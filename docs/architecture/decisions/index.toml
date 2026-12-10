@@ -38,6 +38,12 @@ summary = "Activation stages as a closed enum with names in content, milestones 
 status = "draft"
 
 [[documents]]
+path = "0006-typed-ids.md"
+title = "ADR 0006: Typed IDs"
+summary = "One newtype per kind of content entry over a private Arc<str>, Borrow<str>, transparent serde, validated at the boundaries; table to ID kind mapping."
+status = "stable"
+
+[[documents]]
 path = "0007-spheres-effects-and-policy.md"
 title = "ADR 0007: Spheres, effects and the policy"
 summary = "Game modes, realms and events as spheres, timed bonuses as effects in one active set, and a deny-overrides policy with reasons replacing ironman and Elder Isle flags."

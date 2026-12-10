@@ -3,7 +3,11 @@ name = "if-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 description = "Idle Fantasy rules: pure, deterministic game maths (levels, prestige, modifiers, simulators)."
+
+[lints]
+workspace = true
 
 [dependencies]
 if-content = { workspace = true }

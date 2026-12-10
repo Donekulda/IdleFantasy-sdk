@@ -35,6 +35,10 @@ const fn spec(base: f64, unit: ValueUnit, min: Option<f64>, max: Option<f64>) ->
     }
 }
 
+#[expect(
+    clippy::match_same_arms,
+    reason = "one row per group of kinds reads as a table; equal rows are a coincidence of the values"
+)]
 pub const fn kind_spec(kind: ModifierKind) -> KindSpec {
     use ValueUnit::{Flat, Percent};
     match kind {

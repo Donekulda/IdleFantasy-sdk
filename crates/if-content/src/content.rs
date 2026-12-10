@@ -1,3 +1,8 @@
+#![allow(
+    clippy::wildcard_imports,
+    reason = "the schema module re-exports every content type"
+)]
+
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -20,52 +25,52 @@ use crate::table::Table;
 #[derive(Debug, Clone, PartialEq)]
 pub struct Content {
     /// `items.json`: item categories (`ores`, `bars`, `weapons`, ...) and their item keys.
-    pub item_categories: KeyMap<String, Vec<Key>>,
-    pub skills: KeyMap<Key, SkillData>,
-    pub ores: KeyMap<Key, OreData>,
-    pub trees: KeyMap<Key, TreeData>,
-    pub gems: KeyMap<Key, GemData>,
-    pub fish: KeyMap<Key, FishData>,
-    pub logs: KeyMap<Key, LogData>,
-    pub agility_courses: KeyMap<Key, AgilityCourseData>,
-    pub bones: KeyMap<Key, BoneData>,
-    pub runes: KeyMap<Key, RuneData>,
-    pub spells: KeyMap<Key, SpellData>,
-    pub crops: KeyMap<Key, CropData>,
-    pub thieving_npcs: KeyMap<Key, ThievingNpcData>,
-    pub enemies: KeyMap<Key, EnemyData>,
-    pub dungeons: KeyMap<Key, DungeonData>,
-    pub skilling_dungeons: KeyMap<Key, SkillingDungeonData>,
+    pub item_categories: KeyMap<ItemCategoryId, Vec<ItemId>>,
+    pub skills: KeyMap<SkillId, SkillData>,
+    pub ores: KeyMap<ItemId, OreData>,
+    pub trees: KeyMap<TreeId, TreeData>,
+    pub gems: KeyMap<ItemId, GemData>,
+    pub fish: KeyMap<ItemId, FishData>,
+    pub logs: KeyMap<ItemId, LogData>,
+    pub agility_courses: KeyMap<AgilityCourseId, AgilityCourseData>,
+    pub bones: KeyMap<ItemId, BoneData>,
+    pub runes: KeyMap<ItemId, RuneData>,
+    pub spells: KeyMap<SpellId, SpellData>,
+    pub crops: KeyMap<ItemId, CropData>,
+    pub thieving_npcs: KeyMap<ThievingNpcId, ThievingNpcData>,
+    pub enemies: KeyMap<EnemyId, EnemyData>,
+    pub dungeons: KeyMap<DungeonId, DungeonData>,
+    pub skilling_dungeons: KeyMap<SkillingDungeonId, SkillingDungeonData>,
     /// `raid_bosses.json`: bosses and raid bosses.
-    pub bosses: KeyMap<Key, BossData>,
+    pub bosses: KeyMap<BossId, BossData>,
     pub mercenaries: Vec<MercenaryData>,
-    pub equipment: KeyMap<Key, EquipmentData>,
-    pub equipment_sets: KeyMap<Key, EquipmentSetData>,
+    pub equipment: KeyMap<ItemId, EquipmentData>,
+    pub equipment_sets: KeyMap<EquipmentSetId, EquipmentSetData>,
     pub blessings: Vec<BlessingData>,
-    pub slayer_tasks: KeyMap<Key, SlayerTaskData>,
-    pub smithing_recipes: KeyMap<Key, SmithingRecipe>,
-    pub cooking_recipes: KeyMap<Key, CookingRecipe>,
-    pub fletching_recipes: KeyMap<Key, FletchingRecipe>,
-    pub crafting_recipes: KeyMap<Key, CraftingRecipe>,
-    pub herblore_recipes: KeyMap<Key, HerbloreRecipe>,
-    pub construction_recipes: KeyMap<Key, ConstructionRecipe>,
-    pub quests: KeyMap<Key, QuestData>,
+    pub slayer_tasks: KeyMap<EnemyId, SlayerTaskData>,
+    pub smithing_recipes: KeyMap<RecipeId, SmithingRecipe>,
+    pub cooking_recipes: KeyMap<RecipeId, CookingRecipe>,
+    pub fletching_recipes: KeyMap<RecipeId, FletchingRecipe>,
+    pub crafting_recipes: KeyMap<RecipeId, CraftingRecipe>,
+    pub herblore_recipes: KeyMap<RecipeId, HerbloreRecipe>,
+    pub construction_recipes: KeyMap<RecipeId, ConstructionRecipe>,
+    pub quests: KeyMap<QuestId, QuestData>,
     pub daily_quests: Vec<DailyQuestTemplate>,
     pub weekly_quests: Vec<WeeklyQuestTemplate>,
-    pub guild_quests: KeyMap<Key, GuildQuestData>,
+    pub guild_quests: KeyMap<GuildQuestId, GuildQuestData>,
     pub guild_daily_quests: Vec<GuildDailyTemplate>,
-    pub seasonal_events: KeyMap<Key, SeasonalEventData>,
-    pub pets: KeyMap<Key, PetData>,
+    pub seasonal_events: KeyMap<SeasonalEventId, SeasonalEventData>,
+    pub pets: KeyMap<PetId, PetData>,
     pub pet_arena: PetArenaData,
-    pub marketplace: KeyMap<Key, MarketplaceCategory>,
-    pub carnival_prizes: KeyMap<Key, CarnivalPrize>,
-    pub town_buildings: KeyMap<Key, TownBuildingData>,
+    pub marketplace: KeyMap<MarketCategoryId, MarketplaceCategory>,
+    pub carnival_prizes: KeyMap<CarnivalPrizeId, CarnivalPrize>,
+    pub town_buildings: KeyMap<BuildingId, TownBuildingData>,
     pub house_tiles: HouseTilesData,
     pub tower: TowerData,
     /// Trade routes sorted by `level_required`.
     pub trade_routes: Vec<TradeRouteData>,
     /// Prestige trees keyed by skill.
-    pub prestige_trees: KeyMap<Key, PrestigeSkillTreeData>,
+    pub prestige_trees: KeyMap<SkillId, PrestigeSkillTreeData>,
     layers: Vec<LayerInfo>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
@@ -125,6 +130,10 @@ impl Content {
     }
 
     /// Whether `table` has an entry `key`. Single-object tables have no keyed entries.
+    #[allow(
+        clippy::enum_glob_use,
+        reason = "one arm per table; the table names are the point"
+    )]
     pub fn contains(&self, table: Table, key: &str) -> bool {
         use Table::*;
         match table {
@@ -260,12 +269,23 @@ impl Content {
     }
 }
 
-fn keyed<T>(list: Vec<(Key, T)>) -> KeyMap<Key, T> {
+fn keyed<K: Ord, T>(list: Vec<(K, T)>) -> KeyMap<K, T> {
     list.into_iter().collect()
 }
 
-fn values<T>(list: Vec<(Key, T)>) -> Vec<T> {
+fn values<K, T>(list: Vec<(K, T)>) -> Vec<T> {
     list.into_iter().map(|(_, v)| v).collect()
+}
+
+/// What a table key must offer to be read from content: a typed ID (see [`crate::id`]).
+trait ContentKey:
+    Clone + Ord + std::fmt::Display + AsRef<str> + From<String> + serde::de::DeserializeOwned
+{
+}
+
+impl<K> ContentKey for K where
+    K: Clone + Ord + std::fmt::Display + AsRef<str> + From<String> + serde::de::DeserializeOwned
+{
 }
 
 /// The merge of all layers, table by table.
@@ -306,32 +326,32 @@ impl Loader<'_> {
     }
 
     /// Applies one layer's entry: `Some` replaces, `None` removes.
-    fn apply<T>(
+    fn apply<K: ContentKey, T>(
         &mut self,
         table: Table,
-        map: &mut KeyMap<Key, T>,
-        key: Key,
+        map: &mut KeyMap<K, T>,
+        key: K,
         value: Option<T>,
         origin: Origin,
     ) {
-        match value {
-            Some(v) => {
-                self.record(table, &key, Some(origin));
-                map.insert(key, v);
-            }
-            None => {
-                self.record(table, &key, None);
-                map.remove(&key);
-            }
+        if let Some(v) = value {
+            self.record(table, key.as_ref(), Some(origin));
+            map.insert(key, v);
+        } else {
+            self.record(table, key.as_ref(), None);
+            map.remove(&key);
         }
     }
 
     /// A JSON object keyed by entry key ([`crate::table::Shape::File`]).
-    fn map<T: DeserializeOwned>(&mut self, table: Table) -> Result<KeyMap<Key, T>, ContentError> {
+    fn map<K: ContentKey, T: DeserializeOwned>(
+        &mut self,
+        table: Table,
+    ) -> Result<KeyMap<K, T>, ContentError> {
         let path = table.shape().path();
         let mut map = KeyMap::new();
         for layer in self.layers_with(path)? {
-            let entries: KeyMap<Key, Option<T>> = self.parse(layer, path)?;
+            let entries: KeyMap<K, Option<T>> = self.parse(layer, path)?;
             for (key, value) in entries {
                 let origin = Origin {
                     layer,
@@ -344,11 +364,11 @@ impl Loader<'_> {
     }
 
     /// A folder with one object per file ([`crate::table::Shape::Family`]), keyed by `key`.
-    fn family<T: DeserializeOwned>(
+    fn family<K: ContentKey, T: DeserializeOwned>(
         &mut self,
         table: Table,
-        key: impl Fn(&T) -> Key,
-    ) -> Result<KeyMap<Key, T>, ContentError> {
+        key: impl Fn(&T) -> K,
+    ) -> Result<KeyMap<K, T>, ContentError> {
         let shape = table.shape();
         let dir = shape.path();
         let mut map = KeyMap::new();
@@ -365,13 +385,13 @@ impl Loader<'_> {
                 let k = match &value {
                     Some(v) => key(v),
                     // `<dir>/<stem>.json` holding `null` removes the entry `<stem>`.
-                    None => path[dir.len() + 1..path.len() - ".json".len()].to_owned(),
+                    None => K::from(path[dir.len() + 1..path.len() - ".json".len()].to_owned()),
                 };
                 if !seen.insert(k.clone()) {
                     return Err(ContentError::DuplicateName {
                         layer: self.layers[layer].info.name.clone(),
                         dir: dir.to_owned(),
-                        key: k,
+                        key: k.to_string(),
                     });
                 }
                 let origin = Origin {
@@ -386,14 +406,14 @@ impl Loader<'_> {
 
     /// A JSON array of entries carrying their id (`List`, `KeyedList` shapes). A later layer
     /// replaces the entry with the same id in place and appends new ids; entries cannot be removed.
-    fn list<T: DeserializeOwned>(
+    fn list<K: ContentKey, T: DeserializeOwned>(
         &mut self,
         table: Table,
-        key: impl Fn(&T) -> Key,
-    ) -> Result<Vec<(Key, T)>, ContentError> {
+        key: impl Fn(&T) -> K,
+    ) -> Result<Vec<(K, T)>, ContentError> {
         let path = table.shape().path();
-        let mut list: Vec<(Key, T)> = Vec::new();
-        let mut index: BTreeMap<Key, usize> = BTreeMap::new();
+        let mut list: Vec<(K, T)> = Vec::new();
+        let mut index: BTreeMap<K, usize> = BTreeMap::new();
         for layer in self.layers_with(path)? {
             let entries: Vec<T> = self.parse(layer, path)?;
             let mut seen = BTreeSet::new();
@@ -403,20 +423,19 @@ impl Loader<'_> {
                     return Err(ContentError::DuplicateKey {
                         layer: self.layers[layer].info.name.clone(),
                         path: path.to_owned(),
-                        key: k,
+                        key: k.to_string(),
                     });
                 }
                 let origin = Origin {
                     layer,
                     path: Cow::Borrowed(path),
                 };
-                self.record(table, &k, Some(origin));
-                match index.get(&k) {
-                    Some(&i) => list[i].1 = value,
-                    None => {
-                        index.insert(k.clone(), list.len());
-                        list.push((k, value));
-                    }
+                self.record(table, k.as_ref(), Some(origin));
+                if let Some(&i) = index.get(&k) {
+                    list[i].1 = value;
+                } else {
+                    index.insert(k.clone(), list.len());
+                    list.push((k, value));
                 }
             }
         }
@@ -442,6 +461,10 @@ impl Loader<'_> {
     }
 
     /// Every `.json` file a layer carries must belong to a table (or be ignored).
+    #[expect(
+        clippy::case_sensitive_file_extension_comparisons,
+        reason = "content file names are lower case by contract"
+    )]
     fn check_unknown_files(&self) -> Result<(), ContentError> {
         for l in &self.layers {
             if let Some(path) = l

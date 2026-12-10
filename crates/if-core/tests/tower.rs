@@ -1,5 +1,10 @@
 //! Tower floors and scaling against the shipped `tower.json` and `enemies.json`.
 
+#![allow(
+    clippy::disallowed_methods,
+    reason = "reads the shipped content files as a fixture"
+)]
+
 use std::borrow::Cow;
 
 use if_content::Content;
@@ -12,7 +17,7 @@ fn keys(c: &Content, floor: u32) -> Vec<(String, u32)> {
     floor_plan(&c.tower, floor)
         .spawns
         .iter()
-        .map(|s| (s.enemy.clone(), s.weight))
+        .map(|s| (s.enemy.to_string(), s.weight))
         .collect()
 }
 
@@ -79,6 +84,11 @@ fn the_floor_dungeon_numbers() {
 }
 
 #[test]
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    reason = "the expected stats mirror the Kotlin Float scaling and `toInt()`"
+)]
 fn enemies_scale_one_at_a_time_from_floor_101() {
     let c = Content::embedded().unwrap();
     let archon = &c.enemies["void_archon"];

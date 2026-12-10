@@ -23,7 +23,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
             entry,
             path,
             requires,
-        })
+        });
     };
     macro_rules! entries {
         ($($table:ident => $map:ident),* $(,)?) => {$(
@@ -57,7 +57,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for (i, t) in b.tiers.iter().enumerate() {
             push(
                 Table::TownBuildings,
-                k,
+                k.as_str(),
                 format!("tiers[{i}].requires"),
                 &t.requires,
             );
@@ -67,7 +67,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for (k, item) in &category.items {
             push(
                 Table::Marketplace,
-                cat,
+                cat.as_str(),
                 format!("items.{k}.requires"),
                 &item.requires,
             );
@@ -77,7 +77,7 @@ pub(crate) fn gates<'a>(c: &'a Content) -> Vec<Gate<'a>> {
         for path in &tree.paths {
             for n in &path.nodes {
                 let at = format!("{}.{}.requires", path.key, n.id);
-                push(Table::PrestigeTrees, k, at, &n.requires);
+                push(Table::PrestigeTrees, k.as_str(), at, &n.requires);
             }
         }
     }
@@ -186,6 +186,7 @@ impl Polarity {
 
 /// The entries `r` unlocks positively: `not`, `nand`, `nor` and `at_most` flip polarity (so `not(not(x))` is
 /// positive again), `xor` operands count whatever their polarity.
+#[allow(clippy::enum_glob_use, reason = "one arm per requirement variant")]
 fn positive_refs<'a>(r: &'a Requirement, p: Polarity, out: &mut Vec<(Table, &'a str)>) {
     use Requirement::*;
     let next = match r {
@@ -245,8 +246,7 @@ pub(crate) fn cycles(c: &Content, gates: &[Gate<'_>]) -> Vec<Problem> {
             let (table, key) = nodes[i];
             let layer = c
                 .origin(table, key)
-                .map(|o| c.layers()[o.layer].name.as_str())
-                .unwrap_or("?");
+                .map_or("?", |o| c.layers()[o.layer].name.as_str());
             format!("{table}/{key} [{layer}]")
         };
         let chain: Vec<String> = path.iter().map(|&i| describe(i)).collect();

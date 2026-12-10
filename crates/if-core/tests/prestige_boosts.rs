@@ -2,15 +2,15 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use if_content::{Content, PrestigeEffect};
+use if_content::{Content, PrestigeEffect, SkillId};
 use if_core::skills::{PrestigeBoosts, PrestigeProgress, node_available_to_race, player_race};
 
 struct Player {
     race: String,
     ironman: bool,
-    prestige: BTreeMap<String, u32>,
-    earned: BTreeMap<String, u32>,
-    owned: BTreeMap<String, BTreeSet<String>>,
+    prestige: BTreeMap<SkillId, u32>,
+    earned: BTreeMap<SkillId, u32>,
+    owned: BTreeMap<SkillId, BTreeSet<String>>,
 }
 
 impl Player {
@@ -163,7 +163,7 @@ fn prestiging_has_a_reward_until_points_and_tiers_run_out() {
 fn race_proficiencies_are_sorted_and_deduplicated() {
     let c = Content::embedded().unwrap();
     let map = boosts(&c).race_proficiencies();
-    assert!(map["dwarf"].contains(&"mining".to_owned()));
+    assert!(map["dwarf"].contains(&SkillId::from("mining")));
     assert!(map["dwarf"].windows(2).all(|w| w[0] < w[1]));
     let tree = c.prestige_trees.get("mining").unwrap();
     let dwarf_node = tree

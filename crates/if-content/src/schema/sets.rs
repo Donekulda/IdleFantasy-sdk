@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::{GearModifier, Key, Tag};
+use super::{EquipmentSetId, GearModifier, ItemId, Tag};
 use crate::Requirement;
 
 /// One equipment set. An unmet `requires` makes the set contribute nothing, but its pieces still count for other
@@ -10,7 +10,7 @@ use crate::Requirement;
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EquipmentSetData {
     /// Text key of the set name (content stores keys only).
-    pub name: Key,
+    pub name: EquipmentSetId,
     pub selector: SetSelector,
     /// Gate of this set (ADR 0002).
     #[serde(default, skip_serializing_if = "Requirement::is_always")]
@@ -27,7 +27,7 @@ pub struct EquipmentSetData {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SetSelector {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub items: Vec<Key>,
+    pub items: Vec<ItemId>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<Tag>,
 }

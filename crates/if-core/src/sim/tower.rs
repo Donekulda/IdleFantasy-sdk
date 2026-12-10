@@ -20,6 +20,10 @@ pub struct TowerFloor<'c> {
 }
 
 /// 0 up to `start_floor`, then `(clamp(floor, start + 1, end) - start) / (end - start)`.
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "Kotlin parity: floor counts are converted with `toFloat()`"
+)]
 pub fn scaling_progress(tower: &TowerData, floor: u32) -> f32 {
     let s = &tower.scaling;
     if floor <= s.start_floor {
@@ -65,6 +69,16 @@ pub fn floor_plan(tower: &TowerData, floor: u32) -> TowerFloor<'_> {
 /// One enemy of the floor, scaled. Hit points (at least 1) and the attack and strength bonuses and the four
 /// defences truncate toward zero; levels are untouched. Below the scaling start the enemy is returned as it is.
 /// The caller scales only the spawns of the plan, one at a time.
+#[expect(
+    clippy::float_cmp,
+    reason = "exactly 1.0 means no scaling; the multipliers are computed as `1.0 + 0.0 * extra` there"
+)]
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "Kotlin parity: stats are scaled in Float and truncated back with `toInt()`"
+)]
 pub fn scale_enemy<'e>(plan: &TowerFloor<'_>, enemy: &'e EnemyData) -> Cow<'e, EnemyData> {
     if plan.hp_mult == 1.0 && plan.stat_mult == 1.0 {
         return Cow::Borrowed(enemy);
@@ -83,6 +97,10 @@ pub fn scale_enemy<'e>(plan: &TowerFloor<'_>, enemy: &'e EnemyData) -> Cow<'e, E
 }
 
 /// The strength label of the floor: `round((hp_mult - 1) * 100)`, never negative.
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "Kotlin parity: `roundToInt()` of a small percentage"
+)]
 pub fn enemy_strength_pct(plan: &TowerFloor<'_>) -> i32 {
     ((plan.hp_mult - 1.0) * 100.0).round() as i32
 }

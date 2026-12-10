@@ -13,6 +13,10 @@ use serde_json::{Value, json};
 struct Mem(BTreeMap<String, String>);
 
 impl Mem {
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "test helper: callers build the JSON inline"
+    )]
     fn with(mut self, path: &str, value: Value) -> Self {
         self.0.insert(path.to_owned(), value.to_string());
         self
@@ -142,7 +146,7 @@ fn id_lists_merge_by_id() {
     let c = with_mod(&m).unwrap();
     let b = base();
     assert_eq!(c.mercenaries.len(), b.mercenaries.len() + 1);
-    assert_eq!(c.mercenaries[0].id, id, "replaced in place");
+    assert_eq!(c.mercenaries[0].id.as_str(), id, "replaced in place");
     assert_eq!(c.mercenaries[0].hire_cost, 1);
     assert_eq!(c.mercenaries.last().unwrap().id, "new_merc");
     assert_eq!(c.origin(Table::Mercenaries, &id).unwrap().layer, 1);

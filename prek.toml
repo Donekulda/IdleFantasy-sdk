@@ -68,6 +68,14 @@ files = "(\\.rs|Cargo\\.(toml|lock))$"
 pass_filenames = false
 stages = ["pre-push"]
 
+[[repos.hooks]]
+id = "docs-index"
+name = "docs index"
+language = "system"
+entry = "cargo test --test docs_index"
+files = "^docs/"
+pass_filenames = false
+
 [[repos]]
 repo = "meta"
 
