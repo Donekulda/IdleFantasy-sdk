@@ -6,6 +6,12 @@
 disallowed-methods = [
     { path = "std::time::SystemTime::now", reason = "wall clock: take time from the `Clock` port" },
     { path = "std::time::Instant::now", reason = "wall clock: take time from the `Clock` port" },
+    # `allow-invalid`: none of these crates is a dependency today; the entries stop one from slipping in.
+    { path = "rand::rng", reason = "global randomness: roll through the `Rng` port", allow-invalid = true },
+    { path = "rand::thread_rng", reason = "global randomness: roll through the `Rng` port", allow-invalid = true },
+    { path = "rand::random", reason = "global randomness: roll through the `Rng` port", allow-invalid = true },
+    { path = "getrandom::fill", reason = "OS entropy: the host supplies the seed", allow-invalid = true },
+    { path = "getrandom::getrandom", reason = "OS entropy: the host supplies the seed", allow-invalid = true },
     { path = "std::thread::sleep", reason = "the SDK never blocks; clients schedule wake-ups from `next_wakeup()`" },
     { path = "std::env::var", reason = "environment access: pass configuration in explicitly" },
     { path = "std::env::var_os", reason = "environment access: pass configuration in explicitly" },
@@ -33,6 +39,8 @@ disallowed-methods = [
 ]
 
 disallowed-types = [
+    { path = "rand::rngs::OsRng", reason = "OS entropy: the host supplies the seed", allow-invalid = true },
+    { path = "rand::rngs::ThreadRng", reason = "global randomness: roll through the `Rng` port", allow-invalid = true },
     { path = "std::net::TcpStream", reason = "networking belongs to the client" },
     { path = "std::net::TcpListener", reason = "networking belongs to the client" },
     { path = "std::net::UdpSocket", reason = "networking belongs to the client" },
