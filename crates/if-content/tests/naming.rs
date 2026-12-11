@@ -27,7 +27,10 @@ fn a_key_that_is_not_snake_case_is_an_error() {
         "ore_",
         "",
     ] {
-        let errors = key_errors("variables.json", json!({ bad: { "value": 1, "doc": "d" } }));
+        let errors = key_errors(
+            "variables.json",
+            json!({ "int": { bad: { "value": 1, "doc": "d" } } }),
+        );
         assert_eq!(errors.len(), 1, "key `{bad}` gave {errors:?}");
     }
 }
@@ -36,7 +39,7 @@ fn a_key_that_is_not_snake_case_is_an_error() {
 fn an_error_names_layer_file_and_key() {
     let errors = key_errors(
         "variables.json",
-        json!({ "BadName": { "value": 1, "doc": "d" } }),
+        json!({ "int": { "BadName": { "value": 1, "doc": "d" } } }),
     );
     assert_eq!(errors, ["my_mod:variables.json:BadName"]);
 }
@@ -45,7 +48,7 @@ fn an_error_names_layer_file_and_key() {
 fn digits_and_single_underscores_are_allowed() {
     let errors = key_errors(
         "variables.json",
-        json!({ "tier_2_bonus": { "value": 1, "doc": "d" } }),
+        json!({ "int": { "tier_2_bonus": { "value": 1, "doc": "d" } } }),
     );
     assert!(errors.is_empty(), "{errors:?}");
 }

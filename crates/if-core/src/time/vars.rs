@@ -28,7 +28,7 @@ pub enum ClockCategory {
     EventWindows,
 }
 
-/// One [`ClockKind`] per category. Content cannot set these yet: variables hold numbers only.
+/// One [`ClockKind`] per category, from the `clock_<category>` string variables.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ClockKinds {
     pub daily_quests: ClockKind,
@@ -42,6 +42,23 @@ pub struct ClockKinds {
 }
 
 impl ClockKinds {
+    fn from_content(content: &Content) -> Self {
+        let kind = |name| match content.text(name) {
+            Some("game") => ClockKind::Game,
+            _ => ClockKind::Real,
+        };
+        Self {
+            daily_quests: kind("clock_daily_quests"),
+            guild_dailies: kind("clock_guild_dailies"),
+            weekly_quests: kind("clock_weekly_quests"),
+            seasonal_bounty_refresh: kind("clock_seasonal_bounty_refresh"),
+            bounty_refill_cooldown: kind("clock_bounty_refill_cooldown"),
+            daily_limits: kind("clock_daily_limits"),
+            purchase_limits: kind("clock_purchase_limits"),
+            event_windows: kind("clock_event_windows"),
+        }
+    }
+
     pub fn of(&self, category: ClockCategory) -> ClockKind {
         match category {
             ClockCategory::DailyQuests => self.daily_quests,
@@ -96,6 +113,7 @@ impl ClockVars {
                 .variable("offline_efficiency")
                 .unwrap_or(d.offline_efficiency),
             offline_cap: whole("offline_cap"),
+            kinds: ClockKinds::from_content(content),
             ..d
         }
     }

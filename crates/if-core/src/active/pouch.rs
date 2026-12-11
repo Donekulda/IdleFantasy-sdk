@@ -1,7 +1,7 @@
 //! The potion pouch: the only potions usable in combat, locked while a combat session runs.
 //!
 //! Potions in the pouch have left the inventory, so a second session cannot count them again. There is no pouch item
-//! yet: the pouch has one slot, as Android's single potion.
+//! yet: the number of slots is the `pouch_slots` variable (1, as Android's single potion).
 
 use if_content::{Content, ItemId};
 use serde::{Deserialize, Serialize};
@@ -16,27 +16,14 @@ pub fn is_potion(content: &Content, item: &ItemId) -> bool {
         .contains_key(key.strip_prefix("enhanced_").unwrap_or(key))
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Pouch {
-    /// In use order.
+    /// In use order; grows as slots are filled.
     slots: Vec<Option<(ItemId, u32)>>,
     locked: bool,
 }
 
-impl Default for Pouch {
-    fn default() -> Self {
-        Self {
-            slots: vec![None],
-            locked: false,
-        }
-    }
-}
-
 impl Pouch {
-    pub fn size(&self) -> usize {
-        self.slots.len()
-    }
-
     pub fn is_locked(&self) -> bool {
         self.locked
     }
@@ -46,22 +33,33 @@ impl Pouch {
         self.slots.iter().flatten().map(|(item, n)| (item, *n))
     }
 
-    pub(crate) fn check_slot(&self, slot: usize) -> Result<(), ActiveError> {
+    pub(crate) fn check_unlocked(&self) -> Result<(), ActiveError> {
         if self.locked {
             Err(ActiveError::PouchLocked)
-        } else if slot >= self.slots.len() {
-            Err(ActiveError::NoSuchPouchSlot { slot })
         } else {
             Ok(())
         }
     }
 
-    /// Swaps the content of a checked slot.
+    /// `size` is the number of slots in force.
+    pub(crate) fn check_slot(&self, slot: usize, size: u32) -> Result<(), ActiveError> {
+        self.check_unlocked()?;
+        if slot >= size as usize {
+            return Err(ActiveError::NoSuchPouchSlot { slot });
+        }
+        Ok(())
+    }
+
+    /// Swaps the content of a slot and returns what was there.
     pub(crate) fn replace(
         &mut self,
         slot: usize,
         with: Option<(ItemId, u32)>,
     ) -> Option<(ItemId, u32)> {
+        if slot >= self.slots.len() {
+            with.as_ref()?;
+            self.slots.resize(slot + 1, None);
+        }
         std::mem::replace(&mut self.slots[slot], with)
     }
 

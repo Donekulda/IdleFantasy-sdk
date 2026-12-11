@@ -17,8 +17,8 @@ Code: `crates/if-core/src/time/`. Source: [`core/game-clock`](../../proposals/co
 - Scheduled work runs at the first cycle boundary (`cycle_seconds`, 60) at or after it is due, in due order, then in
   the order it was added.
 - A rate other than 1.0 (warp) speeds game time up; it has no cost or limit yet.
-- Not built: offline settlement, `offline_cap`, clock trust, calendar resets. Clock kinds per category default to
-  `real` and cannot be set from content, because variables hold numbers only.
+- Clock kinds per category come from the `clock_<category>` string variables, `real` by default.
+- Not built: offline settlement, `offline_cap`, limiting paid time by clock trust, calendar resets.
 
 ## Chances and rolls
 
@@ -39,5 +39,7 @@ Code: `crates/if-core/src/rng/`. Source: [`core/entropy`](../../proposals/core/e
 
 - Luck is reserved only: the modifier kinds `luck` and `anti_luck`, whom a roll favours, and the Cargo feature `luck`.
 - `crates/if-core/src/integrity.rs` ([ADR 0010](../../architecture/decisions/0010-save-integrity-module.md)) holds the
-  verdict (only `Verified` keeps Ironman) and the backward-clock signal. Open: whether `clock_trust` binds every game
-  mode or only Ironman, and what a far-forward clock means; until decided a signal changes no verdict.
+  verdict (only `Verified` keeps Ironman) and the backward-clock signal.
+- Anti-cheat checks are switched by variables: `anticheat_enabled` (all of them) and `clock_trust_enabled`, both on.
+  The clock check flags a wall clock more than `clock_skew_tolerance_seconds` (120) before the last save. The switches
+  hold for every game mode; a signal changes no verdict yet. Open: what a far-forward clock means.
