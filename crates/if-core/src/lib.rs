@@ -6,6 +6,7 @@
 pub mod economy;
 pub mod error;
 pub mod modifiers;
+pub mod rng;
 pub mod sim;
 pub mod skills;
 pub mod time;

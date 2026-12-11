@@ -19,3 +19,18 @@ Code: `crates/if-core/src/time/`. Source: [`core/game-clock`](../../proposals/co
 - A rate other than 1.0 (warp) speeds game time up; it has no cost or limit yet.
 - Not built: offline settlement, `offline_cap`, clock trust, calendar resets. Clock kinds per category default to
   `real` and cannot be set from content, because variables hold numbers only.
+
+## Chances and rolls
+
+Code: `crates/if-core/src/rng/`. Source: [`core/entropy`](../../proposals/core/entropy.md),
+[ADR 0009](../../architecture/decisions/0009-chances-entropy-and-luck.md).
+
+- The generator is `rand_pcg::Pcg64Mcg`. A stream is `fork(seed, domain, counter)`; session streams count up, day
+  streams use the day and the world seed (the save's seed unless the host shares one).
+- A chance is a whole number on `chance_scale` (10 000). Exactly 0 and 1 stay exact; other values never become either.
+- Entropy `e` blends a chance toward one half and a table's weights toward their mean. Never, always, weight 0, ranges
+  and the rounding roll are exempt.
+- Chaos intervention: with chance `chaos_intervention_max * e^2` a pick yields one more outcome without replacement,
+  up to the table's limit and the encounter's shared cap. An extra from an exclusive group already picked is dropped.
+- Not built: converting content chance fields at load (callers convert with `Chance::from_f64`), the table fields in
+  content, `expected_count`.
