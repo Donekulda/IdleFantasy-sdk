@@ -62,7 +62,6 @@ pub struct DungeonData {
     pub display_name: String,
     pub description: String,
     pub recommended_level: u32,
-    pub encounter_rate: f64,
     pub enemy_spawns: Vec<EnemySpawn>,
     /// Only reachable through a lore unlock, not the level gate.
     #[serde(default)]

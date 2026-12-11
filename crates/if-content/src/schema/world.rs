@@ -375,8 +375,6 @@ fn note_threshold() -> u32 {
 /// keep scaling smoothly up to `scaling.end_floor`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TowerData {
-    /// Chance per tick of meeting an enemy.
-    pub encounter_rate: f64,
     pub recommended_level: TowerLevelRule,
     /// Ascending by `from_floor`; the first starts at floor 1. A floor uses the last tier with
     /// `from_floor <= floor`.

@@ -47,6 +47,8 @@ pub enum Table {
     Tower,
     TradeRoutes,
     PrestigeTrees,
+    Variables,
+    Curves,
 }
 
 /// How a table is stored in a layer. Paths are relative to the layer root.
@@ -93,7 +95,7 @@ impl Shape {
 }
 
 impl Table {
-    pub const ALL: [Table; 43] = [
+    pub const ALL: [Table; 45] = [
         Self::ItemCategories,
         Self::Skills,
         Self::Ores,
@@ -137,6 +139,8 @@ impl Table {
         Self::Tower,
         Self::TradeRoutes,
         Self::PrestigeTrees,
+        Self::Variables,
+        Self::Curves,
     ];
 
     /// The `snake_case` name, equal to the [`Content`](crate::Content) field (`"quests"`, `"town_buildings"`).
@@ -185,6 +189,8 @@ impl Table {
             Self::Tower => "tower",
             Self::TradeRoutes => "trade_routes",
             Self::PrestigeTrees => "prestige_trees",
+            Self::Variables => "variables",
+            Self::Curves => "curves",
         }
     }
 
@@ -243,6 +249,8 @@ impl Table {
             Self::Tower => Single("tower.json"),
             Self::TradeRoutes => Family("trade_routes"),
             Self::PrestigeTrees => KeyedList("prestige_paths.json"),
+            Self::Variables => File("variables.json"),
+            Self::Curves => File("curves.json"),
         }
     }
 

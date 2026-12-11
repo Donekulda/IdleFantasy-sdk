@@ -3,7 +3,6 @@
   "display_name": "The Wildgrove",
   "description": "An ancient grove past the Thornmeadow where the Thorn Queen's court takes root. Part of the Bloomtide event.",
   "recommended_level": 62,
-  "encounter_rate": 0.38,
   "enemy_spawns": [
     {
       "enemy": "thorn_stalker",

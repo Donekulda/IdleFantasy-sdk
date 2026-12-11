@@ -3,7 +3,6 @@
   "display_name": "The Rimewaste",
   "description": "A wind-scoured snowfield where the Frostfall's creatures drift down from the peaks. Part of the Frostfall event.",
   "recommended_level": 45,
-  "encounter_rate": 0.38,
   "enemy_spawns": [
     {
       "enemy": "frost_sprite",

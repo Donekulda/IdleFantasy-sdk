@@ -14,7 +14,6 @@ pub struct TowerFloor<'c> {
     pub floor: u32,
     pub spawns: &'c [EnemySpawn],
     pub recommended_level: u32,
-    pub encounter_rate: f64,
     pub hp_mult: f32,
     pub stat_mult: f32,
 }
@@ -60,7 +59,6 @@ pub fn floor_plan(tower: &TowerData, floor: u32) -> TowerFloor<'_> {
         floor,
         spawns: spawns_of(tower, floor),
         recommended_level: floor.saturating_mul(rule.per_floor).min(rule.cap),
-        encounter_rate: tower.encounter_rate,
         hp_mult: hp_scaling_mult(tower, floor),
         stat_mult: stat_scaling_mult(tower, floor),
     }

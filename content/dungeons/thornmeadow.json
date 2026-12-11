@@ -3,7 +3,6 @@
   "display_name": "The Thornmeadow",
   "description": "A meadow gone wild with the spring thaw, its flowers hiding thorns and teeth. Part of the Bloomtide event.",
   "recommended_level": 45,
-  "encounter_rate": 0.38,
   "enemy_spawns": [
     {
       "enemy": "pollen_sprite",
