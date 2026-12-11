@@ -25,11 +25,12 @@ assert_is_empty = "allow"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 thiserror = "2"
+log = "0.4"
 proptest = "1.12"
 rand_core = "0.10"
 rand_pcg = "0.10"
 if-content = { path = "crates/if-content" }
-if-core = { path = "crates/if-core" }
+if-core = { path = "crates/if-core", default-features = false }
 
 [package]
 name = "sdk"
@@ -40,6 +41,10 @@ rust-version.workspace = true
 
 [lints]
 workspace = true
+
+[features]
+default = ["luck"]
+luck = ["if-core/luck"]
 
 [dependencies]
 if-content = { workspace = true }

@@ -109,3 +109,5 @@ pub fn crit_damage(base: u64, crit_multiplier: Ratio, net: NetLuck, rolls: &mut 
 
 - `2026-12-10` — accepted: design decided by the authors while grilling the Phase 3 open questions (desktop `docs/sdk/open-decisions.md`,
   Q14b, Q19-Q27). Phase 3 reserves only the kinds and the `favours` field.
+- `2026-12-10` — Phase 3 reserved the kinds `Luck` and `AntiLuck`, the `favours` field (`ChanceRoll`) and the Cargo feature
+  `luck`. No mechanics.
