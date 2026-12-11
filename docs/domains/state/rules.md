@@ -18,3 +18,19 @@ Rules as implemented by the SDK. Code: `crates/if-core/src/state/`. Sources:
   at least 1. Total level counts every skill, an untrained one as 1.
 - Not built: loadouts, item locks, capes, the Elder Isle skills, flags, guilds, entries and badges (requirements on
   those are not met yet).
+
+## Active set, policy and pouch
+
+Code: `crates/if-core/src/active/`. Source: [`core/spheres-and-effects`](../../proposals/core/spheres-and-effects.md),
+[ADR 0007](../../architecture/decisions/0007-spheres-effects-and-policy.md).
+
+- A new game is in the sphere `standard` (game mode, fixed) on `mainland` (realm). Entering a realm replaces the realm.
+- An effect ends at a game time (at the first cycle boundary at or after it), after its charges, or with the session.
+  Applying it again extends, replaces or stacks it.
+- `blessing_limit` (1) caps the group `blessing`; other groups hold one. At the limit a different effect is refused;
+  only the player naming one to replace removes it.
+- Policy: default allow. A deny wins unless it is `overridable` and an active allow matches.
+- On the Elder Isle: boosts, pets and blessings (overridable), prestige XP, yield and duration, and gear tool, XP,
+  yield, coin and input-save terms are denied. Combat gear and prestige combat bonuses stay.
+- The pouch has one slot. Potions in it have left the inventory. It is locked from the start of a combat session until
+  settlement removes the used potions.

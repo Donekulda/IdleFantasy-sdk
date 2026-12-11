@@ -3,6 +3,7 @@
 // State and content lookups return errors; see the `error` module.
 #![cfg_attr(not(test), deny(clippy::unwrap_used))]
 
+pub mod active;
 pub mod economy;
 pub mod error;
 pub mod integrity;

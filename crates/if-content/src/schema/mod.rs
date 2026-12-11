@@ -11,6 +11,7 @@ mod registry;
 mod seasonal;
 mod sets;
 mod skills;
+mod sphere;
 mod variables;
 mod world;
 
@@ -23,6 +24,7 @@ pub use registry::*;
 pub use seasonal::*;
 pub use sets::*;
 pub use skills::*;
+pub use sphere::*;
 pub use variables::*;
 pub use world::*;
 

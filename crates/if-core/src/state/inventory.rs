@@ -52,6 +52,15 @@ impl Inventory {
         Ok(stored)
     }
 
+    /// Takes back what left this inventory earlier; never refused.
+    pub(crate) fn give_back(&mut self, item: &ItemId, qty: u32) {
+        let have = self.count(item.as_str());
+        let total = have.saturating_add(qty).min(MAX_STACK);
+        if total > 0 {
+            self.items.insert(item.clone(), total);
+        }
+    }
+
     pub(crate) fn remove(&mut self, item: &ItemId, qty: u32) -> Result<(), StateError> {
         let have = self.count(item.as_str());
         let left = have.checked_sub(qty).ok_or_else(|| StateError::NotEnough {
