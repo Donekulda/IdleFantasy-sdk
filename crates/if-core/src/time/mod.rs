@@ -111,11 +111,11 @@ impl SaveStamps {
         match u64::try_from(now.0.saturating_sub(self.current.0)) {
             Ok(millis) => TimeAway {
                 millis,
-                clock_went_back: false,
+                behind_millis: 0,
             },
             Err(_) => TimeAway {
                 millis: 0,
-                clock_went_back: true,
+                behind_millis: now.0.saturating_sub(self.current.0).unsigned_abs(),
             },
         }
     }
@@ -125,6 +125,6 @@ impl SaveStamps {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TimeAway {
     pub millis: u64,
-    /// The wall clock is earlier than the last save; `integrity` takes this as a signal.
-    pub clock_went_back: bool,
+    /// How far the wall clock is before the last save; `integrity` takes this as a signal.
+    pub behind_millis: u64,
 }

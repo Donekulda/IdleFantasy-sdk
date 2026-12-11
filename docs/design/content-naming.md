@@ -17,7 +17,10 @@ the Phase 3 open questions (desktop `docs/sdk/open-decisions.md`, Q34). Terms co
 4. **Booleans read as yes/no**: `_enabled`, `is_`, `has_`, or an adjective (`overridable`, `exclusive`).
 5. **Code names equal glossary terms**: a concept has one name in the glossary, in code and in content; names under _Avoid_ are not used
    (for example `deny`, never `forbid`; `chaos_intervention`, never `luck_intervention`).
-6. **References**: a numeric field may hold `{ "var": "name" }` (variables may point to variables, no arithmetic,
+6. **Variable blocks**: `variables.json` has one block per type, `int`, `float`, `bool` and `string`; the block gives
+   the variable its type. A name is unique across blocks. A variable may refer to one of the same type (a `float` also
+   to an `int`).
+7. **References**: a numeric field may hold `{ "var": "name" }` (variables may point to variables, no arithmetic,
    [`core/modifier-activation`](../proposals/core/modifier-activation.md) M11). An id is a plain string typed by its field; a field that
    can name several kinds writes `table:key`.
 

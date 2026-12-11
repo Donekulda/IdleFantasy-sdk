@@ -94,7 +94,7 @@ fn resume_pays_the_time_away() {
     let stamps = SaveStamps::new(Timestamp(500));
     let (mut beat, away) = Heartbeat::resume(&cfg(), &clock, GameTime(70), stamps);
     assert_eq!(away.millis, 10 * HOUR_MS);
-    assert!(!away.clock_went_back);
+    assert_eq!(away.behind_millis, 0);
     assert_eq!(beat.game_now(&cfg(), &clock), GameTime(70 + 360_000));
 }
 
@@ -104,7 +104,7 @@ fn a_clock_set_back_gives_no_time_away_and_says_so() {
     let stamps = SaveStamps::new(Timestamp(5_000));
     let (mut beat, away) = Heartbeat::resume(&cfg(), &clock, GameTime(70), stamps);
     assert_eq!(away.millis, 0);
-    assert!(away.clock_went_back);
+    assert!(away.behind_millis > 0);
     assert_eq!(beat.game_now(&cfg(), &clock), GameTime(70));
 }
 

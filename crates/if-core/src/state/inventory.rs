@@ -5,15 +5,15 @@ use std::collections::BTreeMap;
 use if_content::ItemId;
 use serde::{Deserialize, Serialize};
 
-use super::{Resource, StateError};
+use super::{Limits, Resource, StateError};
 
-/// Android's only limit (a Kotlin `Int`), which also keeps counts exact across the FFI.
+/// The ceiling of the `max_stack` variable: Android's limit (a Kotlin `Int`), which keeps counts exact across the FFI.
 pub const MAX_STACK: u32 = i32::MAX.cast_unsigned();
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Inventory {
     items: BTreeMap<ItemId, u32>,
-    /// Most different stacks held at once; `None` (as Android) is unlimited.
+    /// Most different stacks of this save; `None` leaves the `inventory_slots` variable in force.
     capacity: Option<u32>,
 }
 
@@ -36,14 +36,19 @@ impl Inventory {
     }
 
     /// Returns how many were stored.
-    pub(crate) fn add(&mut self, item: &ItemId, qty: u32) -> Result<u32, StateError> {
+    pub(crate) fn add(
+        &mut self,
+        item: &ItemId,
+        qty: u32,
+        limits: &Limits,
+    ) -> Result<u32, StateError> {
         let have = self.count(item.as_str());
-        let stored = qty.min(MAX_STACK - have);
+        let stored = qty.min(limits.max_stack.saturating_sub(have));
         if stored == 0 {
             return Ok(0);
         }
         if have == 0
-            && let Some(capacity) = self.capacity
+            && let Some(capacity) = self.capacity.or(limits.inventory_slots)
             && self.items.len() >= capacity as usize
         {
             return Err(StateError::InventoryFull { capacity });

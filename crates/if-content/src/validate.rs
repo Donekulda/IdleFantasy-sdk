@@ -1005,12 +1005,14 @@ impl Check<'_> {
             if v.doc.trim().is_empty() {
                 self.bad(Table::Variables, k, "doc", "must not be empty");
             }
-            if let Err(message) = c.resolve_variable(k.as_str()) {
+            if let Err(message) = c.resolve_value(k.as_str()) {
                 self.bad(Table::Variables, k, "value", message);
             }
         }
         self.clock_variables();
         self.chance_variables();
+        self.limit_variables();
+        self.switch_variables();
         for (k, curve) in &c.curves {
             if curve.doc.trim().is_empty() {
                 self.bad(Table::Curves, k, "doc", "must not be empty");
@@ -1054,11 +1056,57 @@ impl Check<'_> {
         );
     }
 
+    /// The inventory and pouch limits and the clock tolerance.
+    fn limit_variables(&mut self) {
+        for name in [
+            "inventory_slots",
+            "pouch_stack",
+            "clock_skew_tolerance_seconds",
+        ] {
+            self.variable_in_range(name, "a whole number from 0", |n| {
+                (0.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+            });
+        }
+        self.variable_in_range("max_stack", "a whole number from 1 to 2^31 - 1", |n| {
+            (1.0..=f64::from(i32::MAX)).contains(&n) && n.fract() == 0.0
+        });
+        self.variable_in_range("pouch_slots", "a whole number from 1 to 64", |n| {
+            (1.0..=64.0).contains(&n) && n.fract() == 0.0
+        });
+    }
+
+    /// Switches are `bool`, clock kinds are `string`.
+    fn switch_variables(&mut self) {
+        let c = self.c;
+        for name in ["anticheat_enabled", "clock_trust_enabled"] {
+            if c.variables.contains_key(name) && c.flag(name).is_none() {
+                self.bad(Table::Variables, name, "value", "must be true or false");
+            }
+        }
+        for name in [
+            "clock_daily_quests",
+            "clock_guild_dailies",
+            "clock_weekly_quests",
+            "clock_seasonal_bounty_refresh",
+            "clock_bounty_refill_cooldown",
+            "clock_daily_limits",
+            "clock_purchase_limits",
+            "clock_event_windows",
+        ] {
+            if c.variables.contains_key(name) && !matches!(c.text(name), Some("real" | "game")) {
+                self.bad(
+                    Table::Variables,
+                    name,
+                    "value",
+                    "must be \"real\" or \"game\"",
+                );
+            }
+        }
+    }
+
     /// A defined variable `name` must satisfy `ok`; a missing one is left to the code default.
     fn variable_in_range(&mut self, name: &str, expected: &str, ok: impl Fn(f64) -> bool) {
-        if let Some(n) = self.c.variable(name)
-            && !ok(n)
-        {
+        if self.c.variables.contains_key(name) && !self.c.variable(name).is_some_and(ok) {
             self.bad(
                 Table::Variables,
                 name,

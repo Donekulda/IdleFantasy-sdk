@@ -42,3 +42,6 @@ The former open questions are answered in the proposal (*Decided (2026-12-10)*):
 efficiency, a clock kind per category, warp values starting as references to `ticks_per_game_second` (to be revisited after currencies
 and playtesting) with no maximum duration, a one-minute cycle, and every added mechanism kept. Still open: whether `clock_trust` applies
 to every game mode or only to Ironman.
+
+Update 2026-12-11: clock trust is configurable, as one of the anti-cheat checks that can be switched off
+(`anticheat_enabled`, `clock_trust_enabled`), for every game mode. The far-forward clock rule is still open.

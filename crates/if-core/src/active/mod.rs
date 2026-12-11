@@ -38,6 +38,8 @@ pub enum ActiveError {
     PouchLocked,
     #[error("the pouch has no slot {slot}")]
     NoSuchPouchSlot { slot: usize },
+    #[error("a pouch slot holds at most {max} potions")]
+    PouchStackFull { max: u32 },
     #[error("`{item}` is not a potion")]
     NotAPotion { item: ItemId },
     #[error(transparent)]

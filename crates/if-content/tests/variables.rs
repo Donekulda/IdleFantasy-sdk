@@ -10,8 +10,16 @@ fn var(value: &Value) -> Value {
     json!({ "value": value, "doc": "test" })
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "test helper: callers build the JSON inline"
+)]
 fn load(entries: Value) -> Content {
-    with_mod(&Mem::default().with("variables.json", entries)).unwrap()
+    with_mod(&Mem::default().with("variables.json", json!({ "float": entries }))).unwrap()
+}
+
+fn blocks(file: Value) -> Result<Content, if_content::ContentError> {
+    with_mod(&Mem::default().with("variables.json", file))
 }
 
 fn errors(c: &Content, key: &str) -> Vec<String> {
@@ -119,4 +127,47 @@ fn a_clock_variable_out_of_range_is_an_error() {
     ] {
         assert!(!errors(&c, name).is_empty(), "{name}");
     }
+}
+
+#[test]
+fn each_block_gives_its_type() {
+    let c = Content::embedded().unwrap();
+    assert_eq!(c.variable("pouch_slots"), Some(1.0));
+    assert_eq!(c.flag("anticheat_enabled"), Some(true));
+    assert_eq!(c.text("clock_daily_quests"), Some("real"));
+    assert_eq!(c.variable("anticheat_enabled"), None);
+    assert_eq!(c.flag("pouch_slots"), None);
+}
+
+#[test]
+fn a_mod_may_remove_a_variable_through_any_block() {
+    let c = blocks(json!({ "int": { "pouch_slots": null } })).unwrap();
+    assert_eq!(c.variable("pouch_slots"), None);
+}
+
+#[test]
+fn a_value_of_another_type_than_its_block_is_an_error() {
+    let c = blocks(json!({
+        "int": { "a": var(&json!(1.5)), "b": var(&json!("x")), "c": var(&json!({ "var": "a" })) },
+        "bool": { "anticheat_enabled": var(&json!(1)) },
+    }))
+    .unwrap();
+    for name in ["a", "b", "c", "anticheat_enabled"] {
+        assert!(!errors(&c, name).is_empty(), "{name}");
+    }
+}
+
+#[test]
+fn an_unknown_block_or_a_name_in_two_blocks_does_not_load() {
+    assert!(blocks(json!({ "entropy": var(&json!(0)) })).is_err());
+    assert!(
+        blocks(json!({ "int": { "a": var(&json!(1)) }, "float": { "a": var(&json!(1)) } }))
+            .is_err()
+    );
+}
+
+#[test]
+fn an_unknown_clock_kind_is_an_error() {
+    let c = blocks(json!({ "string": { "clock_daily_quests": var(&json!("lunar")) } })).unwrap();
+    assert!(!errors(&c, "clock_daily_quests").is_empty());
 }

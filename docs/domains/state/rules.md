@@ -8,8 +8,10 @@ Rules as implemented by the SDK. Code: `crates/if-core/src/state/`. Sources:
 
 - A save holds XP per skill, item counts, worn items, coins, the save stamps and the RNG state. Levels are derived.
 - XP and coins saturate; spending more coins than held is refused.
-- A stack is never empty and holds at most `i32::MAX`; adding past that stores what fits. The number of stacks is
-  unlimited unless a capacity is set.
+- A stack is never empty and holds at most `max_stack` (`i32::MAX`); adding past that stores what fits. The number of
+  stacks is `inventory_slots` (0, unlimited) unless the save sets its own capacity.
+- The limits are variables read at each operation, so a mod changes them for existing saves. Lowering one removes
+  nothing already held.
 - There are 22 positions: a weapon per combat style, nine armour and accessory slots and nine tool slots. A worn item
   stays counted in the inventory; losing the last copy empties its position.
 - Equipping needs the item owned, of the position's kind (and style, for weapons) and its requirements met.
@@ -32,5 +34,6 @@ Code: `crates/if-core/src/active/`. Source: [`core/spheres-and-effects`](../../p
 - Policy: default allow. A deny wins unless it is `overridable` and an active allow matches.
 - On the Elder Isle: boosts, pets and blessings (overridable), prestige XP, yield and duration, and gear tool, XP,
   yield, coin and input-save terms are denied. Combat gear and prestige combat bonuses stay.
-- The pouch has one slot. Potions in it have left the inventory. It is locked from the start of a combat session until
+- The pouch has `pouch_slots` slots (1), each holding up to `pouch_stack` potions (0, unlimited). Potions in it have
+  left the inventory. It is locked from the start of a combat session until
   settlement removes the used potions.

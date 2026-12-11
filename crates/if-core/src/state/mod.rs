@@ -7,6 +7,7 @@
 mod equipment;
 mod error;
 mod inventory;
+mod limits;
 mod skills;
 
 use std::collections::BTreeSet;
@@ -19,6 +20,7 @@ use serde::{Deserialize, Serialize};
 pub use equipment::{Equipment, LoadoutSlot};
 pub use error::{Resource, StateError};
 pub use inventory::{Inventory, MAX_STACK};
+pub use limits::Limits;
 pub use skills::{Skills, XpOutcome};
 
 use crate::active::{ActiveError, ActiveSet, Applied, Applier, Pouch};
@@ -135,7 +137,8 @@ impl GameState {
         if !content.has_item(item.as_str()) {
             return Err(StateError::UnknownItem { item: item.clone() });
         }
-        self.inventory.add(item, qty)
+        self.inventory
+            .add(item, qty, &Limits::from_content(content))
     }
 
     /// Removes `qty` of `item`. Running out also empties the slots that wear it, which are returned.
@@ -148,7 +151,7 @@ impl GameState {
         })
     }
 
-    /// Limits the number of different stacks; `None` is unlimited. Stacks already held stay.
+    /// Overrides the `inventory_slots` variable for this save; `None` follows it again. Stacks already held stay.
     pub fn set_inventory_capacity(&mut self, capacity: Option<u32>) {
         self.inventory.set_capacity(capacity);
     }
@@ -240,9 +243,15 @@ impl GameState {
         item: &ItemId,
         qty: u32,
     ) -> Result<(), ActiveError> {
-        self.pouch.check_slot(slot)?;
+        let limits = Limits::from_content(content);
+        self.pouch.check_slot(slot, limits.pouch_slots)?;
         if !crate::active::is_potion(content, item) {
             return Err(ActiveError::NotAPotion { item: item.clone() });
+        }
+        if let Some(max) = limits.pouch_stack
+            && qty > max
+        {
+            return Err(ActiveError::PouchStackFull { max });
         }
         self.inventory.remove(item, qty)?;
         if let Some((old, n)) = self
@@ -257,7 +266,7 @@ impl GameState {
 
     /// Returns the potions of pouch `slot` to the inventory.
     pub fn pouch_clear(&mut self, slot: usize) -> Result<(), ActiveError> {
-        self.pouch.check_slot(slot)?;
+        self.pouch.check_unlocked()?;
         if let Some((item, n)) = self.pouch.replace(slot, None) {
             self.inventory.give_back(&item, n);
         }
