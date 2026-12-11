@@ -1,4 +1,7 @@
 {
+  "ticks_per_game_second": { "value": 10, "doc": "Ticks of game time in one game second. Fixed per save; changes precision, not gameplay." },
+  "cycle_seconds": { "value": 60, "doc": "Game seconds between the boundaries at which scheduled work runs." },
+  "offline_efficiency": { "value": 1, "doc": "Base share of the normal rates paid for time away; modifiers of the save raise or lower it." },
   "chance_scale": { "value": 10000, "doc": "Number of units in a certain chance; chances are integers on this scale. Fixed per save." },
   "entropy": { "value": 0, "doc": "How far chances are pulled toward one half and weights toward their mean, from 0 to 1." },
   "chaos_intervention_max": { "value": 0.5, "doc": "Chance of chaos intervention at full entropy." },

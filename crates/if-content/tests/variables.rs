@@ -104,3 +104,19 @@ fn a_curve_needs_a_doc_and_a_known_variable() {
         "{found}"
     );
 }
+
+#[test]
+fn a_clock_variable_out_of_range_is_an_error() {
+    let c = load(json!({
+        "cycle_seconds": var(&json!(0)),
+        "ticks_per_game_second": var(&json!(2.5)),
+        "offline_efficiency": var(&json!(-1)),
+    }));
+    for name in [
+        "cycle_seconds",
+        "ticks_per_game_second",
+        "offline_efficiency",
+    ] {
+        assert!(!errors(&c, name).is_empty(), "{name}");
+    }
+}

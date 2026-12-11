@@ -1008,6 +1008,7 @@ impl Check<'_> {
                 self.bad(Table::Variables, k, "value", message);
             }
         }
+        self.clock_variables();
         for (k, curve) in &c.curves {
             if curve.doc.trim().is_empty() {
                 self.bad(Table::Curves, k, "doc", "must not be empty");
@@ -1020,6 +1021,30 @@ impl Check<'_> {
             if let Some(message) = problem {
                 self.bad(Table::Curves, k, "curve.quadratic.coefficient", message);
             }
+        }
+    }
+
+    /// The clock settings count whole ticks and seconds; an efficiency or a cap cannot be negative.
+    fn clock_variables(&mut self) {
+        for name in ["ticks_per_game_second", "cycle_seconds", "offline_cap"] {
+            self.variable_in_range(name, "a whole number from 1", |n| {
+                (1.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+            });
+        }
+        self.variable_in_range("offline_efficiency", "0 or more", |n| n >= 0.0);
+    }
+
+    /// A defined variable `name` must satisfy `ok`; a missing one is left to the code default.
+    fn variable_in_range(&mut self, name: &str, expected: &str, ok: impl Fn(f64) -> bool) {
+        if let Some(n) = self.c.variable(name)
+            && !ok(n)
+        {
+            self.bad(
+                Table::Variables,
+                name,
+                "value",
+                format!("must be {expected}"),
+            );
         }
     }
 
