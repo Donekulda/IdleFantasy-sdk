@@ -29,10 +29,18 @@ pub enum ModifierKind {
     DamageTaken,
     /// Targets one stat through [`GearModifier::stat`].
     CombatStat,
+    /// Reserved (`core/luck`): signed; no rule reads it yet.
+    Luck,
+    /// Reserved (`core/luck`): damps luck; no rule reads it yet.
+    AntiLuck,
+    /// Pulls chances toward even odds, as a share from 0 to 1 (`core/entropy`).
+    Entropy,
+    /// Scales how often chaos intervention happens.
+    ChaosIntervention,
 }
 
 impl ModifierKind {
-    pub const ALL: [ModifierKind; 16] = [
+    pub const ALL: [ModifierKind; 20] = [
         Self::Xp,
         Self::Yield,
         Self::Coins,
@@ -49,6 +57,10 @@ impl ModifierKind {
         Self::DamageDealt,
         Self::DamageTaken,
         Self::CombatStat,
+        Self::Luck,
+        Self::AntiLuck,
+        Self::Entropy,
+        Self::ChaosIntervention,
     ];
 
     /// The `op` an entry may omit: tool efficiency multiplies; xp, yield and coins add percentage points.

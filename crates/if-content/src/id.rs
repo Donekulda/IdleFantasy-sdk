@@ -137,6 +137,10 @@ id_type! {
     BuildingId,
     /// A house piece (`house_tiles.json` `items`).
     HouseItemId,
+    /// A sphere (`spheres.json`).
+    SphereId,
+    /// An effect (`effects.json`).
+    EffectId,
     /// A named number (`variables.json`).
     VariableId,
     /// A curve (`curves.json`).

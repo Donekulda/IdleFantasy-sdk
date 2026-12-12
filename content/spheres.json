@@ -1,0 +1,15 @@
+{
+  "standard": { "doc": "Default rules of a new game.", "kind": "game_mode", "activation": "chosen_at_start" },
+  "mainland": { "doc": "The mainland.", "kind": "realm", "activation": { "travel": {} } },
+  "elder_isle": {
+    "doc": "Walled-off realm: only combat gear, combat prestige and combat pets keep working. The combat rows are unverified in Android.",
+    "kind": "realm",
+    "activation": { "travel": { "requires": { "flag": "elder_isle_unlocked" } } },
+    "rules": [
+      { "effect": "deny", "action": "apply_modifier", "selector": { "sources": { "boost_2x": "*", "post_prestige_boost": "*", "pet": "*" } } },
+      { "effect": "deny", "overridable": true, "action": "apply_modifier", "selector": { "sources": { "blessing": "*" } } },
+      { "effect": "deny", "action": "apply_modifier", "selector": { "sources": { "prestige": "*" }, "kinds": ["xp", "yield", "session_duration"] } },
+      { "effect": "deny", "action": "apply_modifier", "selector": { "sources": { "gear": "*" }, "kinds": ["tool_efficiency", "xp", "yield", "coins", "input_save"] } }
+    ]
+  }
+}

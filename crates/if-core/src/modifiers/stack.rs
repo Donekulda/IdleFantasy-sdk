@@ -19,6 +19,10 @@ pub enum ModifierSource {
     Pet,
     Prestige,
     Gear,
+    /// A sphere's own modifiers. Rank provisional.
+    Sphere,
+    /// An effect without a class of its own. Rank provisional.
+    Effect,
 }
 
 impl ModifierSource {
@@ -30,6 +34,8 @@ impl ModifierSource {
             Self::Pet => 35,
             Self::Prestige => 40,
             Self::Gear => 50,
+            Self::Sphere => 60,
+            Self::Effect => 70,
         }
     }
 }
@@ -79,7 +85,12 @@ pub enum ModifierScope {
 pub enum Provenance {
     None,
     Item(ItemId),
-    SetBonus { set: EquipmentSetId, pieces: u32 },
+    SetBonus {
+        set: EquipmentSetId,
+        pieces: u32,
+    },
+    /// The sphere or effect with this id.
+    Entry(String),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -112,6 +123,8 @@ pub enum SkipReason {
     Ironman,
     ElderIsle,
     OtherScope,
+    /// The policy of the active set denies the term.
+    Denied,
 }
 
 /// One term as it went through the composition.
@@ -193,6 +206,18 @@ impl ModifierStack {
         base: Option<f64>,
         ctx: &ModifierContext,
     ) -> Resolved {
+        self.resolve_with(kind, scope, base, ctx, |_| false)
+    }
+
+    /// [`resolve`](Self::resolve), also skipping the terms `denied` names (the policy of the active set).
+    pub fn resolve_with(
+        &self,
+        kind: ModifierKind,
+        scope: &ModifierScope,
+        base: Option<f64>,
+        ctx: &ModifierContext,
+        denied: impl Fn(&Modifier) -> bool,
+    ) -> Resolved {
         let spec = kind_spec(kind);
         let skip_reason = |m: &Modifier| {
             if m.scope != ModifierScope::Global && m.scope != *scope {
@@ -201,6 +226,8 @@ impl ModifierStack {
                 Some(SkipReason::Ironman)
             } else if ctx.on_elder_isle && !m.on_elder_isle {
                 Some(SkipReason::ElderIsle)
+            } else if denied(m) {
+                Some(SkipReason::Denied)
             } else {
                 None
             }

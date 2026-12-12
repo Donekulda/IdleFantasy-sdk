@@ -1,0 +1,39 @@
+# Folder index. Format and rules: see CONCEPT.md (docs/ root).
+
+[folder]
+name = "state"
+title = "State proposals"
+summary = "Proposals for the game state: player state, inventory and equipment."
+layer = "proposals"
+parent = "../index.toml"
+
+[[documents]]
+path = "player-state.md"
+title = "Proposal: Player state"
+summary = "Origin of the Android Player row, PlayerFlags and GlobalState (skills, XP, coins, flags) and how GameState replaces them."
+status = "draft"
+decision = "open"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/data/model/Player.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/PlayerModels.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/ElderSkills.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/GlobalState.kt",
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+]
+reference = "acb5e303"
+
+[[documents]]
+path = "inventory-and-equipment.md"
+title = "Proposal: Inventory and equipment"
+summary = "Origin of Android's inventory counts, equipment slots, requirement checks and loadouts, and how Inventory and Equipment in GameState replace them."
+status = "draft"
+decision = "open"
+fidelity = "adapted"
+origin = [
+  "app/src/main/kotlin/com/fantasyidler/repository/PlayerRepository.kt",
+  "app/src/main/kotlin/com/fantasyidler/ui/viewmodel/InventoryViewModel.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/model/PlayerModels.kt",
+  "app/src/main/kotlin/com/fantasyidler/data/json/EquipmentData.kt",
+]
+reference = "acb5e303"

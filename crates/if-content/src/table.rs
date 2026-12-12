@@ -49,6 +49,8 @@ pub enum Table {
     PrestigeTrees,
     Variables,
     Curves,
+    Spheres,
+    Effects,
 }
 
 /// How a table is stored in a layer. Paths are relative to the layer root.
@@ -95,7 +97,7 @@ impl Shape {
 }
 
 impl Table {
-    pub const ALL: [Table; 45] = [
+    pub const ALL: [Table; 47] = [
         Self::ItemCategories,
         Self::Skills,
         Self::Ores,
@@ -141,6 +143,8 @@ impl Table {
         Self::PrestigeTrees,
         Self::Variables,
         Self::Curves,
+        Self::Spheres,
+        Self::Effects,
     ];
 
     /// The `snake_case` name, equal to the [`Content`](crate::Content) field (`"quests"`, `"town_buildings"`).
@@ -191,6 +195,8 @@ impl Table {
             Self::PrestigeTrees => "prestige_trees",
             Self::Variables => "variables",
             Self::Curves => "curves",
+            Self::Spheres => "spheres",
+            Self::Effects => "effects",
         }
     }
 
@@ -251,6 +257,8 @@ impl Table {
             Self::PrestigeTrees => KeyedList("prestige_paths.json"),
             Self::Variables => File("variables.json"),
             Self::Curves => File("curves.json"),
+            Self::Spheres => File("spheres.json"),
+            Self::Effects => File("effects.json"),
         }
     }
 

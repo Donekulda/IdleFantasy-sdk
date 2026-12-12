@@ -1,6 +1,33 @@
 {
-  "chance_scale": { "value": 10000, "doc": "Number of units in a certain chance; chances are integers on this scale. Fixed per save." },
-  "entropy": { "value": 0, "doc": "How far chances are pulled toward one half and weights toward their mean, from 0 to 1." },
-  "chaos_intervention_max": { "value": 0.5, "doc": "Chance of chaos intervention at full entropy." },
-  "chaos_intervention_max_extra": { "value": 1, "doc": "Most extra outcomes chaos intervention adds to one pick." }
+  "int": {
+    "ticks_per_game_second": { "value": 10, "doc": "Ticks of game time in one game second. Fixed per save; changes precision, not gameplay." },
+    "cycle_seconds": { "value": 60, "doc": "Game seconds between the boundaries at which scheduled work runs." },
+    "blessing_limit": { "value": 1, "doc": "How many different blessings can run at once." },
+    "chance_scale": { "value": 10000, "doc": "Number of units in a certain chance; chances are integers on this scale. Fixed per save." },
+    "chaos_intervention_max_extra": { "value": 1, "doc": "Most extra outcomes chaos intervention adds to one pick." },
+    "inventory_slots": { "value": 0, "doc": "Most different stacks in the inventory; 0 is unlimited." },
+    "max_stack": { "value": 2147483647, "doc": "Most of one item in a stack." },
+    "pouch_slots": { "value": 1, "doc": "Potion slots of the combat pouch." },
+    "pouch_stack": { "value": 0, "doc": "Most potions in one pouch slot; 0 is unlimited." },
+    "clock_skew_tolerance_seconds": { "value": 120, "doc": "How far the wall clock may sit before the last save without being flagged." }
+  },
+  "float": {
+    "offline_efficiency": { "value": 1, "doc": "Base share of the normal rates paid for time away; modifiers of the save raise or lower it." },
+    "entropy": { "value": 0, "doc": "How far chances are pulled toward one half and weights toward their mean, from 0 to 1." },
+    "chaos_intervention_max": { "value": 0.5, "doc": "Chance of chaos intervention at full entropy." }
+  },
+  "bool": {
+    "anticheat_enabled": { "value": true, "doc": "Master switch of the anti-cheat checks." },
+    "clock_trust_enabled": { "value": true, "doc": "Flag a wall clock set back since the last save; needs anticheat_enabled." }
+  },
+  "string": {
+    "clock_daily_quests": { "value": "real", "doc": "Clock that daily quests follow: real or game." },
+    "clock_guild_dailies": { "value": "real", "doc": "Clock that guild dailies follow: real or game." },
+    "clock_weekly_quests": { "value": "real", "doc": "Clock that weekly quests follow: real or game." },
+    "clock_seasonal_bounty_refresh": { "value": "real", "doc": "Clock that seasonal bounty refresh follow: real or game." },
+    "clock_bounty_refill_cooldown": { "value": "real", "doc": "Clock that bounty refill cooldown follow: real or game." },
+    "clock_daily_limits": { "value": "real", "doc": "Clock that daily limits follow: real or game." },
+    "clock_purchase_limits": { "value": "real", "doc": "Clock that purchase limits follow: real or game." },
+    "clock_event_windows": { "value": "real", "doc": "Clock that event windows follow: real or game." }
+  }
 }

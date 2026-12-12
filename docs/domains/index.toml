@@ -67,3 +67,8 @@ title = "Pets"
 path = "persistence"
 index = "persistence/index.toml"
 title = "Persistence"
+
+[[folders]]
+path = "state"
+index = "state/index.toml"
+title = "Player state"

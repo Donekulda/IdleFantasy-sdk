@@ -21,6 +21,15 @@ fn authored_value(v: ModifierValue) -> f64 {
 /// Content units become stack units: an `add` on a percent kind is percentage points (`5` is `+0.05`), an `add`
 /// on a flat kind stays as authored, and a `mul` is a plain factor.
 pub(crate) fn gear_term(m: &GearModifier, provenance: Provenance) -> Option<Modifier> {
+    term(m, ModifierSource::Gear, provenance)
+}
+
+/// A content modifier entry as a term of `source`.
+pub(crate) fn term(
+    m: &GearModifier,
+    source: ModifierSource,
+    provenance: Provenance,
+) -> Option<Modifier> {
     let value = authored_value(m.value);
     let op = match m.effective_op()? {
         ModifierOp::Mul => Op::Mul(value),
@@ -36,7 +45,7 @@ pub(crate) fn gear_term(m: &GearModifier, provenance: Provenance) -> Option<Modi
     };
     Some(Modifier {
         kind: m.kind,
-        source: ModifierSource::Gear,
+        source,
         scope,
         op,
         origin: Origin::Earned,

@@ -58,7 +58,10 @@ pub const fn kind_spec(kind: ModifierKind) -> KindSpec {
         ModifierKind::DamageDealt | ModifierKind::DamageTaken => {
             spec(1.0, Percent, Some(0.0), None)
         }
-        ModifierKind::CombatStat => spec(0.0, Flat, None, None),
+        ModifierKind::CombatStat | ModifierKind::Luck => spec(0.0, Flat, None, None),
+        ModifierKind::AntiLuck => spec(0.0, Flat, Some(0.0), None),
+        ModifierKind::Entropy => spec(0.0, Flat, Some(0.0), Some(1.0)),
+        ModifierKind::ChaosIntervention => spec(1.0, Percent, Some(0.0), None),
     }
 }
 

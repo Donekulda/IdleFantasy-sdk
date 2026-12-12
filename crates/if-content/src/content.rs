@@ -74,6 +74,10 @@ pub struct Content {
     /// Named numbers other content refers to; read through [`Content::variable`].
     pub variables: KeyMap<VariableId, VariableData>,
     pub curves: KeyMap<CurveId, CurveData>,
+    pub spheres: KeyMap<SphereId, SphereData>,
+    pub effects: KeyMap<EffectId, EffectData>,
+    /// Every key an inventory can hold, collected once at load.
+    items: BTreeSet<ItemId>,
     layers: Vec<LayerInfo>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
@@ -182,14 +186,41 @@ impl Content {
             PrestigeTrees => self.prestige_trees.contains_key(key),
             Variables => self.variables.contains_key(key),
             Curves => self.curves.contains_key(key),
+            Spheres => self.spheres.contains_key(key),
+            Effects => self.effects.contains_key(key),
             PetArena | HouseTiles | Tower => false,
         }
     }
 
-    /// The number behind the variable `name`, following references; `None` when the chain does not end in a
-    /// finite number (see [`Content::validate`]).
+    pub(crate) fn items(&self) -> &BTreeSet<ItemId> {
+        &self.items
+    }
+
+    /// Whether `item` is something an inventory can hold.
+    pub fn has_item(&self, item: &str) -> bool {
+        self.items.contains(item)
+    }
+
+    /// The number behind the `int` or `float` variable `name`, following references; `None` when it is no
+    /// number or the chain does not end in one (see [`Content::validate`]).
     pub fn variable(&self, name: &str) -> Option<f64> {
         self.resolve_variable(name).ok()
+    }
+
+    /// The `bool` variable `name`.
+    pub fn flag(&self, name: &str) -> Option<bool> {
+        match self.resolve_value(name) {
+            Ok(VarValue::Bool(b)) => Some(*b),
+            _ => None,
+        }
+    }
+
+    /// The `string` variable `name`.
+    pub fn text(&self, name: &str) -> Option<&str> {
+        match self.resolve_value(name) {
+            Ok(VarValue::Text(t)) => Some(t),
+            _ => None,
+        }
     }
 
     /// The value of `num`: the literal, or the variable it refers to.
@@ -200,23 +231,54 @@ impl Content {
         }
     }
 
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "content numbers are far below 2^52"
+    )]
     pub(crate) fn resolve_variable(&self, name: &str) -> Result<f64, String> {
+        match self.resolve_value(name)? {
+            VarValue::Int(n) => Ok(*n as f64),
+            VarValue::Float(n) if n.is_finite() => Ok(*n),
+            VarValue::Float(_) => Err(format!("variable `{name}` is not a finite number")),
+            _ => Err(format!("variable `{name}` is not a number")),
+        }
+    }
+
+    /// The literal that `name` stands for, of a type its block allows.
+    pub(crate) fn resolve_value(&self, name: &str) -> Result<&VarValue, String> {
         let mut seen = BTreeSet::new();
         let mut name = name;
+        let mut kind: Option<VarKind> = None;
         loop {
             if !seen.insert(name) {
                 return Err(format!(
                     "variables refer to each other in a cycle through `{name}`"
                 ));
             }
-            match self.variables.get(name).map(|v| &v.value) {
-                None => return Err(format!("unknown variable `{name}`")),
-                Some(Num::Lit(n)) if n.is_finite() => return Ok(*n),
-                Some(Num::Lit(_)) => {
-                    return Err(format!("variable `{name}` is not a finite number"));
-                }
-                Some(Num::Var { var }) => name = var.as_str(),
+            let Some(v) = self.variables.get(name) else {
+                return Err(format!("unknown variable `{name}`"));
+            };
+            if let Some(kind) = kind
+                && !kind.accepts(v.kind)
+            {
+                return Err(format!("variable `{name}` has another type"));
             }
+            kind = Some(v.kind);
+            let fits = match &v.value {
+                VarValue::Var { var } => {
+                    name = var.as_str();
+                    continue;
+                }
+                VarValue::Bool(_) => v.kind == VarKind::Bool,
+                VarValue::Int(_) => matches!(v.kind, VarKind::Int | VarKind::Float),
+                VarValue::Float(_) => v.kind == VarKind::Float,
+                VarValue::Text(_) => v.kind == VarKind::String,
+            };
+            return if fits {
+                Ok(&v.value)
+            } else {
+                Err(format!("variable `{name}` does not match its block"))
+            };
         }
     }
 
@@ -304,8 +366,11 @@ impl Content {
             prestige_trees: keyed(l.list(Table::PrestigeTrees, |t: &PrestigeSkillTreeData| {
                 t.skill.clone()
             })?),
-            variables: l.map(Table::Variables)?,
+            variables: l.variables()?,
             curves: l.map(Table::Curves)?,
+            spheres: l.map(Table::Spheres)?,
+            effects: l.map(Table::Effects)?,
+            items: BTreeSet::new(),
             layers: Vec::new(),
             origins: BTreeMap::new(),
         };
@@ -314,6 +379,7 @@ impl Content {
         content.layers = l.layers.into_iter().map(|l| l.info).collect();
         content.origins = l.origins;
         content.fold_legacy();
+        content.items = crate::validate::item_universe(&content);
         Ok(content)
     }
 }
@@ -407,6 +473,41 @@ impl Loader<'_> {
                     path: Cow::Borrowed(path),
                 };
                 self.apply(table, &mut map, key, value, origin);
+            }
+        }
+        Ok(map)
+    }
+
+    /// `variables.json`: blocks by type, merged by name across blocks and layers.
+    fn variables(&mut self) -> Result<KeyMap<VariableId, VariableData>, ContentError> {
+        let table = Table::Variables;
+        let path = table.shape().path();
+        let mut map = KeyMap::new();
+        for layer in self.layers_with(path)? {
+            let file: VariablesFile = self.parse(layer, path)?;
+            let mut seen = BTreeSet::new();
+            let blocks = [
+                (VarKind::Int, file.int),
+                (VarKind::Float, file.float),
+                (VarKind::Bool, file.bool),
+                (VarKind::String, file.string),
+            ];
+            for (kind, block) in blocks {
+                for (key, value) in block {
+                    if !seen.insert(key.clone()) {
+                        return Err(ContentError::DuplicateKey {
+                            layer: self.layers[layer].info.name.clone(),
+                            path: path.to_owned(),
+                            key: key.to_string(),
+                        });
+                    }
+                    let origin = Origin {
+                        layer,
+                        path: Cow::Borrowed(path),
+                    };
+                    let value = value.map(|v| VariableData { kind, ..v });
+                    self.apply(table, &mut map, key, value, origin);
+                }
             }
         }
         Ok(map)

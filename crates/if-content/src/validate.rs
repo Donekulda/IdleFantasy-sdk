@@ -21,7 +21,7 @@ struct Check<'a> {
 pub(crate) fn run(c: &Content) -> ValidationReport {
     let mut v = Check {
         c,
-        items: item_universe(c),
+        items: c.items().clone(),
         issues: Vec::new(),
         warnings: Vec::new(),
     };
@@ -38,6 +38,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
     v.requirements();
     v.naming();
     v.variables_and_curves();
+    v.spheres_and_effects();
     ValidationReport {
         errors: v.issues,
         warnings: v.warnings,
@@ -45,7 +46,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
 }
 
 /// Every key an inventory can hold.
-fn item_universe(c: &Content) -> BTreeSet<ItemId> {
+pub(crate) fn item_universe(c: &Content) -> BTreeSet<ItemId> {
     let mut s: BTreeSet<ItemId> = UNLISTED_ITEMS.iter().map(|s| ItemId::from(*s)).collect();
     // Recipe keys are recipe ids; in these tables the key is also the item the recipe makes.
     let made = |keys: Vec<&RecipeId>| -> Vec<ItemId> {
@@ -1004,10 +1005,14 @@ impl Check<'_> {
             if v.doc.trim().is_empty() {
                 self.bad(Table::Variables, k, "doc", "must not be empty");
             }
-            if let Err(message) = c.resolve_variable(k.as_str()) {
+            if let Err(message) = c.resolve_value(k.as_str()) {
                 self.bad(Table::Variables, k, "value", message);
             }
         }
+        self.clock_variables();
+        self.chance_variables();
+        self.limit_variables();
+        self.switch_variables();
         for (k, curve) in &c.curves {
             if curve.doc.trim().is_empty() {
                 self.bad(Table::Curves, k, "doc", "must not be empty");
@@ -1019,6 +1024,156 @@ impl Check<'_> {
             };
             if let Some(message) = problem {
                 self.bad(Table::Curves, k, "curve.quadratic.coefficient", message);
+            }
+        }
+    }
+
+    /// The clock settings count whole ticks and seconds; an efficiency or a cap cannot be negative.
+    fn clock_variables(&mut self) {
+        for name in ["ticks_per_game_second", "cycle_seconds", "offline_cap"] {
+            self.variable_in_range(name, "a whole number from 1", |n| {
+                (1.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+            });
+        }
+        self.variable_in_range("blessing_limit", "a whole number from 1", |n| {
+            (1.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+        });
+        self.variable_in_range("offline_efficiency", "0 or more", |n| n >= 0.0);
+    }
+
+    /// V56, for the variables: the scale and the shares of the chance rolls.
+    fn chance_variables(&mut self) {
+        self.variable_in_range("chance_scale", "a whole number from 2 to 2^24", |n| {
+            (2.0..=f64::from(1_u32 << 24)).contains(&n) && n.fract() == 0.0
+        });
+        for name in ["entropy", "chaos_intervention_max"] {
+            self.variable_in_range(name, "between 0 and 1", |n| (0.0..=1.0).contains(&n));
+        }
+        self.variable_in_range(
+            "chaos_intervention_max_extra",
+            "a whole number from 0",
+            |n| (0.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0,
+        );
+    }
+
+    /// The inventory and pouch limits and the clock tolerance.
+    fn limit_variables(&mut self) {
+        for name in [
+            "inventory_slots",
+            "pouch_stack",
+            "clock_skew_tolerance_seconds",
+        ] {
+            self.variable_in_range(name, "a whole number from 0", |n| {
+                (0.0..=f64::from(u32::MAX)).contains(&n) && n.fract() == 0.0
+            });
+        }
+        self.variable_in_range("max_stack", "a whole number from 1 to 2^31 - 1", |n| {
+            (1.0..=f64::from(i32::MAX)).contains(&n) && n.fract() == 0.0
+        });
+        self.variable_in_range("pouch_slots", "a whole number from 1 to 64", |n| {
+            (1.0..=64.0).contains(&n) && n.fract() == 0.0
+        });
+    }
+
+    /// Switches are `bool`, clock kinds are `string`.
+    fn switch_variables(&mut self) {
+        let c = self.c;
+        for name in ["anticheat_enabled", "clock_trust_enabled"] {
+            if c.variables.contains_key(name) && c.flag(name).is_none() {
+                self.bad(Table::Variables, name, "value", "must be true or false");
+            }
+        }
+        for name in [
+            "clock_daily_quests",
+            "clock_guild_dailies",
+            "clock_weekly_quests",
+            "clock_seasonal_bounty_refresh",
+            "clock_bounty_refill_cooldown",
+            "clock_daily_limits",
+            "clock_purchase_limits",
+            "clock_event_windows",
+        ] {
+            if c.variables.contains_key(name) && !matches!(c.text(name), Some("real" | "game")) {
+                self.bad(
+                    Table::Variables,
+                    name,
+                    "value",
+                    "must be \"real\" or \"game\"",
+                );
+            }
+        }
+    }
+
+    /// A defined variable `name` must satisfy `ok`; a missing one is left to the code default.
+    fn variable_in_range(&mut self, name: &str, expected: &str, ok: impl Fn(f64) -> bool) {
+        if self.c.variables.contains_key(name) && !self.c.variable(name).is_some_and(ok) {
+            self.bad(
+                Table::Variables,
+                name,
+                "value",
+                format!("must be {expected}"),
+            );
+        }
+    }
+
+    /// V60 (sphere inheritance), V63 (duration), V65 (stacks) and the modifier lists of spheres and effects.
+    fn spheres_and_effects(&mut self) {
+        let c = self.c;
+        for (k, s) in &c.spheres {
+            let t = Table::Spheres;
+            if s.doc.trim().is_empty() {
+                self.bad(t, k, "doc", "must not be empty");
+            }
+            let mut seen = BTreeSet::new();
+            let mut todo: Vec<&SphereId> = s.extends.iter().collect();
+            while let Some(parent) = todo.pop() {
+                if parent == k {
+                    self.bad(t, k, "extends", "a sphere cannot extend itself");
+                    break;
+                }
+                match c.spheres.get(parent) {
+                    None => self.bad(t, k, "extends", format!("unknown sphere `{parent}`")),
+                    Some(p) if seen.insert(parent) => todo.extend(&p.extends),
+                    Some(_) => {}
+                }
+            }
+            self.modifier_list(t, k, "modifiers", &s.modifiers, false);
+            self.rules(t, k, &s.rules);
+        }
+        for (k, e) in &c.effects {
+            let t = Table::Effects;
+            if e.doc.trim().is_empty() {
+                self.bad(t, k, "doc", "must not be empty");
+            }
+            if matches!(
+                e.lasts,
+                Lasts::Seconds(0) | Lasts::Minutes(0) | Lasts::Hours(0) | Lasts::Charges(0)
+            ) {
+                self.bad(t, k, "lasts", "must be positive");
+            }
+            if (e.refresh == Refresh::Stack) != (e.stack_max >= 1) {
+                self.bad(
+                    t,
+                    k,
+                    "stack_max",
+                    "is set exactly when `refresh` is `stack`",
+                );
+            }
+            self.modifier_list(t, k, "modifiers", &e.modifiers, false);
+            self.rules(t, k, &e.rules);
+        }
+    }
+
+    fn rules(&mut self, t: Table, key: &(impl AsRef<str> + ?Sized), rules: &[PolicyRule]) {
+        for (i, rule) in rules.iter().enumerate() {
+            let wrong = rule
+                .selector
+                .sources
+                .values()
+                .any(|items| matches!(items, SourceItems::All(star) if star != "*"));
+            if wrong {
+                let path = format!("rules[{i}].selector.sources");
+                self.bad(t, key, &path, "a source takes `\"*\"` or a list of ids");
             }
         }
     }

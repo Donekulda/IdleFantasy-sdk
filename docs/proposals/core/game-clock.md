@@ -528,3 +528,7 @@ sealed class WarpError { object NotEnoughTimeEssence : WarpError(); object NotAv
 - `2026-12-10` — authors' decisions on every former open question (see *Decided (2026-12-10)*): no `continue_last`, no cap, efficiency as a
   per-save modifiable base, clock kind per category with real time by default, warp values referencing `ticks_per_game_second`, the game
   clock always runs and the save keeps the previous and current save stamps, expected values in closed-form settlement.
+- `2026-12-10` — Phase 3 landed `GameTime`, `ClockConfig`, `Heartbeat` (with `set_rate`), the `Clock` port and `FakeClock`,
+  the cycle `Scheduler`, `SaveStamps` and `ClockVars` ([sessions rules](../../domains/sessions/rules.md)). `advance`,
+  `next_wakeup`, work kinds, settlement and clock trust wait for sessions and the active set. Clock kinds are a per-save
+  struct: `variables.json` holds numbers only, so content cannot set them yet.
