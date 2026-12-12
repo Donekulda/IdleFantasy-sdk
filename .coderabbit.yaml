@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit configuration. Overview and rationale: docs/process/code-review.md
+inheritance: true
+language: en-US
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  sequence_diagrams: false
+  collapse_walkthrough: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    # Added to the default branch: also review PRs stacked on topic branches.
+    base_branches:
+      - ".*"
+
+  # Warnings only, so they never block a merge.
+  pre_merge_checks:
+    title:
+      mode: warning
+    description:
+      mode: warning
+    issue_assessment:
+      mode: warning
+
+  path_filters:
+    - "!target/**"
+    - "!Cargo.lock"
+
+  path_instructions:
+    - path: "docs/**/*.md"
+      instructions: >-
+        Every .md under docs/ must be listed in the index.toml of its folder.
+        Documentation is written in English.
+    - path: "docs/proposals/**"
+      instructions: >-
+        Proposals are never deleted; they change their decision, append to the decision log or are
+        superseded. A proposal contains only the origin description and the proposed SDK replacement,
+        no implementation. An implemented proposal sets decision = "implemented", links the SDK module
+        and is reflected in docs/domains/<domain>/rules.md.
+    - path: "crates/**/src/**"
+      instructions: >-
+        Stability and performance come first. No wall-clock reads (SystemTime::now, Instant::now), no
+        global RNG, no file, database or network access; clients inject those through ports. Prefer
+        simple predictable algorithms, avoid needless allocations and per-tick work.
+    - path: "content/**"
+      instructions: >-
+        Shipped content must validate clean (the embedded_content_validates test). Player-facing text
+        belongs in localization tables, English is the source language.
+    - path: "fixtures/**"
+      instructions: Test fixtures only; keep them minimal and deterministic.
+
+chat:
+  auto_reply: true
