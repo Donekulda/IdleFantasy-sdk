@@ -19,6 +19,12 @@ title = "Testing"
 summary = "Test kinds and conventions, fixtures, the determinism and docs index checks, the MSRV job and CI."
 status = "draft"
 
+[[documents]]
+path = "code-review.md"
+title = "Code review with CodeRabbit"
+summary = "How CodeRabbit is configured, which branches it reviews and how to read it as a progress tracker."
+status = "draft"
+
 [[folders]]
 path = "design-reviews"
 index = "design-reviews/index.toml"
