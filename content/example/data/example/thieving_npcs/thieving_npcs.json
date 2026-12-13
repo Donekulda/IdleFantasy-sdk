@@ -1,0 +1,80 @@
+{
+  "high_priest": {
+    "key": "high_priest",
+    "display_name": "High Priest",
+    "level_required": 90,
+    "base_xp": 380,
+    "coins_min": 300,
+    "coins_max": 1000,
+    "loot_table": [
+      {
+        "item": "blood_rune",
+        "chance": 0.3,
+        "min_qty": 5,
+        "max_qty": 10
+      },
+      {
+        "item": "diamond_ring",
+        "chance": 0.05
+      },
+      {
+        "item": "diamond_necklace",
+        "chance": 0.05
+      },
+      {
+        "item": "tormented_necklace",
+        "chance": 0.01
+      },
+      {
+        "item": "starfruit_seed",
+        "chance": 0.04
+      },
+      {
+        "item": "void_lotus_seed",
+        "chance": 0.03
+      },
+      {
+        "item": "necklace_of_anguish",
+        "chance": 0.005
+      }
+    ]
+  },
+  "peasant": {
+    "key": "peasant",
+    "display_name": "Peasant",
+    "level_required": 1,
+    "base_xp": 20,
+    "coins_min": 5,
+    "coins_max": 15,
+    "loot_table": [
+      {
+        "item": "bread",
+        "chance": 0.25
+      },
+      {
+        "item": "cabbage",
+        "chance": 0.2
+      },
+      {
+        "item": "flour",
+        "chance": 0.15
+      },
+      {
+        "item": "potato_seed",
+        "chance": 0.075
+      },
+      {
+        "item": "onion_seed",
+        "chance": 0.05
+      },
+      {
+        "item": "cabbage_seed",
+        "chance": 0.04
+      },
+      {
+        "item": "carrot_seed",
+        "chance": 0.03
+      }
+    ]
+  }
+}

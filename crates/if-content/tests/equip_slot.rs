@@ -1,5 +1,7 @@
 //! The closed `EquipSlot` vocabulary of `equipment.json`.
 
+mod common;
+
 use std::collections::BTreeSet;
 
 use if_content::{Content, EquipSlot, EquipmentData};
@@ -29,7 +31,7 @@ fn an_unknown_slot_is_a_parse_error() {
 
 #[test]
 fn the_shipped_content_uses_exactly_the_closed_vocabulary() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     assert_eq!(c.equipment.len(), 444);
     let used: BTreeSet<EquipSlot> = c.equipment.values().map(|e| e.slot).collect();
     assert_eq!(used, EquipSlot::ALL.into_iter().collect());

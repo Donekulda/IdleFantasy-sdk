@@ -1,0 +1,208 @@
+{
+  "crafting_guild_1": {
+    "id": "crafting_guild_1",
+    "guild": "crafting",
+    "guild_level_required": 0,
+    "name": "Silver Jewels",
+    "type": "craft",
+    "target": "silver_ring",
+    "amount": 150,
+    "description": "Craft 150 silver rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "crafting",
+      "items": {
+        "silver_ore": 120,
+        "raw_trout": 40
+      },
+      "reputation": 250
+    }
+  },
+  "crafting_guild_2": {
+    "id": "crafting_guild_2",
+    "guild": "crafting",
+    "guild_level_required": 1,
+    "name": "Gold Trinkets",
+    "type": "craft",
+    "target": "gold_ring",
+    "amount": 200,
+    "description": "Craft 200 gold rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 120,
+        "raw_salmon": 50
+      },
+      "reputation": 500
+    }
+  },
+  "crafting_guild_3": {
+    "id": "crafting_guild_3",
+    "guild": "crafting",
+    "guild_level_required": 2,
+    "name": "Sapphire Set",
+    "type": "craft",
+    "target": "gold_sapphire_ring",
+    "amount": 150,
+    "description": "Craft 150 gold sapphire rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 100,
+        "sapphire": 100,
+        "raw_tuna": 60
+      },
+      "reputation": 1250
+    }
+  },
+  "crafting_guild_4": {
+    "id": "crafting_guild_4",
+    "guild": "crafting",
+    "guild_level_required": 3,
+    "name": "Emerald Collection",
+    "type": "craft",
+    "target": "gold_emerald_ring",
+    "amount": 150,
+    "description": "Craft 150 gold emerald rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 100,
+        "emerald": 100,
+        "raw_lobster": 40
+      },
+      "reputation": 2500
+    }
+  },
+  "crafting_guild_5": {
+    "id": "crafting_guild_5",
+    "guild": "crafting",
+    "guild_level_required": 4,
+    "name": "Ruby Rings",
+    "type": "craft",
+    "target": "gold_ruby_ring",
+    "amount": 120,
+    "description": "Craft 120 gold ruby rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 100,
+        "ruby": 100,
+        "raw_swordfish": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "crafting_guild_6": {
+    "id": "crafting_guild_6",
+    "guild": "crafting",
+    "guild_level_required": 5,
+    "name": "Diamond Crafting",
+    "type": "craft",
+    "target": "gold_diamond_ring",
+    "amount": 100,
+    "description": "Craft 100 gold diamond rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 80,
+        "diamond": 80,
+        "raw_monkfish": 40
+      },
+      "reputation": 10000
+    }
+  },
+  "crafting_guild_7": {
+    "id": "crafting_guild_7",
+    "guild": "crafting",
+    "guild_level_required": 6,
+    "name": "Platinum Jewels",
+    "type": "craft",
+    "target": "platinum_ring",
+    "amount": 200,
+    "description": "Craft 200 platinum rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 120,
+        "raw_shark": 40
+      },
+      "reputation": 17500
+    }
+  },
+  "crafting_guild_8": {
+    "id": "crafting_guild_8",
+    "guild": "crafting",
+    "guild_level_required": 7,
+    "name": "Platinum Necklaces",
+    "type": "craft",
+    "target": "platinum_necklace",
+    "amount": 300,
+    "description": "Craft 300 platinum necklaces for the Crafting Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 150,
+        "raw_manta_ray": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "crafting_guild_9": {
+    "id": "crafting_guild_9",
+    "guild": "crafting",
+    "guild_level_required": 8,
+    "name": "Gem Hoard",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 200,
+    "description": "Craft 200 platinum diamond rings for the Crafting Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 100,
+        "diamond": 100,
+        "raw_sea_turtle": 20
+      },
+      "reputation": 55000
+    }
+  },
+  "crafting_guild_10": {
+    "id": "crafting_guild_10",
+    "guild": "crafting",
+    "guild_level_required": 9,
+    "name": "Master Crafter",
+    "type": "craft",
+    "target": "platinum_diamond_necklace",
+    "amount": 400,
+    "description": "Prove your mastery — craft 400 platinum diamond necklaces for the Crafting Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "crafting",
+      "items": {
+        "diamond": 150,
+        "runite_ore": 40,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

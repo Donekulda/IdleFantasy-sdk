@@ -436,7 +436,11 @@ mod tests {
     /// Base content plus two sets: `named` (cumulative, mining 20) over the first three worn items and `forager`
     /// (highest, by tag).
     fn content() -> Content {
-        let mut c = Content::embedded().unwrap();
+        let mut c = Content::from_dir(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../content/android_base"
+        ))
+        .unwrap();
         let keys: Vec<ItemId> = c.equipment.keys().take(3).cloned().collect();
         for k in &keys[..2] {
             c.equipment.get_mut(k).unwrap().tags.push("forager".into());

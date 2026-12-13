@@ -1,0 +1,273 @@
+{
+  "abyssal_lord": {
+    "name": "abyssal_lord",
+    "display_name": "Abyssal Lord",
+    "hp": 350,
+    "combat_stats": {
+      "attack_level": 42,
+      "strength_level": 45,
+      "defense_level": 38,
+      "attack_bonus": 115,
+      "strength_bonus": 125
+    },
+    "defensive_stats": {
+      "attack_defense": 100,
+      "strength_defense": 95,
+      "ranged_defense": 80,
+      "magic_defense": 80
+    },
+    "xp_drops": {
+      "combat": 2500
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 800,
+        "quantity_max": 2000
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 10
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "diamond",
+        "chance": 0.018,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "eternal_sentinel": {
+    "name": "eternal_sentinel",
+    "display_name": "Eternal Sentinel",
+    "hp": 400,
+    "combat_stats": {
+      "attack_level": 38,
+      "strength_level": 40,
+      "defense_level": 48,
+      "attack_bonus": 105,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 130,
+      "strength_defense": 120,
+      "ranged_defense": 100,
+      "magic_defense": 90
+    },
+    "xp_drops": {
+      "combat": 2800
+    },
+    "always_drops": [
+      {
+        "item": "runite_ore",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 1000,
+        "quantity_max": 2500
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.45,
+        "quantity_min": 4,
+        "quantity_max": 10
+      },
+      {
+        "item": "adamantite_platebody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "diamond",
+        "chance": 0.015,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "void_archon": {
+    "name": "void_archon",
+    "display_name": "Void Archon",
+    "hp": 320,
+    "combat_stats": {
+      "attack_level": 45,
+      "strength_level": 35,
+      "defense_level": 28,
+      "attack_bonus": 120,
+      "strength_bonus": 80
+    },
+    "defensive_stats": {
+      "attack_defense": 80,
+      "strength_defense": 70,
+      "ranged_defense": 100,
+      "magic_defense": 100
+    },
+    "xp_drops": {
+      "combat": 2600
+    },
+    "always_drops": [
+      {
+        "item": "death_rune",
+        "quantity": 5
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 700,
+        "quantity_max": 1800
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.55,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.45,
+        "quantity_min": 5,
+        "quantity_max": 10
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "amulet_of_fury",
+        "chance": 0.003,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "abyssal_guardian": {
+    "name": "abyssal_guardian",
+    "display_name": "Abyssal Guardian",
+    "hp": 300,
+    "combat_stats": {
+      "attack_level": 40,
+      "strength_level": 44,
+      "defense_level": 38,
+      "attack_bonus": 115,
+      "strength_bonus": 120
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 90,
+      "ranged_defense": 75,
+      "magic_defense": 85
+    },
+    "xp_drops": {
+      "combat": 2200
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 600,
+        "quantity_max": 1500
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 10
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "diamond",
+        "chance": 0.02,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "elder_lich": {
+    "name": "elder_lich",
+    "display_name": "Elder Lich",
+    "hp": 380,
+    "combat_stats": {
+      "attack_level": 48,
+      "strength_level": 44,
+      "defense_level": 50,
+      "attack_bonus": 130,
+      "strength_bonus": 110
+    },
+    "defensive_stats": {
+      "attack_defense": 110,
+      "strength_defense": 100,
+      "ranged_defense": 85,
+      "magic_defense": 120
+    },
+    "xp_drops": {
+      "combat": 3200
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 800,
+        "quantity_max": 2500
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.55,
+        "quantity_min": 8,
+        "quantity_max": 15
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "diamond",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

@@ -1,94 +1,87 @@
-//! Mod layers over the embedded base: merging, removal, provenance, ignore patterns and strictness.
+//! Packs loaded over the `android_base` base: table folders, merging, removal, ordering, defines, namespaces,
+//! `replace_paths`, provenance, ignore patterns and strictness (ADR 0011).
 
-use std::borrow::Cow;
-use std::collections::BTreeMap;
+mod common;
 
-use if_content::{
-    Content, ContentError, ContentSource, EmbeddedContent, Layer, SourceError, Table,
-};
+use common::{Mem, android_base, base_define, base_table, with_mod, with_mods};
+use if_content::{Content, ContentError, Table};
 use serde_json::{Value, json};
 
-/// An in-memory layer.
-#[derive(Default)]
-struct Mem(BTreeMap<String, String>);
-
-impl Mem {
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "test helper: callers build the JSON inline"
-    )]
-    fn with(mut self, path: &str, value: Value) -> Self {
-        self.0.insert(path.to_owned(), value.to_string());
-        self
-    }
-
-    fn raw(mut self, path: &str, text: &str) -> Self {
-        self.0.insert(path.to_owned(), text.to_owned());
-        self
-    }
-}
-
-impl ContentSource for Mem {
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
-        self.0
-            .get(path)
-            .map(|t| Cow::Owned(t.clone()))
-            .ok_or(SourceError::Missing)
-    }
-
-    fn files(&self) -> Result<Vec<String>, SourceError> {
-        Ok(self.0.keys().cloned().collect())
-    }
-}
-
-fn base_json(path: &str) -> Value {
-    serde_json::from_str(&EmbeddedContent.read(path).unwrap()).unwrap()
-}
-
-fn with_mod(m: &Mem) -> Result<Content, ContentError> {
-    Content::embedded_with(&[Layer::new("my_mod", m)])
-}
-
 fn base() -> Content {
-    Content::embedded().unwrap()
+    android_base()
+}
+
+fn copper(xp: u32) -> Value {
+    let mut ore = base_table("ores")["copper_ore"].clone();
+    ore["xp_per_ore"] = json!(xp);
+    ore
 }
 
 #[test]
-fn base_layer_has_manifest() {
+fn base_pack_is_described_by_its_index() {
     let c = base();
-    assert_eq!(c.layers().len(), 1);
-    assert_eq!(c.layers()[0].name, "base");
-    assert_eq!(c.content_version(), Some(1));
+    assert_eq!(c.packs().len(), 1);
+    assert_eq!(c.packs()[0].id, "android_base");
+    assert_eq!(c.base_namespace(), "android_base");
     let o = c.origin(Table::Ores, "copper_ore").unwrap();
-    assert_eq!((o.layer, o.path.as_ref()), (0, "ores.json"));
+    assert_eq!(
+        (o.pack, o.path.as_ref()),
+        (0, "data/android_base/ores/ores.json")
+    );
     let o = c.origin(Table::Dungeons, "spider_den").unwrap();
-    assert_eq!(o.path, "dungeons/spider_den.json");
+    assert_eq!(o.path, "data/android_base/dungeons/spider_den.json");
+    let o = c.origin(Table::Tower, "").unwrap();
+    assert_eq!(o.path, "data/android_base/defines/tower.json");
 }
 
 #[test]
-fn later_layer_replaces_whole_entries() {
-    let mut ore = base_json("ores.json")["copper_ore"].clone();
-    ore["xp_per_ore"] = json!(12345);
-    let m = Mem::default().with("ores.json", json!({ "copper_ore": ore }));
+fn later_pack_replaces_whole_entries() {
+    let m = Mem::new().table("ores", json!({ "copper_ore": copper(12345) }));
     let c = with_mod(&m).unwrap();
     let b = base();
     assert_eq!(c.ores["copper_ore"].xp_per_ore, 12345);
     assert_eq!(c.ores.len(), b.ores.len());
-    assert_eq!(
-        c.trees, b.trees,
-        "a partial layer leaves other tables alone"
-    );
-    assert_eq!(c.layers()[1].name, "my_mod");
+    assert_eq!(c.trees, b.trees, "a partial pack leaves other tables alone");
+    assert_eq!(c.packs()[1].id, "my_mod");
     let o = c.origin(Table::Ores, "copper_ore").unwrap();
-    assert_eq!((o.layer, o.path.as_ref()), (1, "ores.json"));
-    assert_eq!(c.origin(Table::Ores, "iron_ore").unwrap().layer, 0);
+    assert_eq!(
+        (o.pack, o.path.as_ref()),
+        (1, "data/android_base/ores/my_mod.json")
+    );
+    assert_eq!(c.origin(Table::Ores, "iron_ore").unwrap().pack, 0);
+}
+
+#[test]
+fn files_of_one_table_merge_and_an_id_twice_in_one_pack_is_an_error() {
+    let mut other = copper(1);
+    other["xp_per_ore"] = json!(2);
+    let m = Mem::new()
+        .with("data/my_mod/ores/a.json", json!({ "one": copper(1) }))
+        .with("data/my_mod/ores/b.json", json!({ "two": other }));
+    let c = with_mod(&m).unwrap();
+    assert!(c.ores.contains_key("my_mod:one") && c.ores.contains_key("my_mod:two"));
+    assert_eq!(
+        c.origin(Table::Ores, "my_mod:two").unwrap().path,
+        "data/my_mod/ores/b.json"
+    );
+
+    let m = Mem::new()
+        .with("data/my_mod/ores/a.json", json!({ "one": copper(1) }))
+        .with("data/my_mod/ores/b.json", json!({ "one": copper(2) }));
+    let err = with_mod(&m).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::DuplicateKey { layer, path, key }
+            if layer == "my_mod" && path == "data/my_mod/ores/b.json" && key == "my_mod:one"),
+        "{err}"
+    );
 }
 
 #[test]
 fn null_removes_an_entry() {
-    let m = Mem::default()
-        .with("gems.json", json!({ "sapphire": null }))
-        .with("dungeons/spider_den.json", Value::Null);
+    let m = Mem::new().table("gems", json!({ "sapphire": null })).with(
+        "data/my_mod/dungeons/x.json",
+        json!({ "android_base:spider_den": null }),
+    );
     let c = with_mod(&m).unwrap();
     let b = base();
     assert!(b.gems.contains_key("sapphire"));
@@ -100,171 +93,358 @@ fn null_removes_an_entry() {
 }
 
 #[test]
-fn family_entry_is_keyed_by_name_not_file_name() {
-    let mut d = base_json("dungeons/spider_den.json");
-    d["recommended_level"] = json!(77);
-    let m = Mem::default().with("dungeons/my_spiders.json", d);
-    let c = with_mod(&m).unwrap();
-    assert_eq!(c.dungeons.len(), base().dungeons.len());
-    let o = c.origin(Table::Dungeons, "spider_den").unwrap();
-    assert_eq!((o.layer, o.path.as_ref()), (1, "dungeons/my_spiders.json"));
+fn an_entry_must_name_its_own_key() {
+    let d = base_table("dungeons")["spider_den"].clone();
+    let m = Mem::new().table("dungeons", json!({ "spider_lair": d }));
+    let err = with_mod(&m).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::KeyMismatch { key, inner, .. }
+            if key == "spider_lair" && inner == "spider_den"),
+        "{err}"
+    );
 }
 
 #[test]
 fn new_entries_are_added() {
-    let mut d = base_json("dungeons/spider_den.json");
+    let mut d = base_table("dungeons")["spider_den"].clone();
     d["name"] = json!("spider_den_2");
-    let m = Mem::default().with("dungeons/spider_den_2.json", d);
+    let m = Mem::new().table("dungeons", json!({ "spider_den_2": d }));
     let c = with_mod(&m).unwrap();
     assert_eq!(c.dungeons.len(), base().dungeons.len() + 1);
     assert!(c.validate().is_clean());
 }
 
 #[test]
-fn same_name_twice_in_one_layer_is_an_error() {
-    let d = base_json("dungeons/spider_den.json");
-    let m = Mem::default()
-        .with("dungeons/a.json", d.clone())
-        .with("dungeons/b.json", d);
-    let err = with_mod(&m).unwrap_err();
-    assert!(
-        matches!(&err, ContentError::DuplicateName { layer, dir, key }
-            if layer == "my_mod" && dir == "dungeons" && key == "spider_den"),
-        "{err}"
+fn ordered_tables_sort_by_order_then_id() {
+    let mercs = base_table("mercenaries");
+    let (first_id, first) = mercs
+        .as_object()
+        .unwrap()
+        .iter()
+        .find(|(_, m)| m["order"] == 0)
+        .unwrap();
+    let mut changed = first.clone();
+    changed["hire_cost"] = json!(1);
+    changed.as_object_mut().unwrap().remove("order");
+    let mut late = first.clone();
+    late["id"] = json!("zz_merc");
+    late["order"] = json!(0);
+    let mut early = first.clone();
+    early["id"] = json!("aa_merc");
+    early["order"] = json!(0);
+    let mut last = first.clone();
+    last["id"] = json!("new_merc");
+    last.as_object_mut().unwrap().remove("order");
+    let m = Mem::new().table(
+        "mercenaries",
+        json!({ first_id: changed, "zz_merc": late, "aa_merc": early, "new_merc": last }),
     );
-}
-
-#[test]
-fn id_lists_merge_by_id() {
-    let mercs = base_json("mercenaries.json");
-    let mut first = mercs[0].clone();
-    let id = first["id"].as_str().unwrap().to_owned();
-    first["hire_cost"] = json!(1);
-    let mut new = mercs[0].clone();
-    new["id"] = json!("new_merc");
-    let m = Mem::default().with("mercenaries.json", json!([first, new]));
     let c = with_mod(&m).unwrap();
-    let b = base();
-    assert_eq!(c.mercenaries.len(), b.mercenaries.len() + 1);
-    assert_eq!(c.mercenaries[0].id.as_str(), id, "replaced in place");
-    assert_eq!(c.mercenaries[0].hire_cost, 1);
-    assert_eq!(c.mercenaries.last().unwrap().id, "new_merc");
-    assert_eq!(c.origin(Table::Mercenaries, &id).unwrap().layer, 1);
-}
-
-#[test]
-fn duplicate_id_in_one_layer_is_an_error() {
-    let merc = base_json("mercenaries.json")[0].clone();
-    let m = Mem::default().with("mercenaries.json", json!([merc.clone(), merc]));
-    let err = with_mod(&m).unwrap_err();
-    assert!(
-        matches!(&err, ContentError::DuplicateKey { layer, path, .. }
-            if layer == "my_mod" && path == "mercenaries.json"),
-        "{err}"
+    let ids: Vec<&str> = c.mercenaries.iter().map(|m| m.id.as_str()).collect();
+    assert_eq!(c.mercenaries.len(), base().mercenaries.len() + 3);
+    assert_eq!(
+        &ids[..3],
+        ["aa_merc", first_id.as_str(), "zz_merc"],
+        "ties by id"
     );
+    assert_eq!(c.mercenaries[1].hire_cost, 1, "kept its order without one");
+    assert_eq!(
+        *ids.last().unwrap(),
+        "new_merc",
+        "new without order goes last"
+    );
+    assert_eq!(c.origin(Table::Mercenaries, first_id).unwrap().pack, 1);
 }
 
 #[test]
-fn single_object_tables_are_replaced_whole() {
-    let mut arena = base_json("pet_arena.json");
+fn defines_merge_by_section_and_file_order_decides_within_a_pack() {
+    let mut arena = base_define("pet_arena");
     arena["trainers"] = json!([]);
-    let m = Mem::default().with("pet_arena.json", arena);
+    let tower = base_define("tower");
+    let mut late_tower = tower.clone();
+    late_tower["scaling"]["start_floor"] = json!(7);
+    let m = Mem::new()
+        .with(
+            "data/my_mod/defines/a.json",
+            json!({ "pet_arena": arena, "tower": tower }),
+        )
+        .with("data/my_mod/defines/b.json", json!({ "tower": late_tower }));
     let c = with_mod(&m).unwrap();
     assert!(c.pet_arena.trainers.is_empty());
-    assert_eq!(c.origin(Table::PetArena, "").unwrap().layer, 1);
+    assert_eq!(c.origin(Table::PetArena, "").unwrap().pack, 1);
+    assert_eq!(c.tower.scaling.start_floor, 7);
+    assert_eq!(
+        c.origin(Table::Tower, "").unwrap().path,
+        "data/my_mod/defines/b.json"
+    );
+    assert_eq!(c.house_tiles, base().house_tiles, "untouched sections stay");
+
+    let m = Mem::new().with("data/my_mod/defines/a.json", json!({ "towers": {} }));
+    assert!(matches!(
+        with_mod(&m).unwrap_err(),
+        ContentError::Parse { .. }
+    ));
 }
 
 #[test]
-fn unknown_json_file_names_file_and_layer() {
-    let m = Mem::default().with("ore.json", json!({}));
+fn ids_are_namespaced_by_their_folder() {
+    let m = Mem::new()
+        .with(
+            "data/my_mod/ores/ores.json",
+            json!({ "copper_ore": copper(5) }),
+        )
+        .with(
+            "data/my_mod/ores/more.json",
+            json!({ "android_base:iron_ore": base_table("ores")["iron_ore"].clone() }),
+        );
+    let c = with_mod(&m).unwrap();
+    assert_eq!(
+        c.ores["my_mod:copper_ore"].xp_per_ore, 5,
+        "a bare key is the folder's"
+    );
+    assert_eq!(
+        c.ores["copper_ore"].xp_per_ore,
+        base().ores["copper_ore"].xp_per_ore,
+        "the base entry of the same key stays"
+    );
+    assert_eq!(
+        c.origin(Table::Ores, "iron_ore").unwrap().pack,
+        1,
+        "a full id overrides"
+    );
+    assert!(c.contains(Table::Ores, "android_base:iron_ore"));
+    assert!(c.has_item("my_mod:copper_ore"));
+    assert_eq!(c.canonical("android_base:iron_ore"), "iron_ore");
+}
+
+#[test]
+fn a_cross_namespace_reference_must_be_qualified() {
+    // An entry of `my_mod` written in the base folder: its bare references are the base's.
+    let mut rat = base_table("enemies")["spider"].clone();
+    rat["name"] = json!("Rat king");
+    let rat = json!({ "my_mod:rat_king": rat });
+    let task = base_table("slayer_tasks")["spider"].clone();
+
+    // A bare key in `my_mod`'s own folder is a `my_mod` id.
+    let m = Mem::new()
+        .with("data/android_base/enemies/rats.json", rat.clone())
+        .with(
+            "data/my_mod/slayer_tasks/rats.json",
+            json!({ "rat_king": task.clone() }),
+        );
+    let c = with_mod(&m).unwrap();
+    assert!(c.slayer_tasks.contains_key("my_mod:rat_king"));
+    let report = c.validate();
+    assert!(
+        report.errors.is_empty(),
+        "same namespace resolves bare: {report}"
+    );
+
+    // The same bare key in another namespace names another id.
+    let m = Mem::new()
+        .with("data/android_base/enemies/rats.json", rat.clone())
+        .with(
+            "data/other/slayer_tasks/rats.json",
+            json!({ "rat_king": task.clone() }),
+        );
+    let report = with_mod(&m).unwrap().validate();
+    assert!(
+        report
+            .errors
+            .iter()
+            .any(|e| e.key.starts_with("other:rat_king")),
+        "a bare key in `other` does not find `my_mod`'s entry: {report}"
+    );
+
+    // Qualified, it resolves from anywhere.
+    let mut d = base_table("dungeons")["spider_den"].clone();
+    d["name"] = json!("my_mod:lair");
+    d["enemy_spawns"] = json!([{ "enemy": "my_mod:rat_king", "weight": 1 }]);
+    let m = Mem::new()
+        .with("data/android_base/enemies/rats.json", rat)
+        .with(
+            "data/android_base/dungeons/lair.json",
+            json!({ "my_mod:lair": d }),
+        );
+    let report = with_mod(&m).unwrap().validate();
+    assert!(report.errors.is_empty(), "qualified resolves: {report}");
+}
+
+#[test]
+fn bare_sdk_lookups_resolve_in_the_base_namespace() {
+    let b = base();
+    let v = b.variable("blessing_limit");
+    assert!(v.is_some());
+    assert_eq!(b.variable("android_base:blessing_limit"), v);
+    let ex = Content::embedded().unwrap();
+    assert_eq!(ex.base_namespace(), "example");
+    assert_eq!(
+        ex.variable("blessing_limit"),
+        ex.variable("example:blessing_limit")
+    );
+    assert!(ex.variable("blessing_limit").is_some());
+}
+
+#[test]
+fn replace_paths_drops_the_earlier_entries_of_a_table() {
+    let m = Mem::new()
+        .index(
+            r#"id = "my_mod"
+name = "My mod"
+version = "1.0.0"
+kind = "mod"
+format = { min = 1, max = 1 }
+replace_paths = ["ores"]
+"#,
+        )
+        .with(
+            "data/my_mod/ores/ores.json",
+            json!({ "copper_ore": copper(3) }),
+        );
+    let c = with_mod(&m).unwrap();
+    assert_eq!(c.ores.len(), 1);
+    assert!(c.ores.contains_key("my_mod:copper_ore"));
+    assert!(c.origin(Table::Ores, "iron_ore").is_none());
+    assert_eq!(c.trees, base().trees);
+}
+
+#[test]
+fn unknown_data_files_name_file_and_pack() {
+    let m = Mem::new().with("data/my_mod/ore/ores.json", json!({}));
     let err = with_mod(&m).unwrap_err();
     assert!(
         matches!(&err, ContentError::UnknownFile { layer, path }
-            if layer == "my_mod" && path == "ore.json"),
+            if layer == "my_mod" && path == "data/my_mod/ore/ores.json"),
         "{err}"
     );
-    // Only `.json` files are content; other files are left to the client.
-    let m = Mem::default().raw("README.md", "# my mod");
+    let m = Mem::new().with("data/my_mod/ores.json", json!({}));
+    assert!(matches!(
+        with_mod(&m).unwrap_err(),
+        ContentError::UnknownFile { .. }
+    ));
+    // Only `.json` files under `data/` are rule content; other files are left to the client.
+    let m = Mem::new()
+        .raw("README.md", "# my mod")
+        .raw("ores.json", "{}")
+        .raw("data/my_mod/ores/notes.txt", "x");
     with_mod(&m).unwrap();
 }
 
 #[test]
 fn hidden_and_underscore_files_are_ignored_by_default() {
-    let m = Mem::default()
-        .raw("_draft.json", "not json")
-        .raw(".hidden/x.json", "not json")
-        .raw("dungeons/_wip.json", "not json");
-    assert_eq!(with_mod(&m).unwrap(), with_mod(&Mem::default()).unwrap());
+    let m = Mem::new()
+        .raw("data/my_mod/ores/_draft.json", "not json")
+        .raw("data/.hidden/x.json", "not json")
+        .raw("_dev/convert/x.json", "not json")
+        .raw("data/my_mod/_wip/ores.json", "not json");
+    assert_eq!(with_mod(&m).unwrap(), with_mod(&Mem::new()).unwrap());
 }
 
 #[test]
-fn manifest_names_the_layer_and_adds_ignore_patterns() {
-    let m = Mem::default()
-        .with(
-            "layer.json",
-            json!({ "name": "spiders", "version": "1.2.0", "ignore": ["drafts/", "*.bak.json"], "x": 1 }),
+fn the_index_describes_the_pack_and_adds_ignore_patterns() {
+    let m = Mem::new()
+        .index(
+            r#"id = "my_mod"
+name = "Spiders"
+version = "1.2.0"
+kind = "mod"
+format = { min = 1, max = 2 }
+tags = ["combat"]
+ignore = ["data/my_mod/drafts/", "*.bak.json"]
+unknown_key = 1
+"#,
         )
-        .raw("drafts/ores.json", "not json")
-        .raw("dungeons/spider_den.bak.json", "not json")
-        .with("dungeons/spider_den.json", Value::Null);
+        .raw("data/my_mod/drafts/ores.json", "not json")
+        .raw("data/my_mod/dungeons/a.bak.json", "not json")
+        .with(
+            "data/android_base/dungeons/x.json",
+            json!({ "spider_den": null }),
+        );
     let c = with_mod(&m).unwrap();
-    let info = &c.layers()[1];
-    assert_eq!(info.name, "spiders");
-    assert_eq!(info.version.as_deref(), Some("1.2.0"));
-    assert_eq!(info.content_version, None);
+    let info = &c.packs()[1];
+    assert_eq!(info.name, "Spiders");
+    assert_eq!(info.version, "1.2.0");
+    assert_eq!(info.tags, ["combat"]);
     assert!(!c.dungeons.contains_key("spider_den"));
 }
 
 #[test]
-fn invalid_manifest_is_an_error() {
-    let m = Mem::default().with("layer.json", json!({ "ignore": "drafts/" }));
+fn a_missing_or_invalid_index_is_an_error() {
+    let mut m = Mem::new();
+    m = m.raw(if_content::INDEX, "id = 3");
     let err = with_mod(&m).unwrap_err();
     assert!(
-        matches!(&err, ContentError::Manifest { layer, .. } if layer == "my_mod"),
+        matches!(&err, ContentError::Index { layer, .. } if layer == "pack"),
+        "{err}"
+    );
+
+    let m = Mem::new().index(
+        r#"id = "my_mod"
+name = "x"
+version = "1"
+kind = "mod"
+format = { min = 2, max = 3 }
+"#,
+    );
+    let err = with_mod(&m).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::Format { layer, min: 2, max: 3, supported: 1 } if layer == "my_mod"),
         "{err}"
     );
 }
 
 #[test]
-fn parse_errors_name_the_layer() {
-    let m = Mem::default().raw("ores.json", "{");
+fn parse_errors_name_the_pack() {
+    let m = Mem::new().raw("data/my_mod/ores/ores.json", "{");
     let err = with_mod(&m).unwrap_err();
     assert!(
-        matches!(&err, ContentError::Parse { layer, path, .. } if layer == "my_mod" && path == "ores.json"),
+        matches!(&err, ContentError::Parse { layer, path, .. }
+            if layer == "my_mod" && path == "data/my_mod/ores/ores.json"),
         "{err}"
     );
     assert!(err.to_string().starts_with("[my_mod]"), "{err}");
 }
 
 #[test]
-fn validation_reports_the_layer_of_a_broken_entry() {
-    let mut d = base_json("dungeons/spider_den.json");
+fn validation_reports_the_pack_of_a_broken_entry() {
+    let mut d = base_table("dungeons")["spider_den"].clone();
     d["enemy_spawns"][0]["enemy"] = json!("no_such_enemy");
-    let m = Mem::default().with("dungeons/spiders.json", d);
+    let m = Mem::new().with(
+        "data/android_base/dungeons/spiders.json",
+        json!({ "spider_den": d }),
+    );
     let report = with_mod(&m).unwrap().validate();
     assert_eq!(report.errors.len(), 1, "{report}");
     let issue = &report.errors[0];
     assert_eq!(issue.layer, "my_mod");
-    assert_eq!(issue.file, "dungeons/spiders.json");
-    assert_eq!(issue.key, "enemy_spawns[0].enemy");
+    assert_eq!(issue.file, "data/android_base/dungeons/spiders.json");
+    assert_eq!(issue.key, "spider_den.enemy_spawns[0].enemy");
     assert!(
         issue
             .to_string()
-            .starts_with("[my_mod] dungeons/spiders.json @"),
+            .starts_with("[my_mod] data/android_base/dungeons/spiders.json @"),
         "{issue}"
     );
 }
 
 #[test]
 fn later_mod_wins() {
-    let ore = |xp| {
-        let mut o = base_json("ores.json")["copper_ore"].clone();
-        o["xp_per_ore"] = json!(xp);
-        Mem::default().with("ores.json", json!({ "copper_ore": o }))
-    };
-    let (a, b) = (ore(1), ore(2));
-    let c = Content::embedded_with(&[Layer::new("a", &a), Layer::new("b", &b)]).unwrap();
+    let (a, b) = (
+        Mem::new().table("ores", json!({ "copper_ore": copper(1) })),
+        Mem::new().table("ores", json!({ "copper_ore": copper(2) })),
+    );
+    let c = with_mods(&[&a, &b]).unwrap();
     assert_eq!(c.ores["copper_ore"].xp_per_ore, 2);
-    assert_eq!(c.origin(Table::Ores, "copper_ore").unwrap().layer, 2);
-    assert_eq!(c.layers().len(), 3);
+    assert_eq!(c.origin(Table::Ores, "copper_ore").unwrap().pack, 2);
+    assert_eq!(c.packs().len(), 3);
+}
+
+#[test]
+fn a_mod_cannot_be_the_base() {
+    let m = Mem::new();
+    let err = Content::from_source(&m).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::WrongKind { id, expected: "base" } if id == "my_mod"),
+        "{err}"
+    );
 }

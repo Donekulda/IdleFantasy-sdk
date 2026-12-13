@@ -1,0 +1,464 @@
+{
+  "warriors_daily_1a": {
+    "order": 259,
+    "id": "warriors_daily_1a",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "First Skirmish",
+    "type": "kill",
+    "target": "any",
+    "amount": 60,
+    "description": "Defeat 60 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "attack",
+      "items": {
+        "copper_ore": 40,
+        "raw_trout": 30
+      },
+      "reputation": 800
+    }
+  },
+  "warriors_daily_1b": {
+    "order": 260,
+    "id": "warriors_daily_1b",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Raid",
+    "type": "kill",
+    "target": "any",
+    "amount": 100,
+    "description": "Defeat 100 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "strength",
+      "items": {
+        "iron_ore": 40,
+        "raw_salmon": 25
+      },
+      "reputation": 1100
+    }
+  },
+  "warriors_daily_1c": {
+    "order": 261,
+    "id": "warriors_daily_1c",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Warrior's Duty",
+    "type": "kill",
+    "target": "any",
+    "amount": 150,
+    "description": "Defeat 150 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 10000,
+      "xp_skill": "defense",
+      "items": {
+        "coal": 50,
+        "oak_log": 20
+      },
+      "reputation": 1500
+    }
+  },
+  "warriors_daily_1d": {
+    "order": 262,
+    "id": "warriors_daily_1d",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Combat Practice",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 5500,
+      "xp": 12000,
+      "xp_skill": "attack",
+      "items": {
+        "willow_log": 20,
+        "raw_tuna": 25
+      },
+      "reputation": 1800
+    }
+  },
+  "warriors_daily_1e": {
+    "order": 263,
+    "id": "warriors_daily_1e",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "First Skirmish II",
+    "type": "kill",
+    "target": "any",
+    "amount": 90,
+    "description": "Defeat 90 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "attack",
+      "items": {
+        "copper_ore": 60,
+        "raw_trout": 45
+      },
+      "reputation": 1200
+    }
+  },
+  "warriors_daily_1f": {
+    "order": 264,
+    "id": "warriors_daily_1f",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Raid II",
+    "type": "kill",
+    "target": "any",
+    "amount": 170,
+    "description": "Defeat 170 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 5100,
+      "xp": 12000,
+      "xp_skill": "strength",
+      "items": {
+        "iron_ore": 68,
+        "raw_salmon": 42
+      },
+      "reputation": 1850
+    }
+  },
+  "warriors_daily_1g": {
+    "order": 265,
+    "id": "warriors_daily_1g",
+    "guild": "warriors",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Warrior's Duty II",
+    "type": "kill",
+    "target": "any",
+    "amount": 220,
+    "description": "Defeat 220 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 6600,
+      "xp": 14500,
+      "xp_skill": "defense",
+      "items": {
+        "coal": 73,
+        "oak_log": 29
+      },
+      "reputation": 2200
+    }
+  },
+  "warriors_daily_4a": {
+    "order": 266,
+    "id": "warriors_daily_4a",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Elite Raid",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "strength",
+      "items": {
+        "mithril_ore": 30,
+        "raw_lobster": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "warriors_daily_4b": {
+    "order": 267,
+    "id": "warriors_daily_4b",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Veteran's Duty",
+    "type": "kill",
+    "target": "any",
+    "amount": 350,
+    "description": "Defeat 350 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "attack",
+      "items": {
+        "adamantite_ore": 20,
+        "raw_swordfish": 25
+      },
+      "reputation": 6000
+    }
+  },
+  "warriors_daily_4c": {
+    "order": 268,
+    "id": "warriors_daily_4c",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Champion's March",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 38000,
+      "xp_skill": "defense",
+      "items": {
+        "gold_ore": 25,
+        "raw_monkfish": 25
+      },
+      "reputation": 7500
+    }
+  },
+  "warriors_daily_4d": {
+    "order": 269,
+    "id": "warriors_daily_4d",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Blooded Ranks",
+    "type": "kill",
+    "target": "any",
+    "amount": 300,
+    "description": "Defeat 300 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "strength",
+      "items": {
+        "adamantite_ore": 25,
+        "raw_swordfish": 25
+      },
+      "reputation": 5000
+    }
+  },
+  "warriors_daily_4e": {
+    "order": 270,
+    "id": "warriors_daily_4e",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Elite Raid II",
+    "type": "kill",
+    "target": "any",
+    "amount": 340,
+    "description": "Defeat 340 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 34000,
+      "xp_skill": "strength",
+      "items": {
+        "mithril_ore": 51,
+        "raw_lobster": 51
+      },
+      "reputation": 6800
+    }
+  },
+  "warriors_daily_4f": {
+    "order": 271,
+    "id": "warriors_daily_4f",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Veteran's Duty II",
+    "type": "kill",
+    "target": "any",
+    "amount": 520,
+    "description": "Defeat 520 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 44500,
+      "xp_skill": "attack",
+      "items": {
+        "adamantite_ore": 30,
+        "raw_swordfish": 37
+      },
+      "reputation": 8900
+    }
+  },
+  "warriors_daily_4g": {
+    "order": 272,
+    "id": "warriors_daily_4g",
+    "guild": "warriors",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Champion's March II",
+    "type": "kill",
+    "target": "any",
+    "amount": 750,
+    "description": "Defeat 750 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 22500,
+      "xp": 57000,
+      "xp_skill": "defense",
+      "items": {
+        "gold_ore": 38,
+        "raw_monkfish": 38
+      },
+      "reputation": 11000
+    }
+  },
+  "warriors_daily_7a": {
+    "order": 273,
+    "id": "warriors_daily_7a",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Warlord's Raid",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "attack",
+      "items": {
+        "platinum_ore": 25,
+        "raw_shark": 30
+      },
+      "reputation": 15000
+    }
+  },
+  "warriors_daily_7b": {
+    "order": 274,
+    "id": "warriors_daily_7b",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Conqueror's March",
+    "type": "kill",
+    "target": "any",
+    "amount": 800,
+    "description": "Defeat 800 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "strength",
+      "items": {
+        "runite_ore": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "warriors_daily_7c": {
+    "order": 275,
+    "id": "warriors_daily_7c",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Battle",
+    "type": "kill",
+    "target": "any",
+    "amount": 1200,
+    "description": "Defeat 1200 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 38000,
+      "xp": 110000,
+      "xp_skill": "defense",
+      "items": {
+        "diamond": 3,
+        "raw_sea_turtle": 15
+      },
+      "reputation": 28000
+    }
+  },
+  "warriors_daily_7d": {
+    "order": 276,
+    "id": "warriors_daily_7d",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Legion's End",
+    "type": "kill",
+    "target": "any",
+    "amount": 700,
+    "description": "Defeat 700 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 24000,
+      "xp": 70000,
+      "xp_skill": "defense",
+      "items": {
+        "runite_ore": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "warriors_daily_7e": {
+    "order": 277,
+    "id": "warriors_daily_7e",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Warlord's Raid II",
+    "type": "kill",
+    "target": "any",
+    "amount": 750,
+    "description": "Defeat 750 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 90000,
+      "xp_skill": "attack",
+      "items": {
+        "platinum_ore": 38,
+        "raw_shark": 45
+      },
+      "reputation": 22500
+    }
+  },
+  "warriors_daily_7f": {
+    "order": 278,
+    "id": "warriors_daily_7f",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Conqueror's March II",
+    "type": "kill",
+    "target": "any",
+    "amount": 1400,
+    "description": "Defeat 1400 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 49000,
+      "xp": 140000,
+      "xp_skill": "strength",
+      "items": {
+        "runite_ore": 35,
+        "raw_manta_ray": 35
+      },
+      "reputation": 35000
+    }
+  },
+  "warriors_daily_7g": {
+    "order": 279,
+    "id": "warriors_daily_7g",
+    "guild": "warriors",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Battle II",
+    "type": "kill",
+    "target": "any",
+    "amount": 1800,
+    "description": "Defeat 1800 enemies in melee combat for the Warriors Guild.",
+    "rewards": {
+      "coins": 57000,
+      "xp": 165000,
+      "xp_skill": "defense",
+      "items": {
+        "diamond": 4,
+        "raw_sea_turtle": 22
+      },
+      "reputation": 42000
+    }
+  }
+}

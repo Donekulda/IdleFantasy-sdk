@@ -1,0 +1,1680 @@
+{
+  "agility": {
+    "name": "agility",
+    "display_name": "Agility",
+    "description": "Train your agility to reduce session completion times across all skills. At level 99, sessions are 20 minutes shorter (60 min → 40 min).",
+    "max_level": 99
+  },
+  "crafting": {
+    "name": "crafting",
+    "display_name": "Crafting",
+    "description": "Create jewelry and other crafted items",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 5,
+        "max": 10
+      },
+      "5": {
+        "min": 8,
+        "max": 15
+      },
+      "10": {
+        "min": 12,
+        "max": 20
+      },
+      "15": {
+        "min": 18,
+        "max": 28
+      },
+      "20": {
+        "min": 25,
+        "max": 38
+      },
+      "25": {
+        "min": 35,
+        "max": 50
+      },
+      "30": {
+        "min": 45,
+        "max": 65
+      },
+      "35": {
+        "min": 58,
+        "max": 82
+      },
+      "40": {
+        "min": 72,
+        "max": 102
+      },
+      "45": {
+        "min": 88,
+        "max": 125
+      },
+      "50": {
+        "min": 105,
+        "max": 150
+      },
+      "55": {
+        "min": 125,
+        "max": 178
+      },
+      "60": {
+        "min": 148,
+        "max": 210
+      },
+      "65": {
+        "min": 175,
+        "max": 248
+      },
+      "70": {
+        "min": 205,
+        "max": 290
+      },
+      "75": {
+        "min": 240,
+        "max": 340
+      },
+      "80": {
+        "min": 280,
+        "max": 395
+      },
+      "85": {
+        "min": 325,
+        "max": 460
+      },
+      "90": {
+        "min": 375,
+        "max": 530
+      },
+      "95": {
+        "min": 430,
+        "max": 610
+      }
+    }
+  },
+  "farming": {
+    "name": "farming",
+    "display_name": "Farming",
+    "description": "Plant and harvest crops, gathering seeds and produce",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 6,
+        "max": 11
+      },
+      "5": {
+        "min": 10,
+        "max": 17
+      },
+      "10": {
+        "min": 14,
+        "max": 23
+      },
+      "15": {
+        "min": 20,
+        "max": 32
+      },
+      "20": {
+        "min": 28,
+        "max": 43
+      },
+      "25": {
+        "min": 37,
+        "max": 56
+      },
+      "30": {
+        "min": 48,
+        "max": 72
+      },
+      "35": {
+        "min": 62,
+        "max": 92
+      },
+      "40": {
+        "min": 78,
+        "max": 117
+      },
+      "45": {
+        "min": 98,
+        "max": 145
+      },
+      "50": {
+        "min": 120,
+        "max": 178
+      },
+      "55": {
+        "min": 145,
+        "max": 215
+      },
+      "60": {
+        "min": 172,
+        "max": 258
+      },
+      "65": {
+        "min": 205,
+        "max": 305
+      },
+      "70": {
+        "min": 245,
+        "max": 365
+      },
+      "75": {
+        "min": 290,
+        "max": 430
+      },
+      "80": {
+        "min": 340,
+        "max": 505
+      },
+      "85": {
+        "min": 400,
+        "max": 595
+      },
+      "90": {
+        "min": 470,
+        "max": 695
+      },
+      "95": {
+        "min": 545,
+        "max": 815
+      }
+    },
+    "drop_tables": {
+      "1": [
+        {
+          "item": "potato",
+          "chance": 0.7
+        },
+        {
+          "item": "wheat",
+          "chance": 0.2
+        },
+        {
+          "item": "cabbage_seed",
+          "chance": 0.08
+        },
+        {
+          "item": "potato_seed",
+          "chance": 0.02
+        }
+      ],
+      "5": [
+        {
+          "item": "potato",
+          "chance": 0.55
+        },
+        {
+          "item": "wheat",
+          "chance": 0.25
+        },
+        {
+          "item": "cabbage",
+          "chance": 0.1
+        },
+        {
+          "item": "cabbage_seed",
+          "chance": 0.07
+        },
+        {
+          "item": "potato_seed",
+          "chance": 0.03
+        }
+      ],
+      "10": [
+        {
+          "item": "wheat",
+          "chance": 0.4
+        },
+        {
+          "item": "cabbage",
+          "chance": 0.25
+        },
+        {
+          "item": "tomato",
+          "chance": 0.18
+        },
+        {
+          "item": "cabbage_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "tomato_seed",
+          "chance": 0.07
+        }
+      ],
+      "15": [
+        {
+          "item": "cabbage",
+          "chance": 0.3
+        },
+        {
+          "item": "tomato",
+          "chance": 0.28
+        },
+        {
+          "item": "corn",
+          "chance": 0.2
+        },
+        {
+          "item": "tomato_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "corn_seed",
+          "chance": 0.08
+        },
+        {
+          "item": "herb_seed",
+          "chance": 0.02
+        }
+      ],
+      "20": [
+        {
+          "item": "tomato",
+          "chance": 0.28
+        },
+        {
+          "item": "corn",
+          "chance": 0.25
+        },
+        {
+          "item": "strawberry",
+          "chance": 0.2
+        },
+        {
+          "item": "corn_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "strawberry_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "herb_seed",
+          "chance": 0.05
+        }
+      ],
+      "30": [
+        {
+          "item": "corn",
+          "chance": 0.25
+        },
+        {
+          "item": "strawberry",
+          "chance": 0.25
+        },
+        {
+          "item": "sweetcorn",
+          "chance": 0.2
+        },
+        {
+          "item": "strawberry_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "sweetcorn_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "herb_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "watermelon_seed",
+          "chance": 0.03
+        }
+      ],
+      "40": [
+        {
+          "item": "strawberry",
+          "chance": 0.25
+        },
+        {
+          "item": "sweetcorn",
+          "chance": 0.23
+        },
+        {
+          "item": "watermelon",
+          "chance": 0.18
+        },
+        {
+          "item": "sweetcorn_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "watermelon_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "herb_seed",
+          "chance": 0.08
+        },
+        {
+          "item": "rare_herb",
+          "chance": 0.04
+        }
+      ],
+      "50": [
+        {
+          "item": "sweetcorn",
+          "chance": 0.25
+        },
+        {
+          "item": "watermelon",
+          "chance": 0.22
+        },
+        {
+          "item": "pumpkin",
+          "chance": 0.18
+        },
+        {
+          "item": "watermelon_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "pumpkin_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "rare_herb",
+          "chance": 0.08
+        },
+        {
+          "item": "magic_bean",
+          "chance": 0.05
+        }
+      ],
+      "60": [
+        {
+          "item": "watermelon",
+          "chance": 0.25
+        },
+        {
+          "item": "pumpkin",
+          "chance": 0.25
+        },
+        {
+          "item": "golden_wheat",
+          "chance": 0.18
+        },
+        {
+          "item": "pumpkin_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "rare_herb",
+          "chance": 0.1
+        },
+        {
+          "item": "magic_bean",
+          "chance": 0.07
+        },
+        {
+          "item": "dragon_fruit_seed",
+          "chance": 0.03
+        }
+      ],
+      "70": [
+        {
+          "item": "pumpkin",
+          "chance": 0.25
+        },
+        {
+          "item": "golden_wheat",
+          "chance": 0.25
+        },
+        {
+          "item": "dragon_fruit",
+          "chance": 0.18
+        },
+        {
+          "item": "rare_herb",
+          "chance": 0.12
+        },
+        {
+          "item": "magic_bean",
+          "chance": 0.1
+        },
+        {
+          "item": "dragon_fruit_seed",
+          "chance": 0.07
+        },
+        {
+          "item": "spirit_seed",
+          "chance": 0.03
+        }
+      ],
+      "85": [
+        {
+          "item": "golden_wheat",
+          "chance": 0.25
+        },
+        {
+          "item": "dragon_fruit",
+          "chance": 0.22
+        },
+        {
+          "item": "spirit_herb",
+          "chance": 0.18
+        },
+        {
+          "item": "celestial_bloom",
+          "chance": 0.12
+        },
+        {
+          "item": "spirit_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "celestial_bloom_seed",
+          "chance": 0.08
+        },
+        {
+          "item": "starfruit_seed",
+          "chance": 0.05
+        }
+      ],
+      "95": [
+        {
+          "item": "spirit_herb",
+          "chance": 0.22
+        },
+        {
+          "item": "celestial_bloom",
+          "chance": 0.2
+        },
+        {
+          "item": "starfruit",
+          "chance": 0.18
+        },
+        {
+          "item": "celestial_bloom_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "starfruit_seed",
+          "chance": 0.12
+        },
+        {
+          "item": "void_lotus_seed",
+          "chance": 0.1
+        },
+        {
+          "item": "golden_wheat_seed",
+          "chance": 0.06
+        }
+      ]
+    }
+  },
+  "firemaking": {
+    "name": "firemaking",
+    "display_name": "Firemaking",
+    "description": "Burn logs to train your Firemaking skill",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 5,
+        "max": 10
+      },
+      "5": {
+        "min": 8,
+        "max": 15
+      },
+      "10": {
+        "min": 12,
+        "max": 20
+      },
+      "15": {
+        "min": 18,
+        "max": 28
+      },
+      "20": {
+        "min": 25,
+        "max": 38
+      },
+      "25": {
+        "min": 33,
+        "max": 50
+      },
+      "30": {
+        "min": 43,
+        "max": 65
+      },
+      "35": {
+        "min": 55,
+        "max": 82
+      },
+      "40": {
+        "min": 70,
+        "max": 105
+      },
+      "45": {
+        "min": 88,
+        "max": 130
+      },
+      "50": {
+        "min": 108,
+        "max": 160
+      },
+      "55": {
+        "min": 130,
+        "max": 195
+      },
+      "60": {
+        "min": 155,
+        "max": 230
+      },
+      "65": {
+        "min": 185,
+        "max": 275
+      },
+      "70": {
+        "min": 220,
+        "max": 325
+      },
+      "75": {
+        "min": 260,
+        "max": 385
+      },
+      "80": {
+        "min": 305,
+        "max": 455
+      },
+      "85": {
+        "min": 360,
+        "max": 535
+      },
+      "90": {
+        "min": 420,
+        "max": 625
+      },
+      "95": {
+        "min": 490,
+        "max": 730
+      }
+    }
+  },
+  "fishing": {
+    "name": "fishing",
+    "display_name": "Fishing",
+    "description": "Catch fish and aquatic treasures from the waters",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 4,
+        "max": 8
+      },
+      "5": {
+        "min": 7,
+        "max": 13
+      },
+      "10": {
+        "min": 10,
+        "max": 18
+      },
+      "15": {
+        "min": 15,
+        "max": 25
+      },
+      "20": {
+        "min": 22,
+        "max": 35
+      },
+      "25": {
+        "min": 30,
+        "max": 45
+      },
+      "30": {
+        "min": 40,
+        "max": 58
+      },
+      "35": {
+        "min": 52,
+        "max": 75
+      },
+      "40": {
+        "min": 65,
+        "max": 95
+      },
+      "45": {
+        "min": 80,
+        "max": 115
+      },
+      "50": {
+        "min": 95,
+        "max": 140
+      },
+      "55": {
+        "min": 115,
+        "max": 165
+      },
+      "60": {
+        "min": 135,
+        "max": 195
+      },
+      "65": {
+        "min": 160,
+        "max": 230
+      },
+      "70": {
+        "min": 190,
+        "max": 270
+      },
+      "75": {
+        "min": 220,
+        "max": 315
+      },
+      "80": {
+        "min": 260,
+        "max": 370
+      },
+      "85": {
+        "min": 300,
+        "max": 430
+      },
+      "90": {
+        "min": 350,
+        "max": 495
+      },
+      "95": {
+        "min": 400,
+        "max": 570
+      }
+    },
+    "drop_tables": {
+      "1": [
+        {
+          "item": "raw_shrimp",
+          "chance": 0.75
+        },
+        {
+          "item": "seaweed",
+          "chance": 0.15
+        },
+        {
+          "item": "old_boot",
+          "chance": 0.1
+        }
+      ],
+      "5": [
+        {
+          "item": "raw_shrimp",
+          "chance": 0.6
+        },
+        {
+          "item": "raw_sardine",
+          "chance": 0.25
+        },
+        {
+          "item": "seaweed",
+          "chance": 0.1
+        },
+        {
+          "item": "old_boot",
+          "chance": 0.05
+        }
+      ],
+      "10": [
+        {
+          "item": "raw_shrimp",
+          "chance": 0.45
+        },
+        {
+          "item": "raw_sardine",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_herring",
+          "chance": 0.15
+        },
+        {
+          "item": "seaweed",
+          "chance": 0.08
+        },
+        {
+          "item": "old_boot",
+          "chance": 0.02
+        }
+      ],
+      "15": [
+        {
+          "item": "raw_sardine",
+          "chance": 0.35
+        },
+        {
+          "item": "raw_herring",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_mackerel",
+          "chance": 0.2
+        },
+        {
+          "item": "oyster",
+          "chance": 0.1
+        },
+        {
+          "item": "seaweed",
+          "chance": 0.05
+        }
+      ],
+      "20": [
+        {
+          "item": "raw_herring",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_mackerel",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_trout",
+          "chance": 0.2
+        },
+        {
+          "item": "oyster",
+          "chance": 0.15
+        },
+        {
+          "item": "pearl",
+          "chance": 0.05
+        }
+      ],
+      "30": [
+        {
+          "item": "raw_mackerel",
+          "chance": 0.25
+        },
+        {
+          "item": "raw_trout",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_salmon",
+          "chance": 0.2
+        },
+        {
+          "item": "oyster",
+          "chance": 0.15
+        },
+        {
+          "item": "pearl",
+          "chance": 0.08
+        },
+        {
+          "item": "crab",
+          "chance": 0.02
+        }
+      ],
+      "40": [
+        {
+          "item": "raw_trout",
+          "chance": 0.25
+        },
+        {
+          "item": "raw_salmon",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_tuna",
+          "chance": 0.2
+        },
+        {
+          "item": "crab",
+          "chance": 0.12
+        },
+        {
+          "item": "pearl",
+          "chance": 0.1
+        },
+        {
+          "item": "raw_lobster",
+          "chance": 0.03
+        }
+      ],
+      "50": [
+        {
+          "item": "raw_salmon",
+          "chance": 0.25
+        },
+        {
+          "item": "raw_tuna",
+          "chance": 0.3
+        },
+        {
+          "item": "raw_swordfish",
+          "chance": 0.2
+        },
+        {
+          "item": "raw_lobster",
+          "chance": 0.15
+        },
+        {
+          "item": "pearl",
+          "chance": 0.08
+        },
+        {
+          "item": "black_pearl",
+          "chance": 0.02
+        }
+      ],
+      "60": [
+        {
+          "item": "raw_tuna",
+          "chance": 0.23
+        },
+        {
+          "item": "raw_swordfish",
+          "chance": 0.28
+        },
+        {
+          "item": "raw_monkfish",
+          "chance": 0.12
+        },
+        {
+          "item": "raw_lobster",
+          "chance": 0.15
+        },
+        {
+          "item": "black_pearl",
+          "chance": 0.08
+        },
+        {
+          "item": "raw_shark",
+          "chance": 0.12
+        },
+        {
+          "item": "raw_sea_turtle",
+          "chance": 0.02
+        }
+      ],
+      "70": [
+        {
+          "item": "raw_swordfish",
+          "chance": 0.23
+        },
+        {
+          "item": "raw_monkfish",
+          "chance": 0.15
+        },
+        {
+          "item": "raw_shark",
+          "chance": 0.22
+        },
+        {
+          "item": "raw_manta_ray",
+          "chance": 0.12
+        },
+        {
+          "item": "black_pearl",
+          "chance": 0.15
+        },
+        {
+          "item": "raw_sea_turtle",
+          "chance": 0.08
+        },
+        {
+          "item": "kraken_tentacle",
+          "chance": 0.02
+        },
+        {
+          "item": "raw_lobster",
+          "chance": 0.03
+        }
+      ],
+      "85": [
+        {
+          "item": "raw_shark",
+          "chance": 0.28
+        },
+        {
+          "item": "raw_manta_ray",
+          "chance": 0.28
+        },
+        {
+          "item": "raw_sea_turtle",
+          "chance": 0.18
+        },
+        {
+          "item": "raw_monkfish",
+          "chance": 0.08
+        },
+        {
+          "item": "black_pearl",
+          "chance": 0.1
+        },
+        {
+          "item": "kraken_tentacle",
+          "chance": 0.06
+        },
+        {
+          "item": "ancient_treasure",
+          "chance": 0.02
+        }
+      ],
+      "95": [
+        {
+          "item": "raw_manta_ray",
+          "chance": 0.35
+        },
+        {
+          "item": "raw_sea_turtle",
+          "chance": 0.23
+        },
+        {
+          "item": "raw_shark",
+          "chance": 0.12
+        },
+        {
+          "item": "kraken_tentacle",
+          "chance": 0.18
+        },
+        {
+          "item": "black_pearl",
+          "chance": 0.1
+        },
+        {
+          "item": "ancient_treasure",
+          "chance": 0.02
+        }
+      ]
+    }
+  },
+  "mining": {
+    "name": "mining",
+    "display_name": "Mining",
+    "description": "Extract valuable ores and gems from the earth",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 5,
+        "max": 10
+      },
+      "5": {
+        "min": 8,
+        "max": 15
+      },
+      "10": {
+        "min": 12,
+        "max": 20
+      },
+      "15": {
+        "min": 18,
+        "max": 28
+      },
+      "20": {
+        "min": 25,
+        "max": 38
+      },
+      "25": {
+        "min": 35,
+        "max": 50
+      },
+      "30": {
+        "min": 45,
+        "max": 65
+      },
+      "35": {
+        "min": 58,
+        "max": 82
+      },
+      "40": {
+        "min": 72,
+        "max": 102
+      },
+      "45": {
+        "min": 88,
+        "max": 125
+      },
+      "50": {
+        "min": 105,
+        "max": 150
+      },
+      "55": {
+        "min": 125,
+        "max": 178
+      },
+      "60": {
+        "min": 148,
+        "max": 210
+      },
+      "65": {
+        "min": 175,
+        "max": 248
+      },
+      "70": {
+        "min": 205,
+        "max": 290
+      },
+      "75": {
+        "min": 240,
+        "max": 340
+      },
+      "80": {
+        "min": 280,
+        "max": 395
+      },
+      "85": {
+        "min": 325,
+        "max": 460
+      },
+      "90": {
+        "min": 375,
+        "max": 530
+      },
+      "95": {
+        "min": 430,
+        "max": 610
+      }
+    },
+    "drop_tables": {
+      "1": [
+        {
+          "item": "copper_ore",
+          "chance": 1.0
+        }
+      ],
+      "5": [
+        {
+          "item": "copper_ore",
+          "chance": 0.6
+        },
+        {
+          "item": "tin_ore",
+          "chance": 0.4
+        }
+      ],
+      "10": [
+        {
+          "item": "copper_ore",
+          "chance": 0.4
+        },
+        {
+          "item": "tin_ore",
+          "chance": 0.4
+        },
+        {
+          "item": "iron_ore",
+          "chance": 0.2
+        }
+      ],
+      "15": [
+        {
+          "item": "copper_ore",
+          "chance": 0.25
+        },
+        {
+          "item": "tin_ore",
+          "chance": 0.25
+        },
+        {
+          "item": "iron_ore",
+          "chance": 0.3
+        },
+        {
+          "item": "coal",
+          "chance": 0.2
+        }
+      ],
+      "20": [
+        {
+          "item": "iron_ore",
+          "chance": 0.4
+        },
+        {
+          "item": "coal",
+          "chance": 0.6
+        }
+      ],
+      "30": [
+        {
+          "item": "iron_ore",
+          "chance": 0.25
+        },
+        {
+          "item": "coal",
+          "chance": 0.6
+        },
+        {
+          "item": "mithril_ore",
+          "chance": 0.15
+        }
+      ],
+      "40": [
+        {
+          "item": "iron_ore",
+          "chance": 0.15
+        },
+        {
+          "item": "coal",
+          "chance": 0.55
+        },
+        {
+          "item": "mithril_ore",
+          "chance": 0.3
+        }
+      ],
+      "50": [
+        {
+          "item": "coal",
+          "chance": 0.5
+        },
+        {
+          "item": "mithril_ore",
+          "chance": 0.3
+        },
+        {
+          "item": "adamantite_ore",
+          "chance": 0.2
+        }
+      ],
+      "60": [
+        {
+          "item": "coal",
+          "chance": 0.45
+        },
+        {
+          "item": "mithril_ore",
+          "chance": 0.25
+        },
+        {
+          "item": "adamantite_ore",
+          "chance": 0.3
+        }
+      ],
+      "70": [
+        {
+          "item": "coal",
+          "chance": 0.4
+        },
+        {
+          "item": "adamantite_ore",
+          "chance": 0.4
+        },
+        {
+          "item": "runite_ore",
+          "chance": 0.2
+        }
+      ],
+      "85": [
+        {
+          "item": "coal",
+          "chance": 0.35
+        },
+        {
+          "item": "adamantite_ore",
+          "chance": 0.3
+        },
+        {
+          "item": "runite_ore",
+          "chance": 0.35
+        }
+      ],
+      "95": [
+        {
+          "item": "coal",
+          "chance": 0.3
+        },
+        {
+          "item": "adamantite_ore",
+          "chance": 0.2
+        },
+        {
+          "item": "runite_ore",
+          "chance": 0.5
+        }
+      ]
+    }
+  },
+  "runecrafting": {
+    "name": "runecrafting",
+    "display_name": "Runecrafting",
+    "description": "Craft magical runes from rune essence",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 5,
+        "max": 10
+      },
+      "5": {
+        "min": 8,
+        "max": 15
+      },
+      "10": {
+        "min": 12,
+        "max": 20
+      },
+      "15": {
+        "min": 18,
+        "max": 28
+      },
+      "20": {
+        "min": 25,
+        "max": 38
+      },
+      "25": {
+        "min": 33,
+        "max": 50
+      },
+      "30": {
+        "min": 43,
+        "max": 65
+      },
+      "35": {
+        "min": 55,
+        "max": 82
+      },
+      "40": {
+        "min": 70,
+        "max": 105
+      },
+      "45": {
+        "min": 88,
+        "max": 130
+      },
+      "50": {
+        "min": 108,
+        "max": 160
+      },
+      "55": {
+        "min": 130,
+        "max": 195
+      },
+      "60": {
+        "min": 155,
+        "max": 230
+      },
+      "65": {
+        "min": 185,
+        "max": 275
+      },
+      "70": {
+        "min": 220,
+        "max": 325
+      },
+      "75": {
+        "min": 260,
+        "max": 385
+      },
+      "80": {
+        "min": 305,
+        "max": 455
+      },
+      "85": {
+        "min": 360,
+        "max": 535
+      },
+      "90": {
+        "min": 420,
+        "max": 625
+      },
+      "95": {
+        "min": 490,
+        "max": 730
+      }
+    }
+  },
+  "woodcutting": {
+    "name": "woodcutting",
+    "display_name": "Woodcutting",
+    "description": "Chop trees and gather various types of wood",
+    "max_level": 99,
+    "xp_ranges": {
+      "1": {
+        "min": 5,
+        "max": 10
+      },
+      "5": {
+        "min": 8,
+        "max": 15
+      },
+      "10": {
+        "min": 12,
+        "max": 20
+      },
+      "15": {
+        "min": 18,
+        "max": 28
+      },
+      "20": {
+        "min": 25,
+        "max": 38
+      },
+      "25": {
+        "min": 33,
+        "max": 50
+      },
+      "30": {
+        "min": 43,
+        "max": 65
+      },
+      "35": {
+        "min": 55,
+        "max": 82
+      },
+      "40": {
+        "min": 70,
+        "max": 105
+      },
+      "45": {
+        "min": 88,
+        "max": 130
+      },
+      "50": {
+        "min": 108,
+        "max": 160
+      },
+      "55": {
+        "min": 130,
+        "max": 195
+      },
+      "60": {
+        "min": 155,
+        "max": 230
+      },
+      "65": {
+        "min": 185,
+        "max": 275
+      },
+      "70": {
+        "min": 220,
+        "max": 325
+      },
+      "75": {
+        "min": 260,
+        "max": 385
+      },
+      "80": {
+        "min": 305,
+        "max": 455
+      },
+      "85": {
+        "min": 360,
+        "max": 535
+      },
+      "90": {
+        "min": 420,
+        "max": 625
+      },
+      "95": {
+        "min": 490,
+        "max": 730
+      }
+    },
+    "drop_tables": {
+      "1": [
+        {
+          "item": "log",
+          "chance": 0.85
+        },
+        {
+          "item": "oak_log",
+          "chance": 0.1
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.05
+        }
+      ],
+      "5": [
+        {
+          "item": "log",
+          "chance": 0.7
+        },
+        {
+          "item": "oak_log",
+          "chance": 0.22
+        },
+        {
+          "item": "willow_log",
+          "chance": 0.05
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.03
+        }
+      ],
+      "10": [
+        {
+          "item": "log",
+          "chance": 0.55
+        },
+        {
+          "item": "oak_log",
+          "chance": 0.3
+        },
+        {
+          "item": "willow_log",
+          "chance": 0.12
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.03
+        }
+      ],
+      "15": [
+        {
+          "item": "oak_log",
+          "chance": 0.45
+        },
+        {
+          "item": "willow_log",
+          "chance": 0.3
+        },
+        {
+          "item": "maple_log",
+          "chance": 0.15
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.08
+        },
+        {
+          "item": "tree_seed",
+          "chance": 0.02
+        }
+      ],
+      "20": [
+        {
+          "item": "oak_log",
+          "chance": 0.35
+        },
+        {
+          "item": "willow_log",
+          "chance": 0.35
+        },
+        {
+          "item": "maple_log",
+          "chance": 0.2
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.08
+        },
+        {
+          "item": "tree_seed",
+          "chance": 0.02
+        }
+      ],
+      "30": [
+        {
+          "item": "willow_log",
+          "chance": 0.35
+        },
+        {
+          "item": "maple_log",
+          "chance": 0.3
+        },
+        {
+          "item": "yew_log",
+          "chance": 0.15
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.12
+        },
+        {
+          "item": "tree_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.03
+        }
+      ],
+      "40": [
+        {
+          "item": "maple_log",
+          "chance": 0.35
+        },
+        {
+          "item": "yew_log",
+          "chance": 0.3
+        },
+        {
+          "item": "teak_log",
+          "chance": 0.18
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.1
+        },
+        {
+          "item": "tree_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.02
+        }
+      ],
+      "50": [
+        {
+          "item": "yew_log",
+          "chance": 0.35
+        },
+        {
+          "item": "teak_log",
+          "chance": 0.25
+        },
+        {
+          "item": "mahogany_log",
+          "chance": 0.18
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.12
+        },
+        {
+          "item": "tree_seed",
+          "chance": 0.07
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.03
+        }
+      ],
+      "60": [
+        {
+          "item": "teak_log",
+          "chance": 0.3
+        },
+        {
+          "item": "mahogany_log",
+          "chance": 0.3
+        },
+        {
+          "item": "magic_log",
+          "chance": 0.18
+        },
+        {
+          "item": "bird_nest",
+          "chance": 0.12
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.07
+        },
+        {
+          "item": "enchanted_bark",
+          "chance": 0.03
+        }
+      ],
+      "70": [
+        {
+          "item": "mahogany_log",
+          "chance": 0.3
+        },
+        {
+          "item": "magic_log",
+          "chance": 0.3
+        },
+        {
+          "item": "redwood_log",
+          "chance": 0.18
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.12
+        },
+        {
+          "item": "enchanted_bark",
+          "chance": 0.08
+        },
+        {
+          "item": "ancient_branch",
+          "chance": 0.02
+        }
+      ],
+      "85": [
+        {
+          "item": "magic_log",
+          "chance": 0.35
+        },
+        {
+          "item": "redwood_log",
+          "chance": 0.3
+        },
+        {
+          "item": "elder_log",
+          "chance": 0.18
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.1
+        },
+        {
+          "item": "enchanted_bark",
+          "chance": 0.05
+        },
+        {
+          "item": "ancient_branch",
+          "chance": 0.02
+        }
+      ],
+      "95": [
+        {
+          "item": "redwood_log",
+          "chance": 0.35
+        },
+        {
+          "item": "elder_log",
+          "chance": 0.3
+        },
+        {
+          "item": "ancient_branch",
+          "chance": 0.2
+        },
+        {
+          "item": "golden_leaf",
+          "chance": 0.09
+        },
+        {
+          "item": "enchanted_bark",
+          "chance": 0.06
+        }
+      ]
+    }
+  }
+}

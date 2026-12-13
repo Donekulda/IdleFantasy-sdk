@@ -1,0 +1,130 @@
+{
+  "bronze_hammer": {
+    "name": "bronze_hammer",
+    "display_name": "Bronze Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A bronze hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 1.0,
+    "requirements": {
+      "smithing": 1
+    }
+  },
+  "iron_hammer": {
+    "name": "iron_hammer",
+    "display_name": "Iron Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "An iron hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 1.25,
+    "requirements": {
+      "smithing": 15
+    }
+  },
+  "steel_hammer": {
+    "name": "steel_hammer",
+    "display_name": "Steel Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A steel hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 1.5,
+    "requirements": {
+      "smithing": 30
+    }
+  },
+  "mithril_hammer": {
+    "name": "mithril_hammer",
+    "display_name": "Mithril Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A mithril hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 1.75,
+    "requirements": {
+      "smithing": 55
+    }
+  },
+  "adamantite_hammer": {
+    "name": "adamantite_hammer",
+    "display_name": "Adamantite Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "An adamantite hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 2.0,
+    "requirements": {
+      "smithing": 70
+    }
+  },
+  "runite_hammer": {
+    "name": "runite_hammer",
+    "display_name": "Runite Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A runite hammer for smithing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 2.25,
+    "requirements": {
+      "smithing": 85
+    }
+  },
+  "dwarven_hammer": {
+    "name": "dwarven_hammer",
+    "display_name": "Dwarven Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A dwarven-forged hammer. Strikes true every time.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 2.5,
+    "requirements": {
+      "smithing": 60
+    }
+  },
+  "divine_hammer": {
+    "name": "divine_hammer",
+    "display_name": "Divine Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A hammer touched by divine light. Metal bends to its will.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 3.0,
+    "requirements": {
+      "smithing": 85
+    }
+  },
+  "heirloom_hammer": {
+    "name": "heirloom_hammer",
+    "display_name": "Heirloom Hammer",
+    "slot": "hammer",
+    "combat_style": null,
+    "description": "A smith's hammer black with the soot of a thousand forges. It grows truer with every strike.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "smithing_efficiency": 4.5,
+    "requirements": {},
+    "heirloom_skill": "smithing",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

@@ -6,7 +6,7 @@ use common::{Mem, with_mod};
 use serde_json::{Value, json};
 
 fn errors(path: &str, entries: Value) -> Vec<String> {
-    with_mod(&Mem::default().with(path, entries))
+    with_mod(&Mem::new().put(path, entries))
         .unwrap()
         .validate()
         .errors
@@ -26,7 +26,7 @@ fn sphere(extra: &Value) -> Value {
 #[test]
 fn a_sphere_cannot_inherit_itself_or_a_missing_one() {
     let found = errors(
-        "spheres.json",
+        "spheres",
         json!({
             "a": sphere(&json!({ "extends": ["b"] })),
             "b": sphere(&json!({ "extends": ["a"] })),
@@ -44,7 +44,7 @@ fn a_sphere_cannot_inherit_itself_or_a_missing_one() {
 #[test]
 fn a_source_takes_a_star_or_ids() {
     let found = errors(
-        "spheres.json",
+        "spheres",
         json!({ "a": sphere(&json!({ "rules": [ { "effect": "deny", "action": "apply_modifier",
             "selector": { "sources": { "gear": "all" } } } ] })) }),
     );
@@ -55,7 +55,7 @@ fn a_source_takes_a_star_or_ids() {
 fn an_effect_needs_a_positive_duration_and_a_stack_limit_only_when_it_stacks() {
     let effect = |lasts: Value, refresh: &str, stack_max: u32| json!({ "doc": "d", "lasts": lasts, "refresh": refresh, "stack_max": stack_max });
     let found = errors(
-        "effects.json",
+        "effects",
         json!({
             "zero": effect(json!({ "hours": 0 }), "extend", 0),
             "no_max": effect(json!("session"), "stack", 0),

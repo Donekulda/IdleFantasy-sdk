@@ -1,0 +1,204 @@
+{
+  "runecrafting_guild_1": {
+    "id": "runecrafting_guild_1",
+    "guild": "runecrafting",
+    "guild_level_required": 0,
+    "name": "Air Supply",
+    "type": "craft",
+    "target": "air_rune",
+    "amount": 800,
+    "description": "Craft 800 air runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 600,
+        "raw_trout": 40
+      },
+      "reputation": 250
+    }
+  },
+  "runecrafting_guild_2": {
+    "id": "runecrafting_guild_2",
+    "guild": "runecrafting",
+    "guild_level_required": 1,
+    "name": "Earth Batch",
+    "type": "craft",
+    "target": "earth_rune",
+    "amount": 1500,
+    "description": "Craft 1,500 earth runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 600,
+        "raw_salmon": 40
+      },
+      "reputation": 500
+    }
+  },
+  "runecrafting_guild_3": {
+    "id": "runecrafting_guild_3",
+    "guild": "runecrafting",
+    "guild_level_required": 2,
+    "name": "Fire Stockpile",
+    "type": "craft",
+    "target": "fire_rune",
+    "amount": 2500,
+    "description": "Craft 2,500 fire runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 700,
+        "raw_tuna": 60
+      },
+      "reputation": 1250
+    }
+  },
+  "runecrafting_guild_4": {
+    "id": "runecrafting_guild_4",
+    "guild": "runecrafting",
+    "guild_level_required": 3,
+    "name": "Mind Craft",
+    "type": "craft",
+    "target": "mind_rune",
+    "amount": 2000,
+    "description": "Craft 2,000 mind runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 700,
+        "raw_lobster": 50
+      },
+      "reputation": 2500
+    }
+  },
+  "runecrafting_guild_5": {
+    "id": "runecrafting_guild_5",
+    "guild": "runecrafting",
+    "guild_level_required": 4,
+    "name": "Chaos Order",
+    "type": "craft",
+    "target": "chaos_rune",
+    "amount": 3000,
+    "description": "Craft 3,000 chaos runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 600,
+        "raw_swordfish": 50
+      },
+      "reputation": 5500
+    }
+  },
+  "runecrafting_guild_6": {
+    "id": "runecrafting_guild_6",
+    "guild": "runecrafting",
+    "guild_level_required": 5,
+    "name": "Death Batch",
+    "type": "craft",
+    "target": "death_rune",
+    "amount": 2500,
+    "description": "Craft 2,500 death runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 600,
+        "raw_monkfish": 50
+      },
+      "reputation": 10000
+    }
+  },
+  "runecrafting_guild_7": {
+    "id": "runecrafting_guild_7",
+    "guild": "runecrafting",
+    "guild_level_required": 6,
+    "name": "Blood Reserve",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 2000,
+    "description": "Craft 2,000 blood runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 600,
+        "raw_shark": 40
+      },
+      "reputation": 17500
+    }
+  },
+  "runecrafting_guild_8": {
+    "id": "runecrafting_guild_8",
+    "guild": "runecrafting",
+    "guild_level_required": 7,
+    "name": "Rune Vault",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 5000,
+    "description": "Craft 5,000 blood runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 1200,
+        "raw_manta_ray": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "runecrafting_guild_9": {
+    "id": "runecrafting_guild_9",
+    "guild": "runecrafting",
+    "guild_level_required": 8,
+    "name": "Arcane Stockpile",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 8000,
+    "description": "Craft 8,000 blood runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 2400,
+        "diamond": 2,
+        "raw_sea_turtle": 20
+      },
+      "reputation": 55000
+    }
+  },
+  "runecrafting_guild_10": {
+    "id": "runecrafting_guild_10",
+    "guild": "runecrafting",
+    "guild_level_required": 9,
+    "name": "Master Runecraftsman",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 12000,
+    "description": "Prove your mastery — craft 12,000 blood runes for the Runecrafters Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 5000,
+        "diamond": 5,
+        "runite_ore": 40
+      },
+      "reputation": 100000
+    }
+  }
+}

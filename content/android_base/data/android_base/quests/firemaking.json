@@ -1,0 +1,108 @@
+{
+  "firemaking_1": {
+    "id": "firemaking_1",
+    "name": "Firemaking I",
+    "skill": "firemaking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "ashes",
+    "amount": 500,
+    "description": "Burn 500 Logs",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "oak_log": 100
+      }
+    }
+  },
+  "firemaking_2": {
+    "id": "firemaking_2",
+    "name": "Firemaking II",
+    "skill": "firemaking",
+    "tier": 2,
+    "requires_previous": "firemaking_1",
+    "type": "craft",
+    "target": "oak_ashes",
+    "amount": 750,
+    "description": "Burn 750 Oak Logs",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "willow_log": 100
+      }
+    }
+  },
+  "firemaking_3": {
+    "id": "firemaking_3",
+    "name": "Firemaking III",
+    "skill": "firemaking",
+    "tier": 3,
+    "requires_previous": "firemaking_2",
+    "type": "craft",
+    "target": "willow_ashes",
+    "amount": 1100,
+    "description": "Burn 1100 Willow Logs",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "maple_log": 100
+      }
+    }
+  },
+  "firemaking_4": {
+    "id": "firemaking_4",
+    "name": "Firemaking IV",
+    "skill": "firemaking",
+    "tier": 4,
+    "requires_previous": "firemaking_3",
+    "type": "craft",
+    "target": "maple_ashes",
+    "amount": 1650,
+    "description": "Burn 1650 Maple Logs",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "yew_log": 100
+      }
+    }
+  },
+  "firemaking_5": {
+    "id": "firemaking_5",
+    "name": "Firemaking V",
+    "skill": "firemaking",
+    "tier": 5,
+    "requires_previous": "firemaking_4",
+    "type": "craft",
+    "target": "yew_ashes",
+    "amount": 2450,
+    "description": "Burn 2450 Yew Logs",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "magic_log": 100
+      }
+    }
+  },
+  "firemaking_6": {
+    "id": "firemaking_6",
+    "name": "Firemaking VI",
+    "skill": "firemaking",
+    "tier": 6,
+    "requires_previous": "firemaking_5",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 3650,
+    "description": "Burn 3650 Magic Logs",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

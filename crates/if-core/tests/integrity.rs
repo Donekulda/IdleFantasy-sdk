@@ -1,5 +1,7 @@
 //! The integrity verdict and the backward-clock signal.
 
+mod common;
+
 use if_core::integrity::{AntiCheat, Signal, Verdict, clock_signal};
 use if_core::time::{SaveStamps, Timestamp};
 
@@ -57,6 +59,6 @@ fn either_switch_turns_the_clock_check_off() {
 
 #[test]
 fn the_shipped_checks_are_on() {
-    let c = if_content::Content::embedded().unwrap();
+    let c = common::android_base();
     assert_eq!(AntiCheat::from_content(&c), AntiCheat::default());
 }

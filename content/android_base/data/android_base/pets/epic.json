@@ -1,0 +1,62 @@
+{
+  "baby_balrog": {
+    "id": "baby_balrog",
+    "display_name": "Gothic Emberling",
+    "emoji": "🔥",
+    "description": "A tiny demon of fire and shadow that enhances your magic.",
+    "source": "Gothic Ember raid (1/200 per kill)",
+    "effect_type": "xp_boost",
+    "boosted_skill": "magic",
+    "boost_percent": 5,
+    "battle_type": "magic",
+    "rarity": "epic",
+    "base_attack": 78,
+    "base_defense": 52,
+    "base_hp": 62
+  },
+  "void_wisp": {
+    "id": "void_wisp",
+    "display_name": "Void Wisp",
+    "emoji": "💫",
+    "description": "A fragment of the Void Sovereign's essence, bound to those who bested its master. Amplifies combat experience.",
+    "source": "Void Sovereign raid (1/333 per kill)",
+    "effect_type": "xp_boost",
+    "boosted_skill": "combat",
+    "boost_percent": 5,
+    "battle_type": "magic",
+    "rarity": "epic",
+    "base_attack": 64,
+    "base_defense": 64,
+    "base_hp": 64
+  },
+  "ancient_turtle": {
+    "id": "ancient_turtle",
+    "display_name": "Ancient Turtle",
+    "emoji": "🐢",
+    "description": "A slow, patient shell-back that has seen a hundred voyages fail.",
+    "source": "Beach elder-tier rare drop",
+    "effect_type": "xp_boost",
+    "boosted_skill": "hitpoints",
+    "boost_percent": 10,
+    "battle_type": "melee",
+    "rarity": "epic",
+    "base_attack": 54,
+    "base_defense": 74,
+    "base_hp": 64
+  },
+  "cinder_hawk": {
+    "id": "cinder_hawk",
+    "display_name": "Cinder Hawk",
+    "emoji": "🦅",
+    "description": "A raptor whose feathers hold the volcano's heat.",
+    "source": "Volcano Peak elder-tier rare drop",
+    "effect_type": "xp_boost",
+    "boosted_skill": "ranged",
+    "boost_percent": 10,
+    "battle_type": "ranged",
+    "rarity": "epic",
+    "base_attack": 78,
+    "base_defense": 52,
+    "base_hp": 62
+  }
+}

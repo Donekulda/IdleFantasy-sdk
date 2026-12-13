@@ -1,5 +1,7 @@
 //! Requirement expressions, legacy conversion, requirement validation and traits.
 
+mod common;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use if_content::{Content, GuildId, QuestId, Requirement, RequirementState, SkillId, Table, Trait};
@@ -10,7 +12,7 @@ fn req(v: serde_json::Value) -> Requirement {
 }
 
 fn base() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 #[derive(Default)]
@@ -224,8 +226,7 @@ fn legacy_fields_are_folded() {
 
 #[test]
 fn legacy_and_explicit_requires_combine() {
-    let mut text: serde_json::Value =
-        serde_json::from_str(include_str!("../../../content/ores.json")).unwrap();
+    let mut text = common::base_table("ores");
     let key = text
         .as_object()
         .unwrap()
@@ -234,13 +235,8 @@ fn legacy_and_explicit_requires_combine() {
         .map(|(k, _)| k.clone())
         .unwrap();
     text[&key]["requires"] = json!([f("vip")]);
-    let only = |path: &str, v: serde_json::Value| {
-        let mut m = BTreeMap::new();
-        m.insert(path.to_owned(), v.to_string());
-        m
-    };
-    let layer = Mem(only("ores.json", json!({ &key: text[&key] })));
-    let c = Content::embedded_with(&[if_content::Layer::new("m", &layer)]).unwrap();
+    let layer = common::Mem::new().table("ores", json!({ &key: text[&key] }));
+    let c = common::with_mod(&layer).unwrap();
     let r = &c.ores[key.as_str()].requires;
     assert!(
         matches!(r, Requirement::And(l) if l.len() == 2 && l[0] == Requirement::Flag("vip".into()))
@@ -283,10 +279,9 @@ fn traits_are_folded_and_checked() {
         ours.iter()
             .any(|i| i.key == format!("{key}.traits.spicy") && i.message.contains("unknown trait"))
     );
-    assert!(
-        ours.iter()
-            .all(|i| i.file == "recipes/cooking.json" && i.layer == "base")
-    );
+    assert!(ours.iter().all(|i| i.file
+        == "data/android_base/cooking_recipes/cooking_recipes.json"
+        && i.layer == "android_base"));
 }
 
 #[test]
@@ -303,9 +298,9 @@ fn dangling_references_are_errors() {
     let errors = c.validate().errors;
     assert_eq!(errors.len(), 5, "{errors:?}");
     assert!(
-        errors
-            .iter()
-            .all(|i| i.file == "quests.json" && i.key.ends_with(".requires"))
+        errors.iter().all(
+            |i| i.file.starts_with("data/android_base/quests/") && i.key.ends_with(".requires")
+        )
     );
     for needle in [
         "no_such_dungeon",
@@ -339,7 +334,7 @@ fn positive_cycle_is_an_error_and_names_the_path() {
     let m = &cycles[0].message;
     assert!(
         m.contains(&format!(
-            "quests/{a} [base] -> quests/{b} [base] -> quests/{a} [base]"
+            "quests/{a} [android_base] -> quests/{b} [android_base] -> quests/{a} [android_base]"
         )),
         "{m}"
     );
@@ -395,19 +390,4 @@ fn cross_table_cycle_is_found() {
         1,
         "{errors:?}"
     );
-}
-
-/// An in-memory layer.
-struct Mem(BTreeMap<String, String>);
-
-impl if_content::ContentSource for Mem {
-    fn read(&self, path: &str) -> Result<std::borrow::Cow<'static, str>, if_content::SourceError> {
-        self.0
-            .get(path)
-            .map(|t| std::borrow::Cow::Owned(t.clone()))
-            .ok_or(if_content::SourceError::Missing)
-    }
-    fn files(&self) -> Result<Vec<String>, if_content::SourceError> {
-        Ok(self.0.keys().cloned().collect())
-    }
 }

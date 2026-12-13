@@ -1,0 +1,189 @@
+{
+  "adamantite_chainbody": {
+    "type": "equipment",
+    "display_name": "Adamantite Chainbody",
+    "level_required": 81,
+    "materials": {
+      "adamantite_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 290.6,
+    "time_per_item": 60
+  },
+  "adamantite_platebody": {
+    "type": "equipment",
+    "display_name": "Adamantite Platebody",
+    "level_required": 88,
+    "materials": {
+      "adamantite_bar": 5
+    },
+    "output_quantity": 1,
+    "xp_per_item": 578.1,
+    "time_per_item": 60
+  },
+  "adamantite_square_shield": {
+    "type": "equipment",
+    "display_name": "Adamantite Square Shield",
+    "level_required": 78,
+    "materials": {
+      "adamantite_bar": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 143.8,
+    "time_per_item": 60
+  },
+  "adamantite_sword": {
+    "type": "equipment",
+    "display_name": "Adamantite Sword",
+    "level_required": 74,
+    "materials": {
+      "adamantite_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 62.5,
+    "time_per_item": 60
+  },
+  "bronze_boots": {
+    "type": "equipment",
+    "display_name": "Bronze Boots",
+    "level_required": 4,
+    "materials": {
+      "bronze_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 12.5,
+    "time_per_item": 60
+  },
+  "bronze_chainbody": {
+    "type": "equipment",
+    "display_name": "Bronze Chainbody",
+    "level_required": 11,
+    "materials": {
+      "bronze_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 37.5,
+    "time_per_item": 60
+  },
+  "bronze_med_helmet": {
+    "type": "equipment",
+    "display_name": "Bronze Med Helmet",
+    "level_required": 3,
+    "materials": {
+      "bronze_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 12.5,
+    "time_per_item": 60
+  },
+  "bronze_plateskirt": {
+    "type": "equipment",
+    "display_name": "Bronze Plateskirt",
+    "level_required": 16,
+    "materials": {
+      "bronze_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 37.5,
+    "time_per_item": 60
+  },
+  "iron_chainbody": {
+    "type": "equipment",
+    "display_name": "Iron Chainbody",
+    "level_required": 26,
+    "materials": {
+      "iron_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 75,
+    "time_per_item": 60
+  },
+  "iron_med_helmet": {
+    "type": "equipment",
+    "display_name": "Iron Med Helmet",
+    "level_required": 18,
+    "materials": {
+      "iron_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 25,
+    "time_per_item": 60
+  },
+  "iron_plateskirt": {
+    "type": "equipment",
+    "display_name": "Iron Plateskirt",
+    "level_required": 31,
+    "materials": {
+      "iron_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 75,
+    "time_per_item": 60
+  },
+  "iron_scimitar": {
+    "type": "equipment",
+    "display_name": "Iron Scimitar",
+    "level_required": 20,
+    "materials": {
+      "iron_bar": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 50,
+    "time_per_item": 60
+  },
+  "iron_sword": {
+    "type": "equipment",
+    "display_name": "Iron Sword",
+    "level_required": 19,
+    "materials": {
+      "iron_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 25,
+    "time_per_item": 60
+  },
+  "runite_plateskirt": {
+    "type": "equipment",
+    "display_name": "Runite Plateskirt",
+    "level_required": 99,
+    "materials": {
+      "runite_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 348.8,
+    "time_per_item": 60
+  },
+  "steel_chainbody": {
+    "type": "equipment",
+    "display_name": "Steel Chainbody",
+    "level_required": 41,
+    "materials": {
+      "steel_bar": 3
+    },
+    "output_quantity": 1,
+    "xp_per_item": 112.5,
+    "time_per_item": 60
+  },
+  "steel_scimitar": {
+    "type": "equipment",
+    "display_name": "Steel Scimitar",
+    "level_required": 35,
+    "materials": {
+      "steel_bar": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 75,
+    "time_per_item": 60
+  },
+  "steel_sword": {
+    "type": "equipment",
+    "display_name": "Steel Sword",
+    "level_required": 34,
+    "materials": {
+      "steel_bar": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 37.5,
+    "time_per_item": 60
+  }
+}

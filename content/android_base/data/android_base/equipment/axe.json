@@ -1,0 +1,158 @@
+{
+  "bronze_axe": {
+    "name": "bronze_axe",
+    "display_name": "Bronze Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A bronze axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 1.0,
+    "requirements": {
+      "woodcutting": 1
+    }
+  },
+  "iron_axe": {
+    "name": "iron_axe",
+    "display_name": "Iron Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "An iron axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 1.25,
+    "requirements": {
+      "woodcutting": 15
+    }
+  },
+  "steel_axe": {
+    "name": "steel_axe",
+    "display_name": "Steel Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A steel axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 1.5,
+    "requirements": {
+      "woodcutting": 30
+    }
+  },
+  "mithril_axe": {
+    "name": "mithril_axe",
+    "display_name": "Mithril Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A mithril axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 1.75,
+    "requirements": {
+      "woodcutting": 45
+    }
+  },
+  "adamantite_axe": {
+    "name": "adamantite_axe",
+    "display_name": "Adamantite Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "An adamantite axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 2.0,
+    "requirements": {
+      "woodcutting": 60
+    }
+  },
+  "runite_axe": {
+    "name": "runite_axe",
+    "display_name": "Runite Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A runite axe for woodcutting.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 2.25,
+    "requirements": {
+      "woodcutting": 75
+    }
+  },
+  "ironwood_axe": {
+    "name": "ironwood_axe",
+    "display_name": "Ironwood Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "Hewn from the ironwood trees that once stood in the Ancient Forest Ruins. Exceptionally durable.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 2.5,
+    "requirements": {
+      "woodcutting": 40
+    }
+  },
+  "dwarven_axe": {
+    "name": "dwarven_axe",
+    "display_name": "Dwarven Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A legendary dwarven axe. Cuts through any tree with ease.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 2.75,
+    "requirements": {
+      "woodcutting": 60
+    }
+  },
+  "sanctum_axe": {
+    "name": "sanctum_axe",
+    "display_name": "Sanctum Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "Forged in the shadow of the Corrupted Sanctum. Its blade cuts through even magic logs with ease.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 3.25,
+    "requirements": {
+      "woodcutting": 70
+    }
+  },
+  "divine_axe": {
+    "name": "divine_axe",
+    "display_name": "Divine Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "An axe that fells even the oldest trees with a single blow.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 3.5,
+    "requirements": {
+      "woodcutting": 85
+    }
+  },
+  "heirloom_axe": {
+    "name": "heirloom_axe",
+    "display_name": "Heirloom Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "A woodsman's axe worn smooth by a hundred hands. Every felled tree sharpens it a little more.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 5.25,
+    "requirements": {},
+    "heirloom_skill": "woodcutting",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

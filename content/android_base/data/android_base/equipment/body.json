@@ -1,0 +1,494 @@
+{
+  "bronze_chainbody": {
+    "name": "bronze_chainbody",
+    "display_name": "Bronze Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A bronze chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 8,
+    "requirements": {}
+  },
+  "bronze_platebody": {
+    "name": "bronze_platebody",
+    "display_name": "Bronze Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A bronze platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "requirements": {}
+  },
+  "iron_chainbody": {
+    "name": "iron_chainbody",
+    "display_name": "Iron Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A iron chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 14,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "iron_platebody": {
+    "name": "iron_platebody",
+    "display_name": "Iron Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A iron platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 21,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "steel_chainbody": {
+    "name": "steel_chainbody",
+    "display_name": "Steel Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A steel chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 22,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "steel_platebody": {
+    "name": "steel_platebody",
+    "display_name": "Steel Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A steel platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 33,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "mithril_chainbody": {
+    "name": "mithril_chainbody",
+    "display_name": "Mithril Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A mithril chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 32,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "mithril_platebody": {
+    "name": "mithril_platebody",
+    "display_name": "Mithril Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A mithril platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 48,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "adamantite_chainbody": {
+    "name": "adamantite_chainbody",
+    "display_name": "Adamantite Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A adamantite chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 44,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "adamantite_platebody": {
+    "name": "adamantite_platebody",
+    "display_name": "Adamantite Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A adamantite platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 66,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "slayer_platebody": {
+    "name": "slayer_platebody",
+    "display_name": "Slayer Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Heavy armour etched with slayer runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 80,
+    "requirements": {
+      "defense": 45
+    }
+  },
+  "runite_chainbody": {
+    "name": "runite_chainbody",
+    "display_name": "Runite Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A runite chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 60,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "runite_platebody": {
+    "name": "runite_platebody",
+    "display_name": "Runite Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A runite platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 90,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "dwarven_platebody": {
+    "name": "dwarven_platebody",
+    "display_name": "Dwarven Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Ancient dwarven armor, nearly impenetrable.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 120,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "tower_body": {
+    "name": "tower_body",
+    "display_name": "Tower Plate",
+    "slot": "body",
+    "description": "Impenetrable armour from the tower's inner sanctum.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 132,
+    "requirements": {
+      "defense": 70
+    }
+  },
+  "balrog_wings": {
+    "name": "balrog_wings",
+    "display_name": "Gothic Ember Wings",
+    "slot": "body",
+    "combat_style": null,
+    "description": "The mighty wings of the Gothic Ember, imbued with dark power. The ultimate armor.",
+    "attack_bonus": 10,
+    "strength_bonus": 15,
+    "defense_bonus": 150,
+    "requirements": {
+      "defense": 80,
+      "strength": 75
+    }
+  },
+  "divine_platebody": {
+    "name": "divine_platebody",
+    "display_name": "Divine Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Armour forged from celestial metal. Said to be nearly indestructible.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 150,
+    "requirements": {
+      "defense": 85
+    }
+  },
+  "gilded_platebody": {
+    "name": "gilded_platebody",
+    "display_name": "Gilded Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Runite plate wrapped in monument gold. Dropped by the Vault Guardian.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 95,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "coastal_platebody": {
+    "name": "coastal_platebody",
+    "display_name": "Coastal Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Barnacle-grey plate. Cold, heavy, honest.",
+    "attack_bonus": 4,
+    "strength_bonus": 7,
+    "defense_bonus": 160,
+    "requirements": {}
+  },
+  "grove_platebody": {
+    "name": "grove_platebody",
+    "display_name": "Grove Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Bark-armour reinforced with abyssal thread.",
+    "attack_bonus": 8,
+    "strength_bonus": 13,
+    "defense_bonus": 210,
+    "requirements": {}
+  },
+  "volcanic_platebody": {
+    "name": "volcanic_platebody",
+    "display_name": "Volcanic Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Molten steel folded a thousand times.",
+    "attack_bonus": 13,
+    "strength_bonus": 20,
+    "defense_bonus": 290,
+    "requirements": {}
+  },
+  "elder_platebody": {
+    "name": "elder_platebody",
+    "display_name": "Elder Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "The Elders' body armour. Sigil-bound, weightless in wear.",
+    "attack_bonus": 20,
+    "strength_bonus": 32,
+    "defense_bonus": 350,
+    "requirements": {}
+  },
+  "leather_body": {
+    "name": "leather_body",
+    "display_name": "Leather Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "ranged_attack_bonus": 1,
+    "ranged_strength_bonus": 0,
+    "requirements": {}
+  },
+  "hardleather_body": {
+    "name": "hardleather_body",
+    "display_name": "Hard Leather Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hard leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 13,
+    "ranged_attack_bonus": 3,
+    "ranged_strength_bonus": 1,
+    "requirements": {
+      "ranged": 10,
+      "defense": 5
+    }
+  },
+  "trollhide_body": {
+    "name": "trollhide_body",
+    "display_name": "Troll Hide Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from troll hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 20,
+    "ranged_attack_bonus": 5,
+    "ranged_strength_bonus": 2,
+    "requirements": {
+      "ranged": 20,
+      "defense": 10
+    }
+  },
+  "hellhound_body": {
+    "name": "hellhound_body",
+    "display_name": "Hellhound Hide Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hellhound hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 29,
+    "ranged_attack_bonus": 7,
+    "ranged_strength_bonus": 3,
+    "requirements": {
+      "ranged": 30,
+      "defense": 15
+    }
+  },
+  "dragonhide_body": {
+    "name": "dragonhide_body",
+    "display_name": "Dragonhide Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from dragonhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 40,
+    "ranged_attack_bonus": 9,
+    "ranged_strength_bonus": 4,
+    "requirements": {
+      "ranged": 40,
+      "defense": 20
+    }
+  },
+  "serpentskin_body": {
+    "name": "serpentskin_body",
+    "display_name": "Serpentskin Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from serpentskin.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "ranged_attack_bonus": 11,
+    "ranged_strength_bonus": 5,
+    "requirements": {
+      "ranged": 50,
+      "defense": 25
+    }
+  },
+  "wyvernhide_body": {
+    "name": "wyvernhide_body",
+    "display_name": "Wyvernhide Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from wyvernhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 83,
+    "ranged_attack_bonus": 15,
+    "ranged_strength_bonus": 7,
+    "requirements": {
+      "ranged": 70,
+      "defense": 35
+    }
+  },
+  "wool_robe_top": {
+    "name": "wool_robe_top",
+    "display_name": "Wool Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A wool robe piece woven from cloth.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 1,
+    "magic_damage_bonus": 0,
+    "requirements": {}
+  },
+  "apprentice_robe_top": {
+    "name": "apprentice_robe_top",
+    "display_name": "Apprentice Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A apprentice robe piece woven from cloth and earth runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 9,
+    "magic_attack_bonus": 3,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 10,
+      "defense": 5
+    }
+  },
+  "silk_robe_top": {
+    "name": "silk_robe_top",
+    "display_name": "Silk Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A silk robe piece woven from silk cloth and fire runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 13,
+    "magic_attack_bonus": 5,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 20,
+      "defense": 10
+    }
+  },
+  "mystic_robe_top": {
+    "name": "mystic_robe_top",
+    "display_name": "Mystic Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A mystic robe piece woven from silk cloth and mind runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 20,
+    "magic_attack_bonus": 7,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 30,
+      "defense": 15
+    }
+  },
+  "warlock_robe_top": {
+    "name": "warlock_robe_top",
+    "display_name": "Warlock Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A warlock robe piece woven from silk cloth and chaos runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 27,
+    "magic_attack_bonus": 9,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 40,
+      "defense": 20
+    }
+  },
+  "arcane_robe_top": {
+    "name": "arcane_robe_top",
+    "display_name": "Arcane Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A arcane robe piece woven from shadow silk and death runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 37,
+    "magic_attack_bonus": 11,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 50,
+      "defense": 25
+    }
+  },
+  "celestial_robe_top": {
+    "name": "celestial_robe_top",
+    "display_name": "Celestial Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "A celestial robe piece woven from shadow silk and blood runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 2,
+    "requirements": {
+      "magic": 70,
+      "defense": 35
+    }
+  }
+}

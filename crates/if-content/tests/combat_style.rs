@@ -1,5 +1,7 @@
 //! The closed `CombatStyle` and `MercenaryStyle` vocabularies.
 
+mod common;
+
 use std::collections::BTreeSet;
 
 use if_content::{CombatStyle, Content, EquipmentData, MercenaryStyle};
@@ -27,7 +29,7 @@ fn an_unknown_style_is_a_parse_error() {
 
 #[test]
 fn the_shipped_content_uses_exactly_the_closed_vocabularies() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let used: BTreeSet<CombatStyle> = c
         .equipment
         .values()

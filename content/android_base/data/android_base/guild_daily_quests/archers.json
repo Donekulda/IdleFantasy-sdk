@@ -1,0 +1,464 @@
+{
+  "archers_daily_1a": {
+    "order": 280,
+    "id": "archers_daily_1a",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Target Practice",
+    "type": "kill",
+    "target": "any",
+    "amount": 60,
+    "description": "Defeat 60 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "ranged",
+      "items": {
+        "log": 50,
+        "raw_trout": 30
+      },
+      "reputation": 800
+    }
+  },
+  "archers_daily_1b": {
+    "order": 281,
+    "id": "archers_daily_1b",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Range Duty",
+    "type": "kill",
+    "target": "any",
+    "amount": 100,
+    "description": "Defeat 100 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "ranged",
+      "items": {
+        "oak_log": 40,
+        "raw_salmon": 25
+      },
+      "reputation": 1100
+    }
+  },
+  "archers_daily_1c": {
+    "order": 282,
+    "id": "archers_daily_1c",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Hunt",
+    "type": "kill",
+    "target": "any",
+    "amount": 150,
+    "description": "Defeat 150 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 10000,
+      "xp_skill": "ranged",
+      "items": {
+        "willow_log": 30,
+        "raw_tuna": 25
+      },
+      "reputation": 1500
+    }
+  },
+  "archers_daily_1d": {
+    "order": 283,
+    "id": "archers_daily_1d",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Marksman's Call",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 5500,
+      "xp": 12000,
+      "xp_skill": "ranged",
+      "items": {
+        "iron_ore": 40,
+        "raw_salmon": 30
+      },
+      "reputation": 1800
+    }
+  },
+  "archers_daily_1e": {
+    "order": 284,
+    "id": "archers_daily_1e",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Target Practice II",
+    "type": "kill",
+    "target": "any",
+    "amount": 90,
+    "description": "Defeat 90 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "ranged",
+      "items": {
+        "log": 75,
+        "raw_trout": 45
+      },
+      "reputation": 1200
+    }
+  },
+  "archers_daily_1f": {
+    "order": 285,
+    "id": "archers_daily_1f",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Range Duty II",
+    "type": "kill",
+    "target": "any",
+    "amount": 170,
+    "description": "Defeat 170 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 5100,
+      "xp": 12000,
+      "xp_skill": "ranged",
+      "items": {
+        "oak_log": 68,
+        "raw_salmon": 42
+      },
+      "reputation": 1850
+    }
+  },
+  "archers_daily_1g": {
+    "order": 286,
+    "id": "archers_daily_1g",
+    "guild": "archers",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Hunt II",
+    "type": "kill",
+    "target": "any",
+    "amount": 220,
+    "description": "Defeat 220 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 6600,
+      "xp": 14500,
+      "xp_skill": "ranged",
+      "items": {
+        "willow_log": 44,
+        "raw_tuna": 37
+      },
+      "reputation": 2200
+    }
+  },
+  "archers_daily_4a": {
+    "order": 287,
+    "id": "archers_daily_4a",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Sharpshooter Raid",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "ranged",
+      "items": {
+        "maple_log": 30,
+        "raw_lobster": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "archers_daily_4b": {
+    "order": 288,
+    "id": "archers_daily_4b",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Eagle Eye Duty",
+    "type": "kill",
+    "target": "any",
+    "amount": 350,
+    "description": "Defeat 350 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "ranged",
+      "items": {
+        "yew_log": 25,
+        "raw_swordfish": 25
+      },
+      "reputation": 6000
+    }
+  },
+  "archers_daily_4c": {
+    "order": 289,
+    "id": "archers_daily_4c",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Phantom March",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 38000,
+      "xp_skill": "ranged",
+      "items": {
+        "magic_log": 20,
+        "raw_monkfish": 25
+      },
+      "reputation": 7500
+    }
+  },
+  "archers_daily_4d": {
+    "order": 290,
+    "id": "archers_daily_4d",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Volley Command",
+    "type": "kill",
+    "target": "any",
+    "amount": 300,
+    "description": "Defeat 300 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "ranged",
+      "items": {
+        "maple_log": 30,
+        "raw_swordfish": 25
+      },
+      "reputation": 5000
+    }
+  },
+  "archers_daily_4e": {
+    "order": 291,
+    "id": "archers_daily_4e",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Sharpshooter Raid II",
+    "type": "kill",
+    "target": "any",
+    "amount": 340,
+    "description": "Defeat 340 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 34000,
+      "xp_skill": "ranged",
+      "items": {
+        "maple_log": 51,
+        "raw_lobster": 51
+      },
+      "reputation": 6800
+    }
+  },
+  "archers_daily_4f": {
+    "order": 292,
+    "id": "archers_daily_4f",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Eagle Eye Duty II",
+    "type": "kill",
+    "target": "any",
+    "amount": 520,
+    "description": "Defeat 520 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 44500,
+      "xp_skill": "ranged",
+      "items": {
+        "yew_log": 37,
+        "raw_swordfish": 37
+      },
+      "reputation": 8900
+    }
+  },
+  "archers_daily_4g": {
+    "order": 293,
+    "id": "archers_daily_4g",
+    "guild": "archers",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Phantom March II",
+    "type": "kill",
+    "target": "any",
+    "amount": 750,
+    "description": "Defeat 750 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 22500,
+      "xp": 57000,
+      "xp_skill": "ranged",
+      "items": {
+        "magic_log": 30,
+        "raw_monkfish": 38
+      },
+      "reputation": 11000
+    }
+  },
+  "archers_daily_7a": {
+    "order": 294,
+    "id": "archers_daily_7a",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Sniper Raid",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "ranged",
+      "items": {
+        "redwood_log": 20,
+        "raw_shark": 30
+      },
+      "reputation": 15000
+    }
+  },
+  "archers_daily_7b": {
+    "order": 295,
+    "id": "archers_daily_7b",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Hawkeye March",
+    "type": "kill",
+    "target": "any",
+    "amount": 800,
+    "description": "Defeat 800 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "ranged",
+      "items": {
+        "runite_ore": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "archers_daily_7c": {
+    "order": 296,
+    "id": "archers_daily_7c",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Hunt",
+    "type": "kill",
+    "target": "any",
+    "amount": 1200,
+    "description": "Defeat 1200 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 38000,
+      "xp": 110000,
+      "xp_skill": "ranged",
+      "items": {
+        "diamond": 3,
+        "magic_log": 40
+      },
+      "reputation": 28000
+    }
+  },
+  "archers_daily_7d": {
+    "order": 297,
+    "id": "archers_daily_7d",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Phantom Barrage",
+    "type": "kill",
+    "target": "any",
+    "amount": 700,
+    "description": "Defeat 700 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 24000,
+      "xp": 70000,
+      "xp_skill": "ranged",
+      "items": {
+        "redwood_log": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "archers_daily_7e": {
+    "order": 298,
+    "id": "archers_daily_7e",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Sniper Raid II",
+    "type": "kill",
+    "target": "any",
+    "amount": 750,
+    "description": "Defeat 750 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 90000,
+      "xp_skill": "ranged",
+      "items": {
+        "redwood_log": 30,
+        "raw_shark": 45
+      },
+      "reputation": 22500
+    }
+  },
+  "archers_daily_7f": {
+    "order": 299,
+    "id": "archers_daily_7f",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Hawkeye March II",
+    "type": "kill",
+    "target": "any",
+    "amount": 1400,
+    "description": "Defeat 1400 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 49000,
+      "xp": 140000,
+      "xp_skill": "ranged",
+      "items": {
+        "runite_ore": 35,
+        "raw_manta_ray": 35
+      },
+      "reputation": 35000
+    }
+  },
+  "archers_daily_7g": {
+    "order": 300,
+    "id": "archers_daily_7g",
+    "guild": "archers",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Hunt II",
+    "type": "kill",
+    "target": "any",
+    "amount": 1800,
+    "description": "Defeat 1800 enemies using ranged combat for the Archers Guild.",
+    "rewards": {
+      "coins": 57000,
+      "xp": 165000,
+      "xp_skill": "ranged",
+      "items": {
+        "diamond": 4,
+        "magic_log": 60
+      },
+      "reputation": 42000
+    }
+  }
+}

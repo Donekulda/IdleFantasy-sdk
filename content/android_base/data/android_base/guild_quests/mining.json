@@ -1,0 +1,206 @@
+{
+  "mining_guild_1": {
+    "id": "mining_guild_1",
+    "guild": "mining",
+    "guild_level_required": 0,
+    "name": "Copper Run",
+    "type": "gather",
+    "target": "copper_ore",
+    "amount": 300,
+    "description": "Mine 300 copper ore for the Mining Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_trout": 50,
+        "log": 30
+      },
+      "reputation": 250
+    }
+  },
+  "mining_guild_2": {
+    "id": "mining_guild_2",
+    "guild": "mining",
+    "guild_level_required": 1,
+    "name": "Iron Quota",
+    "type": "gather",
+    "target": "iron_ore",
+    "amount": 700,
+    "description": "Mine 700 iron ore for the Mining Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_salmon": 80,
+        "oak_log": 40
+      },
+      "reputation": 500
+    }
+  },
+  "mining_guild_3": {
+    "id": "mining_guild_3",
+    "guild": "mining",
+    "guild_level_required": 2,
+    "name": "Coal Haul",
+    "type": "gather",
+    "target": "coal",
+    "amount": 1200,
+    "description": "Mine 1,200 coal for the Mining Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_tuna": 100,
+        "willow_log": 50
+      },
+      "reputation": 1250
+    }
+  },
+  "mining_guild_4": {
+    "id": "mining_guild_4",
+    "guild": "mining",
+    "guild_level_required": 3,
+    "name": "Silver Delivery",
+    "type": "gather",
+    "target": "silver_ore",
+    "amount": 600,
+    "description": "Mine 600 silver ore for the Mining Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "mining",
+      "items": {
+        "iron_bar": 50,
+        "ruby": 2
+      },
+      "reputation": 2500
+    }
+  },
+  "mining_guild_5": {
+    "id": "mining_guild_5",
+    "guild": "mining",
+    "guild_level_required": 5,
+    "name": "Mithril Mandate",
+    "type": "gather",
+    "target": "mithril_ore",
+    "amount": 1500,
+    "description": "Mine 1,500 mithril ore for the Mining Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_lobster": 80,
+        "maple_log": 50
+      },
+      "reputation": 5500
+    }
+  },
+  "mining_guild_6": {
+    "id": "mining_guild_6",
+    "guild": "mining",
+    "guild_level_required": 4,
+    "name": "Gold Standard",
+    "type": "gather",
+    "target": "gold_ore",
+    "amount": 1000,
+    "description": "Mine 1,000 gold ore for the Mining Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "mining",
+      "items": {
+        "steel_bar": 40,
+        "raw_swordfish": 60
+      },
+      "reputation": 10000
+    }
+  },
+  "mining_guild_7": {
+    "id": "mining_guild_7",
+    "guild": "mining",
+    "guild_level_required": 6,
+    "name": "Adamantite Order",
+    "type": "gather",
+    "target": "adamantite_ore",
+    "amount": 2500,
+    "description": "Mine 2,500 adamantite ore for the Mining Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "mining",
+      "items": {
+        "mithril_bar": 40,
+        "raw_monkfish": 80,
+        "yew_log": 30
+      },
+      "reputation": 17500
+    }
+  },
+  "mining_guild_8": {
+    "id": "mining_guild_8",
+    "guild": "mining",
+    "guild_level_required": 7,
+    "name": "Platinum Haul",
+    "type": "gather",
+    "target": "platinum_ore",
+    "amount": 2000,
+    "description": "Mine 2,000 platinum ore for the Mining Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "mining",
+      "items": {
+        "adamantite_bar": 30,
+        "raw_shark": 60,
+        "magic_log": 20
+      },
+      "reputation": 32500
+    }
+  },
+  "mining_guild_9": {
+    "id": "mining_guild_9",
+    "guild": "mining",
+    "guild_level_required": 8,
+    "name": "Runite Reserve",
+    "type": "gather",
+    "target": "runite_ore",
+    "amount": 3500,
+    "description": "Mine 3,500 runite ore for the Mining Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "mining",
+      "items": {
+        "runite_bar": 20,
+        "raw_manta_ray": 40,
+        "redwood_log": 15
+      },
+      "reputation": 55000
+    }
+  },
+  "mining_guild_10": {
+    "id": "mining_guild_10",
+    "guild": "mining",
+    "guild_level_required": 9,
+    "name": "Master Miner",
+    "type": "gather",
+    "target": "platinum_ore",
+    "amount": 5000,
+    "description": "Prove your mastery — mine 5,000 platinum ore for the Mining Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "mining",
+      "items": {
+        "runite_bar": 40,
+        "raw_sea_turtle": 20,
+        "diamond": 3
+      },
+      "reputation": 100000
+    }
+  }
+}

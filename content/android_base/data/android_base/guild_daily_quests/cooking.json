@@ -1,0 +1,443 @@
+{
+  "cooking_daily_1a": {
+    "order": 147,
+    "id": "cooking_daily_1a",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Shrimp Batch",
+    "type": "craft",
+    "target": "shrimp",
+    "amount": 100,
+    "description": "Cook 100 shrimp for the Cooking Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shrimp": 120
+      },
+      "reputation": 700
+    }
+  },
+  "cooking_daily_1b": {
+    "order": 148,
+    "id": "cooking_daily_1b",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Trout Feast",
+    "type": "craft",
+    "target": "trout",
+    "amount": 100,
+    "description": "Cook 100 trout for the Cooking Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_trout": 120
+      },
+      "reputation": 800
+    }
+  },
+  "cooking_daily_1c": {
+    "order": 149,
+    "id": "cooking_daily_1c",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Salmon Dinner",
+    "type": "craft",
+    "target": "salmon",
+    "amount": 100,
+    "description": "Cook 100 salmon for the Cooking Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_salmon": 120
+      },
+      "reputation": 900
+    }
+  },
+  "cooking_daily_1d": {
+    "order": 150,
+    "id": "cooking_daily_1d",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Herring Haul",
+    "type": "craft",
+    "target": "herring",
+    "amount": 120,
+    "description": "Cook 120 herring for the Cooking Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_herring": 140
+      },
+      "reputation": 800
+    }
+  },
+  "cooking_daily_1e": {
+    "order": 151,
+    "id": "cooking_daily_1e",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Tuna Batch",
+    "type": "craft",
+    "target": "tuna",
+    "amount": 80,
+    "description": "Cook 80 tuna for the Cooking Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_tuna": 100
+      },
+      "reputation": 1000
+    }
+  },
+  "cooking_daily_1f": {
+    "order": 152,
+    "id": "cooking_daily_1f",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Shrimp Batch Reserve",
+    "type": "craft",
+    "target": "shrimp",
+    "amount": 150,
+    "description": "Cook 150 shrimp for the Cooking Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shrimp": 180
+      },
+      "reputation": 1050
+    }
+  },
+  "cooking_daily_1g": {
+    "order": 153,
+    "id": "cooking_daily_1g",
+    "guild": "cooking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Trout Feast Reserve",
+    "type": "craft",
+    "target": "trout",
+    "amount": 150,
+    "description": "Cook 150 trout for the Cooking Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_trout": 180
+      },
+      "reputation": 1200
+    }
+  },
+  "cooking_daily_4a": {
+    "order": 154,
+    "id": "cooking_daily_4a",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Lobster Feast",
+    "type": "craft",
+    "target": "lobster",
+    "amount": 80,
+    "description": "Cook 80 lobster for the Cooking Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_lobster": 100
+      },
+      "reputation": 4000
+    }
+  },
+  "cooking_daily_4b": {
+    "order": 155,
+    "id": "cooking_daily_4b",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Swordfish Run",
+    "type": "craft",
+    "target": "swordfish",
+    "amount": 60,
+    "description": "Cook 60 swordfish for the Cooking Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_swordfish": 80
+      },
+      "reputation": 5000
+    }
+  },
+  "cooking_daily_4c": {
+    "order": 156,
+    "id": "cooking_daily_4c",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Monkfish Batch",
+    "type": "craft",
+    "target": "monkfish",
+    "amount": 60,
+    "description": "Cook 60 monkfish for the Cooking Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_monkfish": 80
+      },
+      "reputation": 5500
+    }
+  },
+  "cooking_daily_4d": {
+    "order": 157,
+    "id": "cooking_daily_4d",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Lobster Reserve",
+    "type": "craft",
+    "target": "lobster",
+    "amount": 130,
+    "description": "Stockpile 130 cooked lobster for the guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_lobster": 160
+      },
+      "reputation": 4500
+    }
+  },
+  "cooking_daily_4e": {
+    "order": 158,
+    "id": "cooking_daily_4e",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Swordfish Reserve",
+    "type": "craft",
+    "target": "swordfish",
+    "amount": 100,
+    "description": "Stockpile 100 cooked swordfish for the guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_swordfish": 130
+      },
+      "reputation": 5500
+    }
+  },
+  "cooking_daily_4f": {
+    "order": 159,
+    "id": "cooking_daily_4f",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Lobster Feast Reserve",
+    "type": "craft",
+    "target": "lobster",
+    "amount": 120,
+    "description": "Cook 120 lobster for the Cooking Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_lobster": 150
+      },
+      "reputation": 6000
+    }
+  },
+  "cooking_daily_4g": {
+    "order": 160,
+    "id": "cooking_daily_4g",
+    "guild": "cooking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Swordfish Run Reserve",
+    "type": "craft",
+    "target": "swordfish",
+    "amount": 90,
+    "description": "Cook 90 swordfish for the Cooking Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 37500,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_swordfish": 120
+      },
+      "reputation": 7500
+    }
+  },
+  "cooking_daily_7a": {
+    "order": 161,
+    "id": "cooking_daily_7a",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Feast",
+    "type": "craft",
+    "target": "shark",
+    "amount": 42,
+    "description": "Cook 50 shark for the Cooking Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shark": 65
+      },
+      "reputation": 15000
+    }
+  },
+  "cooking_daily_7b": {
+    "order": 162,
+    "id": "cooking_daily_7b",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Manta Banquet",
+    "type": "craft",
+    "target": "manta_ray",
+    "amount": 33,
+    "description": "Cook 40 manta ray for the Cooking Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_manta_ray": 55
+      },
+      "reputation": 18000
+    }
+  },
+  "cooking_daily_7c": {
+    "order": 163,
+    "id": "cooking_daily_7c",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Sea Turtle Feast",
+    "type": "craft",
+    "target": "sea_turtle",
+    "amount": 21,
+    "description": "Cook 25 sea turtle for the Cooking Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_sea_turtle": 35
+      },
+      "reputation": 20000
+    }
+  },
+  "cooking_daily_7d": {
+    "order": 164,
+    "id": "cooking_daily_7d",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Reserve",
+    "type": "craft",
+    "target": "shark",
+    "amount": 84,
+    "description": "Stockpile 100 cooked shark for the guild.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shark": 130
+      },
+      "reputation": 17000
+    }
+  },
+  "cooking_daily_7e": {
+    "order": 165,
+    "id": "cooking_daily_7e",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Feast Reserve",
+    "type": "craft",
+    "target": "shark",
+    "amount": 65,
+    "description": "Cook 65 shark for the Cooking Guild.",
+    "rewards": {
+      "coins": 31000,
+      "xp": 93000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shark": 101
+      },
+      "reputation": 23000
+    }
+  },
+  "cooking_daily_7f": {
+    "order": 166,
+    "id": "cooking_daily_7f",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Manta Banquet Reserve",
+    "type": "craft",
+    "target": "manta_ray",
+    "amount": 50,
+    "description": "Cook 50 manta ray for the Cooking Guild.",
+    "rewards": {
+      "coins": 38000,
+      "xp": 106000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_manta_ray": 83
+      },
+      "reputation": 27500
+    }
+  },
+  "cooking_daily_7g": {
+    "order": 167,
+    "id": "cooking_daily_7g",
+    "guild": "cooking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Sea Turtle Feast Reserve",
+    "type": "craft",
+    "target": "sea_turtle",
+    "amount": 30,
+    "description": "Cook 30 sea turtle for the Cooking Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 114000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_sea_turtle": 50
+      },
+      "reputation": 28500
+    }
+  }
+}

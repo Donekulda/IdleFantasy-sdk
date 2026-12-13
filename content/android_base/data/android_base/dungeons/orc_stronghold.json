@@ -1,0 +1,18 @@
+{
+  "orc_stronghold": {
+    "name": "orc_stronghold",
+    "display_name": "Orc Stronghold",
+    "description": "A fortified orc settlement deep in the mountains. Only the brave dare enter.",
+    "recommended_level": 22,
+    "enemy_spawns": [
+      {
+        "enemy": "orc_warrior",
+        "weight": 7
+      },
+      {
+        "enemy": "troll",
+        "weight": 3
+      }
+    ]
+  }
+}

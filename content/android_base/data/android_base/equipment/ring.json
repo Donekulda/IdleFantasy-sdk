@@ -1,0 +1,442 @@
+{
+  "silver_ring": {
+    "name": "silver_ring",
+    "display_name": "Silver Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A simple silver ring.",
+    "attack_bonus": 1,
+    "strength_bonus": 1,
+    "defense_bonus": 1,
+    "requirements": {}
+  },
+  "silver_sapphire_ring": {
+    "name": "silver_sapphire_ring",
+    "display_name": "Silver Sapphire Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A silver ring with a sapphire. Enhances magic.",
+    "attack_bonus": 1,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "magic_attack_bonus": 4,
+    "magic_damage_bonus": 2,
+    "requirements": {}
+  },
+  "silver_emerald_ring": {
+    "name": "silver_emerald_ring",
+    "display_name": "Silver Emerald Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A silver ring with an emerald. Enhances ranged.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "ranged_attack_bonus": 5,
+    "ranged_strength_bonus": 2,
+    "requirements": {}
+  },
+  "silver_ruby_ring": {
+    "name": "silver_ruby_ring",
+    "display_name": "Silver Ruby Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A silver ring with a ruby. Enhances melee.",
+    "attack_bonus": 5,
+    "strength_bonus": 3,
+    "defense_bonus": 2,
+    "requirements": {}
+  },
+  "silver_diamond_ring": {
+    "name": "silver_diamond_ring",
+    "display_name": "Silver Diamond Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A silver ring with a diamond. Balanced combat.",
+    "attack_bonus": 3,
+    "strength_bonus": 3,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "gold_ring": {
+    "name": "gold_ring",
+    "display_name": "Gold Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A gold ring.",
+    "attack_bonus": 2,
+    "strength_bonus": 2,
+    "defense_bonus": 2,
+    "requirements": {}
+  },
+  "gold_sapphire_ring": {
+    "name": "gold_sapphire_ring",
+    "display_name": "Gold Sapphire Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A gold ring with a sapphire. Enhances magic.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 6,
+    "magic_damage_bonus": 3,
+    "requirements": {}
+  },
+  "gold_emerald_ring": {
+    "name": "gold_emerald_ring",
+    "display_name": "Gold Emerald Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A gold ring with an emerald. Enhances ranged.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "ranged_attack_bonus": 7,
+    "ranged_strength_bonus": 3,
+    "requirements": {}
+  },
+  "gold_ruby_ring": {
+    "name": "gold_ruby_ring",
+    "display_name": "Gold Ruby Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A gold ring with a ruby. Enhances melee.",
+    "attack_bonus": 8,
+    "strength_bonus": 4,
+    "defense_bonus": 3,
+    "requirements": {}
+  },
+  "gold_diamond_ring": {
+    "name": "gold_diamond_ring",
+    "display_name": "Gold Diamond Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A gold ring with a diamond. Provides balanced bonuses.",
+    "attack_bonus": 5,
+    "strength_bonus": 4,
+    "defense_bonus": 6,
+    "requirements": {}
+  },
+  "platinum_ring": {
+    "name": "platinum_ring",
+    "display_name": "Platinum Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A platinum ring.",
+    "attack_bonus": 3,
+    "strength_bonus": 3,
+    "defense_bonus": 3,
+    "requirements": {}
+  },
+  "platinum_sapphire_ring": {
+    "name": "platinum_sapphire_ring",
+    "display_name": "Platinum Sapphire Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A platinum ring with a sapphire. Enhances magic.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "magic_attack_bonus": 8,
+    "magic_damage_bonus": 4,
+    "requirements": {}
+  },
+  "platinum_emerald_ring": {
+    "name": "platinum_emerald_ring",
+    "display_name": "Platinum Emerald Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A platinum ring with an emerald. Enhances ranged.",
+    "attack_bonus": 4,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "ranged_attack_bonus": 9,
+    "ranged_strength_bonus": 4,
+    "requirements": {}
+  },
+  "platinum_ruby_ring": {
+    "name": "platinum_ruby_ring",
+    "display_name": "Platinum Ruby Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A platinum ring with a ruby. Enhances melee.",
+    "attack_bonus": 10,
+    "strength_bonus": 5,
+    "defense_bonus": 4,
+    "requirements": {}
+  },
+  "platinum_diamond_ring": {
+    "name": "platinum_diamond_ring",
+    "display_name": "Platinum Diamond Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A platinum ring with a diamond. Provides excellent balanced bonuses.",
+    "attack_bonus": 6,
+    "strength_bonus": 5,
+    "defense_bonus": 7,
+    "requirements": {}
+  },
+  "ring_of_recoil": {
+    "name": "ring_of_recoil",
+    "display_name": "Ring of Recoil",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "Returns a portion of damage taken to attackers.",
+    "attack_bonus": 2,
+    "strength_bonus": 2,
+    "defense_bonus": 4,
+    "requirements": {}
+  },
+  "ring_of_wealth": {
+    "name": "ring_of_wealth",
+    "display_name": "Ring of Wealth",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A ring said to attract wealth. Provides balanced combat bonuses.",
+    "attack_bonus": 4,
+    "strength_bonus": 3,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "tower_ring": {
+    "name": "tower_ring",
+    "display_name": "Tower Ring",
+    "slot": "ring",
+    "description": "A band forged from the stone of the infinite tower.",
+    "attack_bonus": 6,
+    "strength_bonus": 6,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    }
+  },
+  "strongmans_sigil": {
+    "name": "strongmans_sigil",
+    "display_name": "Strongman's Sigil",
+    "slot": "ring",
+    "description": "A heavy iron ring etched with the mark of the strongman champion. Boosts Strength.",
+    "attack_bonus": 0,
+    "strength_bonus": 8,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 30
+    }
+  },
+  "shadow_signet": {
+    "name": "shadow_signet",
+    "display_name": "Shadow Signet",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A ring bearing the seal of the Guild of Shadows. Only the guild's most dangerous operatives ever wore one.",
+    "attack_bonus": 8,
+    "strength_bonus": 14,
+    "defense_bonus": 5,
+    "requirements": {
+      "attack": 50
+    }
+  },
+  "berserker_ring": {
+    "name": "berserker_ring",
+    "display_name": "Berserker Ring",
+    "slot": "ring",
+    "combat_style": "strength",
+    "description": "A powerful ring for those who favour brute strength in combat.",
+    "attack_bonus": 3,
+    "strength_bonus": 10,
+    "defense_bonus": 1,
+    "requirements": {
+      "strength": 60
+    }
+  },
+  "archers_ring": {
+    "name": "archers_ring",
+    "display_name": "Archer's Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "Sharpens ranged accuracy beyond that of any crafted ring.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "ranged_attack_bonus": 12,
+    "ranged_strength_bonus": 3,
+    "requirements": {
+      "ranged": 60
+    }
+  },
+  "seers_ring": {
+    "name": "seers_ring",
+    "display_name": "Seers' Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "Enhances magical focus and accuracy.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "magic_attack_bonus": 12,
+    "magic_damage_bonus": 3,
+    "requirements": {
+      "magic": 60
+    }
+  },
+  "ring_of_flame": {
+    "name": "ring_of_flame",
+    "display_name": "Ring of Eternal Flame",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "Forged in the fires of the deep earth. Those who wear it feel the Gothic Ember's strength.",
+    "attack_bonus": 15,
+    "strength_bonus": 18,
+    "defense_bonus": 12,
+    "requirements": {
+      "attack": 75,
+      "defense": 70
+    }
+  },
+  "ring_of_suffering": {
+    "name": "ring_of_suffering",
+    "display_name": "Ring of Suffering",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A ring of immense defensive power.",
+    "attack_bonus": 5,
+    "strength_bonus": 2,
+    "defense_bonus": 18,
+    "requirements": {
+      "defense": 70
+    }
+  },
+  "ring_of_dragons_might": {
+    "name": "ring_of_dragons_might",
+    "display_name": "Ring of Dragon's Might",
+    "slot": "ring",
+    "combat_style": "strength",
+    "description": "A ring imbued with dragonfire. Greatly increases melee strength.",
+    "attack_bonus": 4,
+    "strength_bonus": 16,
+    "defense_bonus": 3,
+    "requirements": {
+      "strength": 70
+    }
+  },
+  "ring_of_the_seas": {
+    "name": "ring_of_the_seas",
+    "display_name": "Ring of the Seas",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A ring blessed by the deep sea. Enhances ranged precision and power.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "ranged_attack_bonus": 18,
+    "ranged_strength_bonus": 6,
+    "requirements": {
+      "ranged": 80
+    }
+  },
+  "kraken_tentacle": {
+    "name": "kraken_tentacle",
+    "display_name": "Kraken Tentacle",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A coiling tentacle ring that channels the Kraken's arcane power.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 18,
+    "magic_damage_bonus": 6,
+    "requirements": {
+      "magic": 80
+    }
+  },
+  "wraithbone_ring": {
+    "name": "wraithbone_ring",
+    "display_name": "Wraithbone Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A pale ring carved from wight bone during the Gloomharvest. Steadies the hand and the heart.",
+    "attack_bonus": 8,
+    "strength_bonus": 8,
+    "defense_bonus": 8,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "midas_band": {
+    "name": "midas_band",
+    "display_name": "Midas Band",
+    "slot": "ring",
+    "description": "A sliver of the Vault Guardian's living gold. It drinks in a little of every battle its wearer survives.",
+    "attack_bonus": 20,
+    "strength_bonus": 22,
+    "defense_bonus": 16,
+    "ranged_attack_bonus": 20,
+    "ranged_strength_bonus": 8,
+    "magic_attack_bonus": 20,
+    "magic_damage_bonus": 8,
+    "requirements": {},
+    "heirloom_skill": "hitpoints",
+    "heirloom_base": {
+      "attack_bonus": 6,
+      "strength_bonus": 7,
+      "defense_bonus": 5,
+      "ranged_attack_bonus": 7,
+      "ranged_strength_bonus": 2,
+      "magic_attack_bonus": 7,
+      "magic_damage_bonus": 2
+    }
+  },
+  "elder_signet_ring": {
+    "name": "elder_signet_ring",
+    "display_name": "Elder Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A ring of sealed abyssal thread. Isle-forged.",
+    "attack_bonus": 15,
+    "strength_bonus": 20,
+    "defense_bonus": 40,
+    "requirements": {}
+  },
+  "sunstone_ring": {
+    "name": "sunstone_ring",
+    "display_name": "Sunstone Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A ring set with a shard of solstice sunlight. Warm to the touch, even in winter.",
+    "attack_bonus": 10,
+    "strength_bonus": 6,
+    "defense_bonus": 6,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "frostbound_ring": {
+    "name": "frostbound_ring",
+    "display_name": "Frostbound Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A band of ice that never melts. Steadies the bow arm on the coldest nights.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "requirements": {
+      "ranged": 40
+    }
+  },
+  "seedheart_ring": {
+    "name": "seedheart_ring",
+    "display_name": "Seedheart Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A living seed sealed in silver. It hums with the patience of growing things.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "magic_attack_bonus": 10,
+    "magic_damage_bonus": 4,
+    "requirements": {
+      "magic": 40
+    }
+  }
+}

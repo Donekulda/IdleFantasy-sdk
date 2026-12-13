@@ -1,0 +1,108 @@
+{
+  "mining_1": {
+    "id": "mining_1",
+    "name": "Mining I",
+    "skill": "mining",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "gather",
+    "target": "copper_ore",
+    "amount": 500,
+    "description": "Mine 500 Copper Ore",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "iron_ore": 100
+      }
+    }
+  },
+  "mining_2": {
+    "id": "mining_2",
+    "name": "Mining II",
+    "skill": "mining",
+    "tier": 2,
+    "requires_previous": "mining_1",
+    "type": "gather",
+    "target": "iron_ore",
+    "amount": 750,
+    "description": "Mine 750 Iron Ore",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "coal": 100
+      }
+    }
+  },
+  "mining_3": {
+    "id": "mining_3",
+    "name": "Mining III",
+    "skill": "mining",
+    "tier": 3,
+    "requires_previous": "mining_2",
+    "type": "gather",
+    "target": "coal",
+    "amount": 1100,
+    "description": "Mine 1100 Coal",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "mithril_ore": 100
+      }
+    }
+  },
+  "mining_4": {
+    "id": "mining_4",
+    "name": "Mining IV",
+    "skill": "mining",
+    "tier": 4,
+    "requires_previous": "mining_3",
+    "type": "gather",
+    "target": "mithril_ore",
+    "amount": 1650,
+    "description": "Mine 1650 Mithril Ore",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "adamantite_ore": 100
+      }
+    }
+  },
+  "mining_5": {
+    "id": "mining_5",
+    "name": "Mining V",
+    "skill": "mining",
+    "tier": 5,
+    "requires_previous": "mining_4",
+    "type": "gather",
+    "target": "adamantite_ore",
+    "amount": 2450,
+    "description": "Mine 2450 Adamantite Ore",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "runite_ore": 100
+      }
+    }
+  },
+  "mining_6": {
+    "id": "mining_6",
+    "name": "Mining VI",
+    "skill": "mining",
+    "tier": 6,
+    "requires_previous": "mining_5",
+    "type": "gather",
+    "target": "runite_ore",
+    "amount": 3650,
+    "description": "Mine 3650 Runite Ore",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "daily_cook_lobster": {
+    "order": 18,
+    "id": "daily_cook_lobster",
+    "display_name": "Lobster Cook",
+    "skill": "cooking",
+    "type": "craft",
+    "target": "lobster",
+    "amount": 40,
+    "description": "Cook 40 lobsters.",
+    "level_required": 40
+  },
+  "daily_cook_salmon": {
+    "order": 17,
+    "id": "daily_cook_salmon",
+    "display_name": "Salmon Griller",
+    "skill": "cooking",
+    "type": "craft",
+    "target": "salmon",
+    "amount": 80,
+    "description": "Cook 80 salmon.",
+    "level_required": 25
+  }
+}

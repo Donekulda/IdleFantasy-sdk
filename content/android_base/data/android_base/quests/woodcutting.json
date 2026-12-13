@@ -1,0 +1,108 @@
+{
+  "woodcutting_1": {
+    "id": "woodcutting_1",
+    "name": "Woodcutting I",
+    "skill": "woodcutting",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "gather",
+    "target": "log",
+    "amount": 500,
+    "description": "Cut 500 Logs",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "oak_log": 100
+      }
+    }
+  },
+  "woodcutting_2": {
+    "id": "woodcutting_2",
+    "name": "Woodcutting II",
+    "skill": "woodcutting",
+    "tier": 2,
+    "requires_previous": "woodcutting_1",
+    "type": "gather",
+    "target": "oak_log",
+    "amount": 750,
+    "description": "Cut 750 Oak Logs",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "willow_log": 100
+      }
+    }
+  },
+  "woodcutting_3": {
+    "id": "woodcutting_3",
+    "name": "Woodcutting III",
+    "skill": "woodcutting",
+    "tier": 3,
+    "requires_previous": "woodcutting_2",
+    "type": "gather",
+    "target": "willow_log",
+    "amount": 1100,
+    "description": "Cut 1100 Willow Logs",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "maple_log": 100
+      }
+    }
+  },
+  "woodcutting_4": {
+    "id": "woodcutting_4",
+    "name": "Woodcutting IV",
+    "skill": "woodcutting",
+    "tier": 4,
+    "requires_previous": "woodcutting_3",
+    "type": "gather",
+    "target": "maple_log",
+    "amount": 1650,
+    "description": "Cut 1650 Maple Logs",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "yew_log": 100
+      }
+    }
+  },
+  "woodcutting_5": {
+    "id": "woodcutting_5",
+    "name": "Woodcutting V",
+    "skill": "woodcutting",
+    "tier": 5,
+    "requires_previous": "woodcutting_4",
+    "type": "gather",
+    "target": "yew_log",
+    "amount": 2450,
+    "description": "Cut 2450 Yew Logs",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "magic_log": 100
+      }
+    }
+  },
+  "woodcutting_6": {
+    "id": "woodcutting_6",
+    "name": "Woodcutting VI",
+    "skill": "woodcutting",
+    "tier": 6,
+    "requires_previous": "woodcutting_5",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 3650,
+    "description": "Cut 3650 Magic Logs",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

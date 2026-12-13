@@ -6,7 +6,7 @@ use common::{Mem, with_mod};
 use serde_json::json;
 
 fn key_errors(path: &str, entries: serde_json::Value) -> Vec<String> {
-    let layer = Mem::default().with(path, entries);
+    let layer = Mem::new().put(path, entries);
     let report = with_mod(&layer).unwrap().validate();
     report
         .errors
@@ -28,7 +28,7 @@ fn a_key_that_is_not_snake_case_is_an_error() {
         "",
     ] {
         let errors = key_errors(
-            "variables.json",
+            "variables",
             json!({ "int": { bad: { "value": 1, "doc": "d" } } }),
         );
         assert_eq!(errors.len(), 1, "key `{bad}` gave {errors:?}");
@@ -38,16 +38,19 @@ fn a_key_that_is_not_snake_case_is_an_error() {
 #[test]
 fn an_error_names_layer_file_and_key() {
     let errors = key_errors(
-        "variables.json",
+        "variables",
         json!({ "int": { "BadName": { "value": 1, "doc": "d" } } }),
     );
-    assert_eq!(errors, ["my_mod:variables.json:BadName"]);
+    assert_eq!(
+        errors,
+        ["my_mod:data/android_base/defines/my_mod_variables.json:BadName"]
+    );
 }
 
 #[test]
 fn digits_and_single_underscores_are_allowed() {
     let errors = key_errors(
-        "variables.json",
+        "variables",
         json!({ "int": { "tier_2_bonus": { "value": 1, "doc": "d" } } }),
     );
     assert!(errors.is_empty(), "{errors:?}");

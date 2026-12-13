@@ -1,0 +1,92 @@
+{
+  "slayer_1": {
+    "id": "slayer_1",
+    "name": "Slayer I",
+    "skill": "slayer",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 5,
+    "description": "Complete 5 Slayer tasks",
+    "rewards": {
+      "coins": 1500,
+      "xp": 2500
+    }
+  },
+  "slayer_2": {
+    "id": "slayer_2",
+    "name": "Slayer II",
+    "skill": "slayer",
+    "tier": 2,
+    "requires_previous": "slayer_1",
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 15,
+    "description": "Complete 15 Slayer tasks",
+    "rewards": {
+      "coins": 4000,
+      "xp": 6000
+    }
+  },
+  "slayer_3": {
+    "id": "slayer_3",
+    "name": "Slayer III",
+    "skill": "slayer",
+    "tier": 3,
+    "requires_previous": "slayer_2",
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 40,
+    "description": "Complete 40 Slayer tasks",
+    "rewards": {
+      "coins": 10000,
+      "xp": 15000
+    }
+  },
+  "slayer_4": {
+    "id": "slayer_4",
+    "name": "Slayer IV",
+    "skill": "slayer",
+    "tier": 4,
+    "requires_previous": "slayer_3",
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 100,
+    "description": "Complete 100 Slayer tasks",
+    "rewards": {
+      "coins": 25000,
+      "xp": 40000
+    }
+  },
+  "slayer_5": {
+    "id": "slayer_5",
+    "name": "Slayer V",
+    "skill": "slayer",
+    "tier": 5,
+    "requires_previous": "slayer_4",
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 250,
+    "description": "Complete 250 Slayer tasks",
+    "rewards": {
+      "coins": 60000,
+      "xp": 100000
+    }
+  },
+  "slayer_6": {
+    "id": "slayer_6",
+    "name": "Slayer VI",
+    "skill": "slayer",
+    "tier": 6,
+    "requires_previous": "slayer_5",
+    "type": "slayer_task",
+    "target": "any",
+    "amount": 500,
+    "description": "Complete 500 Slayer tasks",
+    "rewards": {
+      "coins": 150000,
+      "xp": 250000
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "corrupted_druid": {
+    "name": "corrupted_druid",
+    "display_name": "Corrupted Druid",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 10,
+      "strength_level": 9,
+      "defense_level": 8,
+      "attack_bonus": 18,
+      "strength_bonus": 16
+    },
+    "defensive_stats": {
+      "attack_defense": 20,
+      "strength_defense": 18,
+      "ranged_defense": 16,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 195
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 15,
+        "quantity_max": 55
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "herb",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "vine_beast": {
+    "name": "vine_beast",
+    "display_name": "Vine Beast",
+    "hp": 70,
+    "combat_stats": {
+      "attack_level": 13,
+      "strength_level": 15,
+      "defense_level": 10,
+      "attack_bonus": 24,
+      "strength_bonus": 28
+    },
+    "defensive_stats": {
+      "attack_defense": 28,
+      "strength_defense": 32,
+      "ranged_defense": 22,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 245
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 20,
+        "quantity_max": 60
+      },
+      {
+        "item": "log",
+        "chance": 0.45,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "oak_log",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": []
+  },
+  "forest_spirit": {
+    "name": "forest_spirit",
+    "display_name": "Forest Spirit",
+    "hp": 60,
+    "combat_stats": {
+      "attack_level": 12,
+      "strength_level": 11,
+      "defense_level": 9,
+      "attack_bonus": 22,
+      "strength_bonus": 20
+    },
+    "defensive_stats": {
+      "attack_defense": 22,
+      "strength_defense": 20,
+      "ranged_defense": 26,
+      "magic_defense": 50
+    },
+    "xp_drops": {
+      "combat": 215
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 18,
+        "quantity_max": 55
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "oak_log",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 4
+      }
+    ],
+    "always_drops": []
+  }
+}

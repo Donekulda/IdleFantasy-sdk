@@ -1,0 +1,194 @@
+{
+  "dragon": {
+    "name": "dragon",
+    "display_name": "Green Dragon",
+    "tags": [
+      "green_dragon"
+    ],
+    "hp": 150,
+    "combat_stats": {
+      "attack_level": 28,
+      "strength_level": 30,
+      "defense_level": 25,
+      "attack_bonus": 55,
+      "strength_bonus": 62
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 55,
+      "ranged_defense": 50,
+      "magic_defense": 60
+    },
+    "xp_drops": {
+      "combat": 750
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.95,
+        "quantity_min": 300,
+        "quantity_max": 600
+      },
+      {
+        "item": "runite_sword",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_scale",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "dragon_bone",
+        "chance": 0.8,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "adamantite_platebody",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_boots",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_hide",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ]
+  },
+  "ancient_guardian": {
+    "name": "ancient_guardian",
+    "display_name": "Ancient Guardian",
+    "hp": 200,
+    "combat_stats": {
+      "attack_level": 30,
+      "strength_level": 35,
+      "defense_level": 30,
+      "attack_bonus": 80,
+      "strength_bonus": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 80,
+      "strength_defense": 70,
+      "ranged_defense": 60,
+      "magic_defense": 50
+    },
+    "xp_drops": {
+      "combat": 1050
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 500,
+        "quantity_max": 1000
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.45,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "adamantite_platebody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "dragon_bone",
+        "chance": 0.7,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "runite_med_helmet",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ]
+  },
+  "lich": {
+    "name": "lich",
+    "display_name": "Lich",
+    "hp": 140,
+    "combat_stats": {
+      "attack_level": 28,
+      "strength_level": 22,
+      "defense_level": 18,
+      "attack_bonus": 70,
+      "strength_bonus": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 50,
+      "strength_defense": 45,
+      "ranged_defense": 40,
+      "magic_defense": 90
+    },
+    "xp_drops": {
+      "combat": 960
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 300,
+        "quantity_max": 700
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.55,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.65,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "runite_chainbody",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "death_rune",
+        "quantity": 3
+      }
+    ]
+  }
+}

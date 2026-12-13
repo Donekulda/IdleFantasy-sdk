@@ -1,0 +1,152 @@
+{
+  "abyssal_leech": {
+    "name": "abyssal_leech",
+    "display_name": "Abyssal Leech",
+    "hp": 90,
+    "combat_stats": {
+      "attack_level": 20,
+      "strength_level": 18,
+      "defense_level": 12,
+      "attack_bonus": 38,
+      "strength_bonus": 35
+    },
+    "defensive_stats": {
+      "attack_defense": 30,
+      "strength_defense": 28,
+      "ranged_defense": 25,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 380
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 50,
+        "quantity_max": 150
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "raw_lobster",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": []
+  },
+  "deep_horror": {
+    "name": "deep_horror",
+    "display_name": "Deep Horror",
+    "hp": 130,
+    "combat_stats": {
+      "attack_level": 26,
+      "strength_level": 28,
+      "defense_level": 20,
+      "attack_bonus": 55,
+      "strength_bonus": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 42,
+      "ranged_defense": 38,
+      "magic_defense": 60
+    },
+    "xp_drops": {
+      "combat": 590
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 120,
+        "quantity_max": 300
+      },
+      {
+        "item": "raw_shark",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "runite_boots",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": []
+  },
+  "void_guardian": {
+    "name": "void_guardian",
+    "display_name": "Void Guardian",
+    "hp": 110,
+    "combat_stats": {
+      "attack_level": 24,
+      "strength_level": 22,
+      "defense_level": 24,
+      "attack_bonus": 50,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 50,
+      "ranged_defense": 45,
+      "magic_defense": 70
+    },
+    "xp_drops": {
+      "combat": 530
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 100,
+        "quantity_max": 280
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "runite_plateskirt",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": []
+  }
+}

@@ -5,8 +5,8 @@ use std::borrow::Cow;
 
 use crate::error::ContentError;
 
-/// Read access to one content tree (a layer), addressed by `/`-separated paths relative to its root
-/// (`ores.json`, `dungeons/spider_den.json`).
+/// Read access to one content tree (a pack, or a content root of packs), addressed by `/`-separated paths
+/// relative to its root (`content.index.toml`, `data/android_base/ores/ores.json`).
 pub trait ContentSource {
     /// The text of one file; [`SourceError::Missing`] if it does not exist.
     fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError>;
@@ -36,7 +36,8 @@ impl SourceError {
     }
 }
 
-/// The content shipped with the crate (`sdk/content`, embedded at build time). Reading it copies nothing.
+/// The `example` pack shipped with the crate (`sdk/content/example`, embedded at build time). Reading it copies
+/// nothing.
 #[cfg(feature = "embedded-content")]
 #[derive(Debug, Clone, Copy, Default)]
 pub struct EmbeddedContent;
@@ -66,7 +67,7 @@ impl ContentSource for EmbeddedContent {
     }
 }
 
-/// A content tree on disk (mods, tests). File access is opt-in through the `fs` feature.
+/// A content tree on disk (a pack folder or a content root). File access is opt-in through the `fs` feature.
 #[cfg(feature = "fs")]
 #[derive(Debug, Clone)]
 pub struct DirSource(std::path::PathBuf);

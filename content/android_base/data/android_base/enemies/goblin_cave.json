@@ -1,0 +1,90 @@
+{
+  "giant_rat": {
+    "name": "giant_rat",
+    "display_name": "Giant Rat",
+    "hp": 10,
+    "combat_stats": {
+      "attack_level": 1,
+      "strength_level": 1,
+      "defense_level": 1,
+      "attack_bonus": 0,
+      "strength_bonus": 0
+    },
+    "defensive_stats": {
+      "attack_defense": 0,
+      "strength_defense": 0,
+      "ranged_defense": 0,
+      "magic_defense": 0
+    },
+    "xp_drops": {
+      "combat": 30
+    },
+    "drop_table": [
+      {
+        "item": "raw_rat_meat",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "goblin": {
+    "name": "goblin",
+    "display_name": "Goblin",
+    "hp": 20,
+    "combat_stats": {
+      "attack_level": 2,
+      "strength_level": 2,
+      "defense_level": 1,
+      "attack_bonus": 2,
+      "strength_bonus": 2
+    },
+    "defensive_stats": {
+      "attack_defense": 5,
+      "strength_defense": 5,
+      "ranged_defense": 3,
+      "magic_defense": 2
+    },
+    "xp_drops": {
+      "combat": 60
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "goblin_mail",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_med_helmet",
+        "chance": 0.06,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

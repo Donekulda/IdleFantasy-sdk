@@ -92,7 +92,13 @@ mod tests {
     use serde_json::json;
 
     fn item(modifiers: serde_json::Value) -> EquipmentData {
-        let mut e = Content::embedded().unwrap().equipment["bronze_pickaxe"].clone();
+        let mut e = Content::from_dir(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../content/android_base"
+        ))
+        .unwrap()
+        .equipment["bronze_pickaxe"]
+            .clone();
         e.modifiers = serde_json::from_value(modifiers).unwrap();
         e
     }
@@ -207,7 +213,11 @@ mod tests {
 
     #[test]
     fn an_unresolved_heirloom_pair_counts_at_its_base() {
-        let c = Content::embedded().unwrap();
+        let c = Content::from_dir(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../content/android_base"
+        ))
+        .unwrap();
         let pick = &c.equipment["heirloom_pickaxe"];
         let t = gear_modifiers([("heirloom_pickaxe", pick)], None);
         assert_eq!(t.len(), 1);
@@ -216,7 +226,11 @@ mod tests {
 
     #[test]
     fn every_shipped_item_converts_cleanly() {
-        let c = Content::embedded().unwrap();
+        let c = Content::from_dir(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../content/android_base"
+        ))
+        .unwrap();
         let total: usize = c.equipment.values().map(|e| e.modifiers.len()).sum();
         let terms = gear_modifiers(c.equipment.iter(), None);
         assert_eq!(terms.len(), total);

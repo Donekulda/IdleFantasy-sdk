@@ -1,0 +1,1560 @@
+{
+  "combat_kills_1": {
+    "id": "combat_kills_1",
+    "name": "Monster Hunter I",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "kill",
+    "target": "any",
+    "amount": 100,
+    "description": "Defeat 100 enemies",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "combat_kills_2": {
+    "id": "combat_kills_2",
+    "name": "Monster Hunter II",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": "combat_kills_1",
+    "type": "kill",
+    "target": "any",
+    "amount": 150,
+    "description": "Defeat 150 enemies",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "combat_kills_3": {
+    "id": "combat_kills_3",
+    "name": "Monster Hunter III",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": "combat_kills_2",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {}
+    }
+  },
+  "combat_kills_4": {
+    "id": "combat_kills_4",
+    "name": "Monster Hunter IV",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "combat_kills_3",
+    "type": "kill",
+    "target": "any",
+    "amount": 300,
+    "description": "Defeat 300 enemies",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "combat_kills_5": {
+    "id": "combat_kills_5",
+    "name": "Monster Hunter V",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": "combat_kills_4",
+    "type": "kill",
+    "target": "any",
+    "amount": 450,
+    "description": "Defeat 450 enemies",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  },
+  "combat_kills_6": {
+    "id": "combat_kills_6",
+    "name": "Monster Hunter VI",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "combat_kills_5",
+    "type": "kill",
+    "target": "any",
+    "amount": 650,
+    "description": "Defeat 650 enemies",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  },
+  "dungeon_farm_1": {
+    "id": "dungeon_farm_1",
+    "name": "Dungeon Explorer I",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "dungeon",
+    "target": "farm",
+    "amount": 5,
+    "description": "Complete the Farm dungeon 5 times",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "dungeon_goblin_1": {
+    "id": "dungeon_goblin_1",
+    "name": "Dungeon Explorer II",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": "dungeon_farm_1",
+    "type": "dungeon",
+    "target": "goblin_cave",
+    "amount": 5,
+    "description": "Complete the Goblin Cave dungeon 5 times",
+    "rewards": {
+      "coins": 2000,
+      "xp": 4000,
+      "items": {}
+    }
+  },
+  "dungeon_spider_1": {
+    "id": "dungeon_spider_1",
+    "name": "Dungeon Explorer III",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": "dungeon_goblin_1",
+    "type": "dungeon",
+    "target": "spider_den",
+    "amount": 5,
+    "description": "Complete the Spider Den dungeon 5 times",
+    "rewards": {
+      "coins": 4000,
+      "xp": 8000,
+      "items": {}
+    }
+  },
+  "dungeon_bandit_1": {
+    "id": "dungeon_bandit_1",
+    "name": "Dungeon Explorer IV",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "dungeon_spider_1",
+    "type": "dungeon",
+    "target": "bandit_camp",
+    "amount": 5,
+    "description": "Complete the Bandit Camp dungeon 5 times",
+    "rewards": {
+      "coins": 8000,
+      "xp": 15000,
+      "items": {}
+    }
+  },
+  "dungeon_undead_1": {
+    "id": "dungeon_undead_1",
+    "name": "Dungeon Explorer V",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": "dungeon_bandit_1",
+    "type": "dungeon",
+    "target": "undead_crypt",
+    "amount": 5,
+    "description": "Complete the Undead Crypt dungeon 5 times",
+    "rewards": {
+      "coins": 16000,
+      "xp": 25000,
+      "items": {}
+    }
+  },
+  "dungeon_fortress_1": {
+    "id": "dungeon_fortress_1",
+    "name": "Dungeon Explorer VI",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "dungeon_undead_1",
+    "type": "dungeon",
+    "target": "fortress_ruins",
+    "amount": 5,
+    "description": "Complete the Fortress Ruins dungeon 5 times",
+    "rewards": {
+      "coins": 32000,
+      "xp": 40000,
+      "items": {}
+    }
+  },
+  "dungeon_orc_1": {
+    "id": "dungeon_orc_1",
+    "name": "Dungeon Master I",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": "dungeon_fortress_1",
+    "type": "dungeon",
+    "target": "orc_stronghold",
+    "amount": 5,
+    "description": "Complete the Orc Stronghold dungeon 5 times",
+    "rewards": {
+      "coins": 50000,
+      "xp": 60000,
+      "items": {}
+    }
+  },
+  "dungeon_volcanic_1": {
+    "id": "dungeon_volcanic_1",
+    "name": "Dungeon Master II",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "dungeon_orc_1",
+    "type": "dungeon",
+    "target": "volcanic_depths",
+    "amount": 5,
+    "description": "Complete the Volcanic Depths dungeon 5 times",
+    "rewards": {
+      "coins": 75000,
+      "xp": 80000,
+      "items": {}
+    }
+  },
+  "dungeon_dragon_1": {
+    "id": "dungeon_dragon_1",
+    "name": "Dungeon Master III",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "dungeon_volcanic_1",
+    "type": "dungeon",
+    "target": "dragon_lair",
+    "amount": 5,
+    "description": "Complete the Dragon Lair dungeon 5 times",
+    "rewards": {
+      "coins": 100000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "goblin_slayer_1": {
+    "id": "goblin_slayer_1",
+    "name": "Goblin Slayer I",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "goblin",
+    "amount": 50,
+    "description": "Defeat 50 Goblins",
+    "rewards": {
+      "coins": 1500,
+      "xp": 2500,
+      "items": {}
+    }
+  },
+  "goblin_slayer_2": {
+    "id": "goblin_slayer_2",
+    "name": "Goblin Slayer II",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": "goblin_slayer_1",
+    "type": "kill_enemy",
+    "target": "goblin",
+    "amount": 100,
+    "description": "Defeat 100 Goblins",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {
+        "steel_sword": 1
+      }
+    }
+  },
+  "spider_slayer_1": {
+    "id": "spider_slayer_1",
+    "name": "Spider Slayer I",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "spider",
+    "amount": 40,
+    "description": "Defeat 40 Giant Spiders",
+    "rewards": {
+      "coins": 1200,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "spider_slayer_2": {
+    "id": "spider_slayer_2",
+    "name": "Spider Slayer II",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": "spider_slayer_1",
+    "type": "kill_enemy",
+    "target": "spider",
+    "amount": 80,
+    "description": "Defeat 80 Giant Spiders",
+    "rewards": {
+      "coins": 2500,
+      "xp": 4000,
+      "items": {
+        "iron_scimitar": 1
+      }
+    }
+  },
+  "skeleton_slayer_1": {
+    "id": "skeleton_slayer_1",
+    "name": "Skeleton Slayer I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "skeleton",
+    "amount": 35,
+    "description": "Defeat 35 Skeletons",
+    "rewards": {
+      "coins": 2000,
+      "xp": 3500,
+      "items": {}
+    }
+  },
+  "skeleton_slayer_2": {
+    "id": "skeleton_slayer_2",
+    "name": "Skeleton Slayer II",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": "skeleton_slayer_1",
+    "type": "kill_enemy",
+    "target": "skeleton",
+    "amount": 70,
+    "description": "Defeat 70 Skeletons",
+    "rewards": {
+      "coins": 4000,
+      "xp": 7000,
+      "items": {
+        "steel_scimitar": 1
+      }
+    }
+  },
+  "bandit_hunter_1": {
+    "id": "bandit_hunter_1",
+    "name": "Bandit Hunter I",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "bandit",
+    "amount": 30,
+    "description": "Defeat 30 Bandits",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "bandit_hunter_2": {
+    "id": "bandit_hunter_2",
+    "name": "Bandit Hunter II",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "bandit_hunter_1",
+    "type": "kill_enemy",
+    "target": "bandit",
+    "amount": 60,
+    "description": "Defeat 60 Bandits",
+    "rewards": {
+      "coins": 6000,
+      "xp": 10000,
+      "items": {
+        "mithril_sword": 1
+      }
+    }
+  },
+  "orc_slayer_1": {
+    "id": "orc_slayer_1",
+    "name": "Orc Slayer I",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "orc_warrior",
+    "amount": 25,
+    "description": "Defeat 25 Orc Warriors",
+    "rewards": {
+      "coins": 5000,
+      "xp": 8000,
+      "items": {}
+    }
+  },
+  "orc_slayer_2": {
+    "id": "orc_slayer_2",
+    "name": "Orc Slayer II",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "orc_slayer_1",
+    "type": "kill_enemy",
+    "target": "orc_warrior",
+    "amount": 50,
+    "description": "Defeat 50 Orc Warriors",
+    "rewards": {
+      "coins": 10000,
+      "xp": 15000,
+      "items": {
+        "adamantite_sword": 1
+      }
+    }
+  },
+  "demon_slayer_1": {
+    "id": "demon_slayer_1",
+    "name": "Demon Slayer I",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": null,
+    "type": "boss",
+    "target": "demon_lord",
+    "amount": 1,
+    "description": "Defeat the Demon Lord",
+    "rewards": {
+      "coins": 75000,
+      "xp": 75000,
+      "items": {}
+    }
+  },
+  "demon_slayer_2": {
+    "id": "demon_slayer_2",
+    "name": "Demon Slayer II",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "demon_slayer_1",
+    "type": "boss",
+    "target": "demon_lord",
+    "amount": 5,
+    "description": "Defeat the Demon Lord 5 times",
+    "rewards": {
+      "coins": 150000,
+      "xp": 150000,
+      "items": {}
+    }
+  },
+  "dragon_slayer_1": {
+    "id": "dragon_slayer_1",
+    "name": "Dragon Slayer I",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "green_dragon",
+    "amount": 10,
+    "description": "Defeat 10 Green Dragons",
+    "rewards": {
+      "coins": 15000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "dragon_slayer_2": {
+    "id": "dragon_slayer_2",
+    "name": "Dragon Slayer II",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "dragon_slayer_1",
+    "type": "kill_enemy",
+    "target": "green_dragon",
+    "amount": 25,
+    "description": "Defeat 25 Green Dragons",
+    "rewards": {
+      "coins": 30000,
+      "xp": 40000,
+      "items": {
+        "dragon_scale": 5
+      }
+    }
+  },
+  "melee_warrior_1": {
+    "id": "melee_warrior_1",
+    "name": "Melee Warrior I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "dungeon_melee_only",
+    "target": "goblin_cave",
+    "amount": 1,
+    "description": "Complete Goblin Cave using only melee combat",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "melee_warrior_2": {
+    "id": "melee_warrior_2",
+    "name": "Melee Warrior II",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "melee_warrior_1",
+    "type": "dungeon_melee_only",
+    "target": "bandit_camp",
+    "amount": 1,
+    "description": "Complete Bandit Camp using only melee combat",
+    "rewards": {
+      "coins": 8000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "melee_warrior_3": {
+    "id": "melee_warrior_3",
+    "name": "Melee Warrior III",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "melee_warrior_2",
+    "type": "dungeon_melee_only",
+    "target": "fortress_ruins",
+    "amount": 1,
+    "description": "Complete Fortress Ruins using only melee combat",
+    "rewards": {
+      "coins": 18000,
+      "xp": 25000,
+      "items": {}
+    }
+  },
+  "ranger_elite_1": {
+    "id": "ranger_elite_1",
+    "name": "Ranger Elite I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "dungeon_ranged_only",
+    "target": "goblin_cave",
+    "amount": 1,
+    "description": "Complete Goblin Cave using only ranged combat",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "ranger_elite_2": {
+    "id": "ranger_elite_2",
+    "name": "Ranger Elite II",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "ranger_elite_1",
+    "type": "dungeon_ranged_only",
+    "target": "bandit_camp",
+    "amount": 1,
+    "description": "Complete Bandit Camp using only ranged combat",
+    "rewards": {
+      "coins": 8000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "ranger_elite_3": {
+    "id": "ranger_elite_3",
+    "name": "Ranger Elite III",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "ranger_elite_2",
+    "type": "dungeon_ranged_only",
+    "target": "fortress_ruins",
+    "amount": 1,
+    "description": "Complete Fortress Ruins using only ranged combat",
+    "rewards": {
+      "coins": 18000,
+      "xp": 25000,
+      "items": {}
+    }
+  },
+  "mage_master_1": {
+    "id": "mage_master_1",
+    "name": "Mage Master I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "dungeon_magic_only",
+    "target": "goblin_cave",
+    "amount": 1,
+    "description": "Complete Goblin Cave using only magic combat",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "mage_master_2": {
+    "id": "mage_master_2",
+    "name": "Mage Master II",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": "mage_master_1",
+    "type": "dungeon_magic_only",
+    "target": "bandit_camp",
+    "amount": 1,
+    "description": "Complete Bandit Camp using only magic combat",
+    "rewards": {
+      "coins": 8000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "mage_master_3": {
+    "id": "mage_master_3",
+    "name": "Mage Master III",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "mage_master_2",
+    "type": "dungeon_magic_only",
+    "target": "fortress_ruins",
+    "amount": 1,
+    "description": "Complete Fortress Ruins using only magic combat",
+    "rewards": {
+      "coins": 18000,
+      "xp": 25000,
+      "items": {}
+    }
+  },
+  "iron_stomach_1": {
+    "id": "iron_stomach_1",
+    "name": "Iron Stomach I",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": null,
+    "type": "dungeon_no_food",
+    "target": "spider_den",
+    "amount": 1,
+    "description": "Complete Spider Den without using any food",
+    "rewards": {
+      "coins": 5000,
+      "xp": 8000,
+      "items": {}
+    }
+  },
+  "iron_stomach_2": {
+    "id": "iron_stomach_2",
+    "name": "Iron Stomach II",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": "iron_stomach_1",
+    "type": "dungeon_no_food",
+    "target": "undead_crypt",
+    "amount": 1,
+    "description": "Complete Undead Crypt without using any food",
+    "rewards": {
+      "coins": 12000,
+      "xp": 18000,
+      "items": {}
+    }
+  },
+  "iron_stomach_3": {
+    "id": "iron_stomach_3",
+    "name": "Iron Stomach III",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": "iron_stomach_2",
+    "type": "dungeon_no_food",
+    "target": "orc_stronghold",
+    "amount": 1,
+    "description": "Complete Orc Stronghold without using any food",
+    "rewards": {
+      "coins": 25000,
+      "xp": 35000,
+      "items": {}
+    }
+  },
+  "iron_stomach_4": {
+    "id": "iron_stomach_4",
+    "name": "Iron Stomach IV",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "iron_stomach_3",
+    "type": "dungeon_no_food",
+    "target": "dragon_lair",
+    "amount": 1,
+    "description": "Complete Dragon Lair without using any food",
+    "rewards": {
+      "coins": 50000,
+      "xp": 75000,
+      "items": {
+        "dragon_bone": 5
+      }
+    }
+  },
+  "treasure_hunter_1": {
+    "id": "treasure_hunter_1",
+    "name": "Treasure Hunter I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "collect",
+    "target": "spider_silk",
+    "amount": 20,
+    "description": "Collect 20 Spider Silk from combat",
+    "rewards": {
+      "coins": 2000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "treasure_hunter_2": {
+    "id": "treasure_hunter_2",
+    "name": "Treasure Hunter II",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": "treasure_hunter_1",
+    "type": "collect",
+    "target": "goblin_mail",
+    "amount": 10,
+    "description": "Collect 10 Goblin Mail from combat",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "treasure_hunter_3": {
+    "id": "treasure_hunter_3",
+    "name": "Treasure Hunter III",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": "treasure_hunter_2",
+    "type": "collect",
+    "target": "demon_horn",
+    "amount": 5,
+    "description": "Collect 5 Demon Horns from combat",
+    "rewards": {
+      "coins": 5000,
+      "xp": 8000,
+      "items": {}
+    }
+  },
+  "treasure_hunter_4": {
+    "id": "treasure_hunter_4",
+    "name": "Treasure Hunter IV",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": "treasure_hunter_3",
+    "type": "collect",
+    "target": "dragon_scale",
+    "amount": 3,
+    "description": "Collect 3 Dragon Scales from combat",
+    "rewards": {
+      "coins": 10000,
+      "xp": 15000,
+      "items": {}
+    }
+  },
+  "kbd_slayer_1": {
+    "id": "kbd_slayer_1",
+    "name": "King Black Dragon Slayer I",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": null,
+    "type": "boss",
+    "target": "king_black_dragon",
+    "amount": 1,
+    "description": "Defeat the King Black Dragon",
+    "rewards": {
+      "coins": 50000,
+      "xp": 50000,
+      "items": {}
+    }
+  },
+  "kbd_slayer_2": {
+    "id": "kbd_slayer_2",
+    "name": "King Black Dragon Slayer II",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": "kbd_slayer_1",
+    "type": "boss",
+    "target": "king_black_dragon",
+    "amount": 5,
+    "description": "Defeat the King Black Dragon 5 times",
+    "rewards": {
+      "coins": 100000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "kbd_slayer_3": {
+    "id": "kbd_slayer_3",
+    "name": "King Black Dragon Slayer III",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "kbd_slayer_2",
+    "type": "boss",
+    "target": "king_black_dragon",
+    "amount": 25,
+    "description": "Defeat the King Black Dragon 25 times",
+    "rewards": {
+      "coins": 250000,
+      "xp": 300000,
+      "items": {
+        "dragon_bone": 25
+      }
+    }
+  },
+  "demon_slayer_3": {
+    "id": "demon_slayer_3",
+    "name": "Demon Slayer III",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "demon_slayer_2",
+    "type": "boss",
+    "target": "demon_lord",
+    "amount": 25,
+    "description": "Defeat the Demon Lord 25 times",
+    "rewards": {
+      "coins": 400000,
+      "xp": 500000,
+      "items": {
+        "demon_horn": 10
+      }
+    }
+  },
+  "kraken_killer_1": {
+    "id": "kraken_killer_1",
+    "name": "Kraken Killer I",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": null,
+    "type": "boss",
+    "target": "kraken",
+    "amount": 1,
+    "description": "Defeat the Kraken",
+    "rewards": {
+      "coins": 100000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "kraken_killer_2": {
+    "id": "kraken_killer_2",
+    "name": "Kraken Killer II",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "kraken_killer_1",
+    "type": "boss",
+    "target": "kraken",
+    "amount": 5,
+    "description": "Defeat the Kraken 5 times",
+    "rewards": {
+      "coins": 200000,
+      "xp": 200000,
+      "items": {}
+    }
+  },
+  "kraken_killer_3": {
+    "id": "kraken_killer_3",
+    "name": "Kraken Killer III",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "kraken_killer_2",
+    "type": "boss",
+    "target": "kraken",
+    "amount": 25,
+    "description": "Defeat the Kraken 25 times",
+    "rewards": {
+      "coins": 500000,
+      "xp": 750000,
+      "items": {}
+    }
+  },
+  "balrog_bane_1": {
+    "id": "balrog_bane_1",
+    "name": "Gothic Ember Bane I",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": null,
+    "type": "boss",
+    "target": "balrog",
+    "amount": 1,
+    "description": "Defeat the Gothic Ember",
+    "rewards": {
+      "coins": 150000,
+      "xp": 150000,
+      "items": {}
+    }
+  },
+  "balrog_bane_2": {
+    "id": "balrog_bane_2",
+    "name": "Gothic Ember Bane II",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "balrog_bane_1",
+    "type": "boss",
+    "target": "balrog",
+    "amount": 5,
+    "description": "Defeat the Gothic Ember 5 times",
+    "rewards": {
+      "coins": 300000,
+      "xp": 400000,
+      "items": {}
+    }
+  },
+  "balrog_bane_3": {
+    "id": "balrog_bane_3",
+    "name": "Gothic Ember Bane III",
+    "skill": "combat",
+    "tier": 11,
+    "requires_previous": "balrog_bane_2",
+    "type": "boss",
+    "target": "balrog",
+    "amount": 25,
+    "description": "Defeat the Gothic Ember 25 times",
+    "rewards": {
+      "coins": 750000,
+      "xp": 1000000,
+      "items": {}
+    }
+  },
+  "combat_kills_7": {
+    "id": "combat_kills_7",
+    "name": "Monster Hunter VII",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": "combat_kills_6",
+    "type": "kill",
+    "target": "any",
+    "amount": 1000,
+    "description": "Defeat 1000 enemies",
+    "rewards": {
+      "coins": 64000,
+      "xp": 160000,
+      "items": {}
+    }
+  },
+  "combat_kills_8": {
+    "id": "combat_kills_8",
+    "name": "Monster Hunter VIII",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "combat_kills_7",
+    "type": "kill",
+    "target": "any",
+    "amount": 1500,
+    "description": "Defeat 1500 enemies",
+    "rewards": {
+      "coins": 128000,
+      "xp": 320000,
+      "items": {}
+    }
+  },
+  "combat_kills_9": {
+    "id": "combat_kills_9",
+    "name": "Monster Hunter IX",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "combat_kills_8",
+    "type": "kill",
+    "target": "any",
+    "amount": 2250,
+    "description": "Defeat 2250 enemies",
+    "rewards": {
+      "coins": 256000,
+      "xp": 640000,
+      "items": {}
+    }
+  },
+  "combat_kills_10": {
+    "id": "combat_kills_10",
+    "name": "Monster Hunter X",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "combat_kills_9",
+    "type": "kill",
+    "target": "any",
+    "amount": 3400,
+    "description": "Defeat 3400 enemies",
+    "rewards": {
+      "coins": 512000,
+      "xp": 1280000,
+      "items": {}
+    }
+  },
+  "combat_kills_11": {
+    "id": "combat_kills_11",
+    "name": "Monster Hunter XI",
+    "skill": "combat",
+    "tier": 11,
+    "requires_previous": "combat_kills_10",
+    "type": "kill",
+    "target": "any",
+    "amount": 5100,
+    "description": "Defeat 5100 enemies",
+    "rewards": {
+      "coins": 1024000,
+      "xp": 2560000,
+      "items": {}
+    }
+  },
+  "combat_kills_12": {
+    "id": "combat_kills_12",
+    "name": "Monster Hunter XII",
+    "skill": "combat",
+    "tier": 12,
+    "requires_previous": "combat_kills_11",
+    "type": "kill",
+    "target": "any",
+    "amount": 7650,
+    "description": "Defeat 7650 enemies",
+    "rewards": {
+      "coins": 2048000,
+      "xp": 5120000,
+      "items": {}
+    }
+  },
+  "zombie_slayer_1": {
+    "id": "zombie_slayer_1",
+    "name": "Zombie Slayer I",
+    "skill": "combat",
+    "tier": 2,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "zombie",
+    "amount": 35,
+    "description": "Defeat 35 Zombies",
+    "rewards": {
+      "coins": 2000,
+      "xp": 3500,
+      "items": {}
+    }
+  },
+  "zombie_slayer_2": {
+    "id": "zombie_slayer_2",
+    "name": "Zombie Slayer II",
+    "skill": "combat",
+    "tier": 3,
+    "requires_previous": "zombie_slayer_1",
+    "type": "kill_enemy",
+    "target": "zombie",
+    "amount": 70,
+    "description": "Defeat 70 Zombies",
+    "rewards": {
+      "coins": 4000,
+      "xp": 7000,
+      "items": {
+        "steel_battleaxe": 1
+      }
+    }
+  },
+  "hellhound_slayer_1": {
+    "id": "hellhound_slayer_1",
+    "name": "Hellhound Slayer I",
+    "skill": "combat",
+    "tier": 4,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "hellhound",
+    "amount": 25,
+    "description": "Defeat 25 Hellhounds",
+    "rewards": {
+      "coins": 5000,
+      "xp": 8000,
+      "items": {}
+    }
+  },
+  "hellhound_slayer_2": {
+    "id": "hellhound_slayer_2",
+    "name": "Hellhound Slayer II",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": "hellhound_slayer_1",
+    "type": "kill_enemy",
+    "target": "hellhound",
+    "amount": 50,
+    "description": "Defeat 50 Hellhounds",
+    "rewards": {
+      "coins": 10000,
+      "xp": 15000,
+      "items": {
+        "adamantite_scimitar": 1
+      }
+    }
+  },
+  "troll_slayer_1": {
+    "id": "troll_slayer_1",
+    "name": "Troll Slayer I",
+    "skill": "combat",
+    "tier": 5,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "troll",
+    "amount": 20,
+    "description": "Defeat 20 Mountain Trolls",
+    "rewards": {
+      "coins": 6000,
+      "xp": 10000,
+      "items": {}
+    }
+  },
+  "troll_slayer_2": {
+    "id": "troll_slayer_2",
+    "name": "Troll Slayer II",
+    "skill": "combat",
+    "tier": 6,
+    "requires_previous": "troll_slayer_1",
+    "type": "kill_enemy",
+    "target": "troll",
+    "amount": 40,
+    "description": "Defeat 40 Mountain Trolls",
+    "rewards": {
+      "coins": 12000,
+      "xp": 20000,
+      "items": {
+        "adamantite_warhammer": 1
+      }
+    }
+  },
+  "fire_giant_slayer_1": {
+    "id": "fire_giant_slayer_1",
+    "name": "Fire Giant Slayer I",
+    "skill": "combat",
+    "tier": 7,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "fire_giant",
+    "amount": 15,
+    "description": "Defeat 15 Fire Giants",
+    "rewards": {
+      "coins": 8000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "fire_giant_slayer_2": {
+    "id": "fire_giant_slayer_2",
+    "name": "Fire Giant Slayer II",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "fire_giant_slayer_1",
+    "type": "kill_enemy",
+    "target": "fire_giant",
+    "amount": 30,
+    "description": "Defeat 30 Fire Giants",
+    "rewards": {
+      "coins": 16000,
+      "xp": 24000,
+      "items": {
+        "runite_scimitar": 1
+      }
+    }
+  },
+  "ancient_guardian_slayer_1": {
+    "id": "ancient_guardian_slayer_1",
+    "name": "Ancient Guardian Slayer I",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "ancient_guardian",
+    "amount": 10,
+    "description": "Defeat 10 Ancient Guardians",
+    "rewards": {
+      "coins": 15000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "ancient_guardian_slayer_2": {
+    "id": "ancient_guardian_slayer_2",
+    "name": "Ancient Guardian Slayer II",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "ancient_guardian_slayer_1",
+    "type": "kill_enemy",
+    "target": "ancient_guardian",
+    "amount": 20,
+    "description": "Defeat 20 Ancient Guardians",
+    "rewards": {
+      "coins": 30000,
+      "xp": 40000,
+      "items": {
+        "dragon_scimitar": 1
+      }
+    }
+  },
+  "lich_slayer_1": {
+    "id": "lich_slayer_1",
+    "name": "Lich Slayer I",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": null,
+    "type": "kill_enemy",
+    "target": "lich",
+    "amount": 10,
+    "description": "Defeat 10 Liches",
+    "rewards": {
+      "coins": 15000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "lich_slayer_2": {
+    "id": "lich_slayer_2",
+    "name": "Lich Slayer II",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "lich_slayer_1",
+    "type": "kill_enemy",
+    "target": "lich",
+    "amount": 20,
+    "description": "Defeat 20 Liches",
+    "rewards": {
+      "coins": 30000,
+      "xp": 40000,
+      "items": {
+        "death_rune": 500
+      }
+    }
+  },
+  "dungeon_imp_1": {
+    "id": "dungeon_imp_1",
+    "name": "Dungeon Explorer VII",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": "dungeon_fortress_1",
+    "type": "dungeon",
+    "target": "imp_cavern",
+    "amount": 5,
+    "description": "Complete the Imp Cavern 5 times",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "dungeon_infernal_1": {
+    "id": "dungeon_infernal_1",
+    "name": "Dungeon Master IV",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "dungeon_dragon_1",
+    "type": "dungeon",
+    "target": "infernal_stronghold",
+    "amount": 5,
+    "description": "Complete the Infernal Stronghold 5 times",
+    "rewards": {
+      "coins": 150000,
+      "xp": 150000,
+      "items": {}
+    }
+  },
+  "dungeon_ancient_1": {
+    "id": "dungeon_ancient_1",
+    "name": "Dungeon Master V",
+    "skill": "combat",
+    "tier": 11,
+    "requires_previous": "dungeon_infernal_1",
+    "type": "dungeon",
+    "target": "ancient_temple",
+    "amount": 5,
+    "description": "Complete the Ancient Temple 5 times",
+    "rewards": {
+      "coins": 200000,
+      "xp": 200000,
+      "items": {}
+    }
+  },
+  "kbd_slayer_4": {
+    "id": "kbd_slayer_4",
+    "name": "King Black Dragon Slayer IV",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "kbd_slayer_3",
+    "type": "boss",
+    "target": "king_black_dragon",
+    "amount": 50,
+    "description": "Defeat the King Black Dragon 50 times",
+    "rewards": {
+      "coins": 500000,
+      "xp": 500000,
+      "items": {
+        "dragon_bone": 50
+      }
+    }
+  },
+  "demon_slayer_4": {
+    "id": "demon_slayer_4",
+    "name": "Demon Slayer IV",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "demon_slayer_3",
+    "type": "boss",
+    "target": "demon_lord",
+    "amount": 50,
+    "description": "Defeat the Demon Lord 50 times",
+    "rewards": {
+      "coins": 750000,
+      "xp": 750000,
+      "items": {
+        "demon_horn": 25
+      }
+    }
+  },
+  "kraken_killer_4": {
+    "id": "kraken_killer_4",
+    "name": "Kraken Killer IV",
+    "skill": "combat",
+    "tier": 11,
+    "requires_previous": "kraken_killer_3",
+    "type": "boss",
+    "target": "kraken",
+    "amount": 50,
+    "description": "Defeat the Kraken 50 times",
+    "rewards": {
+      "coins": 1000000,
+      "xp": 1000000,
+      "items": {}
+    }
+  },
+  "balrog_bane_4": {
+    "id": "balrog_bane_4",
+    "name": "Gothic Ember Bane IV",
+    "skill": "combat",
+    "tier": 12,
+    "requires_previous": "balrog_bane_3",
+    "type": "boss",
+    "target": "balrog",
+    "amount": 50,
+    "description": "Defeat the Gothic Ember 50 times",
+    "rewards": {
+      "coins": 1500000,
+      "xp": 1500000,
+      "items": {}
+    }
+  },
+  "sovereign_slayer_1": {
+    "id": "sovereign_slayer_1",
+    "name": "Sovereign Slayer I",
+    "skill": "combat",
+    "tier": 13,
+    "requires_previous": null,
+    "type": "boss",
+    "target": "void_sovereign",
+    "amount": 1,
+    "description": "Defeat the Void Sovereign",
+    "rewards": {
+      "coins": 250000,
+      "xp": 250000,
+      "items": {}
+    }
+  },
+  "sovereign_slayer_2": {
+    "id": "sovereign_slayer_2",
+    "name": "Sovereign Slayer II",
+    "skill": "combat",
+    "tier": 14,
+    "requires_previous": "sovereign_slayer_1",
+    "type": "boss",
+    "target": "void_sovereign",
+    "amount": 5,
+    "description": "Defeat the Void Sovereign 5 times",
+    "rewards": {
+      "coins": 600000,
+      "xp": 800000,
+      "items": {}
+    }
+  },
+  "sovereign_slayer_3": {
+    "id": "sovereign_slayer_3",
+    "name": "Sovereign Slayer III",
+    "skill": "combat",
+    "tier": 15,
+    "requires_previous": "sovereign_slayer_2",
+    "type": "boss",
+    "target": "void_sovereign",
+    "amount": 25,
+    "description": "Defeat the Void Sovereign 25 times",
+    "rewards": {
+      "coins": 1500000,
+      "xp": 2000000,
+      "items": {}
+    }
+  },
+  "sovereign_slayer_4": {
+    "id": "sovereign_slayer_4",
+    "name": "Sovereign Slayer IV",
+    "skill": "combat",
+    "tier": 16,
+    "requires_previous": "sovereign_slayer_3",
+    "type": "boss",
+    "target": "void_sovereign",
+    "amount": 50,
+    "description": "Defeat the Void Sovereign 50 times",
+    "rewards": {
+      "coins": 3000000,
+      "xp": 3000000,
+      "items": {}
+    }
+  },
+  "melee_warrior_4": {
+    "id": "melee_warrior_4",
+    "name": "Melee Warrior IV",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "melee_warrior_3",
+    "type": "dungeon_melee_only",
+    "target": "orc_stronghold",
+    "amount": 1,
+    "description": "Complete Orc Stronghold using only melee combat",
+    "rewards": {
+      "coins": 35000,
+      "xp": 50000,
+      "items": {}
+    }
+  },
+  "melee_warrior_5": {
+    "id": "melee_warrior_5",
+    "name": "Melee Warrior V",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "melee_warrior_4",
+    "type": "dungeon_melee_only",
+    "target": "dragon_lair",
+    "amount": 1,
+    "description": "Complete Dragon Lair using only melee combat",
+    "rewards": {
+      "coins": 75000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "ranger_elite_4": {
+    "id": "ranger_elite_4",
+    "name": "Ranger Elite IV",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "ranger_elite_3",
+    "type": "dungeon_ranged_only",
+    "target": "orc_stronghold",
+    "amount": 1,
+    "description": "Complete Orc Stronghold using only ranged combat",
+    "rewards": {
+      "coins": 35000,
+      "xp": 50000,
+      "items": {}
+    }
+  },
+  "ranger_elite_5": {
+    "id": "ranger_elite_5",
+    "name": "Ranger Elite V",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "ranger_elite_4",
+    "type": "dungeon_ranged_only",
+    "target": "dragon_lair",
+    "amount": 1,
+    "description": "Complete Dragon Lair using only ranged combat",
+    "rewards": {
+      "coins": 75000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "mage_master_4": {
+    "id": "mage_master_4",
+    "name": "Mage Master IV",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "mage_master_3",
+    "type": "dungeon_magic_only",
+    "target": "orc_stronghold",
+    "amount": 1,
+    "description": "Complete Orc Stronghold using only magic combat",
+    "rewards": {
+      "coins": 35000,
+      "xp": 50000,
+      "items": {}
+    }
+  },
+  "mage_master_5": {
+    "id": "mage_master_5",
+    "name": "Mage Master V",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "mage_master_4",
+    "type": "dungeon_magic_only",
+    "target": "dragon_lair",
+    "amount": 1,
+    "description": "Complete Dragon Lair using only magic combat",
+    "rewards": {
+      "coins": 75000,
+      "xp": 100000,
+      "items": {}
+    }
+  },
+  "iron_stomach_5": {
+    "id": "iron_stomach_5",
+    "name": "Iron Stomach V",
+    "skill": "combat",
+    "tier": 10,
+    "requires_previous": "iron_stomach_4",
+    "type": "dungeon_no_food",
+    "target": "infernal_stronghold",
+    "amount": 1,
+    "description": "Complete Infernal Stronghold without using any food",
+    "rewards": {
+      "coins": 100000,
+      "xp": 150000,
+      "items": {
+        "dragon_bone": 10
+      }
+    }
+  },
+  "iron_stomach_6": {
+    "id": "iron_stomach_6",
+    "name": "Iron Stomach VI",
+    "skill": "combat",
+    "tier": 11,
+    "requires_previous": "iron_stomach_5",
+    "type": "dungeon_no_food",
+    "target": "ancient_temple",
+    "amount": 1,
+    "description": "Complete Ancient Temple without using any food",
+    "rewards": {
+      "coins": 150000,
+      "xp": 200000,
+      "items": {
+        "death_rune": 250
+      }
+    }
+  },
+  "treasure_hunter_5": {
+    "id": "treasure_hunter_5",
+    "name": "Treasure Hunter V",
+    "skill": "combat",
+    "tier": 8,
+    "requires_previous": "treasure_hunter_4",
+    "type": "collect",
+    "target": "hellhound_fang",
+    "amount": 10,
+    "description": "Collect 10 Hellhound Fangs from combat",
+    "rewards": {
+      "coins": 15000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "treasure_hunter_6": {
+    "id": "treasure_hunter_6",
+    "name": "Treasure Hunter VI",
+    "skill": "combat",
+    "tier": 9,
+    "requires_previous": "treasure_hunter_5",
+    "type": "collect",
+    "target": "troll_bone",
+    "amount": 15,
+    "description": "Collect 15 Troll Bones from combat",
+    "rewards": {
+      "coins": 20000,
+      "xp": 30000,
+      "items": {}
+    }
+  }
+}

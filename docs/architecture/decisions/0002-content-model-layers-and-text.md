@@ -1,6 +1,7 @@
 # ADR 0002: Content model, layers, requirements and text
 
-> Status: accepted (2026-12-05). Implementation is phased; see *Consequences*.
+> Status: accepted (2026-12-05). Implementation is phased; see *Consequences*. The layer, `layer.json`,
+> `locales/` path and UI-text clauses are superseded by [ADR 0011](0011-content-packs.md).
 
 ## Context
 

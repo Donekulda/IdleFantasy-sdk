@@ -1,0 +1,453 @@
+{
+  "woodcutting_daily_1a": {
+    "order": 42,
+    "id": "woodcutting_daily_1a",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Log Supply",
+    "type": "gather",
+    "target": "log",
+    "amount": 200,
+    "description": "Chop 200 logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_trout": 30,
+        "copper_ore": 30
+      },
+      "reputation": 700
+    }
+  },
+  "woodcutting_daily_1b": {
+    "order": 43,
+    "id": "woodcutting_daily_1b",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Oak Run",
+    "type": "gather",
+    "target": "oak_log",
+    "amount": 150,
+    "description": "Chop 150 oak logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "iron_ore": 40
+      },
+      "reputation": 800
+    }
+  },
+  "woodcutting_daily_1c": {
+    "order": 44,
+    "id": "woodcutting_daily_1c",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Willow Batch",
+    "type": "gather",
+    "target": "willow_log",
+    "amount": 150,
+    "description": "Chop 150 willow logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_salmon": 30,
+        "coal": 40
+      },
+      "reputation": 900
+    }
+  },
+  "woodcutting_daily_1d": {
+    "order": 45,
+    "id": "woodcutting_daily_1d",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Oak Surplus",
+    "type": "gather",
+    "target": "oak_log",
+    "amount": 250,
+    "description": "Chop 250 oak logs for the guild vault.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_tuna": 25
+      },
+      "reputation": 800
+    }
+  },
+  "woodcutting_daily_1e": {
+    "order": 46,
+    "id": "woodcutting_daily_1e",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Willow Reserve",
+    "type": "gather",
+    "target": "willow_log",
+    "amount": 250,
+    "description": "Chop 250 willow logs for the guild vault.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "coal": 60
+      },
+      "reputation": 1000
+    }
+  },
+  "woodcutting_daily_1f": {
+    "order": 47,
+    "id": "woodcutting_daily_1f",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Log Supply Reserve",
+    "type": "gather",
+    "target": "log",
+    "amount": 300,
+    "description": "Chop 300 logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_trout": 45,
+        "copper_ore": 45
+      },
+      "reputation": 1050
+    }
+  },
+  "woodcutting_daily_1g": {
+    "order": 48,
+    "id": "woodcutting_daily_1g",
+    "guild": "woodcutting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Oak Run Reserve",
+    "type": "gather",
+    "target": "oak_log",
+    "amount": 220,
+    "description": "Chop 220 oak logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 2950,
+      "xp": 7350,
+      "xp_skill": "woodcutting",
+      "items": {
+        "iron_ore": 59
+      },
+      "reputation": 1150
+    }
+  },
+  "woodcutting_daily_4a": {
+    "order": 49,
+    "id": "woodcutting_daily_4a",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Maple Batch",
+    "type": "gather",
+    "target": "maple_log",
+    "amount": 150,
+    "description": "Chop 150 maple logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_swordfish": 30,
+        "mithril_ore": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "woodcutting_daily_4b": {
+    "order": 50,
+    "id": "woodcutting_daily_4b",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Run",
+    "type": "gather",
+    "target": "yew_log",
+    "amount": 100,
+    "description": "Chop 100 yew logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_monkfish": 25
+      },
+      "reputation": 4500
+    }
+  },
+  "woodcutting_daily_4c": {
+    "order": 51,
+    "id": "woodcutting_daily_4c",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Timber",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 80,
+    "description": "Chop 80 magic logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "adamantite_ore": 30
+      },
+      "reputation": 5000
+    }
+  },
+  "woodcutting_daily_4d": {
+    "order": 52,
+    "id": "woodcutting_daily_4d",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Maple Surplus",
+    "type": "gather",
+    "target": "maple_log",
+    "amount": 250,
+    "description": "Chop 250 maple logs for the guild vault.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_lobster": 35
+      },
+      "reputation": 3500
+    }
+  },
+  "woodcutting_daily_4e": {
+    "order": 53,
+    "id": "woodcutting_daily_4e",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Reserve",
+    "type": "gather",
+    "target": "yew_log",
+    "amount": 180,
+    "description": "Chop 180 yew logs for the guild vault.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_swordfish": 30
+      },
+      "reputation": 4500
+    }
+  },
+  "woodcutting_daily_4f": {
+    "order": 54,
+    "id": "woodcutting_daily_4f",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Maple Batch Reserve",
+    "type": "gather",
+    "target": "maple_log",
+    "amount": 220,
+    "description": "Chop 220 maple logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 11500,
+      "xp": 29500,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_swordfish": 44,
+        "mithril_ore": 44
+      },
+      "reputation": 5850
+    }
+  },
+  "woodcutting_daily_4g": {
+    "order": 55,
+    "id": "woodcutting_daily_4g",
+    "guild": "woodcutting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Run Reserve",
+    "type": "gather",
+    "target": "yew_log",
+    "amount": 150,
+    "description": "Chop 150 yew logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 33000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_monkfish": 38
+      },
+      "reputation": 6750
+    }
+  },
+  "woodcutting_daily_7a": {
+    "order": 56,
+    "id": "woodcutting_daily_7a",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Magic Haul",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 57,
+    "description": "Chop 150 magic logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_shark": 35,
+        "platinum_ore": 20
+      },
+      "reputation": 15000
+    }
+  },
+  "woodcutting_daily_7b": {
+    "order": 57,
+    "id": "woodcutting_daily_7b",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Run",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 38,
+    "description": "Chop 100 redwood logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_manta_ray": 25,
+        "runite_ore": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "woodcutting_daily_7c": {
+    "order": 58,
+    "id": "woodcutting_daily_7c",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Ancient Timber",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 96,
+    "description": "Chop 250 magic logs for the guild vault.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 55000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_shark": 30
+      },
+      "reputation": 14000
+    }
+  },
+  "woodcutting_daily_7d": {
+    "order": 59,
+    "id": "woodcutting_daily_7d",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Stockpile",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 69,
+    "description": "Chop 180 redwood logs for the guild vault.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_sea_turtle": 12
+      },
+      "reputation": 17000
+    }
+  },
+  "woodcutting_daily_7e": {
+    "order": 60,
+    "id": "woodcutting_daily_7e",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Master Timber",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 115,
+    "description": "Deliver 300 redwood logs to the guild vault.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "diamond": 2,
+        "raw_manta_ray": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "woodcutting_daily_7f": {
+    "order": 61,
+    "id": "woodcutting_daily_7f",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Magic Haul Reserve",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 85,
+    "description": "Chop 85 magic logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 89500,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_shark": 52,
+        "platinum_ore": 30
+      },
+      "reputation": 22500
+    }
+  },
+  "woodcutting_daily_7g": {
+    "order": 62,
+    "id": "woodcutting_daily_7g",
+    "guild": "woodcutting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Run Reserve",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 55,
+    "description": "Chop 55 redwood logs for the Woodcutters Guild.",
+    "rewards": {
+      "coins": 36000,
+      "xp": 101000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_manta_ray": 36,
+        "runite_ore": 29
+      },
+      "reputation": 26000
+    }
+  }
+}

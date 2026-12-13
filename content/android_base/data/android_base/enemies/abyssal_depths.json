@@ -1,0 +1,120 @@
+{
+  "abyssal_horror": {
+    "name": "abyssal_horror",
+    "display_name": "Abyssal Horror",
+    "hp": 340,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "attack_bonus": 235,
+      "strength_bonus": 135,
+      "defense_level": 85
+    },
+    "defensive_stats": {
+      "attack_defense": 190,
+      "strength_defense": 190,
+      "ranged_defense": 190,
+      "magic_defense": 190
+    },
+    "xp_drops": {
+      "combat": 4000
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.8,
+        "quantity_min": 3,
+        "quantity_max": 5
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.7,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "elder_sapphire",
+        "chance": 0.06,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 3000,
+        "quantity_max": 5000
+      },
+      {
+        "item": "abyss_wisp",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "deepwater_serpent",
+        "chance": 0.0002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "void_seraph": {
+    "name": "void_seraph",
+    "display_name": "Void Seraph",
+    "hp": 380,
+    "combat_stats": {
+      "attack_level": 90,
+      "strength_level": 80,
+      "attack_bonus": 250,
+      "strength_bonus": 150,
+      "defense_level": 90
+    },
+    "defensive_stats": {
+      "attack_defense": 210,
+      "strength_defense": 210,
+      "ranged_defense": 210,
+      "magic_defense": 210
+    },
+    "xp_drops": {
+      "combat": 4500
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.9,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.7,
+        "quantity_min": 3,
+        "quantity_max": 7
+      },
+      {
+        "item": "elder_diamond",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 3500,
+        "quantity_max": 6000
+      },
+      {
+        "item": "abyss_wisp",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "deepwater_serpent",
+        "chance": 0.0003,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

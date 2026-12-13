@@ -1,0 +1,203 @@
+{
+  "cooking_guild_1": {
+    "id": "cooking_guild_1",
+    "guild": "cooking",
+    "guild_level_required": 0,
+    "name": "Chicken Run",
+    "type": "craft",
+    "target": "cooked_chicken",
+    "amount": 300,
+    "description": "Cook 300 chicken for the Cooks Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_chicken": 350,
+        "copper_ore": 40
+      },
+      "reputation": 250
+    }
+  },
+  "cooking_guild_2": {
+    "id": "cooking_guild_2",
+    "guild": "cooking",
+    "guild_level_required": 1,
+    "name": "Trout Feast",
+    "type": "craft",
+    "target": "trout",
+    "amount": 600,
+    "description": "Cook 600 trout for the Cooks Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_trout": 350,
+        "iron_ore": 50
+      },
+      "reputation": 500
+    }
+  },
+  "cooking_guild_3": {
+    "id": "cooking_guild_3",
+    "guild": "cooking",
+    "guild_level_required": 2,
+    "name": "Beef Order",
+    "type": "craft",
+    "target": "cooked_beef",
+    "amount": 800,
+    "description": "Cook 800 beef for the Cooks Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_beef": 900,
+        "coal": 60
+      },
+      "reputation": 1250
+    }
+  },
+  "cooking_guild_4": {
+    "id": "cooking_guild_4",
+    "guild": "cooking",
+    "guild_level_required": 3,
+    "name": "Lobster Spread",
+    "type": "craft",
+    "target": "lobster",
+    "amount": 1000,
+    "description": "Cook 1,000 lobster for the Cooks Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_lobster": 300,
+        "mithril_ore": 40
+      },
+      "reputation": 2500
+    }
+  },
+  "cooking_guild_5": {
+    "id": "cooking_guild_5",
+    "guild": "cooking",
+    "guild_level_required": 4,
+    "name": "Swordfish Gala",
+    "type": "craft",
+    "target": "swordfish",
+    "amount": 800,
+    "description": "Cook 800 swordfish for the Cooks Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_swordfish": 250,
+        "adamantite_ore": 30
+      },
+      "reputation": 5500
+    }
+  },
+  "cooking_guild_6": {
+    "id": "cooking_guild_6",
+    "guild": "cooking",
+    "guild_level_required": 5,
+    "name": "Monkfish Mastery",
+    "type": "craft",
+    "target": "monkfish",
+    "amount": 1500,
+    "description": "Cook 1,500 monkfish for the Cooks Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_monkfish": 250,
+        "gold_ore": 40
+      },
+      "reputation": 10000
+    }
+  },
+  "cooking_guild_7": {
+    "id": "cooking_guild_7",
+    "guild": "cooking",
+    "guild_level_required": 6,
+    "name": "Shark Special",
+    "type": "craft",
+    "target": "shark",
+    "amount": 1000,
+    "description": "Cook 1,000 shark for the Cooks Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_shark": 200,
+        "platinum_ore": 25
+      },
+      "reputation": 17500
+    }
+  },
+  "cooking_guild_8": {
+    "id": "cooking_guild_8",
+    "guild": "cooking",
+    "guild_level_required": 7,
+    "name": "Mutton Marathon",
+    "type": "craft",
+    "target": "cooked_mutton",
+    "amount": 2500,
+    "description": "Cook 2,500 portions of mutton for the Cooks Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_mutton": 2800,
+        "runite_ore": 25
+      },
+      "reputation": 32500
+    }
+  },
+  "cooking_guild_9": {
+    "id": "cooking_guild_9",
+    "guild": "cooking",
+    "guild_level_required": 8,
+    "name": "Sea Turtle Feast",
+    "type": "craft",
+    "target": "sea_turtle",
+    "amount": 2000,
+    "description": "Cook 2,000 manta ray for the Cooks Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_sea_turtle": 100,
+        "diamond": 2
+      },
+      "reputation": 55000
+    }
+  },
+  "cooking_guild_10": {
+    "id": "cooking_guild_10",
+    "guild": "cooking",
+    "guild_level_required": 9,
+    "name": "Master Chef",
+    "type": "craft",
+    "target": "sea_turtle",
+    "amount": 1000,
+    "description": "Prove your mastery — cook 1,000 sea turtle for the Cooks Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "cooking",
+      "items": {
+        "raw_sea_turtle": 250,
+        "diamond": 5,
+        "runite_ore": 40
+      },
+      "reputation": 100000
+    }
+  }
+}

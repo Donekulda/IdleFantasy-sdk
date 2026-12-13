@@ -3,9 +3,11 @@
 //! (`inspiration/android` @ `acb5e303`), one Rust test per Kotlin test, same numbers. Real content stands in for the
 //! Kotlin fixtures (`heirloom_blade`: 9/12 to 128/143; `heirloom_pickaxe`: 1.25 to 5.25).
 
+mod common;
+
 use std::collections::BTreeMap;
 
-use if_content::{Content, ItemId, ModifierKind, ModifierValue, SkillId};
+use if_content::{ItemId, ModifierKind, ModifierValue, SkillId};
 use if_core::modifiers::heirloom::{
     self, HeirloomInputs, owned_heirloom_keys, resolve, resolve_all,
 };
@@ -110,28 +112,28 @@ fn prestige_banked_xp_past_99_earns_no_extra_points() {
 
 #[test]
 fn heirloom_level_1_item_at_gate_level_equals_base_stats() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let r = resolve(&c.equipment["heirloom_blade"], 0, 85);
     assert_eq!((r.attack_bonus, r.strength_bonus), (9, 12));
 }
 
 #[test]
 fn heirloom_level_99_item_at_gate_level_equals_max_stats() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let r = resolve(&c.equipment["heirloom_blade"], l99(), 85);
     assert_eq!((r.attack_bonus, r.strength_bonus), (128, 143));
 }
 
 #[test]
 fn heirloom_prestige_nerf_collapses_a_maxed_item_toward_base() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let r = resolve(&c.equipment["heirloom_blade"], l99(), 1);
     assert!((9..=12).contains(&r.attack_bonus), "{}", r.attack_bonus);
 }
 
 #[test]
 fn heirloom_gate_is_flat_above_85() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = &c.equipment["heirloom_blade"];
     let (a, z) = (resolve(b, l99(), 85), resolve(b, l99(), 99));
     assert_eq!(
@@ -142,7 +144,7 @@ fn heirloom_gate_is_flat_above_85() {
 
 #[test]
 fn heirloom_item_xp_is_capped_at_the_level_99_threshold() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = &c.equipment["heirloom_blade"];
     assert_eq!(heirloom::level(u64::MAX).get(), 99);
     assert_eq!(
@@ -157,7 +159,7 @@ fn heirloom_item_xp_is_capped_at_the_level_99_threshold() {
     reason = "modifier values are Float on Android"
 )]
 fn heirloom_tool_efficiency_lerps_between_base_and_max() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let pickaxe = &c.equipment["heirloom_pickaxe"];
     let mining = |item_xp: u64| -> f32 {
         let resolved = resolve(pickaxe, item_xp, 85);
@@ -196,14 +198,14 @@ fn heirloom_tool_efficiency_lerps_between_base_and_max() {
 
 #[test]
 fn heirloom_non_heirloom_items_pass_through_resolve_untouched() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let plain = &c.equipment["bronze_pickaxe"];
     assert_eq!(&*resolve(plain, 0, 1), plain);
 }
 
 #[test]
 fn heirloom_resolve_all_only_replaces_heirloom_entries() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let levels: BTreeMap<SkillId, u32> = [("attack".into(), 85)].into();
     let heirloom_xp: BTreeMap<ItemId, u64> = [("heirloom_blade".into(), l99())].into();
     let all = resolve_all(
@@ -224,7 +226,7 @@ fn heirloom_resolve_all_only_replaces_heirloom_entries() {
 
 #[test]
 fn heirloom_owned_keys_picks_only_owned_heirlooms() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let inv: BTreeMap<ItemId, u32> =
         [("heirloom_blade".into(), 1), ("bronze_pickaxe".into(), 3)].into();
     let owned = owned_heirloom_keys(c.equipment.iter(), &inv);

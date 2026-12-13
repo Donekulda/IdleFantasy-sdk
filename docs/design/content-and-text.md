@@ -1,86 +1,145 @@
 # Content and text
 
 Game data loading and validation, text references and localization. Decisions:
-[ADR 0002](../architecture/decisions/0002-content-model-layers-and-text.md).
+[ADR 0002](../architecture/decisions/0002-content-model-layers-and-text.md) (content model, requirements, text) and
+[ADR 0011](../architecture/decisions/0011-content-packs.md) (packs, layout, namespaces).
 
-> Status: draft. Written: tables, layers and manifests, requirements, traits. To come: text (`if-text`).
+> Status: draft. Written: packs, tables, merge rules, requirements, traits. To come: assets, Fluent text,
+> compiled bundles (ADR 0011, later phases).
+
+## Packs
+
+A content root is a folder of packs; each subfolder is one pack and its folder name is the pack `id`. The SDK
+ships two packs in `sdk/content/`:
+
+- `example`: a small, reference-closed sample of every table, embedded in the SDK (`Content::embedded()`) and the
+  fallback base. Its `README.md` explains the layout.
+- `android_base`: the Android game's content. Hosts ship it and select it like any other pack.
+
+```
+content/<pack>/
+  content.index.toml
+  data/<ns>/<table>/<descriptive>.json   one folder per table, many files
+  data/<ns>/defines/*.json               singletons, variables, curves
+  locales/<lang>/<ns>/<topic>.ftl        (later phase)
+  assets/<ns>/{gfx,gui}/                 (later phase)
+  _dev/                                  ignored (converter scripts, notes)
+```
+
+### Index
+
+Every pack has `content.index.toml`:
+
+```toml
+id = "spiders"              # must equal the folder name
+name = "More spiders"
+version = "1.2.0"
+kind = "mod"                # "base" | "mod"
+format = { min = 1, max = 1 }
+sdk = "0.1"
+tags = ["dungeons"]
+picture = "thumbnail.png"
+description = "Adds a spider dungeon."
+replace_paths = ["mercenaries"]
+ignore = ["drafts/", "*.bak.json"]
+
+[[depends]]
+id = "android_base"
+optional = false
+```
+
+- `format` is the content format range the pack is written for. A pack whose range excludes the SDK's
+  `FORMAT` is rejected (`ContentError::Format`).
+- `ignore` adds patterns to the defaults `.*`, `_*` and `content.index.toml`. A pattern ending in `/` matches a
+  folder prefix (`drafts/`); a pattern containing `/` matches the whole relative path (`data/*/dungeons/*.json`);
+  any other pattern matches any single path segment (`*.bak.json`). `*` matches any characters except `/`.
+- `replace_paths` lists tables by name (`mercenaries`, `variables`) whose entries from earlier packs are dropped
+  before this pack's files merge.
+
+### Discovery and selection
+
+```rust
+let builtin = DirSource::new("content");
+let mods = DirSource::new("mods");
+let set = PackSet::discover(&[&builtin, &mods])?;   // reads every content.index.toml
+for pack in set.packs() { /* id, name, kind, depends ... */ }
+let content = set.load(&Selection::default())?;     // or Selection { base: Some(..), mods: Some(vec![..]) }
+```
+
+- Exactly one base is active; mods load over it in the order given.
+- Without a host selection (`Selection::default()`), the base is the only non-`example` base, or `example` if
+  there is none. Two non-`example` bases are `AmbiguousBase`.
+- Mods are ordered by `depends`, then by `id`. A missing required dependency (`MissingDependency`) and a cycle
+  (`DependencyCycle`) are errors; an optional dependency only orders.
+- A duplicate pack id across roots is `DuplicatePack`, a folder without an index `MissingIndex`, an index whose
+  `id` differs from its folder `PackId`, and selecting a mod as base (or the reverse) `WrongKind`.
+
+`Content::embedded()`, `from_source()` and `from_dir()` load a single base pack. `Content::embedded_with(mods)`
+and `Content::load(base, mods)` take `Layer`s directly.
 
 ## Tables
 
-`if-content` reads every table listed in `Table` (`crates/if-content/src/table.rs`), the single source of truth for
-which files exist and how they are stored. `Table::name()` equals the `Content` field (`quests`,
-`town_buildings`); `Table::shape()` gives the storage:
+`if-content` reads every table listed in `Table` (`crates/if-content/src/table.rs`), the single source of truth.
+`Table::name()` equals the `Content` field (`quests`, `town_buildings`) and the folder name under `data/<ns>/`.
+Every `.json` file in a table folder is an object `id -> entry`; `Table::storage()` says how the entries are
+kept:
 
-| Shape | Storage | Example |
+| Storage | Meaning | Tables |
 | --- | --- | --- |
-| `File(path)` | one JSON object keyed by entry key | `ores.json` |
-| `KeyedList(path)` | one JSON array whose entries carry their key, read into a map | `thieving_npcs.json` (`key`), `prestige_paths.json` (`skill`) |
-| `List(path)` | one JSON array whose entries carry their id, file order kept | `mercenaries.json`, `blessings.json`, `daily_quests.json` |
-| `Family(dir)` | one object per file, keyed by its `name` (`id` for trade routes) | `dungeons/spider_den.json` |
-| `Single(path)` | one object that is a single entry | `pet_arena.json`, `house_tiles.json` |
+| `Map` | entries keyed by id | most tables (`ores`, `items`, `equipment`, `dungeons`, ...) |
+| `Keyed` | keyed by id and carrying the id in a field, checked to match (`KeyMismatch`) | `skills`, `dungeons`, `skilling_dungeons`, `trade_routes`, `thieving_npcs`, `prestige_trees` |
+| `Ordered` | kept as a list sorted by the entry's `order` field, ties by id | `mercenaries`, `blessings`, `daily_quests`, `weekly_quests`, `guild_daily_quests` |
+| `Define` | a section of `data/<ns>/defines/` | `pet_arena`, `house_tiles`, `tower` (one object each), `variables`, `curves` |
 
-## Layers
+- Files of one table merge in sorted file name order. Large tables are split by their natural field (items by
+  category, equipment by slot, quests by skill, enemies by dungeon); `00_`/`99_` prefixes order files where it
+  matters.
+- Within one pack, the same id in two files of a table is `DuplicateKey`.
+- `defines/*.json` files merge by top-level key in file name order: `variables` and `curves` merge per entry,
+  the single objects (`pet_arena`, `house_tiles`, `tower`) are replaced whole.
 
-Content loads as an ordered list of layers: the base (the SDK's `content/`) first, then the mods the client
-passes, the last one winning.
+## Namespaces
 
-```rust
-let my_mod = DirSource::new("mods/spiders"); // any ContentSource
-let content = Content::embedded_with(&[Layer::new("spiders", &my_mod)])?;
-// or, with any base: Content::load(Layer::new("base", &base_source), &[/* mods */])
-```
+An ID is `namespace:key` ([ADR 0011](../architecture/decisions/0011-content-packs.md),
+[ADR 0006](../architecture/decisions/0006-typed-ids.md)).
 
-`Content::embedded()`, `from_source()` and `from_dir()` load a single base layer.
+- In a file under `data/<ns>/`, a bare key means `<ns>:key`.
+- The active base's namespace is the default one and is stored bare: with `android_base` as base, its
+  `iron_ore` is `iron_ore`, and keys the SDK names in code (`mining`, `combat`, `variable("...")`) resolve in the
+  base whatever pack that is. `Content::base_namespace()` names it; `Content::canonical(key)` drops it from a
+  qualified key.
+- A mod's own entries are `mymod:key` and coexist with the base's. A mod refers to a base entry by its full id
+  (`android_base:iron_ore`); a bare key in a mod file means the mod's own entry.
+- Each part of `ns:key` must be snake_case (validation).
 
-### Merge rules
+## Merge rules
 
-| Shape | A later layer ... | Removal |
-| --- | --- | --- |
-| `File` | replaces the whole entry with the same key, adds new keys | `"key": null` |
-| `Family` | replaces the entry named by the file's `name`, whatever the file is called | a file containing `null` removes the entry named by its file stem |
-| `KeyedList`, `List` | replaces the entry with the same id in place, appends new ids | none (an array entry cannot be `null` and still carry an id) |
-| `Single` | replaces the object | none |
-
-- Entries are replaced whole, never field by field.
-- Every table file of the base must exist; a mod may contain any subset (a missing file changes nothing).
-- Within one layer, the same key twice in an object, the same id twice in a list (`DuplicateKey`) and the same
-  `name` in two files of one family (`DuplicateName`) are load errors.
-- Validation runs on the merged result, with the same rules for every layer.
+- A later pack replaces the whole entry with the same id (written in full, `android_base:iron_ore`) and adds
+  new ids. Entries are replaced whole, never field by field.
+- `"id": null` removes an entry.
+- `replace_paths` empties the named tables of earlier packs' entries before the pack's own files merge.
+- A mod may contain any subset of tables.
+- Validation runs on the merged result, with the same rules for every pack.
 
 ### Provenance
 
-`Content::layers()` lists the loaded layers (`LayerInfo`: name, version, content version), base first.
-`Content::origin(table, key)` returns the last layer that set the entry and the file it was read from
-(`dungeons/my_spiders.json` for a family file, the table file otherwise); single-object tables use the empty
-key. Every `ContentError` and `ValidationIssue` names the layer:
-`[spiders] dungeons/my_spiders.json @ enemy_spawns[0].enemy: unknown enemy ...`.
-
-### Manifest and ignore patterns
-
-A layer may carry `layer.json` at its root; unknown keys are ignored as everywhere in the content:
-
-```json
-{ "name": "spiders", "version": "1.2.0", "content_version": 1, "ignore": ["drafts/", "*.bak.json"] }
-```
-
-- `name` replaces the name the client gave the layer.
-- `content_version` is the content format version; the base declares it (`content/layer.json`) and saves record
-  it (`Content::content_version()`).
-- `ignore` adds patterns to the defaults `.*`, `_*` and `layer.json`. A pattern ending in `/` matches a folder
-  prefix (`drafts/`); a pattern containing `/` matches the whole relative path (`dungeons/*.json`); any other
-  pattern matches any single path segment (`*.bak.json`, `.*`). `*` matches any characters except `/`.
+`Content::packs()` lists the loaded packs (`PackInfo`), base first. `Content::origin(table, key)` returns the
+last pack that set the entry (an index into `packs()`) and the file it was read from. Every `ContentError` and
+`ValidationIssue` names the pack:
+`[spiders] data/spiders/dungeons/web.json @ enemy_spawns[0].enemy: unknown enemy ...`.
 
 ### Strictness
 
-Every `.json` file of a layer that is neither ignored nor read by a table is an error (`UnknownFile`), so a
-misspelt file name (`ore.json`) does not silently do nothing. Other files (`README.md`, art, later `locales/`)
-are left to the client.
+Under `data/`, every `.json` file that does not belong to a known table folder or `defines/` is an error
+(`UnknownFile`), so a misspelt folder (`ore/`) does not silently do nothing. Files outside `data/` (`README.md`,
+`locales/`, `assets/`) are not read by the data loader.
 
 ### Sources
 
-`ContentSource` is the port a layer is read through: `read(path)` and `files()` (every file of the tree,
-recursive, sorted, `/`-separated). Sources report `SourceError::{Missing, Io}`; the loader adds layer and path.
-The crate ships `EmbeddedContent` (feature `embedded-content`) and `DirSource` (feature `fs`).
+`ContentSource` is the port a content root is read through: `read(path)` and `files()` (every file of the tree,
+recursive, sorted, `/`-separated). Sources report `SourceError::{Missing, Io}`; the loader adds pack and path.
+The crate ships `EmbeddedContent` (feature `embedded-content`, the `example` pack) and `DirSource` (feature
+`fs`).
 
 ## Requirements
 

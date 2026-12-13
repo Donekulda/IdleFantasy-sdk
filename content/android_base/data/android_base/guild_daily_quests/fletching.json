@@ -1,0 +1,453 @@
+{
+  "fletching_daily_1a": {
+    "order": 168,
+    "id": "fletching_daily_1a",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Arrow Shafts",
+    "type": "craft",
+    "target": "arrow_shaft",
+    "amount": 200,
+    "description": "Fletch 200 arrow shafts for the Fletchers Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 80
+      },
+      "reputation": 700
+    }
+  },
+  "fletching_daily_1b": {
+    "order": 169,
+    "id": "fletching_daily_1b",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Bronze Volley",
+    "type": "craft",
+    "target": "bronze_arrow",
+    "amount": 150,
+    "description": "Fletch 150 bronze arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 80,
+        "copper_ore": 30
+      },
+      "reputation": 800
+    }
+  },
+  "fletching_daily_1c": {
+    "order": 170,
+    "id": "fletching_daily_1c",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Arrows",
+    "type": "craft",
+    "target": "iron_arrow",
+    "amount": 150,
+    "description": "Fletch 150 iron arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "fletching",
+      "items": {
+        "oak_log": 60,
+        "iron_ore": 30
+      },
+      "reputation": 900
+    }
+  },
+  "fletching_daily_1d": {
+    "order": 171,
+    "id": "fletching_daily_1d",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Shortbow Run",
+    "type": "craft",
+    "target": "shortbow",
+    "amount": 80,
+    "description": "Fletch 80 shortbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 100
+      },
+      "reputation": 800
+    }
+  },
+  "fletching_daily_1e": {
+    "order": 172,
+    "id": "fletching_daily_1e",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Steel Flight",
+    "type": "craft",
+    "target": "steel_arrow",
+    "amount": 150,
+    "description": "Fletch 150 steel arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "fletching",
+      "items": {
+        "willow_log": 60
+      },
+      "reputation": 1000
+    }
+  },
+  "fletching_daily_1f": {
+    "order": 173,
+    "id": "fletching_daily_1f",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Arrow Shafts Reserve",
+    "type": "craft",
+    "target": "arrow_shaft",
+    "amount": 300,
+    "description": "Fletch 300 arrow shafts for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 120
+      },
+      "reputation": 1050
+    }
+  },
+  "fletching_daily_1g": {
+    "order": 174,
+    "id": "fletching_daily_1g",
+    "guild": "fletching",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Bronze Volley Reserve",
+    "type": "craft",
+    "target": "bronze_arrow",
+    "amount": 220,
+    "description": "Fletch 220 bronze arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2950,
+      "xp": 7350,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 117,
+        "copper_ore": 44
+      },
+      "reputation": 1150
+    }
+  },
+  "fletching_daily_4a": {
+    "order": 175,
+    "id": "fletching_daily_4a",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Volley",
+    "type": "craft",
+    "target": "mithril_arrow",
+    "amount": 150,
+    "description": "Fletch 150 mithril arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "fletching",
+      "items": {
+        "maple_log": 60,
+        "mithril_ore": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "fletching_daily_4b": {
+    "order": 176,
+    "id": "fletching_daily_4b",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Quiver",
+    "type": "craft",
+    "target": "adamantite_arrow",
+    "amount": 150,
+    "description": "Fletch 150 adamantite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 50
+      },
+      "reputation": 5000
+    }
+  },
+  "fletching_daily_4c": {
+    "order": 177,
+    "id": "fletching_daily_4c",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Runite Arrows",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 150,
+    "description": "Fletch 150 runite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "fletching_daily_4d": {
+    "order": 178,
+    "id": "fletching_daily_4d",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Shortbow",
+    "type": "craft",
+    "target": "yew_shortbow",
+    "amount": 60,
+    "description": "Fletch 60 yew shortbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 80
+      },
+      "reputation": 4500
+    }
+  },
+  "fletching_daily_4e": {
+    "order": 179,
+    "id": "fletching_daily_4e",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Shortbow",
+    "type": "craft",
+    "target": "magic_shortbow",
+    "amount": 50,
+    "description": "Fletch 50 magic shortbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 70
+      },
+      "reputation": 5500
+    }
+  },
+  "fletching_daily_4f": {
+    "order": 180,
+    "id": "fletching_daily_4f",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Volley Reserve",
+    "type": "craft",
+    "target": "mithril_arrow",
+    "amount": 220,
+    "description": "Fletch 220 mithril arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 11500,
+      "xp": 29500,
+      "xp_skill": "fletching",
+      "items": {
+        "maple_log": 88,
+        "mithril_ore": 44
+      },
+      "reputation": 5850
+    }
+  },
+  "fletching_daily_4g": {
+    "order": 181,
+    "id": "fletching_daily_4g",
+    "guild": "fletching",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Quiver Reserve",
+    "type": "craft",
+    "target": "adamantite_arrow",
+    "amount": 220,
+    "description": "Fletch 220 adamantite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 14500,
+      "xp": 36500,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 73
+      },
+      "reputation": 7350
+    }
+  },
+  "fletching_daily_7a": {
+    "order": 182,
+    "id": "fletching_daily_7a",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Yew Longbows",
+    "type": "craft",
+    "target": "yew_longbow",
+    "amount": 58,
+    "description": "Fletch 40 yew longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 60,
+        "runite_ore": 20
+      },
+      "reputation": 15000
+    }
+  },
+  "fletching_daily_7b": {
+    "order": 183,
+    "id": "fletching_daily_7b",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Magic Longbows",
+    "type": "craft",
+    "target": "magic_longbow",
+    "amount": 44,
+    "description": "Fletch 30 magic longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 50,
+        "runite_ore": 25
+      },
+      "reputation": 18000
+    }
+  },
+  "fletching_daily_7c": {
+    "order": 184,
+    "id": "fletching_daily_7c",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Quiver",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 438,
+    "description": "Fletch 300 runite arrows for the guild vault.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 60
+      },
+      "reputation": 17000
+    }
+  },
+  "fletching_daily_7d": {
+    "order": 185,
+    "id": "fletching_daily_7d",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Arsenal",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 730,
+    "description": "Fill the guild arsenal with 500 runite arrows.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 90000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 80,
+        "diamond": 2
+      },
+      "reputation": 22000
+    }
+  },
+  "fletching_daily_7e": {
+    "order": 186,
+    "id": "fletching_daily_7e",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Yew Longbows Reserve",
+    "type": "craft",
+    "target": "yew_longbow",
+    "amount": 85,
+    "description": "Fletch 85 yew longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 29500,
+      "xp": 88000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 88,
+        "runite_ore": 29
+      },
+      "reputation": 22000
+    }
+  },
+  "fletching_daily_7f": {
+    "order": 187,
+    "id": "fletching_daily_7f",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Magic Longbows Reserve",
+    "type": "craft",
+    "target": "magic_longbow",
+    "amount": 65,
+    "description": "Fletch 65 magic longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 37000,
+      "xp": 103000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 74,
+        "runite_ore": 37
+      },
+      "reputation": 26500
+    }
+  },
+  "fletching_daily_7g": {
+    "order": 188,
+    "id": "fletching_daily_7g",
+    "guild": "fletching",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Quiver Reserve",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 660,
+    "description": "Fletch 660 runite arrows for the guild vault.",
+    "rewards": {
+      "coins": 33000,
+      "xp": 98000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 90
+      },
+      "reputation": 25500
+    }
+  }
+}

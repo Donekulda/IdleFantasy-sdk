@@ -1,0 +1,10 @@
+# The example pack embedded in the SDK: a small, complete sample of every table and the fallback base when a
+# host has no other base pack. See README.md.
+id = "example"
+name = "SDK example"
+version = "1.0.0"
+kind = "base"
+format = { min = 1, max = 1 }
+sdk = "0.1"
+tags = ["base", "example"]
+description = "A small sample of every content table, taken from the Android base."

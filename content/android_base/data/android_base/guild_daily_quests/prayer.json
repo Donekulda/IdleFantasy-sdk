@@ -1,0 +1,464 @@
+{
+  "prayer_daily_1a": {
+    "order": 322,
+    "id": "prayer_daily_1a",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Morning Offering",
+    "type": "prayer",
+    "target": "any",
+    "amount": 60,
+    "description": "Bury 60 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_trout": 30,
+        "copper_ore": 30
+      },
+      "reputation": 800
+    }
+  },
+  "prayer_daily_1b": {
+    "order": 323,
+    "id": "prayer_daily_1b",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 100,
+    "description": "Bury 100 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_salmon": 25,
+        "iron_ore": 30
+      },
+      "reputation": 1100
+    }
+  },
+  "prayer_daily_1c": {
+    "order": 324,
+    "id": "prayer_daily_1c",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sacred Offering",
+    "type": "prayer",
+    "target": "any",
+    "amount": 150,
+    "description": "Bury 150 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 10000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_tuna": 25,
+        "coal": 50
+      },
+      "reputation": 1500
+    }
+  },
+  "prayer_daily_1d": {
+    "order": 325,
+    "id": "prayer_daily_1d",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Pious Duty",
+    "type": "prayer",
+    "target": "any",
+    "amount": 200,
+    "description": "Bury 200 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 5500,
+      "xp": 12000,
+      "xp_skill": "prayer",
+      "items": {
+        "oak_log": 30,
+        "raw_salmon": 30
+      },
+      "reputation": 1800
+    }
+  },
+  "prayer_daily_1e": {
+    "order": 326,
+    "id": "prayer_daily_1e",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Morning Offering II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 90,
+    "description": "Bury 90 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_trout": 45,
+        "copper_ore": 45
+      },
+      "reputation": 1200
+    }
+  },
+  "prayer_daily_1f": {
+    "order": 327,
+    "id": "prayer_daily_1f",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Daily Rites II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 170,
+    "description": "Bury 170 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 5100,
+      "xp": 12000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_salmon": 42,
+        "iron_ore": 51
+      },
+      "reputation": 1850
+    }
+  },
+  "prayer_daily_1g": {
+    "order": 328,
+    "id": "prayer_daily_1g",
+    "guild": "prayer",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sacred Offering II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 220,
+    "description": "Bury 220 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 6600,
+      "xp": 14500,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_tuna": 37,
+        "coal": 73
+      },
+      "reputation": 2200
+    }
+  },
+  "prayer_daily_4a": {
+    "order": 329,
+    "id": "prayer_daily_4a",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Holy Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 200,
+    "description": "Bury 200 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "prayer",
+      "items": {
+        "mithril_ore": 30,
+        "raw_lobster": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "prayer_daily_4b": {
+    "order": 330,
+    "id": "prayer_daily_4b",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Sacred Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 350,
+    "description": "Bury 350 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "prayer",
+      "items": {
+        "adamantite_ore": 20,
+        "raw_swordfish": 25
+      },
+      "reputation": 6000
+    }
+  },
+  "prayer_daily_4c": {
+    "order": 331,
+    "id": "prayer_daily_4c",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Grand Offering",
+    "type": "prayer",
+    "target": "any",
+    "amount": 500,
+    "description": "Bury 500 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 38000,
+      "xp_skill": "prayer",
+      "items": {
+        "gold_ore": 25,
+        "raw_monkfish": 25
+      },
+      "reputation": 7500
+    }
+  },
+  "prayer_daily_4d": {
+    "order": 332,
+    "id": "prayer_daily_4d",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Devout Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 300,
+    "description": "Bury 300 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "prayer",
+      "items": {
+        "adamantite_ore": 25,
+        "raw_swordfish": 25
+      },
+      "reputation": 5000
+    }
+  },
+  "prayer_daily_4e": {
+    "order": 333,
+    "id": "prayer_daily_4e",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Holy Rites II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 340,
+    "description": "Bury 340 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 34000,
+      "xp_skill": "prayer",
+      "items": {
+        "mithril_ore": 51,
+        "raw_lobster": 51
+      },
+      "reputation": 6800
+    }
+  },
+  "prayer_daily_4f": {
+    "order": 334,
+    "id": "prayer_daily_4f",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Sacred Rites II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 520,
+    "description": "Bury 520 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 44500,
+      "xp_skill": "prayer",
+      "items": {
+        "adamantite_ore": 30,
+        "raw_swordfish": 37
+      },
+      "reputation": 8900
+    }
+  },
+  "prayer_daily_4g": {
+    "order": 335,
+    "id": "prayer_daily_4g",
+    "guild": "prayer",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Grand Offering II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 750,
+    "description": "Bury 750 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 22500,
+      "xp": 57000,
+      "xp_skill": "prayer",
+      "items": {
+        "gold_ore": 38,
+        "raw_monkfish": 38
+      },
+      "reputation": 11000
+    }
+  },
+  "prayer_daily_7a": {
+    "order": 336,
+    "id": "prayer_daily_7a",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Divine Offering",
+    "type": "prayer",
+    "target": "any",
+    "amount": 250,
+    "description": "Bury 500 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "prayer",
+      "items": {
+        "platinum_ore": 25,
+        "raw_shark": 30
+      },
+      "reputation": 15000
+    }
+  },
+  "prayer_daily_7b": {
+    "order": 337,
+    "id": "prayer_daily_7b",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Transcendent Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 400,
+    "description": "Bury 800 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "prayer",
+      "items": {
+        "runite_ore": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "prayer_daily_7c": {
+    "order": 338,
+    "id": "prayer_daily_7c",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Piety",
+    "type": "prayer",
+    "target": "any",
+    "amount": 600,
+    "description": "Bury 1200 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 38000,
+      "xp": 110000,
+      "xp_skill": "prayer",
+      "items": {
+        "diamond": 3,
+        "raw_sea_turtle": 15
+      },
+      "reputation": 28000
+    }
+  },
+  "prayer_daily_7d": {
+    "order": 339,
+    "id": "prayer_daily_7d",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Exalted Rites",
+    "type": "prayer",
+    "target": "any",
+    "amount": 350,
+    "description": "Bury 700 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 24000,
+      "xp": 70000,
+      "xp_skill": "prayer",
+      "items": {
+        "runite_ore": 20,
+        "raw_manta_ray": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "prayer_daily_7e": {
+    "order": 340,
+    "id": "prayer_daily_7e",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Divine Offering II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 380,
+    "description": "Bury 380 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 30500,
+      "xp": 91000,
+      "xp_skill": "prayer",
+      "items": {
+        "platinum_ore": 38,
+        "raw_shark": 46
+      },
+      "reputation": 23000
+    }
+  },
+  "prayer_daily_7f": {
+    "order": 341,
+    "id": "prayer_daily_7f",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Transcendent Rites II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 690,
+    "description": "Bury 690 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 48500,
+      "xp": 138000,
+      "xp_skill": "prayer",
+      "items": {
+        "runite_ore": 34,
+        "raw_manta_ray": 34
+      },
+      "reputation": 34500
+    }
+  },
+  "prayer_daily_7g": {
+    "order": 342,
+    "id": "prayer_daily_7g",
+    "guild": "prayer",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Piety II",
+    "type": "prayer",
+    "target": "any",
+    "amount": 900,
+    "description": "Bury 900 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 57000,
+      "xp": 165000,
+      "xp_skill": "prayer",
+      "items": {
+        "diamond": 4,
+        "raw_sea_turtle": 22
+      },
+      "reputation": 42000
+    }
+  }
+}

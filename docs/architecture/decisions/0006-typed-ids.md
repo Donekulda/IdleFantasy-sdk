@@ -1,6 +1,7 @@
 # ADR 0006: Typed IDs
 
-> Status: accepted (2026-12-08).
+> Status: accepted (2026-12-08). [ADR 0011](0011-content-packs.md) adds namespaces: an ID is `ns:key`, with the
+> active base namespace left out.
 
 ## Context
 

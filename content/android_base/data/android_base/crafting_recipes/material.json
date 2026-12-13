@@ -1,0 +1,35 @@
+{
+  "leather": {
+    "type": "material",
+    "display_name": "Tan Leather",
+    "level_required": 1,
+    "materials": {
+      "cowhide": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 2,
+    "time_per_item": 60
+  },
+  "cloth": {
+    "type": "material",
+    "display_name": "Spin Cloth",
+    "level_required": 1,
+    "materials": {
+      "wool": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 3,
+    "time_per_item": 60
+  },
+  "silk_cloth": {
+    "type": "material",
+    "display_name": "Spin Silk Cloth",
+    "level_required": 18,
+    "materials": {
+      "spider_silk": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 12,
+    "time_per_item": 60
+  }
+}

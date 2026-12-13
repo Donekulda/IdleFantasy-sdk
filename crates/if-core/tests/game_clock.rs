@@ -1,6 +1,7 @@
 //! The game clock: heartbeat, rate changes, cycle boundaries, save stamps and time away.
 
-use if_content::Content;
+mod common;
+
 use if_core::time::{
     ClockCategory, ClockConfig, ClockKind, ClockVars, FakeClock, GameSpan, GameTime, Heartbeat,
     Rate, SaveStamps, Scheduler, Timestamp,
@@ -14,7 +15,7 @@ fn cfg() -> ClockConfig {
 
 #[test]
 fn shipped_variables_give_ten_ticks_a_second_and_one_minute_cycles() {
-    let vars = ClockVars::from_content(&Content::embedded().unwrap());
+    let vars = ClockVars::from_content(&common::android_base());
     assert_eq!(vars, ClockVars::default());
     let cfg = vars.config();
     assert_eq!(cfg.ticks_per_game_second, 10);

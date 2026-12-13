@@ -1,0 +1,602 @@
+{
+  "herblore_daily_1a": {
+    "order": 231,
+    "id": "herblore_daily_1a",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Attack Brews",
+    "type": "craft",
+    "target": "attack_brew",
+    "amount": 30,
+    "description": "Brew 30 attack brews for the Herblore Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "herblore",
+      "items": {
+        "potato": 80
+      },
+      "reputation": 700
+    }
+  },
+  "herblore_daily_1b": {
+    "order": 232,
+    "id": "herblore_daily_1b",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Defence Brews",
+    "type": "craft",
+    "target": "defense_brew",
+    "amount": 30,
+    "description": "Brew 30 defence brews for the Herblore Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "herblore",
+      "items": {
+        "cabbage": 80
+      },
+      "reputation": 800
+    }
+  },
+  "herblore_daily_1c": {
+    "order": 233,
+    "id": "herblore_daily_1c",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Strength Brews",
+    "type": "craft",
+    "target": "strength_brew",
+    "amount": 30,
+    "description": "Brew 30 strength brews for the Herblore Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "herblore",
+      "items": {
+        "carrot": 80
+      },
+      "reputation": 800
+    }
+  },
+  "herblore_daily_1d": {
+    "order": 234,
+    "id": "herblore_daily_1d",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Attack Potions",
+    "type": "craft",
+    "target": "attack_potion",
+    "amount": 25,
+    "description": "Brew 25 attack potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "herblore",
+      "items": {
+        "potato": 50,
+        "raw_salmon": 20
+      },
+      "reputation": 900
+    }
+  },
+  "herblore_daily_1e": {
+    "order": 235,
+    "id": "herblore_daily_1e",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Strength Potions",
+    "type": "craft",
+    "target": "strength_potion",
+    "amount": 25,
+    "description": "Brew 25 strength potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "herblore",
+      "items": {
+        "carrot": 50,
+        "raw_tuna": 20
+      },
+      "reputation": 1000
+    }
+  },
+  "herblore_daily_1f": {
+    "order": 236,
+    "id": "herblore_daily_1f",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Attack Brews Reserve",
+    "type": "craft",
+    "target": "attack_brew",
+    "amount": 45,
+    "description": "Brew 45 attack brews for the Herblore Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "herblore",
+      "items": {
+        "potato": 120
+      },
+      "reputation": 1050
+    }
+  },
+  "herblore_daily_1g": {
+    "order": 237,
+    "id": "herblore_daily_1g",
+    "guild": "herblore",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Defence Brews Reserve",
+    "type": "craft",
+    "target": "defense_brew",
+    "amount": 45,
+    "description": "Brew 45 defence brews for the Herblore Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "herblore",
+      "items": {
+        "cabbage": 120
+      },
+      "reputation": 1200
+    }
+  },
+  "herblore_daily_4a": {
+    "order": 238,
+    "id": "herblore_daily_4a",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Ranging Potions",
+    "type": "craft",
+    "target": "ranging_potion",
+    "amount": 30,
+    "description": "Brew 30 ranging potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_lobster": 30,
+        "mithril_ore": 20
+      },
+      "reputation": 4000
+    }
+  },
+  "herblore_daily_4b": {
+    "order": 239,
+    "id": "herblore_daily_4b",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Potions",
+    "type": "craft",
+    "target": "magic_potion",
+    "amount": 30,
+    "description": "Brew 30 magic potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_swordfish": 25
+      },
+      "reputation": 5000
+    }
+  },
+  "herblore_daily_4c": {
+    "order": 240,
+    "id": "herblore_daily_4c",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Super Strength",
+    "type": "craft",
+    "target": "super_strength_potion",
+    "amount": 30,
+    "description": "Brew 30 super strength potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_monkfish": 25
+      },
+      "reputation": 5500
+    }
+  },
+  "herblore_daily_4f": {
+    "order": 241,
+    "id": "herblore_daily_4f",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Defence Potions",
+    "type": "craft",
+    "target": "defense_potion",
+    "amount": 30,
+    "description": "Brew 30 defence potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_lobster": 28,
+        "mithril_ore": 22
+      },
+      "reputation": 4500
+    }
+  },
+  "herblore_daily_4i": {
+    "order": 242,
+    "id": "herblore_daily_4i",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Ranging Potions Reserve",
+    "type": "craft",
+    "target": "ranging_potion",
+    "amount": 45,
+    "description": "Brew 45 ranging potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_lobster": 45,
+        "mithril_ore": 30
+      },
+      "reputation": 6000
+    }
+  },
+  "herblore_daily_4j": {
+    "order": 243,
+    "id": "herblore_daily_4j",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Potions Reserve",
+    "type": "craft",
+    "target": "magic_potion",
+    "amount": 45,
+    "description": "Brew 45 magic potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 37500,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_swordfish": 38
+      },
+      "reputation": 7500
+    }
+  },
+  "herblore_daily_4k": {
+    "order": 244,
+    "id": "herblore_daily_4k",
+    "guild": "herblore",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Super Strength Reserve",
+    "type": "craft",
+    "target": "super_strength_potion",
+    "amount": 45,
+    "description": "Brew 45 super strength potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 16500,
+      "xp": 40500,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_monkfish": 38
+      },
+      "reputation": 8250
+    }
+  },
+  "herblore_daily_4d": {
+    "order": 245,
+    "id": "herblore_daily_4d",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Ranging",
+    "type": "craft",
+    "target": "super_ranging_potion",
+    "amount": 30,
+    "description": "Brew 30 super ranging potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 20
+      },
+      "reputation": 6000
+    }
+  },
+  "herblore_daily_4e": {
+    "order": 246,
+    "id": "herblore_daily_4e",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Magic",
+    "type": "craft",
+    "target": "super_magic_potion",
+    "amount": 30,
+    "description": "Brew 30 super magic potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 13000,
+      "xp": 32000,
+      "xp_skill": "herblore",
+      "items": {
+        "adamantite_ore": 25
+      },
+      "reputation": 6500
+    }
+  },
+  "herblore_daily_4g": {
+    "order": 247,
+    "id": "herblore_daily_4g",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Attack Batch",
+    "type": "craft",
+    "target": "super_attack_potion",
+    "amount": 30,
+    "description": "Brew 30 super attack potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 29000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 22
+      },
+      "reputation": 5800
+    }
+  },
+  "herblore_daily_4h": {
+    "order": 248,
+    "id": "herblore_daily_4h",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Defence Batch",
+    "type": "craft",
+    "target": "super_defense_potion",
+    "amount": 30,
+    "description": "Brew 30 super defence potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 12500,
+      "xp": 31000,
+      "xp_skill": "herblore",
+      "items": {
+        "adamantite_ore": 28
+      },
+      "reputation": 6200
+    }
+  },
+  "herblore_daily_4l": {
+    "order": 249,
+    "id": "herblore_daily_4l",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Ranging Reserve",
+    "type": "craft",
+    "target": "super_ranging_potion",
+    "amount": 45,
+    "description": "Brew 45 super ranging potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 45000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 30
+      },
+      "reputation": 9000
+    }
+  },
+  "herblore_daily_4m": {
+    "order": 250,
+    "id": "herblore_daily_4m",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Magic Reserve",
+    "type": "craft",
+    "target": "super_magic_potion",
+    "amount": 45,
+    "description": "Brew 45 super magic potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 19500,
+      "xp": 48000,
+      "xp_skill": "herblore",
+      "items": {
+        "adamantite_ore": 38
+      },
+      "reputation": 9750
+    }
+  },
+  "herblore_daily_4n": {
+    "order": 251,
+    "id": "herblore_daily_4n",
+    "guild": "herblore",
+    "guild_level_min": 7,
+    "guild_level_max": 8,
+    "name": "Super Attack Batch Reserve",
+    "type": "craft",
+    "target": "super_attack_potion",
+    "amount": 45,
+    "description": "Brew 45 super attack potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 43500,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 33
+      },
+      "reputation": 8700
+    }
+  },
+  "herblore_daily_7a": {
+    "order": 252,
+    "id": "herblore_daily_7a",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Overload Batch",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 25,
+    "description": "Brew 15 overload potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 30,
+        "platinum_ore": 20
+      },
+      "reputation": 15000
+    }
+  },
+  "herblore_daily_7b": {
+    "order": 253,
+    "id": "herblore_daily_7b",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Overload Reserve",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 42,
+    "description": "Brew 25 overload potions for the guild vault.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_manta_ray": 20,
+        "runite_ore": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "herblore_daily_7c": {
+    "order": 254,
+    "id": "herblore_daily_7c",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Grand Stockpile",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 68,
+    "description": "Brew 40 overload potions for the grand vault.",
+    "rewards": {
+      "coins": 35000,
+      "xp": 100000,
+      "xp_skill": "herblore",
+      "items": {
+        "diamond": 3,
+        "raw_sea_turtle": 15
+      },
+      "reputation": 26000
+    }
+  },
+  "herblore_daily_7d": {
+    "order": 255,
+    "id": "herblore_daily_7d",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Overload Vault",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 33,
+    "description": "Brew 20 overload potions for the guild vault.",
+    "rewards": {
+      "coins": 24000,
+      "xp": 70000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_manta_ray": 22,
+        "runite_ore": 22
+      },
+      "reputation": 17000
+    }
+  },
+  "herblore_daily_7e": {
+    "order": 256,
+    "id": "herblore_daily_7e",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Overload Batch Reserve",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 40,
+    "description": "Brew 40 overload potions for the Herblore Guild.",
+    "rewards": {
+      "coins": 32000,
+      "xp": 96000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_shark": 48,
+        "platinum_ore": 32
+      },
+      "reputation": 24000
+    }
+  },
+  "herblore_daily_7f": {
+    "order": 257,
+    "id": "herblore_daily_7f",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Overload Reserve Surplus",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 65,
+    "description": "Brew 65 overload potions for the guild vault.",
+    "rewards": {
+      "coins": 43500,
+      "xp": 124000,
+      "xp_skill": "herblore",
+      "items": {
+        "raw_manta_ray": 31,
+        "runite_ore": 31
+      },
+      "reputation": 31000
+    }
+  },
+  "herblore_daily_7g": {
+    "order": 258,
+    "id": "herblore_daily_7g",
+    "guild": "herblore",
+    "guild_level_min": 9,
+    "guild_level_max": 10,
+    "name": "Grand Stockpile Reserve",
+    "type": "craft",
+    "target": "overload_potion",
+    "amount": 100,
+    "description": "Brew 100 overload potions for the grand vault.",
+    "rewards": {
+      "coins": 51500,
+      "xp": 147000,
+      "xp_skill": "herblore",
+      "items": {
+        "diamond": 4,
+        "raw_sea_turtle": 22
+      },
+      "reputation": 38000
+    }
+  }
+}

@@ -66,3 +66,9 @@ path = "0010-save-integrity-module.md"
 title = "ADR 0010: Save integrity as one SDK module"
 summary = "Signature checks, the verified/unverified/tampered verdict, Ironman demotion and clock checks live in the if-core integrity module, called by every save ingress."
 status = "draft"
+
+[[documents]]
+path = "0011-content-packs.md"
+title = "ADR 0011: Content packs"
+summary = "Content roots of self-describing packs (content.index.toml), one base plus ordered mods, the embedded example pack, data/<ns>/<table>/ folders, namespaced IDs, replace_paths, text and assets in packs, compiled rkyv bundles."
+status = "draft"

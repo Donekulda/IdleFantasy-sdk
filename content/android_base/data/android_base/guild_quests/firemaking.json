@@ -1,0 +1,203 @@
+{
+  "firemaking_guild_1": {
+    "id": "firemaking_guild_1",
+    "guild": "firemaking",
+    "guild_level_required": 0,
+    "name": "First Flames",
+    "type": "craft",
+    "target": "ashes",
+    "amount": 400,
+    "description": "Burn 400 logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "firemaking",
+      "items": {
+        "log": 80,
+        "raw_trout": 40
+      },
+      "reputation": 250
+    }
+  },
+  "firemaking_guild_2": {
+    "id": "firemaking_guild_2",
+    "guild": "firemaking",
+    "guild_level_required": 1,
+    "name": "Oak Pyre",
+    "type": "craft",
+    "target": "oak_ashes",
+    "amount": 700,
+    "description": "Burn 700 oak logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "firemaking",
+      "items": {
+        "oak_log": 100,
+        "raw_salmon": 40
+      },
+      "reputation": 500
+    }
+  },
+  "firemaking_guild_3": {
+    "id": "firemaking_guild_3",
+    "guild": "firemaking",
+    "guild_level_required": 2,
+    "name": "Willow Ember",
+    "type": "craft",
+    "target": "willow_ashes",
+    "amount": 1200,
+    "description": "Burn 1,200 willow logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "firemaking",
+      "items": {
+        "willow_log": 120,
+        "raw_tuna": 60
+      },
+      "reputation": 1250
+    }
+  },
+  "firemaking_guild_4": {
+    "id": "firemaking_guild_4",
+    "guild": "firemaking",
+    "guild_level_required": 3,
+    "name": "Maple Blaze",
+    "type": "craft",
+    "target": "maple_ashes",
+    "amount": 1800,
+    "description": "Burn 1,800 maple logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "firemaking",
+      "items": {
+        "maple_log": 100,
+        "raw_lobster": 50
+      },
+      "reputation": 2500
+    }
+  },
+  "firemaking_guild_5": {
+    "id": "firemaking_guild_5",
+    "guild": "firemaking",
+    "guild_level_required": 4,
+    "name": "Yew Inferno",
+    "type": "craft",
+    "target": "yew_ashes",
+    "amount": 1200,
+    "description": "Burn 1,200 yew logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "firemaking",
+      "items": {
+        "yew_log": 80,
+        "raw_swordfish": 50
+      },
+      "reputation": 5500
+    }
+  },
+  "firemaking_guild_6": {
+    "id": "firemaking_guild_6",
+    "guild": "firemaking",
+    "guild_level_required": 5,
+    "name": "Magic Pyre",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 800,
+    "description": "Burn 800 magic logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "firemaking",
+      "items": {
+        "magic_log": 60,
+        "raw_monkfish": 50
+      },
+      "reputation": 10000
+    }
+  },
+  "firemaking_guild_7": {
+    "id": "firemaking_guild_7",
+    "guild": "firemaking",
+    "guild_level_required": 6,
+    "name": "Redwood Bonfire",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 600,
+    "description": "Burn 600 redwood logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 60,
+        "raw_shark": 40
+      },
+      "reputation": 17500
+    }
+  },
+  "firemaking_guild_8": {
+    "id": "firemaking_guild_8",
+    "guild": "firemaking",
+    "guild_level_required": 7,
+    "name": "Ancient Flame",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 2000,
+    "description": "Burn 2,000 magic logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "firemaking",
+      "items": {
+        "runite_ore": 30,
+        "raw_manta_ray": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "firemaking_guild_9": {
+    "id": "firemaking_guild_9",
+    "guild": "firemaking",
+    "guild_level_required": 8,
+    "name": "Redwood Legacy",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 3000,
+    "description": "Burn 3,000 redwood logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "firemaking",
+      "items": {
+        "diamond": 3,
+        "raw_sea_turtle": 20
+      },
+      "reputation": 55000
+    }
+  },
+  "firemaking_guild_10": {
+    "id": "firemaking_guild_10",
+    "guild": "firemaking",
+    "guild_level_required": 9,
+    "name": "Master Firemaker",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 5000,
+    "description": "Prove your mastery — burn 5,000 magic logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 150,
+        "diamond": 5,
+        "runite_ore": 40
+      },
+      "reputation": 100000
+    }
+  }
+}

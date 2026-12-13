@@ -1,0 +1,464 @@
+{
+  "agility_daily_1a": {
+    "order": 105,
+    "id": "agility_daily_1a",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Morning Run",
+    "type": "sessions",
+    "target": "beginner_course",
+    "amount": 1,
+    "description": "Complete 1 Beginner Course agility session for the Agility Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_trout": 30,
+        "copper_ore": 30
+      },
+      "reputation": 700
+    }
+  },
+  "agility_daily_1b": {
+    "order": 106,
+    "id": "agility_daily_1b",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sprint Training",
+    "type": "sessions",
+    "target": "novice_course",
+    "amount": 2,
+    "description": "Complete 2 Novice Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 8000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_salmon": 30,
+        "iron_ore": 30
+      },
+      "reputation": 1200
+    }
+  },
+  "agility_daily_1c": {
+    "order": 107,
+    "id": "agility_daily_1c",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Obstacle Circuit",
+    "type": "sessions",
+    "target": "intermediate_course",
+    "amount": 3,
+    "description": "Complete 3 Intermediate Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 12000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_tuna": 30,
+        "coal": 40
+      },
+      "reputation": 1600
+    }
+  },
+  "agility_daily_1d": {
+    "order": 108,
+    "id": "agility_daily_1d",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Circuit Reserve",
+    "type": "sessions",
+    "target": "intermediate_course",
+    "amount": 4,
+    "description": "Complete 4 Intermediate Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 5500,
+      "xp": 15000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_tuna": 35,
+        "coal": 45
+      },
+      "reputation": 1900
+    }
+  },
+  "agility_daily_1e": {
+    "order": 109,
+    "id": "agility_daily_1e",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Morning Run Reserve",
+    "type": "sessions",
+    "target": "beginner_course",
+    "amount": 5,
+    "description": "Complete 5 Beginner Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 7500,
+      "xp": 20000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_trout": 150,
+        "copper_ore": 150
+      },
+      "reputation": 3500
+    }
+  },
+  "agility_daily_1f": {
+    "order": 110,
+    "id": "agility_daily_1f",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sprint Training Reserve",
+    "type": "sessions",
+    "target": "novice_course",
+    "amount": 5,
+    "description": "Complete 5 Novice Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 7500,
+      "xp": 20000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_salmon": 75,
+        "iron_ore": 75
+      },
+      "reputation": 3000
+    }
+  },
+  "agility_daily_1g": {
+    "order": 111,
+    "id": "agility_daily_1g",
+    "guild": "agility",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Obstacle Circuit Reserve",
+    "type": "sessions",
+    "target": "intermediate_course",
+    "amount": 5,
+    "description": "Complete 5 Intermediate Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 7500,
+      "xp": 20000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_tuna": 50,
+        "coal": 67
+      },
+      "reputation": 2650
+    }
+  },
+  "agility_daily_4a": {
+    "order": 112,
+    "id": "agility_daily_4a",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Endurance Circuit",
+    "type": "sessions",
+    "target": "master_course",
+    "amount": 2,
+    "description": "Complete 2 Master Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_lobster": 30,
+        "mithril_ore": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "agility_daily_4b": {
+    "order": 113,
+    "id": "agility_daily_4b",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Elite Sprint",
+    "type": "sessions",
+    "target": "champion_course",
+    "amount": 3,
+    "description": "Complete 3 Champion Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_swordfish": 30,
+        "adamantite_ore": 20
+      },
+      "reputation": 6000
+    }
+  },
+  "agility_daily_4c": {
+    "order": 114,
+    "id": "agility_daily_4c",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Advanced Run",
+    "type": "sessions",
+    "target": "legendary_course",
+    "amount": 4,
+    "description": "Complete 4 Legendary Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 40000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_monkfish": 30,
+        "yew_log": 15
+      },
+      "reputation": 7500
+    }
+  },
+  "agility_daily_4d": {
+    "order": 115,
+    "id": "agility_daily_4d",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Endurance Reserve",
+    "type": "sessions",
+    "target": "master_course",
+    "amount": 3,
+    "description": "Complete 3 Master Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_swordfish": 35,
+        "adamantite_ore": 25
+      },
+      "reputation": 5000
+    }
+  },
+  "agility_daily_4e": {
+    "order": 116,
+    "id": "agility_daily_4e",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Endurance Circuit Reserve",
+    "type": "sessions",
+    "target": "master_course",
+    "amount": 5,
+    "description": "Complete 5 Master Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 50000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_lobster": 75,
+        "mithril_ore": 75
+      },
+      "reputation": 10000
+    }
+  },
+  "agility_daily_4f": {
+    "order": 117,
+    "id": "agility_daily_4f",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Elite Sprint Reserve",
+    "type": "sessions",
+    "target": "champion_course",
+    "amount": 5,
+    "description": "Complete 5 Champion Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 50000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_swordfish": 50,
+        "adamantite_ore": 33
+      },
+      "reputation": 10000
+    }
+  },
+  "agility_daily_4g": {
+    "order": 118,
+    "id": "agility_daily_4g",
+    "guild": "agility",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Advanced Run Reserve",
+    "type": "sessions",
+    "target": "legendary_course",
+    "amount": 5,
+    "description": "Complete 5 Legendary Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 19000,
+      "xp": 50000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_monkfish": 38,
+        "yew_log": 19
+      },
+      "reputation": 9400
+    }
+  },
+  "agility_daily_7a": {
+    "order": 119,
+    "id": "agility_daily_7a",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Master Circuit",
+    "type": "sessions",
+    "target": "mythic_course",
+    "amount": 1,
+    "description": "Complete 1 Mythic Course agility session for the Agility Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_shark": 30,
+        "platinum_ore": 20
+      },
+      "reputation": 15000
+    }
+  },
+  "agility_daily_7b": {
+    "order": 120,
+    "id": "agility_daily_7b",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Champion Run",
+    "type": "sessions",
+    "target": "divine_course",
+    "amount": 1,
+    "description": "Complete 1 Divine Course agility session for the Agility Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 90000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_manta_ray": 20,
+        "runite_ore": 20
+      },
+      "reputation": 22000
+    }
+  },
+  "agility_daily_7c": {
+    "order": 121,
+    "id": "agility_daily_7c",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Legendary Sprint",
+    "type": "sessions",
+    "target": "transcendent_course",
+    "amount": 1,
+    "description": "Complete 1 Transcendent Course agility session for the Agility Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 120000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_sea_turtle": 10,
+        "diamond": 2
+      },
+      "reputation": 28000
+    }
+  },
+  "agility_daily_7d": {
+    "order": 122,
+    "id": "agility_daily_7d",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grandmaster Circuit",
+    "type": "sessions",
+    "target": "mythic_course",
+    "amount": 2,
+    "description": "Complete 2 Mythic Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 75000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_manta_ray": 25,
+        "runite_ore": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "agility_daily_7e": {
+    "order": 123,
+    "id": "agility_daily_7e",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Master Circuit Reserve",
+    "type": "sessions",
+    "target": "mythic_course",
+    "amount": 5,
+    "description": "Complete 5 Mythic Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 300000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_shark": 150,
+        "platinum_ore": 100
+      },
+      "reputation": 75000
+    }
+  },
+  "agility_daily_7f": {
+    "order": 124,
+    "id": "agility_daily_7f",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Champion Run Reserve",
+    "type": "sessions",
+    "target": "divine_course",
+    "amount": 5,
+    "description": "Complete 5 Divine Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 150000,
+      "xp": 450000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_manta_ray": 100,
+        "runite_ore": 100
+      },
+      "reputation": 110000
+    }
+  },
+  "agility_daily_7g": {
+    "order": 125,
+    "id": "agility_daily_7g",
+    "guild": "agility",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Legendary Sprint Reserve",
+    "type": "sessions",
+    "target": "transcendent_course",
+    "amount": 5,
+    "description": "Complete 5 Transcendent Course agility sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 200000,
+      "xp": 600000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_sea_turtle": 50,
+        "diamond": 10
+      },
+      "reputation": 140000
+    }
+  }
+}

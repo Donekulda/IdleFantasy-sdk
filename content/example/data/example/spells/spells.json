@@ -1,0 +1,18 @@
+{
+  "blood_blast": {
+    "display_name": "Blood Blast",
+    "rune_type": "blood_rune",
+    "magic_level_required": 85,
+    "max_hit": 28,
+    "rune_cost": 3,
+    "description": "A powerful blood spell that blasts your foe."
+  },
+  "blood_bolt": {
+    "display_name": "Blood Bolt",
+    "rune_type": "blood_rune",
+    "magic_level_required": 75,
+    "max_hit": 17,
+    "rune_cost": 2,
+    "description": "A moderate blood spell that bolts your foe."
+  }
+}

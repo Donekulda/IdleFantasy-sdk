@@ -11,15 +11,16 @@ workspace = true
 
 [features]
 default = ["embedded-content"]
-# Bakes `<sdk>/content` into the binary (`Content::embedded()`).
+# Bakes the `example` pack (`<sdk>/content/example`) into the binary (`Content::embedded()`).
 embedded-content = []
-# Enables `Content::from_dir` (file access is opt-in: the SDK itself stays IO-free).
+# Enables `DirSource` and `Content::from_dir` (file access is opt-in: the SDK itself stays IO-free).
 fs = []
 
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
+toml = { version = "1", default-features = false, features = ["std", "serde", "parse"] }
 
 [dev-dependencies]
 if-content = { path = ".", features = ["fs"] }

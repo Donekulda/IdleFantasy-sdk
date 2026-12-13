@@ -1,0 +1,772 @@
+{
+  "thieving_daily_1a": {
+    "order": 364,
+    "id": "thieving_daily_1a",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Easy Pickings",
+    "type": "pickpocket",
+    "target": "peasant",
+    "amount": 20,
+    "description": "Pickpocket the peasant 20 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "thieving",
+      "items": {
+        "air_rune": 15,
+        "bread": 5
+      },
+      "reputation": 700
+    }
+  },
+  "thieving_daily_1b": {
+    "order": 365,
+    "id": "thieving_daily_1b",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Round",
+    "type": "pickpocket",
+    "target": "merchant",
+    "amount": 30,
+    "description": "Pickpocket the merchant 30 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 7000,
+      "xp_skill": "thieving",
+      "items": {
+        "water_rune": 20,
+        "mind_rune": 15
+      },
+      "reputation": 1100
+    }
+  },
+  "thieving_daily_1c": {
+    "order": 366,
+    "id": "thieving_daily_1c",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Apprentice Thief",
+    "type": "pickpocket",
+    "target": "peasant",
+    "amount": 40,
+    "description": "Pickpocket the peasant 40 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 3500,
+      "xp": 9000,
+      "xp_skill": "thieving",
+      "items": {
+        "air_rune": 25,
+        "water_rune": 20
+      },
+      "reputation": 1500
+    }
+  },
+  "thieving_daily_1d": {
+    "order": 367,
+    "id": "thieving_daily_1d",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Merchant Round",
+    "type": "pickpocket",
+    "target": "merchant",
+    "amount": 45,
+    "description": "Pickpocket the merchant 45 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 11000,
+      "xp_skill": "thieving",
+      "items": {
+        "water_rune": 25,
+        "mind_rune": 20
+      },
+      "reputation": 1900
+    }
+  },
+  "thieving_daily_1e": {
+    "order": 368,
+    "id": "thieving_daily_1e",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Easy Pickings Reserve",
+    "type": "pickpocket",
+    "target": "peasant",
+    "amount": 30,
+    "description": "Pickpocket the peasant 30 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "thieving",
+      "items": {
+        "air_rune": 22,
+        "bread": 8
+      },
+      "reputation": 1050
+    }
+  },
+  "thieving_daily_1f": {
+    "order": 369,
+    "id": "thieving_daily_1f",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Round Reserve",
+    "type": "pickpocket",
+    "target": "merchant",
+    "amount": 50,
+    "description": "Pickpocket the merchant 50 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 4150,
+      "xp": 11500,
+      "xp_skill": "thieving",
+      "items": {
+        "water_rune": 33,
+        "mind_rune": 25
+      },
+      "reputation": 1850
+    }
+  },
+  "thieving_daily_1g": {
+    "order": 370,
+    "id": "thieving_daily_1g",
+    "guild": "thieving",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Apprentice Thief Reserve",
+    "type": "pickpocket",
+    "target": "peasant",
+    "amount": 60,
+    "description": "Pickpocket the peasant 60 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 5250,
+      "xp": 13500,
+      "xp_skill": "thieving",
+      "items": {
+        "air_rune": 38,
+        "water_rune": 30
+      },
+      "reputation": 2250
+    }
+  },
+  "thieving_daily_2a": {
+    "order": 371,
+    "id": "thieving_daily_2a",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Guard Duty",
+    "type": "pickpocket",
+    "target": "guardsman",
+    "amount": 40,
+    "description": "Pickpocket the guardsman 40 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 14000,
+      "xp_skill": "thieving",
+      "items": {
+        "chaos_rune": 15,
+        "iron_arrow": 30
+      },
+      "reputation": 2500
+    }
+  },
+  "thieving_daily_2b": {
+    "order": 372,
+    "id": "thieving_daily_2b",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Artisan Quarter",
+    "type": "pickpocket",
+    "target": "artisan",
+    "amount": 50,
+    "description": "Pickpocket the artisan 50 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "thieving",
+      "items": {
+        "sapphire": 2,
+        "leather": 15
+      },
+      "reputation": 3500
+    }
+  },
+  "thieving_daily_2c": {
+    "order": 373,
+    "id": "thieving_daily_2c",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Double Round",
+    "type": "pickpocket",
+    "target": "guardsman",
+    "amount": 70,
+    "description": "Pickpocket the guardsman 70 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "thieving",
+      "items": {
+        "chaos_rune": 25,
+        "iron_arrow": 50
+      },
+      "reputation": 4500
+    }
+  },
+  "thieving_daily_2d": {
+    "order": 374,
+    "id": "thieving_daily_2d",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Guard Duty Reserve",
+    "type": "pickpocket",
+    "target": "guardsman",
+    "amount": 60,
+    "description": "Pickpocket the guardsman 60 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 7500,
+      "xp": 21000,
+      "xp_skill": "thieving",
+      "items": {
+        "chaos_rune": 22,
+        "iron_arrow": 45
+      },
+      "reputation": 3750
+    }
+  },
+  "thieving_daily_2e": {
+    "order": 375,
+    "id": "thieving_daily_2e",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Artisan Quarter Reserve",
+    "type": "pickpocket",
+    "target": "artisan",
+    "amount": 75,
+    "description": "Pickpocket the artisan 75 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 10500,
+      "xp": 27000,
+      "xp_skill": "thieving",
+      "items": {
+        "sapphire": 3,
+        "leather": 22
+      },
+      "reputation": 5250
+    }
+  },
+  "thieving_daily_2f": {
+    "order": 376,
+    "id": "thieving_daily_2f",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Double Round Reserve",
+    "type": "pickpocket",
+    "target": "guardsman",
+    "amount": 100,
+    "description": "Pickpocket the guardsman 100 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 13000,
+      "xp": 31500,
+      "xp_skill": "thieving",
+      "items": {
+        "chaos_rune": 36,
+        "iron_arrow": 71
+      },
+      "reputation": 6450
+    }
+  },
+  "thieving_daily_2g": {
+    "order": 377,
+    "id": "thieving_daily_2g",
+    "guild": "thieving",
+    "guild_level_min": 2,
+    "guild_level_max": 5,
+    "name": "Guard Duty Surplus",
+    "type": "pickpocket",
+    "target": "guardsman",
+    "amount": 25,
+    "description": "Pickpocket the guardsman 25 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 3100,
+      "xp": 8750,
+      "xp_skill": "thieving",
+      "items": {
+        "chaos_rune": 9,
+        "iron_arrow": 19
+      },
+      "reputation": 1550
+    }
+  },
+  "thieving_daily_3a": {
+    "order": 378,
+    "id": "thieving_daily_3a",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Noble Errand",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 60,
+    "description": "Pickpocket the noble 60 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 14000,
+      "xp": 35000,
+      "xp_skill": "thieving",
+      "items": {
+        "death_rune": 20,
+        "ruby": 1
+      },
+      "reputation": 7000
+    }
+  },
+  "thieving_daily_3b": {
+    "order": 379,
+    "id": "thieving_daily_3b",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "City Patrol",
+    "type": "pickpocket",
+    "target": "city_guard",
+    "amount": 60,
+    "description": "Pickpocket the city guard 60 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 45000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 15,
+        "death_rune": 20
+      },
+      "reputation": 9000
+    }
+  },
+  "thieving_daily_3c": {
+    "order": 380,
+    "id": "thieving_daily_3c",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Grand Haul",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 100,
+    "description": "Pickpocket the noble 100 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 55000,
+      "xp_skill": "thieving",
+      "items": {
+        "death_rune": 35,
+        "ruby": 2
+      },
+      "reputation": 11000
+    }
+  },
+  "thieving_daily_3d": {
+    "order": 381,
+    "id": "thieving_daily_3d",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Noble Errand Reserve",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 90,
+    "description": "Pickpocket the noble 90 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 21000,
+      "xp": 52500,
+      "xp_skill": "thieving",
+      "items": {
+        "death_rune": 30,
+        "ruby": 2
+      },
+      "reputation": 10500
+    }
+  },
+  "thieving_daily_3e": {
+    "order": 382,
+    "id": "thieving_daily_3e",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "City Patrol Reserve",
+    "type": "pickpocket",
+    "target": "city_guard",
+    "amount": 90,
+    "description": "Pickpocket the city guard 90 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 27000,
+      "xp": 67500,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 22,
+        "death_rune": 30
+      },
+      "reputation": 13500
+    }
+  },
+  "thieving_daily_3f": {
+    "order": 383,
+    "id": "thieving_daily_3f",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Grand Haul Reserve",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 150,
+    "description": "Pickpocket the noble 150 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 33000,
+      "xp": 82500,
+      "xp_skill": "thieving",
+      "items": {
+        "death_rune": 52,
+        "ruby": 3
+      },
+      "reputation": 16500
+    }
+  },
+  "thieving_daily_3g": {
+    "order": 384,
+    "id": "thieving_daily_3g",
+    "guild": "thieving",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Noble Errand Surplus",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 40,
+    "description": "Pickpocket the noble 40 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 9350,
+      "xp": 23500,
+      "xp_skill": "thieving",
+      "items": {
+        "death_rune": 13,
+        "ruby": 1
+      },
+      "reputation": 4650
+    }
+  },
+  "thieving_daily_4a": {
+    "order": 385,
+    "id": "thieving_daily_4a",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Iron Nerve",
+    "type": "pickpocket",
+    "target": "city_guard",
+    "amount": 100,
+    "description": "Pickpocket the city guard 100 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 35000,
+      "xp": 85000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 30,
+        "diamond": 1
+      },
+      "reputation": 16000
+    }
+  },
+  "thieving_daily_4b": {
+    "order": 386,
+    "id": "thieving_daily_4b",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Knights Haul",
+    "type": "pickpocket",
+    "target": "knight",
+    "amount": 80,
+    "description": "Pickpocket the knight 80 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 45000,
+      "xp": 110000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 50,
+        "diamond": 2
+      },
+      "reputation": 20000
+    }
+  },
+  "thieving_daily_4c": {
+    "order": 387,
+    "id": "thieving_daily_4c",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Blade and Hand",
+    "type": "pickpocket",
+    "target": "knight",
+    "amount": 120,
+    "description": "Pickpocket the knight 120 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 55000,
+      "xp": 130000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 70,
+        "diamond": 3
+      },
+      "reputation": 25000
+    }
+  },
+  "thieving_daily_4d": {
+    "order": 388,
+    "id": "thieving_daily_4d",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Royal Escort Purse",
+    "type": "pickpocket",
+    "target": "royal_guard",
+    "amount": 90,
+    "description": "Pickpocket the royal guard 90 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 48000,
+      "xp": 118000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 40,
+        "diamond": 2
+      },
+      "reputation": 21000
+    }
+  },
+  "thieving_daily_4e": {
+    "order": 389,
+    "id": "thieving_daily_4e",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Iron Nerve Reserve",
+    "type": "pickpocket",
+    "target": "city_guard",
+    "amount": 150,
+    "description": "Pickpocket the city guard 150 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 52500,
+      "xp": 128000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 45,
+        "diamond": 2
+      },
+      "reputation": 24000
+    }
+  },
+  "thieving_daily_4f": {
+    "order": 390,
+    "id": "thieving_daily_4f",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Knights Haul Reserve",
+    "type": "pickpocket",
+    "target": "knight",
+    "amount": 140,
+    "description": "Pickpocket the knight 140 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 79000,
+      "xp": 192000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 88,
+        "diamond": 4
+      },
+      "reputation": 35000
+    }
+  },
+  "thieving_daily_4g": {
+    "order": 391,
+    "id": "thieving_daily_4g",
+    "guild": "thieving",
+    "guild_level_min": 6,
+    "guild_level_max": 8,
+    "name": "Blade and Hand Reserve",
+    "type": "pickpocket",
+    "target": "knight",
+    "amount": 180,
+    "description": "Pickpocket the knight 180 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 82500,
+      "xp": 195000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 105,
+        "diamond": 4
+      },
+      "reputation": 37500
+    }
+  },
+  "thieving_daily_5a": {
+    "order": 392,
+    "id": "thieving_daily_5a",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Blessed Pockets",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 8,
+    "description": "Pickpocket the high priest 80 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 70000,
+      "xp": 175000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 80,
+        "diamond": 4
+      },
+      "reputation": 35000
+    }
+  },
+  "thieving_daily_5b": {
+    "order": 393,
+    "id": "thieving_daily_5b",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Divine Heist",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 12,
+    "description": "Pickpocket the high priest 120 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 90000,
+      "xp": 220000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 100,
+        "diamond": 6
+      },
+      "reputation": 45000
+    }
+  },
+  "thieving_daily_5c": {
+    "order": 394,
+    "id": "thieving_daily_5c",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Sanctum Sweep",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 16,
+    "description": "Pickpocket the high priest 160 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 110000,
+      "xp": 270000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 120,
+        "diamond": 8
+      },
+      "reputation": 55000
+    }
+  },
+  "thieving_daily_5d": {
+    "order": 395,
+    "id": "thieving_daily_5d",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Cathedral Fingers",
+    "type": "pickpocket",
+    "target": "bishop",
+    "amount": 140,
+    "description": "Pickpocket the bishop 140 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 245000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 110,
+        "diamond": 5
+      },
+      "reputation": 48000
+    }
+  },
+  "thieving_daily_5e": {
+    "order": 396,
+    "id": "thieving_daily_5e",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Blessed Pockets Reserve",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 10,
+    "description": "Pickpocket the high priest 10 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 87500,
+      "xp": 219000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 100,
+        "diamond": 5
+      },
+      "reputation": 44000
+    }
+  },
+  "thieving_daily_5f": {
+    "order": 397,
+    "id": "thieving_daily_5f",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Divine Heist Reserve",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 20,
+    "description": "Pickpocket the high priest 20 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 150000,
+      "xp": 367000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 167,
+        "diamond": 10
+      },
+      "reputation": 75000
+    }
+  },
+  "thieving_daily_5g": {
+    "order": 398,
+    "id": "thieving_daily_5g",
+    "guild": "thieving",
+    "guild_level_min": 8,
+    "guild_level_max": 10,
+    "name": "Sanctum Sweep Reserve",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 25,
+    "description": "Pickpocket the high priest 25 times for the Thieves Guild.",
+    "rewards": {
+      "coins": 172000,
+      "xp": 422000,
+      "xp_skill": "thieving",
+      "items": {
+        "blood_rune": 188,
+        "diamond": 12
+      },
+      "reputation": 86000
+    }
+  }
+}

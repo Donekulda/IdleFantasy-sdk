@@ -1,0 +1,92 @@
+{
+  "bronze_arrow": {
+    "item_name": "bronze_arrow",
+    "display_name": "Bronze Arrow",
+    "type": "ammunition",
+    "level_required": 1,
+    "xp_per_item": 2,
+    "materials": {
+      "arrow_shaft": 15,
+      "bronze_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 7,
+    "requirements": {}
+  },
+  "iron_arrow": {
+    "item_name": "iron_arrow",
+    "display_name": "Iron Arrow",
+    "type": "ammunition",
+    "level_required": 15,
+    "xp_per_item": 4,
+    "materials": {
+      "arrow_shaft": 15,
+      "iron_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 10,
+    "requirements": {}
+  },
+  "steel_arrow": {
+    "item_name": "steel_arrow",
+    "display_name": "Steel Arrow",
+    "type": "ammunition",
+    "level_required": 30,
+    "xp_per_item": 6,
+    "materials": {
+      "arrow_shaft": 15,
+      "steel_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 16,
+    "requirements": {}
+  },
+  "mithril_arrow": {
+    "item_name": "mithril_arrow",
+    "display_name": "Mithril Arrow",
+    "type": "ammunition",
+    "level_required": 45,
+    "xp_per_item": 8,
+    "materials": {
+      "arrow_shaft": 15,
+      "mithril_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 22,
+    "requirements": {}
+  },
+  "adamantite_arrow": {
+    "item_name": "adamantite_arrow",
+    "display_name": "Adamantite Arrow",
+    "type": "ammunition",
+    "level_required": 60,
+    "xp_per_item": 10,
+    "materials": {
+      "arrow_shaft": 15,
+      "adamantite_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 31,
+    "requirements": {}
+  },
+  "runite_arrow": {
+    "item_name": "runite_arrow",
+    "display_name": "Runite Arrow",
+    "type": "ammunition",
+    "level_required": 75,
+    "xp_per_item": 12,
+    "materials": {
+      "arrow_shaft": 15,
+      "runite_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 49,
+    "requirements": {}
+  }
+}

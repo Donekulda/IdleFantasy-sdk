@@ -1,0 +1,101 @@
+{
+  "beef": {
+    "raw_item": "raw_beef",
+    "cooked_item": "cooked_beef",
+    "display_name": "Cooked Beef",
+    "level_required": 5,
+    "xp_per_item": 25,
+    "healing_value": 8,
+    "time_per_item": 60
+  },
+  "carrot_treat": {
+    "raw_item": "carrot",
+    "cooked_item": "carrot_treat",
+    "display_name": "Carrot Treat",
+    "level_required": 5,
+    "xp_per_item": 4,
+    "healing_value": 0,
+    "time_per_item": 60
+  },
+  "chicken": {
+    "raw_item": "raw_chicken",
+    "cooked_item": "cooked_chicken",
+    "display_name": "Cooked Chicken",
+    "level_required": 1,
+    "xp_per_item": 10,
+    "healing_value": 3,
+    "time_per_item": 60
+  },
+  "dragon_fruit_treat": {
+    "raw_item": "dragon_fruit",
+    "cooked_item": "dragon_fruit_treat",
+    "display_name": "Dragon Fruit Treat",
+    "level_required": 60,
+    "xp_per_item": 55,
+    "healing_value": 0,
+    "time_per_item": 60
+  },
+  "lobster": {
+    "raw_item": "raw_lobster",
+    "cooked_item": "lobster",
+    "display_name": "Lobster",
+    "level_required": 40,
+    "xp_per_item": 120,
+    "healing_value": 12,
+    "time_per_item": 60
+  },
+  "pumpkin_treat": {
+    "raw_item": "pumpkin",
+    "cooked_item": "pumpkin_treat",
+    "display_name": "Pumpkin Treat",
+    "level_required": 30,
+    "xp_per_item": 15,
+    "healing_value": 0,
+    "time_per_item": 60
+  },
+  "salmon": {
+    "raw_item": "raw_salmon",
+    "cooked_item": "salmon",
+    "display_name": "Salmon",
+    "level_required": 25,
+    "xp_per_item": 90,
+    "healing_value": 9,
+    "time_per_item": 60
+  },
+  "starfruit_treat": {
+    "raw_item": "starfruit",
+    "cooked_item": "starfruit_treat",
+    "display_name": "Starfruit Treat",
+    "level_required": 80,
+    "xp_per_item": 90,
+    "healing_value": 0,
+    "time_per_item": 60
+  },
+  "strawberry_treat": {
+    "raw_item": "strawberry",
+    "cooked_item": "strawberry_treat",
+    "display_name": "Strawberry Treat",
+    "level_required": 45,
+    "xp_per_item": 30,
+    "healing_value": 0,
+    "time_per_item": 60
+  },
+  "swordfish": {
+    "raw_item": "raw_swordfish",
+    "cooked_item": "swordfish",
+    "display_name": "Swordfish",
+    "level_required": 50,
+    "xp_per_item": 140,
+    "healing_value": 14,
+    "time_per_item": 60
+  },
+  "tuna": {
+    "raw_item": "raw_tuna",
+    "cooked_item": "tuna",
+    "display_name": "Tuna",
+    "level_required": 30,
+    "xp_per_item": 100,
+    "healing_value": 10,
+    "time_per_item": 60
+  }
+}

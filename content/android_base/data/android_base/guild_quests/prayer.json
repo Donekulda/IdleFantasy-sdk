@@ -1,0 +1,212 @@
+{
+  "prayer_guild_1": {
+    "id": "prayer_guild_1",
+    "guild": "prayer",
+    "guild_level_required": 0,
+    "name": "First Offering",
+    "type": "prayer",
+    "target": "any",
+    "amount": 200,
+    "description": "Bury 200 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_trout": 60,
+        "copper_ore": 50,
+        "log": 40
+      },
+      "reputation": 250
+    }
+  },
+  "prayer_guild_2": {
+    "id": "prayer_guild_2",
+    "guild": "prayer",
+    "guild_level_required": 1,
+    "name": "Devoted",
+    "type": "prayer",
+    "target": "any",
+    "amount": 400,
+    "description": "Bury 400 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_salmon": 60,
+        "iron_ore": 60,
+        "oak_log": 30
+      },
+      "reputation": 500
+    }
+  },
+  "prayer_guild_3": {
+    "id": "prayer_guild_3",
+    "guild": "prayer",
+    "guild_level_required": 2,
+    "name": "Pious",
+    "type": "prayer",
+    "target": "any",
+    "amount": 800,
+    "description": "Bury 800 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_tuna": 80,
+        "coal": 80,
+        "willow_log": 40
+      },
+      "reputation": 1250
+    }
+  },
+  "prayer_guild_4": {
+    "id": "prayer_guild_4",
+    "guild": "prayer",
+    "guild_level_required": 3,
+    "name": "Righteous",
+    "type": "prayer",
+    "target": "any",
+    "amount": 1500,
+    "description": "Bury 1,500 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_lobster": 60,
+        "mithril_ore": 50,
+        "maple_log": 30
+      },
+      "reputation": 2500
+    }
+  },
+  "prayer_guild_5": {
+    "id": "prayer_guild_5",
+    "guild": "prayer",
+    "guild_level_required": 4,
+    "name": "Holy",
+    "type": "prayer",
+    "target": "any",
+    "amount": 3000,
+    "description": "Bury 3,000 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_swordfish": 60,
+        "adamantite_ore": 40,
+        "yew_log": 25
+      },
+      "reputation": 5500
+    }
+  },
+  "prayer_guild_6": {
+    "id": "prayer_guild_6",
+    "guild": "prayer",
+    "guild_level_required": 5,
+    "name": "Sacred",
+    "type": "prayer",
+    "target": "any",
+    "amount": 5000,
+    "description": "Bury 5,000 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_monkfish": 60,
+        "gold_ore": 40,
+        "magic_log": 20
+      },
+      "reputation": 10000
+    }
+  },
+  "prayer_guild_7": {
+    "id": "prayer_guild_7",
+    "guild": "prayer",
+    "guild_level_required": 6,
+    "name": "Blessed",
+    "type": "prayer",
+    "target": "any",
+    "amount": 8000,
+    "description": "Bury 8,000 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_shark": 50,
+        "platinum_ore": 30,
+        "redwood_log": 15
+      },
+      "reputation": 17500
+    }
+  },
+  "prayer_guild_8": {
+    "id": "prayer_guild_8",
+    "guild": "prayer",
+    "guild_level_required": 7,
+    "name": "Divine",
+    "type": "prayer",
+    "target": "any",
+    "amount": 12000,
+    "description": "Bury 12,000 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_manta_ray": 40,
+        "runite_ore": 30,
+        "emerald": 5
+      },
+      "reputation": 32500
+    }
+  },
+  "prayer_guild_9": {
+    "id": "prayer_guild_9",
+    "guild": "prayer",
+    "guild_level_required": 8,
+    "name": "Transcendent",
+    "type": "prayer",
+    "target": "any",
+    "amount": 18000,
+    "description": "Bury 18,000 bones of any type for the Prayer Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "prayer",
+      "items": {
+        "raw_sea_turtle": 20,
+        "diamond": 2,
+        "runite_ore": 40
+      },
+      "reputation": 55000
+    }
+  },
+  "prayer_guild_10": {
+    "id": "prayer_guild_10",
+    "guild": "prayer",
+    "guild_level_required": 9,
+    "name": "High Priest",
+    "type": "prayer",
+    "target": "any",
+    "amount": 25000,
+    "description": "Prove your mastery — bury 25,000 bones for the Prayer Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "prayer",
+      "items": {
+        "diamond": 5,
+        "runite_ore": 60,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

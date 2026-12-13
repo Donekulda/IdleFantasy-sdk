@@ -1,0 +1,28 @@
+{
+  "elder_signet_ring": {
+    "type": "jewelry",
+    "display_name": "Elder Ring",
+    "level_required": 90,
+    "materials": {
+      "starforged_bar": 3,
+      "elder_ruby": 1,
+      "ancient_sigil": 5
+    },
+    "output_quantity": 1,
+    "xp_per_item": 700,
+    "time_per_item": 60
+  },
+  "elder_amulet": {
+    "type": "jewelry",
+    "display_name": "Elder Amulet",
+    "level_required": 90,
+    "materials": {
+      "starforged_bar": 3,
+      "elder_sapphire": 1,
+      "ancient_sigil": 5
+    },
+    "output_quantity": 1,
+    "xp_per_item": 700,
+    "time_per_item": 60
+  }
+}

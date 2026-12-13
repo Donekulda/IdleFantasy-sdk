@@ -1,0 +1,108 @@
+{
+  "beach_marauder": {
+    "name": "beach_marauder",
+    "display_name": "Beach Marauder",
+    "hp": 200,
+    "combat_stats": {
+      "attack_level": 55,
+      "strength_level": 45,
+      "attack_bonus": 208,
+      "strength_bonus": 115,
+      "defense_level": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 100,
+      "strength_defense": 100,
+      "ranged_defense": 100,
+      "magic_defense": 100
+    },
+    "xp_drops": {
+      "combat": 1400
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 500,
+        "quantity_max": 1200
+      },
+      {
+        "item": "tidal_sprite",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ancient_turtle",
+        "chance": 0.0005,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "beach_leviathan": {
+    "name": "beach_leviathan",
+    "display_name": "Beach Leviathan",
+    "hp": 240,
+    "combat_stats": {
+      "attack_level": 60,
+      "strength_level": 50,
+      "attack_bonus": 223,
+      "strength_bonus": 130,
+      "defense_level": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 110,
+      "strength_defense": 110,
+      "ranged_defense": 110,
+      "magic_defense": 110
+    },
+    "xp_drops": {
+      "combat": 1800
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 800,
+        "quantity_max": 1500
+      },
+      {
+        "item": "tidal_sprite",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ancient_turtle",
+        "chance": 0.0008,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

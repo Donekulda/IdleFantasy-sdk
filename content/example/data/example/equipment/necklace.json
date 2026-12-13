@@ -1,0 +1,50 @@
+{
+  "amulet_of_fury": {
+    "name": "amulet_of_fury",
+    "display_name": "Amulet of Fury",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A powerful amulet granting bonuses to all combat styles.",
+    "attack_bonus": 12,
+    "strength_bonus": 12,
+    "defense_bonus": 12,
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "magic_attack_bonus": 10,
+    "magic_damage_bonus": 4,
+    "requirements": {
+      "attack": 60,
+      "defense": 50
+    }
+  },
+  "necklace_of_anguish": {
+    "name": "necklace_of_anguish",
+    "display_name": "Necklace of Anguish",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "Provides exceptional ranged attack bonuses.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "ranged_attack_bonus": 22,
+    "ranged_strength_bonus": 8,
+    "requirements": {
+      "ranged": 75
+    }
+  },
+  "tormented_necklace": {
+    "name": "tormented_necklace",
+    "display_name": "Tormented Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "Provides exceptional magic bonuses.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 20,
+    "magic_damage_bonus": 8,
+    "requirements": {
+      "magic": 75
+    }
+  }
+}

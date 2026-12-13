@@ -6,7 +6,8 @@
     reason = "test statistics: counts are far below the limits"
 )]
 
-use if_content::Content;
+mod common;
+
 use if_core::economy::sigil::sigil_scaled_qty;
 use if_core::rng::{
     Chance, ChanceRoll, ChanceScale, ChanceVars, ChaosSetting, Domain, Entropy, Favours, Rng,
@@ -37,7 +38,7 @@ fn rate(n: u32, mut f: impl FnMut() -> bool) -> f64 {
 #[test]
 fn shipped_variables_match_the_defaults() {
     assert_eq!(
-        ChanceVars::from_content(&Content::embedded().unwrap()),
+        ChanceVars::from_content(&common::android_base()),
         ChanceVars::default()
     );
 }

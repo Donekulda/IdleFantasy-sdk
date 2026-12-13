@@ -1,0 +1,18 @@
+{
+  "xp_lamp_large": {
+    "key": "xp_lamp_large",
+    "display_name": "Large XP Lamp",
+    "description": "Grants 50,000 XP to a chosen skill.",
+    "ticket_cost": 800,
+    "type": "xp_lamp",
+    "xp_amount": 50000
+  },
+  "xp_lamp_small": {
+    "key": "xp_lamp_small",
+    "display_name": "Small XP Lamp",
+    "description": "Grants 10,000 XP to a chosen skill.",
+    "ticket_cost": 200,
+    "type": "xp_lamp",
+    "xp_amount": 10000
+  }
+}

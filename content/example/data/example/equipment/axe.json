@@ -1,0 +1,30 @@
+{
+  "ironwood_axe": {
+    "name": "ironwood_axe",
+    "display_name": "Ironwood Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "Hewn from the ironwood trees that once stood in the Ancient Forest Ruins. Exceptionally durable.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 2.5,
+    "requirements": {
+      "woodcutting": 40
+    }
+  },
+  "sanctum_axe": {
+    "name": "sanctum_axe",
+    "display_name": "Sanctum Axe",
+    "slot": "axe",
+    "combat_style": null,
+    "description": "Forged in the shadow of the Corrupted Sanctum. Its blade cuts through even magic logs with ease.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "woodcutting_efficiency": 3.25,
+    "requirements": {
+      "woodcutting": 70
+    }
+  }
+}

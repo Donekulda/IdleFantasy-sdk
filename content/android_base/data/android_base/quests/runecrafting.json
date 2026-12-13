@@ -1,0 +1,108 @@
+{
+  "runecrafting_1": {
+    "id": "runecrafting_1",
+    "name": "Runecrafting I",
+    "skill": "runecrafting",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "air_rune",
+    "amount": 500,
+    "description": "Craft 500 Air Runes",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "water_rune": 100
+      }
+    }
+  },
+  "runecrafting_2": {
+    "id": "runecrafting_2",
+    "name": "Runecrafting II",
+    "skill": "runecrafting",
+    "tier": 2,
+    "requires_previous": "runecrafting_1",
+    "type": "craft",
+    "target": "water_rune",
+    "amount": 750,
+    "description": "Craft 750 Water Runes",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "earth_rune": 100
+      }
+    }
+  },
+  "runecrafting_3": {
+    "id": "runecrafting_3",
+    "name": "Runecrafting III",
+    "skill": "runecrafting",
+    "tier": 3,
+    "requires_previous": "runecrafting_2",
+    "type": "craft",
+    "target": "earth_rune",
+    "amount": 1100,
+    "description": "Craft 1100 Earth Runes",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "fire_rune": 100
+      }
+    }
+  },
+  "runecrafting_4": {
+    "id": "runecrafting_4",
+    "name": "Runecrafting IV",
+    "skill": "runecrafting",
+    "tier": 4,
+    "requires_previous": "runecrafting_3",
+    "type": "craft",
+    "target": "fire_rune",
+    "amount": 1650,
+    "description": "Craft 1650 Fire Runes",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "mind_rune": 100
+      }
+    }
+  },
+  "runecrafting_5": {
+    "id": "runecrafting_5",
+    "name": "Runecrafting V",
+    "skill": "runecrafting",
+    "tier": 5,
+    "requires_previous": "runecrafting_4",
+    "type": "craft",
+    "target": "mind_rune",
+    "amount": 2450,
+    "description": "Craft 2450 Mind Runes",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "chaos_rune": 100
+      }
+    }
+  },
+  "runecrafting_6": {
+    "id": "runecrafting_6",
+    "name": "Runecrafting VI",
+    "skill": "runecrafting",
+    "tier": 6,
+    "requires_previous": "runecrafting_5",
+    "type": "craft",
+    "target": "chaos_rune",
+    "amount": 3650,
+    "description": "Craft 3650 Chaos Runes",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

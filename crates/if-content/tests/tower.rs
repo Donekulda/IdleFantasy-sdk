@@ -1,31 +1,12 @@
-//! The Tower table (`tower.json`): shipped values, layering and validator rule V22.
+//! The Tower define section (`defines/tower.json`): shipped values, layering and validator rule V22.
 
-use std::borrow::Cow;
-use std::collections::BTreeMap;
+mod common;
 
-use if_content::{
-    Content, ContentSource, EmbeddedContent, Layer, SourceError, Table, TowerData, TowerScalingData,
-};
+use if_content::{Content, ContentSource, EmbeddedContent, Table, TowerData, TowerScalingData};
 use serde_json::{Value, json};
 
-#[derive(Default)]
-struct Mem(BTreeMap<String, String>);
-
-impl ContentSource for Mem {
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
-        self.0
-            .get(path)
-            .map(|t| Cow::Owned(t.clone()))
-            .ok_or(SourceError::Missing)
-    }
-
-    fn files(&self) -> Result<Vec<String>, SourceError> {
-        Ok(self.0.keys().cloned().collect())
-    }
-}
-
 fn base() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 #[test]
@@ -73,11 +54,10 @@ fn every_tier_weighs_to_one_hundred() {
 fn a_mod_replaces_the_whole_tower() {
     let mut tower = serde_json::to_value(&base().tower).unwrap();
     tower["tiers"].as_array_mut().unwrap().truncate(2);
-    let mut mem = Mem::default();
-    mem.0.insert("tower.json".to_owned(), tower.to_string());
-    let c = Content::embedded_with(&[Layer::new("my_mod", &mem)]).unwrap();
+    let mem = common::Mem::new().define("tower", tower);
+    let c = common::with_mod(&mem).unwrap();
     assert_eq!(c.tower.tiers.len(), 2);
-    assert_eq!(c.origin(Table::Tower, "").unwrap().layer, 1);
+    assert_eq!(c.origin(Table::Tower, "").unwrap().pack, 1);
     assert!(c.validate().is_ok());
     let _: &TowerData = &c.tower;
 }
@@ -125,6 +105,10 @@ fn tower_rules_reject_mistakes() {
 }
 
 #[test]
-fn the_tower_file_is_embedded() {
-    assert!(EmbeddedContent.read("tower.json").is_ok());
+fn the_example_pack_carries_a_tower() {
+    assert!(
+        EmbeddedContent
+            .read("data/example/defines/tower.json")
+            .is_ok()
+    );
 }

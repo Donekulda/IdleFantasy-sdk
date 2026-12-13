@@ -1,0 +1,16 @@
+{
+  "abundance": {
+    "order": 23,
+    "key": "abundance",
+    "prayer_level_required": 80,
+    "type": "COINS",
+    "magnitude": 0.2
+  },
+  "abundance_ii": {
+    "order": 26,
+    "key": "abundance_ii",
+    "prayer_level_required": 90,
+    "type": "COINS",
+    "magnitude": 0.23
+  }
+}

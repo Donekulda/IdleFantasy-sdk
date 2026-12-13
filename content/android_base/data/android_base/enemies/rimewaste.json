@@ -1,0 +1,190 @@
+{
+  "frost_sprite": {
+    "name": "frost_sprite",
+    "display_name": "Frost Sprite",
+    "hp": 65,
+    "combat_stats": {
+      "attack_level": 23,
+      "strength_level": 20,
+      "defense_level": 16,
+      "attack_bonus": 38,
+      "strength_bonus": 34
+    },
+    "defensive_stats": {
+      "attack_defense": 22,
+      "strength_defense": 22,
+      "ranged_defense": 15,
+      "magic_defense": 52
+    },
+    "xp_drops": {
+      "combat": 430
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 70,
+        "quantity_max": 160
+      },
+      {
+        "item": "water_rune",
+        "chance": 0.45,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "air_rune",
+        "chance": 0.4,
+        "quantity_min": 8,
+        "quantity_max": 18
+      }
+    ]
+  },
+  "snow_wolf": {
+    "name": "snow_wolf",
+    "display_name": "Snow Wolf",
+    "hp": 105,
+    "combat_stats": {
+      "attack_level": 29,
+      "strength_level": 27,
+      "defense_level": 22,
+      "attack_bonus": 50,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 42,
+      "ranged_defense": 28,
+      "magic_defense": 60
+    },
+    "xp_drops": {
+      "combat": 640
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 140,
+        "quantity_max": 300
+      },
+      {
+        "item": "big_bones",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "raw_trout",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 6
+      }
+    ]
+  },
+  "ice_troll": {
+    "name": "ice_troll",
+    "display_name": "Ice Troll",
+    "hp": 150,
+    "combat_stats": {
+      "attack_level": 33,
+      "strength_level": 34,
+      "defense_level": 26,
+      "attack_bonus": 58,
+      "strength_bonus": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 50,
+      "ranged_defense": 34,
+      "magic_defense": 66
+    },
+    "xp_drops": {
+      "combat": 900
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 200,
+        "quantity_max": 420
+      },
+      {
+        "item": "troll_bone",
+        "chance": 0.45,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coal",
+        "chance": 0.4,
+        "quantity_min": 4,
+        "quantity_max": 10
+      },
+      {
+        "item": "raw_shark",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ]
+  },
+  "rime_revenant": {
+    "name": "rime_revenant",
+    "display_name": "Rime Revenant",
+    "hp": 340,
+    "combat_stats": {
+      "attack_level": 48,
+      "strength_level": 50,
+      "defense_level": 44,
+      "attack_bonus": 95,
+      "strength_bonus": 100
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 90,
+      "ranged_defense": 60,
+      "magic_defense": 108
+    },
+    "xp_drops": {
+      "combat": 2500
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 550,
+        "quantity_max": 1300
+      },
+      {
+        "item": "water_rune",
+        "chance": 0.6,
+        "quantity_min": 30,
+        "quantity_max": 60
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.5,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "sapphire",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ]
+  }
+}

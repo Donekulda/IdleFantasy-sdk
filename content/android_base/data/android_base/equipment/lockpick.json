@@ -1,0 +1,158 @@
+{
+  "bronze_lockpick": {
+    "name": "bronze_lockpick",
+    "display_name": "Bronze Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A basic bronze lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 1.0,
+    "requirements": {
+      "thieving": 1
+    }
+  },
+  "iron_lockpick": {
+    "name": "iron_lockpick",
+    "display_name": "Iron Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "An iron lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 1.25,
+    "requirements": {
+      "thieving": 15
+    }
+  },
+  "steel_lockpick": {
+    "name": "steel_lockpick",
+    "display_name": "Steel Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A steel lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 1.5,
+    "requirements": {
+      "thieving": 30
+    }
+  },
+  "mithril_lockpick": {
+    "name": "mithril_lockpick",
+    "display_name": "Mithril Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A mithril lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 1.75,
+    "requirements": {
+      "thieving": 55
+    }
+  },
+  "adamantite_lockpick": {
+    "name": "adamantite_lockpick",
+    "display_name": "Adamantite Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "An adamantite lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 2.0,
+    "requirements": {
+      "thieving": 70
+    }
+  },
+  "runite_lockpick": {
+    "name": "runite_lockpick",
+    "display_name": "Runite Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A runite lockpick for thieving.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 2.25,
+    "requirements": {
+      "thieving": 85
+    }
+  },
+  "rogues_lockpick": {
+    "name": "rogues_lockpick",
+    "display_name": "Rogue's Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A well-worn lockpick favored by the guild's rogues. Slips into any lock.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 2.5,
+    "requirements": {
+      "thieving": 40
+    }
+  },
+  "dwarven_lockpick": {
+    "name": "dwarven_lockpick",
+    "display_name": "Dwarven Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A dwarven-forged lockpick. Finds the tumblers instantly.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 2.75,
+    "requirements": {
+      "thieving": 60
+    }
+  },
+  "shadow_lockpick": {
+    "name": "shadow_lockpick",
+    "display_name": "Shadow Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A lockpick forged from shadow. No lock can resist it for long.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 3.0,
+    "requirements": {
+      "thieving": 70
+    }
+  },
+  "divine_lockpick": {
+    "name": "divine_lockpick",
+    "display_name": "Divine Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A lockpick touched by divine light. Every lock yields to it.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 3.5,
+    "requirements": {
+      "thieving": 85
+    }
+  },
+  "heirloom_lockpick": {
+    "name": "heirloom_lockpick",
+    "display_name": "Heirloom Lockpick",
+    "slot": "lockpick",
+    "combat_style": null,
+    "description": "A thief's pick that has whispered open countless locks. It grows subtler with every job.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "thieving_efficiency": 5.25,
+    "requirements": {},
+    "heirloom_skill": "thieving",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

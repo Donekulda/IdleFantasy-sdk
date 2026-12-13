@@ -1,0 +1,453 @@
+{
+  "farming_daily_1a": {
+    "order": 63,
+    "id": "farming_daily_1a",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Potato Run",
+    "type": "gather",
+    "target": "potato",
+    "amount": 25,
+    "description": "Harvest 25 potatoes for the Farming Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_trout": 30,
+        "copper_ore": 30
+      },
+      "reputation": 700
+    }
+  },
+  "farming_daily_1b": {
+    "order": 64,
+    "id": "farming_daily_1b",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Onion Delivery",
+    "type": "gather",
+    "target": "onion",
+    "amount": 25,
+    "description": "Harvest 25 onions for the Farming Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "farming",
+      "items": {
+        "iron_ore": 40
+      },
+      "reputation": 800
+    }
+  },
+  "farming_daily_1c": {
+    "order": 65,
+    "id": "farming_daily_1c",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Carrot Supply",
+    "type": "gather",
+    "target": "carrot",
+    "amount": 20,
+    "description": "Harvest 20 carrots for the Farming Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_salmon": 30,
+        "oak_log": 20
+      },
+      "reputation": 900
+    }
+  },
+  "farming_daily_1d": {
+    "order": 66,
+    "id": "farming_daily_1d",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Cabbage Haul",
+    "type": "gather",
+    "target": "cabbage",
+    "amount": 20,
+    "description": "Harvest 20 cabbage for the Farming Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "farming",
+      "items": {
+        "coal": 50
+      },
+      "reputation": 800
+    }
+  },
+  "farming_daily_1e": {
+    "order": 67,
+    "id": "farming_daily_1e",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Corn Batch",
+    "type": "gather",
+    "target": "corn",
+    "amount": 20,
+    "description": "Harvest 20 corn for the Farming Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "farming",
+      "items": {
+        "willow_log": 20
+      },
+      "reputation": 1000
+    }
+  },
+  "farming_daily_1f": {
+    "order": 68,
+    "id": "farming_daily_1f",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Potato Run Reserve",
+    "type": "gather",
+    "target": "potato",
+    "amount": 40,
+    "description": "Harvest 40 potatoes for the Farming Guild.",
+    "rewards": {
+      "coins": 2400,
+      "xp": 6400,
+      "xp_skill": "farming",
+      "items": {
+        "raw_trout": 48,
+        "copper_ore": 48
+      },
+      "reputation": 1100
+    }
+  },
+  "farming_daily_1g": {
+    "order": 69,
+    "id": "farming_daily_1g",
+    "guild": "farming",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Onion Delivery Reserve",
+    "type": "gather",
+    "target": "onion",
+    "amount": 40,
+    "description": "Harvest 40 onions for the Farming Guild.",
+    "rewards": {
+      "coins": 3200,
+      "xp": 8000,
+      "xp_skill": "farming",
+      "items": {
+        "iron_ore": 64
+      },
+      "reputation": 1300
+    }
+  },
+  "farming_daily_4a": {
+    "order": 70,
+    "id": "farming_daily_4a",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Strawberry Harvest",
+    "type": "gather",
+    "target": "strawberry",
+    "amount": 20,
+    "description": "Harvest 20 strawberries for the Farming Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_swordfish": 30,
+        "mithril_ore": 30
+      },
+      "reputation": 4000
+    }
+  },
+  "farming_daily_4b": {
+    "order": 71,
+    "id": "farming_daily_4b",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Pumpkin Delivery",
+    "type": "gather",
+    "target": "pumpkin",
+    "amount": 12,
+    "description": "Harvest 12 pumpkins for the Farming Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_monkfish": 25
+      },
+      "reputation": 4500
+    }
+  },
+  "farming_daily_4c": {
+    "order": 72,
+    "id": "farming_daily_4c",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Watermelon Run",
+    "type": "gather",
+    "target": "watermelon",
+    "amount": 12,
+    "description": "Harvest 12 watermelons for the Farming Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "farming",
+      "items": {
+        "adamantite_ore": 30
+      },
+      "reputation": 5000
+    }
+  },
+  "farming_daily_4d": {
+    "order": 73,
+    "id": "farming_daily_4d",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Herb Batch",
+    "type": "gather",
+    "target": "magic_herb",
+    "amount": 10,
+    "description": "Harvest 10 magic herbs for the Farming Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_lobster": 40
+      },
+      "reputation": 4500
+    }
+  },
+  "farming_daily_4e": {
+    "order": 74,
+    "id": "farming_daily_4e",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Dragon Fruit Run",
+    "type": "gather",
+    "target": "dragon_fruit",
+    "amount": 10,
+    "description": "Harvest 10 dragon fruits for the Farming Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_swordfish": 35
+      },
+      "reputation": 5000
+    }
+  },
+  "farming_daily_4f": {
+    "order": 75,
+    "id": "farming_daily_4f",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Strawberry Harvest Reserve",
+    "type": "gather",
+    "target": "strawberry",
+    "amount": 30,
+    "description": "Harvest 30 strawberries for the Farming Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_swordfish": 45,
+        "mithril_ore": 45
+      },
+      "reputation": 6000
+    }
+  },
+  "farming_daily_4g": {
+    "order": 76,
+    "id": "farming_daily_4g",
+    "guild": "farming",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Pumpkin Delivery Reserve",
+    "type": "gather",
+    "target": "pumpkin",
+    "amount": 20,
+    "description": "Harvest 20 pumpkins for the Farming Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 36500,
+      "xp_skill": "farming",
+      "items": {
+        "raw_monkfish": 42
+      },
+      "reputation": 7500
+    }
+  },
+  "farming_daily_7a": {
+    "order": 77,
+    "id": "farming_daily_7a",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Spirit Herbs",
+    "type": "gather",
+    "target": "spirit_herb",
+    "amount": 8,
+    "description": "Harvest 8 spirit herbs for the Farming Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_shark": 35,
+        "platinum_ore": 20
+      },
+      "reputation": 15000
+    }
+  },
+  "farming_daily_7b": {
+    "order": 78,
+    "id": "farming_daily_7b",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Celestial Bloom",
+    "type": "gather",
+    "target": "celestial_bloom",
+    "amount": 6,
+    "description": "Harvest 6 celestial blooms for the Farming Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_manta_ray": 25,
+        "runite_ore": 20
+      },
+      "reputation": 18000
+    }
+  },
+  "farming_daily_7c": {
+    "order": 79,
+    "id": "farming_daily_7c",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Golden Wheat",
+    "type": "gather",
+    "target": "golden_wheat",
+    "amount": 10,
+    "description": "Harvest 10 golden wheat for the Farming Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 55000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_shark": 30
+      },
+      "reputation": 14000
+    }
+  },
+  "farming_daily_7d": {
+    "order": 80,
+    "id": "farming_daily_7d",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Starfruit Delivery",
+    "type": "gather",
+    "target": "starfruit",
+    "amount": 5,
+    "description": "Harvest 5 starfruit for the Farming Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "farming",
+      "items": {
+        "diamond": 2,
+        "runite_ore": 25
+      },
+      "reputation": 20000
+    }
+  },
+  "farming_daily_7e": {
+    "order": 81,
+    "id": "farming_daily_7e",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Void Lotus",
+    "type": "gather",
+    "target": "void_lotus",
+    "amount": 4,
+    "description": "Harvest 4 void lotus for the Farming Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 75000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_sea_turtle": 12
+      },
+      "reputation": 19000
+    }
+  },
+  "farming_daily_7f": {
+    "order": 82,
+    "id": "farming_daily_7f",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Spirit Herbs Reserve",
+    "type": "gather",
+    "target": "spirit_herb",
+    "amount": 10,
+    "description": "Harvest 10 spirit herbs for the Farming Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 75000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_shark": 44,
+        "platinum_ore": 25
+      },
+      "reputation": 19000
+    }
+  },
+  "farming_daily_7g": {
+    "order": 83,
+    "id": "farming_daily_7g",
+    "guild": "farming",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Celestial Bloom Reserve",
+    "type": "gather",
+    "target": "celestial_bloom",
+    "amount": 10,
+    "description": "Harvest 10 celestial blooms for the Farming Guild.",
+    "rewards": {
+      "coins": 41500,
+      "xp": 117000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_manta_ray": 42,
+        "runite_ore": 33
+      },
+      "reputation": 30000
+    }
+  }
+}

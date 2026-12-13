@@ -1,0 +1,68 @@
+{
+  "abyssal_leech": {
+    "min_kills": 10,
+    "max_kills": 25,
+    "slayer_level": 55,
+    "xp_per_kill": 95
+  },
+  "bandit": {
+    "min_kills": 20,
+    "max_kills": 45,
+    "slayer_level": 15,
+    "xp_per_kill": 28
+  },
+  "cave_troll": {
+    "min_kills": 15,
+    "max_kills": 35,
+    "slayer_level": 30,
+    "xp_per_kill": 48
+  },
+  "dark_wizard": {
+    "min_kills": 15,
+    "max_kills": 40,
+    "slayer_level": 20,
+    "xp_per_kill": 32
+  },
+  "demon": {
+    "min_kills": 10,
+    "max_kills": 25,
+    "slayer_level": 60,
+    "xp_per_kill": 110
+  },
+  "goblin": {
+    "min_kills": 25,
+    "max_kills": 60,
+    "slayer_level": 1,
+    "xp_per_kill": 15
+  },
+  "orc_warrior": {
+    "min_kills": 15,
+    "max_kills": 40,
+    "slayer_level": 25,
+    "xp_per_kill": 38
+  },
+  "skeleton": {
+    "min_kills": 20,
+    "max_kills": 50,
+    "slayer_level": 1,
+    "xp_per_kill": 18
+  },
+  "spider": {
+    "min_kills": 20,
+    "max_kills": 45,
+    "slayer_level": 10,
+    "xp_per_kill": 25
+  },
+  "void_stalker": {
+    "min_kills": 8,
+    "max_kills": 18,
+    "slayer_level": 85,
+    "xp_per_kill": 210
+  },
+  "zombie": {
+    "min_kills": 20,
+    "max_kills": 50,
+    "slayer_level": 5,
+    "xp_per_kill": 20
+  }
+}

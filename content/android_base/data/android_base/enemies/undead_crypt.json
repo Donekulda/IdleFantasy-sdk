@@ -1,0 +1,114 @@
+{
+  "skeleton": {
+    "name": "skeleton",
+    "display_name": "Skeleton",
+    "hp": 30,
+    "combat_stats": {
+      "attack_level": 4,
+      "strength_level": 3,
+      "defense_level": 3,
+      "attack_bonus": 5,
+      "strength_bonus": 4
+    },
+    "defensive_stats": {
+      "attack_defense": 8,
+      "strength_defense": 8,
+      "ranged_defense": 6,
+      "magic_defense": 4
+    },
+    "xp_drops": {
+      "combat": 105
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 30
+      },
+      {
+        "item": "iron_sword",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_boots",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "zombie": {
+    "name": "zombie",
+    "display_name": "Zombie",
+    "hp": 35,
+    "combat_stats": {
+      "attack_level": 5,
+      "strength_level": 5,
+      "defense_level": 2,
+      "attack_bonus": 6,
+      "strength_bonus": 7
+    },
+    "defensive_stats": {
+      "attack_defense": 6,
+      "strength_defense": 6,
+      "ranged_defense": 5,
+      "magic_defense": 3
+    },
+    "xp_drops": {
+      "combat": 120
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 15,
+        "quantity_max": 40
+      },
+      {
+        "item": "iron_scimitar",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "rotten_flesh",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bronze_plateskirt",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_plateskirt",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

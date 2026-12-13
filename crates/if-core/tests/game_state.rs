@@ -1,12 +1,14 @@
 //! `GameState`: skills, inventory, equipment and coins, checked against the shipped content.
 
+mod common;
+
 use if_content::{CombatStyle, Content, ItemId, RequirementState, SkillId};
 use if_core::error::CommandError;
 use if_core::state::{GameState, LoadoutSlot, MAX_STACK, Resource, StateError};
 use if_core::time::Timestamp;
 
 fn content() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 fn id(item: &str) -> ItemId {

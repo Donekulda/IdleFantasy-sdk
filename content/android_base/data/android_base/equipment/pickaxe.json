@@ -1,0 +1,158 @@
+{
+  "bronze_pickaxe": {
+    "name": "bronze_pickaxe",
+    "display_name": "Bronze Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A bronze pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 1.0,
+    "requirements": {
+      "mining": 1
+    }
+  },
+  "iron_pickaxe": {
+    "name": "iron_pickaxe",
+    "display_name": "Iron Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "An iron pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 1.25,
+    "requirements": {
+      "mining": 15
+    }
+  },
+  "steel_pickaxe": {
+    "name": "steel_pickaxe",
+    "display_name": "Steel Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A steel pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 1.5,
+    "requirements": {
+      "mining": 30
+    }
+  },
+  "mithril_pickaxe": {
+    "name": "mithril_pickaxe",
+    "display_name": "Mithril Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A mithril pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 1.75,
+    "requirements": {
+      "mining": 55
+    }
+  },
+  "adamantite_pickaxe": {
+    "name": "adamantite_pickaxe",
+    "display_name": "Adamantite Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "An adamantite pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 2.0,
+    "requirements": {
+      "mining": 70
+    }
+  },
+  "runite_pickaxe": {
+    "name": "runite_pickaxe",
+    "display_name": "Runite Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A runite pickaxe for mining.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 2.25,
+    "requirements": {
+      "mining": 85
+    }
+  },
+  "deep_iron_pickaxe": {
+    "name": "deep_iron_pickaxe",
+    "display_name": "Deep Iron Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "Forged from ore found in the Collapsed Mine's deepest shafts. Strikes with uncanny precision.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 2.5,
+    "requirements": {
+      "mining": 40
+    }
+  },
+  "dwarven_pickaxe": {
+    "name": "dwarven_pickaxe",
+    "display_name": "Dwarven Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A masterwork dwarven pickaxe. The finest mining tool ever crafted.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 2.75,
+    "requirements": {
+      "mining": 60
+    }
+  },
+  "forge_pickaxe": {
+    "name": "forge_pickaxe",
+    "display_name": "Forge Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "Tempered in the flames of the Ancient Forge itself. The rarest and most powerful pickaxe in existence.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 3.25,
+    "requirements": {
+      "mining": 70
+    }
+  },
+  "divine_pickaxe": {
+    "name": "divine_pickaxe",
+    "display_name": "Divine Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A pickaxe touched by divine light. Stone parts before it like water.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 3.5,
+    "requirements": {
+      "mining": 85
+    }
+  },
+  "heirloom_pickaxe": {
+    "name": "heirloom_pickaxe",
+    "display_name": "Heirloom Pickaxe",
+    "slot": "pickaxe",
+    "combat_style": null,
+    "description": "A family pickaxe passed down through generations. It remembers every ore its bearers ever broke.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "mining_efficiency": 5.25,
+    "requirements": {},
+    "heirloom_skill": "mining",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

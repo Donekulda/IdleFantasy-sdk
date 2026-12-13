@@ -1,0 +1,1859 @@
+{
+  "abyssal_leech": {
+    "name": "abyssal_leech",
+    "display_name": "Abyssal Leech",
+    "hp": 90,
+    "combat_stats": {
+      "attack_level": 20,
+      "strength_level": 18,
+      "defense_level": 12,
+      "attack_bonus": 38,
+      "strength_bonus": 35
+    },
+    "defensive_stats": {
+      "attack_defense": 30,
+      "strength_defense": 28,
+      "ranged_defense": 25,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 380
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 50,
+        "quantity_max": 150
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "raw_lobster",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": []
+  },
+  "abyssal_lord": {
+    "name": "abyssal_lord",
+    "display_name": "Abyssal Lord",
+    "hp": 350,
+    "combat_stats": {
+      "attack_level": 42,
+      "strength_level": 45,
+      "defense_level": 38,
+      "attack_bonus": 115,
+      "strength_bonus": 125
+    },
+    "defensive_stats": {
+      "attack_defense": 100,
+      "strength_defense": 95,
+      "ranged_defense": 80,
+      "magic_defense": 80
+    },
+    "xp_drops": {
+      "combat": 2500
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 800,
+        "quantity_max": 2000
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 10
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "diamond",
+        "chance": 0.018,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "ash_beast": {
+    "name": "ash_beast",
+    "display_name": "Ash Beast",
+    "hp": 340,
+    "combat_stats": {
+      "attack_level": 75,
+      "strength_level": 65,
+      "attack_bonus": 240,
+      "strength_bonus": 140,
+      "defense_level": 75
+    },
+    "defensive_stats": {
+      "attack_defense": 180,
+      "strength_defense": 180,
+      "ranged_defense": 180,
+      "magic_defense": 180
+    },
+    "xp_drops": {
+      "combat": 3100
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.7,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.6,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 2200,
+        "quantity_max": 3400
+      },
+      {
+        "item": "magma_salamander",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "cinder_hawk",
+        "chance": 0.0006,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "bandit": {
+    "name": "bandit",
+    "display_name": "Bandit",
+    "hp": 45,
+    "combat_stats": {
+      "attack_level": 7,
+      "strength_level": 6,
+      "defense_level": 5,
+      "attack_bonus": 10,
+      "strength_bonus": 9
+    },
+    "defensive_stats": {
+      "attack_defense": 12,
+      "strength_defense": 12,
+      "ranged_defense": 10,
+      "magic_defense": 8
+    },
+    "xp_drops": {
+      "combat": 165
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 25,
+        "quantity_max": 60
+      },
+      {
+        "item": "steel_sword",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "wooden_bow",
+        "chance": 0.12,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_med_helmet",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "barrow_wight": {
+    "name": "barrow_wight",
+    "display_name": "Barrow Wight",
+    "hp": 340,
+    "combat_stats": {
+      "attack_level": 48,
+      "strength_level": 50,
+      "defense_level": 44,
+      "attack_bonus": 95,
+      "strength_bonus": 100
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 90,
+      "ranged_defense": 65,
+      "magic_defense": 105
+    },
+    "xp_drops": {
+      "combat": 2500
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 550,
+        "quantity_max": 1300
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.6,
+        "quantity_min": 15,
+        "quantity_max": 30
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.5,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "ruby",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ]
+  },
+  "bone_colossus": {
+    "name": "bone_colossus",
+    "display_name": "Bone Colossus",
+    "hp": 280,
+    "combat_stats": {
+      "attack_level": 50,
+      "strength_level": 52,
+      "defense_level": 45,
+      "attack_bonus": 88,
+      "strength_bonus": 92
+    },
+    "defensive_stats": {
+      "attack_defense": 85,
+      "strength_defense": 82,
+      "ranged_defense": 60,
+      "magic_defense": 95
+    },
+    "xp_drops": {
+      "combat": 1900
+    },
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 2
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 500,
+        "quantity_max": 1000
+      },
+      {
+        "item": "giant_bones",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.45,
+        "quantity_min": 6,
+        "quantity_max": 12
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ]
+  },
+  "bramble_boar": {
+    "name": "bramble_boar",
+    "display_name": "Bramble Boar",
+    "hp": 105,
+    "combat_stats": {
+      "attack_level": 29,
+      "strength_level": 27,
+      "defense_level": 22,
+      "attack_bonus": 50,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 48,
+      "strength_defense": 45,
+      "ranged_defense": 32,
+      "magic_defense": 52
+    },
+    "xp_drops": {
+      "combat": 640
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 140,
+        "quantity_max": 300
+      },
+      {
+        "item": "big_bones",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "raw_beef",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ]
+  },
+  "cave_troll": {
+    "name": "cave_troll",
+    "display_name": "Cave Troll",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 8,
+      "strength_level": 12,
+      "defense_level": 6,
+      "attack_bonus": 18,
+      "strength_bonus": 25
+    },
+    "defensive_stats": {
+      "attack_defense": 20,
+      "strength_defense": 25,
+      "ranged_defense": 15,
+      "magic_defense": 5
+    },
+    "xp_drops": {
+      "combat": 190
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 20,
+        "quantity_max": 60
+      },
+      {
+        "item": "iron_ore",
+        "chance": 0.4,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "coal",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "troll_hide",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "cinder_colossus": {
+    "name": "cinder_colossus",
+    "display_name": "Cinder Colossus",
+    "hp": 300,
+    "combat_stats": {
+      "attack_level": 45,
+      "strength_level": 48,
+      "defense_level": 40,
+      "attack_bonus": 90,
+      "strength_bonus": 95
+    },
+    "defensive_stats": {
+      "attack_defense": 90,
+      "strength_defense": 85,
+      "ranged_defense": 60,
+      "magic_defense": 100
+    },
+    "xp_drops": {
+      "combat": 2200
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 500,
+        "quantity_max": 1200
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.6,
+        "quantity_min": 20,
+        "quantity_max": 40
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.5,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ]
+  },
+  "corrupted_druid": {
+    "name": "corrupted_druid",
+    "display_name": "Corrupted Druid",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 10,
+      "strength_level": 9,
+      "defense_level": 8,
+      "attack_bonus": 18,
+      "strength_bonus": 16
+    },
+    "defensive_stats": {
+      "attack_defense": 20,
+      "strength_defense": 18,
+      "ranged_defense": 16,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 195
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 15,
+        "quantity_max": 55
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "herb",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "corrupted_mage": {
+    "name": "corrupted_mage",
+    "display_name": "Corrupted Mage",
+    "hp": 95,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 18,
+      "defense_level": 15,
+      "attack_bonus": 48,
+      "strength_bonus": 40
+    },
+    "defensive_stats": {
+      "attack_defense": 30,
+      "strength_defense": 28,
+      "ranged_defense": 25,
+      "magic_defense": 80
+    },
+    "xp_drops": {
+      "combat": 430
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 70,
+        "quantity_max": 200
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.4,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.35,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "magic_log",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "dark_wizard": {
+    "name": "dark_wizard",
+    "display_name": "Dark Wizard",
+    "hp": 40,
+    "combat_stats": {
+      "attack_level": 8,
+      "strength_level": 7,
+      "defense_level": 4,
+      "attack_bonus": 12,
+      "strength_bonus": 11
+    },
+    "defensive_stats": {
+      "attack_defense": 8,
+      "strength_defense": 8,
+      "ranged_defense": 10,
+      "magic_defense": 20
+    },
+    "xp_drops": {
+      "combat": 195
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 30,
+        "quantity_max": 70
+      },
+      {
+        "item": "basic_staff",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "apprentice_staff",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "magic_bean",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "demon": {
+    "name": "demon",
+    "display_name": "Lesser Demon",
+    "hp": 110,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 24,
+      "defense_level": 18,
+      "attack_bonus": 42,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 40,
+      "strength_defense": 40,
+      "ranged_defense": 35,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 540
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 150,
+        "quantity_max": 300
+      },
+      {
+        "item": "adamantite_sword",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "demon_horn",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "adamantite_square_shield",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ]
+  },
+  "dread_dullahan": {
+    "name": "dread_dullahan",
+    "display_name": "Dread Dullahan",
+    "hp": 500,
+    "combat_stats": {
+      "attack_level": 60,
+      "strength_level": 62,
+      "defense_level": 55,
+      "attack_bonus": 110,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 105,
+      "strength_defense": 100,
+      "ranged_defense": 75,
+      "magic_defense": 115
+    },
+    "xp_drops": {
+      "combat": 3600
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 2
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 900,
+        "quantity_max": 2000
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.6,
+        "quantity_min": 25,
+        "quantity_max": 45
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.35,
+        "quantity_min": 8,
+        "quantity_max": 15
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "diamond",
+        "chance": 0.12,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "ember_hound": {
+    "name": "ember_hound",
+    "display_name": "Ember Hound",
+    "hp": 90,
+    "combat_stats": {
+      "attack_level": 26,
+      "strength_level": 24,
+      "defense_level": 20,
+      "attack_bonus": 46,
+      "strength_bonus": 44
+    },
+    "defensive_stats": {
+      "attack_defense": 40,
+      "strength_defense": 38,
+      "ranged_defense": 30,
+      "magic_defense": 55
+    },
+    "xp_drops": {
+      "combat": 560
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 120,
+        "quantity_max": 280
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.5,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 6
+      }
+    ]
+  },
+  "eternal_sentinel": {
+    "name": "eternal_sentinel",
+    "display_name": "Eternal Sentinel",
+    "hp": 400,
+    "combat_stats": {
+      "attack_level": 38,
+      "strength_level": 40,
+      "defense_level": 48,
+      "attack_bonus": 105,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 130,
+      "strength_defense": 120,
+      "ranged_defense": 100,
+      "magic_defense": 90
+    },
+    "xp_drops": {
+      "combat": 2800
+    },
+    "always_drops": [
+      {
+        "item": "runite_ore",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 1000,
+        "quantity_max": 2500
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.45,
+        "quantity_min": 4,
+        "quantity_max": 10
+      },
+      {
+        "item": "adamantite_platebody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "diamond",
+        "chance": 0.015,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "forest_spirit": {
+    "name": "forest_spirit",
+    "display_name": "Forest Spirit",
+    "hp": 60,
+    "combat_stats": {
+      "attack_level": 12,
+      "strength_level": 11,
+      "defense_level": 9,
+      "attack_bonus": 22,
+      "strength_bonus": 20
+    },
+    "defensive_stats": {
+      "attack_defense": 22,
+      "strength_defense": 20,
+      "ranged_defense": 26,
+      "magic_defense": 50
+    },
+    "xp_drops": {
+      "combat": 215
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 18,
+        "quantity_max": 55
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "oak_log",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 4
+      }
+    ],
+    "always_drops": []
+  },
+  "forge_demon": {
+    "name": "forge_demon",
+    "display_name": "Forge Demon",
+    "hp": 105,
+    "combat_stats": {
+      "attack_level": 25,
+      "strength_level": 24,
+      "defense_level": 18,
+      "attack_bonus": 52,
+      "strength_bonus": 50
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 40,
+      "ranged_defense": 35,
+      "magic_defense": 65
+    },
+    "xp_drops": {
+      "combat": 490
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 100,
+        "quantity_max": 250
+      },
+      {
+        "item": "coal",
+        "chance": 0.6,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "mithril_bar",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.4,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "adamantite_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [],
+    "tags": [
+      "demon"
+    ]
+  },
+  "goblin": {
+    "name": "goblin",
+    "display_name": "Goblin",
+    "hp": 20,
+    "combat_stats": {
+      "attack_level": 2,
+      "strength_level": 2,
+      "defense_level": 1,
+      "attack_bonus": 2,
+      "strength_bonus": 2
+    },
+    "defensive_stats": {
+      "attack_defense": 5,
+      "strength_defense": 5,
+      "ranged_defense": 3,
+      "magic_defense": 2
+    },
+    "xp_drops": {
+      "combat": 60
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "goblin_mail",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_med_helmet",
+        "chance": 0.06,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "grave_ghoul": {
+    "name": "grave_ghoul",
+    "display_name": "Grave Ghoul",
+    "hp": 105,
+    "combat_stats": {
+      "attack_level": 29,
+      "strength_level": 27,
+      "defense_level": 22,
+      "attack_bonus": 50,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 42,
+      "ranged_defense": 32,
+      "magic_defense": 58
+    },
+    "xp_drops": {
+      "combat": 640
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 140,
+        "quantity_max": 300
+      },
+      {
+        "item": "big_bones",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "mithril_ore",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 6
+      }
+    ]
+  },
+  "husk_horror": {
+    "name": "husk_horror",
+    "display_name": "Husk Horror",
+    "hp": 150,
+    "combat_stats": {
+      "attack_level": 33,
+      "strength_level": 34,
+      "defense_level": 26,
+      "attack_bonus": 58,
+      "strength_bonus": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 50,
+      "ranged_defense": 38,
+      "magic_defense": 62
+    },
+    "xp_drops": {
+      "combat": 900
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 200,
+        "quantity_max": 420
+      },
+      {
+        "item": "pumpkin",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "golden_wheat",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "maple_log",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      }
+    ]
+  },
+  "lava_wraith": {
+    "name": "lava_wraith",
+    "display_name": "Lava Wraith",
+    "hp": 380,
+    "combat_stats": {
+      "attack_level": 80,
+      "strength_level": 70,
+      "attack_bonus": 255,
+      "strength_bonus": 155,
+      "defense_level": 80
+    },
+    "defensive_stats": {
+      "attack_defense": 195,
+      "strength_defense": 195,
+      "ranged_defense": 195,
+      "magic_defense": 195
+    },
+    "xp_drops": {
+      "combat": 3600
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.8,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.6,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "elder_ruby",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 2600,
+        "quantity_max": 4200
+      },
+      {
+        "item": "magma_salamander",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "cinder_hawk",
+        "chance": 0.0008,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "orc_warrior": {
+    "name": "orc_warrior",
+    "display_name": "Orc Warrior",
+    "hp": 65,
+    "combat_stats": {
+      "attack_level": 12,
+      "strength_level": 12,
+      "defense_level": 10,
+      "attack_bonus": 20,
+      "strength_bonus": 22
+    },
+    "defensive_stats": {
+      "attack_defense": 25,
+      "strength_defense": 25,
+      "ranged_defense": 18,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 270
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.8,
+        "quantity_min": 60,
+        "quantity_max": 120
+      },
+      {
+        "item": "steel_scimitar",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "oak_bow",
+        "chance": 0.18,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coal",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "steel_chainbody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "giant_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "shade_stalker": {
+    "name": "shade_stalker",
+    "display_name": "Shade Stalker",
+    "hp": 170,
+    "combat_stats": {
+      "attack_level": 42,
+      "strength_level": 40,
+      "defense_level": 34,
+      "attack_bonus": 70,
+      "strength_bonus": 68
+    },
+    "defensive_stats": {
+      "attack_defense": 60,
+      "strength_defense": 58,
+      "ranged_defense": 45,
+      "magic_defense": 75
+    },
+    "xp_drops": {
+      "combat": 1150
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 300,
+        "quantity_max": 650
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.45,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ]
+  },
+  "shadow_assassin": {
+    "name": "shadow_assassin",
+    "display_name": "Shadow Assassin",
+    "hp": 160,
+    "combat_stats": {
+      "attack_level": 24,
+      "strength_level": 26,
+      "defense_level": 14,
+      "attack_bonus": 58,
+      "strength_bonus": 65
+    },
+    "defensive_stats": {
+      "attack_defense": 42,
+      "strength_defense": 38,
+      "ranged_defense": 35,
+      "magic_defense": 30
+    },
+    "xp_drops": {
+      "combat": 900
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 200,
+        "quantity_max": 600
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "ruby",
+        "chance": 0.06,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "shadow_beast": {
+    "name": "shadow_beast",
+    "display_name": "Shadow Beast",
+    "hp": 115,
+    "combat_stats": {
+      "attack_level": 24,
+      "strength_level": 26,
+      "defense_level": 18,
+      "attack_bonus": 50,
+      "strength_bonus": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 42,
+      "strength_defense": 40,
+      "ranged_defense": 38,
+      "magic_defense": 65
+    },
+    "xp_drops": {
+      "combat": 510
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 90,
+        "quantity_max": 240
+      },
+      {
+        "item": "magic_log",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "shadow_silk",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": []
+  },
+  "skeleton": {
+    "name": "skeleton",
+    "display_name": "Skeleton",
+    "hp": 30,
+    "combat_stats": {
+      "attack_level": 4,
+      "strength_level": 3,
+      "defense_level": 3,
+      "attack_bonus": 5,
+      "strength_bonus": 4
+    },
+    "defensive_stats": {
+      "attack_defense": 8,
+      "strength_defense": 8,
+      "ranged_defense": 6,
+      "magic_defense": 4
+    },
+    "xp_drops": {
+      "combat": 105
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 30
+      },
+      {
+        "item": "iron_sword",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "bronze_boots",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "spider": {
+    "name": "spider",
+    "display_name": "Giant Spider",
+    "hp": 25,
+    "combat_stats": {
+      "attack_level": 3,
+      "strength_level": 4,
+      "defense_level": 2,
+      "attack_bonus": 4,
+      "strength_bonus": 5
+    },
+    "defensive_stats": {
+      "attack_defense": 6,
+      "strength_defense": 6,
+      "ranged_defense": 8,
+      "magic_defense": 4
+    },
+    "xp_drops": {
+      "combat": 90
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.45,
+        "quantity_min": 8,
+        "quantity_max": 20
+      },
+      {
+        "item": "spider_silk",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "spider_fang",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "sun_wisp": {
+    "name": "sun_wisp",
+    "display_name": "Sun Wisp",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 20,
+      "strength_level": 18,
+      "defense_level": 14,
+      "attack_bonus": 34,
+      "strength_bonus": 30
+    },
+    "defensive_stats": {
+      "attack_defense": 20,
+      "strength_defense": 20,
+      "ranged_defense": 15,
+      "magic_defense": 40
+    },
+    "xp_drops": {
+      "combat": 380
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 60,
+        "quantity_max": 150
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.4,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "coal",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ]
+  },
+  "twisted_treant": {
+    "name": "twisted_treant",
+    "display_name": "Twisted Treant",
+    "hp": 135,
+    "combat_stats": {
+      "attack_level": 25,
+      "strength_level": 30,
+      "defense_level": 22,
+      "attack_bonus": 52,
+      "strength_bonus": 60
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 60,
+      "ranged_defense": 45,
+      "magic_defense": 25
+    },
+    "xp_drops": {
+      "combat": 580
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 100,
+        "quantity_max": 280
+      },
+      {
+        "item": "magic_log",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "mahogany_log",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "yew_log",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 5
+      }
+    ],
+    "always_drops": []
+  },
+  "vine_beast": {
+    "name": "vine_beast",
+    "display_name": "Vine Beast",
+    "hp": 70,
+    "combat_stats": {
+      "attack_level": 13,
+      "strength_level": 15,
+      "defense_level": 10,
+      "attack_bonus": 24,
+      "strength_bonus": 28
+    },
+    "defensive_stats": {
+      "attack_defense": 28,
+      "strength_defense": 32,
+      "ranged_defense": 22,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 245
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 20,
+        "quantity_max": 60
+      },
+      {
+        "item": "log",
+        "chance": 0.45,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "oak_log",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": []
+  },
+  "void_archon": {
+    "name": "void_archon",
+    "display_name": "Void Archon",
+    "hp": 320,
+    "combat_stats": {
+      "attack_level": 45,
+      "strength_level": 35,
+      "defense_level": 28,
+      "attack_bonus": 120,
+      "strength_bonus": 80
+    },
+    "defensive_stats": {
+      "attack_defense": 80,
+      "strength_defense": 70,
+      "ranged_defense": 100,
+      "magic_defense": 100
+    },
+    "xp_drops": {
+      "combat": 2600
+    },
+    "always_drops": [
+      {
+        "item": "death_rune",
+        "quantity": 5
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 700,
+        "quantity_max": 1800
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.55,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.45,
+        "quantity_min": 5,
+        "quantity_max": 10
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "amulet_of_fury",
+        "chance": 0.003,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "void_guardian": {
+    "name": "void_guardian",
+    "display_name": "Void Guardian",
+    "hp": 110,
+    "combat_stats": {
+      "attack_level": 24,
+      "strength_level": 22,
+      "defense_level": 24,
+      "attack_bonus": 50,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 50,
+      "ranged_defense": 45,
+      "magic_defense": 70
+    },
+    "xp_drops": {
+      "combat": 530
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 100,
+        "quantity_max": 280
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "runite_plateskirt",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": []
+  },
+  "void_stalker": {
+    "name": "void_stalker",
+    "display_name": "Void Stalker",
+    "hp": 200,
+    "combat_stats": {
+      "attack_level": 30,
+      "strength_level": 32,
+      "defense_level": 22,
+      "attack_bonus": 88,
+      "strength_bonus": 95
+    },
+    "defensive_stats": {
+      "attack_defense": 65,
+      "strength_defense": 60,
+      "ranged_defense": 55,
+      "magic_defense": 70
+    },
+    "xp_drops": {
+      "combat": 1200
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 400,
+        "quantity_max": 900
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "diamond",
+        "chance": 0.012,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "wild_monkey": {
+    "name": "wild_monkey",
+    "display_name": "Wild Monkey",
+    "hp": 18,
+    "combat_stats": {
+      "attack_level": 3,
+      "strength_level": 2,
+      "defense_level": 2,
+      "attack_bonus": 3,
+      "strength_bonus": 2
+    },
+    "defensive_stats": {
+      "attack_defense": 4,
+      "strength_defense": 4,
+      "ranged_defense": 6,
+      "magic_defense": 2
+    },
+    "xp_drops": {
+      "combat": 54
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 12
+      },
+      {
+        "item": "raw_meat",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "will_o_wisp": {
+    "name": "will_o_wisp",
+    "display_name": "Will-o'-Wisp",
+    "hp": 65,
+    "combat_stats": {
+      "attack_level": 23,
+      "strength_level": 20,
+      "defense_level": 16,
+      "attack_bonus": 38,
+      "strength_bonus": 34
+    },
+    "defensive_stats": {
+      "attack_defense": 22,
+      "strength_defense": 22,
+      "ranged_defense": 18,
+      "magic_defense": 50
+    },
+    "xp_drops": {
+      "combat": 430
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 70,
+        "quantity_max": 160
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.35,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.4,
+        "quantity_min": 8,
+        "quantity_max": 18
+      }
+    ]
+  },
+  "zombie": {
+    "name": "zombie",
+    "display_name": "Zombie",
+    "hp": 35,
+    "combat_stats": {
+      "attack_level": 5,
+      "strength_level": 5,
+      "defense_level": 2,
+      "attack_bonus": 6,
+      "strength_bonus": 7
+    },
+    "defensive_stats": {
+      "attack_defense": 6,
+      "strength_defense": 6,
+      "ranged_defense": 5,
+      "magic_defense": 3
+    },
+    "xp_drops": {
+      "combat": 120
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 15,
+        "quantity_max": 40
+      },
+      {
+        "item": "iron_scimitar",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "rotten_flesh",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "bronze_plateskirt",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_plateskirt",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

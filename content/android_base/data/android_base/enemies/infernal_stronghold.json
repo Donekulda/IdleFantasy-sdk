@@ -1,0 +1,138 @@
+{
+  "hellhound": {
+    "name": "hellhound",
+    "display_name": "Hellhound",
+    "hp": 80,
+    "combat_stats": {
+      "attack_level": 18,
+      "strength_level": 20,
+      "defense_level": 12,
+      "attack_bonus": 32,
+      "strength_bonus": 38
+    },
+    "defensive_stats": {
+      "attack_defense": 28,
+      "strength_defense": 28,
+      "ranged_defense": 25,
+      "magic_defense": 35
+    },
+    "xp_drops": {
+      "combat": 420
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 100,
+        "quantity_max": 200
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "hellhound_fang",
+        "chance": 0.35,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mithril_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "adamantite_boots",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "hellhound_hide",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "giant_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "fire_giant": {
+    "name": "fire_giant",
+    "display_name": "Fire Giant",
+    "hp": 160,
+    "combat_stats": {
+      "attack_level": 25,
+      "strength_level": 25,
+      "defense_level": 20,
+      "attack_bonus": 65,
+      "strength_bonus": 75
+    },
+    "defensive_stats": {
+      "attack_defense": 65,
+      "strength_defense": 60,
+      "ranged_defense": 45,
+      "magic_defense": 30
+    },
+    "xp_drops": {
+      "combat": 870
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 400,
+        "quantity_max": 800
+      },
+      {
+        "item": "coal",
+        "chance": 0.6,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.8,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "adamantite_med_helmet",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "runite_square_shield",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "fire_rune",
+        "quantity": 2
+      }
+    ]
+  }
+}

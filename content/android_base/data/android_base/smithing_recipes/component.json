@@ -1,0 +1,112 @@
+{
+  "bronze_arrow_tip": {
+    "type": "component",
+    "display_name": "Bronze Arrow Tips",
+    "level_required": 1,
+    "materials": {
+      "bronze_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 6,
+    "time_per_item": 60
+  },
+  "iron_arrow_tip": {
+    "type": "component",
+    "display_name": "Iron Arrow Tips",
+    "level_required": 20,
+    "materials": {
+      "iron_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 13,
+    "time_per_item": 60
+  },
+  "steel_arrow_tip": {
+    "type": "component",
+    "display_name": "Steel Arrow Tips",
+    "level_required": 35,
+    "materials": {
+      "steel_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 20,
+    "time_per_item": 60
+  },
+  "mithril_arrow_tip": {
+    "type": "component",
+    "display_name": "Mithril Arrow Tips",
+    "level_required": 55,
+    "materials": {
+      "mithril_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 28.0,
+    "time_per_item": 60
+  },
+  "adamantite_arrow_tip": {
+    "type": "component",
+    "display_name": "Adamantite Arrow Tips",
+    "level_required": 75,
+    "materials": {
+      "adamantite_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 36.0,
+    "time_per_item": 60
+  },
+  "runite_arrow_tip": {
+    "type": "component",
+    "display_name": "Runite Arrow Tips",
+    "level_required": 90,
+    "materials": {
+      "runite_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 45.0,
+    "time_per_item": 60
+  },
+  "iron_nail": {
+    "type": "component",
+    "display_name": "Iron Nails",
+    "level_required": 5,
+    "materials": {
+      "iron_bar": 1
+    },
+    "output_quantity": 15,
+    "xp_per_item": 5.0,
+    "time_per_item": 60
+  },
+  "steel_nail": {
+    "type": "component",
+    "display_name": "Steel Nails",
+    "level_required": 30,
+    "materials": {
+      "steel_bar": 1
+    },
+    "output_quantity": 20,
+    "xp_per_item": 12.0,
+    "time_per_item": 60
+  },
+  "mithril_nail": {
+    "type": "component",
+    "display_name": "Mithril Nails",
+    "level_required": 55,
+    "materials": {
+      "mithril_bar": 1
+    },
+    "output_quantity": 25,
+    "xp_per_item": 25.0,
+    "time_per_item": 60
+  },
+  "runite_nail": {
+    "type": "component",
+    "display_name": "Runite Nails",
+    "level_required": 85,
+    "materials": {
+      "runite_bar": 1
+    },
+    "output_quantity": 30,
+    "xp_per_item": 45.0,
+    "time_per_item": 60
+  }
+}

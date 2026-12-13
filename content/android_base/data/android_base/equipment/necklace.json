@@ -1,0 +1,340 @@
+{
+  "silver_necklace": {
+    "name": "silver_necklace",
+    "display_name": "Silver Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A simple silver necklace.",
+    "attack_bonus": 2,
+    "strength_bonus": 1,
+    "defense_bonus": 1,
+    "requirements": {}
+  },
+  "silver_sapphire_necklace": {
+    "name": "silver_sapphire_necklace",
+    "display_name": "Silver Sapphire Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "A silver necklace with a sapphire. Enhances magic.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 6,
+    "magic_damage_bonus": 3,
+    "requirements": {}
+  },
+  "silver_emerald_necklace": {
+    "name": "silver_emerald_necklace",
+    "display_name": "Silver Emerald Necklace",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "A silver necklace with an emerald. Enhances ranged.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "ranged_attack_bonus": 7,
+    "ranged_strength_bonus": 3,
+    "requirements": {}
+  },
+  "silver_ruby_necklace": {
+    "name": "silver_ruby_necklace",
+    "display_name": "Silver Ruby Necklace",
+    "slot": "necklace",
+    "combat_style": "attack",
+    "description": "A silver necklace with a ruby. Enhances melee.",
+    "attack_bonus": 6,
+    "strength_bonus": 4,
+    "defense_bonus": 3,
+    "requirements": {}
+  },
+  "silver_diamond_necklace": {
+    "name": "silver_diamond_necklace",
+    "display_name": "Silver Diamond Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A silver necklace with a diamond. Balanced combat.",
+    "attack_bonus": 4,
+    "strength_bonus": 4,
+    "defense_bonus": 7,
+    "requirements": {}
+  },
+  "gold_necklace": {
+    "name": "gold_necklace",
+    "display_name": "Gold Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A gold necklace.",
+    "attack_bonus": 3,
+    "strength_bonus": 2,
+    "defense_bonus": 2,
+    "requirements": {}
+  },
+  "gold_sapphire_necklace": {
+    "name": "gold_sapphire_necklace",
+    "display_name": "Gold Sapphire Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "A gold necklace with a sapphire. Enhances magic.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "magic_attack_bonus": 9,
+    "magic_damage_bonus": 4,
+    "requirements": {}
+  },
+  "gold_emerald_necklace": {
+    "name": "gold_emerald_necklace",
+    "display_name": "Gold Emerald Necklace",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "A gold necklace with an emerald. Enhances ranged.",
+    "attack_bonus": 4,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "requirements": {}
+  },
+  "gold_ruby_necklace": {
+    "name": "gold_ruby_necklace",
+    "display_name": "Gold Ruby Necklace",
+    "slot": "necklace",
+    "combat_style": "attack",
+    "description": "A gold necklace with a ruby. Enhances melee.",
+    "attack_bonus": 11,
+    "strength_bonus": 5,
+    "defense_bonus": 4,
+    "requirements": {}
+  },
+  "gold_diamond_necklace": {
+    "name": "gold_diamond_necklace",
+    "display_name": "Gold Diamond Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A gold necklace with a diamond. Provides balanced bonuses.",
+    "attack_bonus": 6,
+    "strength_bonus": 5,
+    "defense_bonus": 8,
+    "requirements": {}
+  },
+  "platinum_necklace": {
+    "name": "platinum_necklace",
+    "display_name": "Platinum Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A platinum necklace.",
+    "attack_bonus": 4,
+    "strength_bonus": 3,
+    "defense_bonus": 3,
+    "requirements": {}
+  },
+  "platinum_sapphire_necklace": {
+    "name": "platinum_sapphire_necklace",
+    "display_name": "Platinum Sapphire Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "A platinum necklace with a sapphire. Enhances magic.",
+    "attack_bonus": 4,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 12,
+    "magic_damage_bonus": 5,
+    "requirements": {}
+  },
+  "platinum_emerald_necklace": {
+    "name": "platinum_emerald_necklace",
+    "display_name": "Platinum Emerald Necklace",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "A platinum necklace with an emerald. Enhances ranged.",
+    "attack_bonus": 5,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "ranged_attack_bonus": 13,
+    "ranged_strength_bonus": 5,
+    "requirements": {}
+  },
+  "platinum_ruby_necklace": {
+    "name": "platinum_ruby_necklace",
+    "display_name": "Platinum Ruby Necklace",
+    "slot": "necklace",
+    "combat_style": "attack",
+    "description": "A platinum necklace with a ruby. Enhances melee.",
+    "attack_bonus": 14,
+    "strength_bonus": 6,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "platinum_diamond_necklace": {
+    "name": "platinum_diamond_necklace",
+    "display_name": "Platinum Diamond Necklace",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A platinum necklace with a diamond. Provides excellent balanced bonuses.",
+    "attack_bonus": 8,
+    "strength_bonus": 6,
+    "defense_bonus": 10,
+    "requirements": {}
+  },
+  "tricksters_amulet": {
+    "name": "tricksters_amulet",
+    "display_name": "Trickster's Amulet",
+    "slot": "necklace",
+    "description": "A lucky charm worn by carnival performers. Grants a small combat edge.",
+    "attack_bonus": 5,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "amulet_of_strength": {
+    "name": "amulet_of_strength",
+    "display_name": "Amulet of Strength",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "Increases melee strength bonus.",
+    "attack_bonus": 6,
+    "strength_bonus": 10,
+    "defense_bonus": 2,
+    "requirements": {}
+  },
+  "tower_amulet": {
+    "name": "tower_amulet",
+    "display_name": "Tower Amulet",
+    "slot": "necklace",
+    "description": "An amulet pulsing with the tower's ancient power.",
+    "attack_bonus": 15,
+    "strength_bonus": 15,
+    "defense_bonus": 10,
+    "requirements": {
+      "attack": 50
+    },
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "magic_attack_bonus": 10,
+    "magic_damage_bonus": 3
+  },
+  "amulet_of_fury": {
+    "name": "amulet_of_fury",
+    "display_name": "Amulet of Fury",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A powerful amulet granting bonuses to all combat styles.",
+    "attack_bonus": 12,
+    "strength_bonus": 12,
+    "defense_bonus": 12,
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "magic_attack_bonus": 10,
+    "magic_damage_bonus": 4,
+    "requirements": {
+      "attack": 60,
+      "defense": 50
+    }
+  },
+  "dragon_amulet": {
+    "name": "dragon_amulet",
+    "display_name": "Dragon Amulet",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A powerful amulet forged from dragon scales. Enhances all combat styles.",
+    "attack_bonus": 14,
+    "strength_bonus": 15,
+    "defense_bonus": 10,
+    "ranged_attack_bonus": 6,
+    "ranged_strength_bonus": 2,
+    "magic_attack_bonus": 6,
+    "magic_damage_bonus": 2,
+    "requirements": {
+      "attack": 70
+    }
+  },
+  "flame_heart_amulet": {
+    "name": "flame_heart_amulet",
+    "display_name": "Flame Heart Amulet",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "The crystallized heart of an ancient flame demon. Radiates immense power.",
+    "attack_bonus": 20,
+    "strength_bonus": 25,
+    "defense_bonus": 15,
+    "magic_attack_bonus": 30,
+    "requirements": {
+      "attack": 75,
+      "magic": 75
+    }
+  },
+  "necklace_of_anguish": {
+    "name": "necklace_of_anguish",
+    "display_name": "Necklace of Anguish",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "Provides exceptional ranged attack bonuses.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "ranged_attack_bonus": 22,
+    "ranged_strength_bonus": 8,
+    "requirements": {
+      "ranged": 75
+    }
+  },
+  "tormented_necklace": {
+    "name": "tormented_necklace",
+    "display_name": "Tormented Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "Provides exceptional magic bonuses.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 20,
+    "magic_damage_bonus": 8,
+    "requirements": {
+      "magic": 75
+    }
+  },
+  "amulet_of_the_void": {
+    "name": "amulet_of_the_void",
+    "display_name": "Amulet of the Void",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "A pendant of pure void essence. Enhances all combat stats of the wearer.",
+    "attack_bonus": 24,
+    "strength_bonus": 28,
+    "defense_bonus": 20,
+    "ranged_attack_bonus": 24,
+    "ranged_strength_bonus": 10,
+    "magic_attack_bonus": 32,
+    "magic_damage_bonus": 12,
+    "requirements": {
+      "attack": 80,
+      "defense": 80
+    }
+  },
+  "amulet_of_the_kraken": {
+    "name": "amulet_of_the_kraken",
+    "display_name": "Amulet of the Kraken",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "A dark amulet pulsing with the Kraken's magical energy.",
+    "attack_bonus": 4,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "magic_attack_bonus": 24,
+    "magic_damage_bonus": 10,
+    "requirements": {
+      "magic": 80
+    }
+  },
+  "elder_amulet": {
+    "name": "elder_amulet",
+    "display_name": "Elder Amulet",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "Amulet holding a shard of an Elder sigil.",
+    "attack_bonus": 15,
+    "strength_bonus": 20,
+    "defense_bonus": 30,
+    "requirements": {}
+  }
+}

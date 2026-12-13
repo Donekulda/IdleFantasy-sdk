@@ -1,0 +1,13 @@
+{
+  "ancient_signet": {
+    "name": "ancient_signet",
+    "display_name": "Ancient Signet",
+    "slot": "signet",
+    "combat_style": null,
+    "description": "A sigil-etched signet ring pried from the Last Elder's chamber. It hums.",
+    "attack_bonus": 25,
+    "strength_bonus": 30,
+    "defense_bonus": 25,
+    "requirements": {}
+  }
+}

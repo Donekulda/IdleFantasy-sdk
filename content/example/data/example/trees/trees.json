@@ -1,0 +1,18 @@
+{
+  "abyssal_tree": {
+    "display_name": "Abyssal Tree",
+    "log_name": "abyssal_log",
+    "log_display_name": "Abyssal Log",
+    "level_required": 60,
+    "xp_per_log": 600,
+    "time_per_log": 1
+  },
+  "coastal_pine": {
+    "display_name": "Coastal Pine",
+    "log_name": "coastal_pine_log",
+    "log_display_name": "Coastal Pine Log",
+    "level_required": 1,
+    "xp_per_log": 135,
+    "time_per_log": 1
+  }
+}

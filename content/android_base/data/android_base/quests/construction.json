@@ -1,0 +1,122 @@
+{
+  "construction_1": {
+    "id": "construction_1",
+    "name": "Construction I",
+    "skill": "construction",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "wooden_rack",
+    "amount": 50,
+    "description": "Build 50 Wooden Racks",
+    "rewards": {
+      "coins": 2000,
+      "xp": 3000
+    }
+  },
+  "construction_2": {
+    "id": "construction_2",
+    "name": "Construction II",
+    "skill": "construction",
+    "tier": 2,
+    "requires_previous": "construction_1",
+    "type": "craft",
+    "target": "oak_table",
+    "amount": 50,
+    "description": "Build 50 Oak Tables",
+    "rewards": {
+      "coins": 8000,
+      "xp": 12000
+    }
+  },
+  "construction_3": {
+    "id": "construction_3",
+    "name": "Construction III",
+    "skill": "construction",
+    "tier": 3,
+    "requires_previous": "construction_2",
+    "type": "craft",
+    "target": "willow_cabinet",
+    "amount": 50,
+    "description": "Build 50 Willow Cabinets",
+    "rewards": {
+      "coins": 20000,
+      "xp": 35000
+    }
+  },
+  "construction_4": {
+    "id": "construction_4",
+    "name": "Construction IV",
+    "skill": "construction",
+    "tier": 4,
+    "requires_previous": "construction_3",
+    "type": "craft",
+    "target": "maple_dresser",
+    "amount": 50,
+    "description": "Build 50 Maple Dressers",
+    "rewards": {
+      "coins": 45000,
+      "xp": 80000
+    }
+  },
+  "construction_5": {
+    "id": "construction_5",
+    "name": "Construction V",
+    "skill": "construction",
+    "tier": 5,
+    "requires_previous": "construction_4",
+    "type": "craft",
+    "target": "magic_throne",
+    "amount": 25,
+    "description": "Build 25 Magic Thrones",
+    "rewards": {
+      "coins": 100000,
+      "xp": 200000
+    }
+  },
+  "construction_upgrade_inn": {
+    "id": "construction_upgrade_inn",
+    "name": "Renovate the Inn",
+    "skill": "construction",
+    "tier": 2,
+    "requires_previous": "construction_1",
+    "type": "upgrade_building",
+    "target": "inn",
+    "amount": 1,
+    "description": "Upgrade the Inn at least once",
+    "rewards": {
+      "coins": 5000,
+      "xp": 5000
+    }
+  },
+  "construction_upgrade_guild": {
+    "id": "construction_upgrade_guild",
+    "name": "Expand the Guild Hall",
+    "skill": "construction",
+    "tier": 2,
+    "requires_previous": "construction_1",
+    "type": "upgrade_building",
+    "target": "guild_hall",
+    "amount": 1,
+    "description": "Upgrade the Guild Hall at least once",
+    "rewards": {
+      "coins": 8000,
+      "xp": 8000
+    }
+  },
+  "construction_upgrade_church": {
+    "id": "construction_upgrade_church",
+    "name": "Restore the Church",
+    "skill": "construction",
+    "tier": 2,
+    "requires_previous": "construction_1",
+    "type": "upgrade_building",
+    "target": "church",
+    "amount": 1,
+    "description": "Upgrade the Church at least once",
+    "rewards": {
+      "coins": 10000,
+      "xp": 10000
+    }
+  }
+}

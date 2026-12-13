@@ -1,0 +1,39 @@
+{
+  "bronze_plateskirt": {
+    "name": "bronze_plateskirt",
+    "display_name": "Bronze Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A bronze plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 10,
+    "requirements": {}
+  },
+  "iron_plateskirt": {
+    "name": "iron_plateskirt",
+    "display_name": "Iron Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A iron plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 18,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "runite_plateskirt": {
+    "name": "runite_plateskirt",
+    "display_name": "Runite Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A runite plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 75,
+    "requirements": {
+      "defense": 50
+    }
+  }
+}

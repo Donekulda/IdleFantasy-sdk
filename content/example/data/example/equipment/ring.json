@@ -1,0 +1,54 @@
+{
+  "gold_ruby_ring": {
+    "name": "gold_ruby_ring",
+    "display_name": "Gold Ruby Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A gold ring with a ruby. Enhances melee.",
+    "attack_bonus": 8,
+    "strength_bonus": 4,
+    "defense_bonus": 3,
+    "requirements": {}
+  },
+  "kraken_tentacle": {
+    "name": "kraken_tentacle",
+    "display_name": "Kraken Tentacle",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A coiling tentacle ring that channels the Kraken's arcane power.",
+    "attack_bonus": 2,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 18,
+    "magic_damage_bonus": 6,
+    "requirements": {
+      "magic": 80
+    }
+  },
+  "sunstone_ring": {
+    "name": "sunstone_ring",
+    "display_name": "Sunstone Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A ring set with a shard of solstice sunlight. Warm to the touch, even in winter.",
+    "attack_bonus": 10,
+    "strength_bonus": 6,
+    "defense_bonus": 6,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "wraithbone_ring": {
+    "name": "wraithbone_ring",
+    "display_name": "Wraithbone Ring",
+    "slot": "ring",
+    "combat_style": null,
+    "description": "A pale ring carved from wight bone during the Gloomharvest. Steadies the hand and the heart.",
+    "attack_bonus": 8,
+    "strength_bonus": 8,
+    "defense_bonus": 8,
+    "requirements": {
+      "defense": 40
+    }
+  }
+}

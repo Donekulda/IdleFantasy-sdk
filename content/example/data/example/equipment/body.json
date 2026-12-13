@@ -1,0 +1,65 @@
+{
+  "adamantite_chainbody": {
+    "name": "adamantite_chainbody",
+    "display_name": "Adamantite Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A adamantite chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 44,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "adamantite_platebody": {
+    "name": "adamantite_platebody",
+    "display_name": "Adamantite Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A adamantite platebody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 66,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "bronze_chainbody": {
+    "name": "bronze_chainbody",
+    "display_name": "Bronze Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A bronze chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 8,
+    "requirements": {}
+  },
+  "iron_chainbody": {
+    "name": "iron_chainbody",
+    "display_name": "Iron Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A iron chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 14,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "steel_chainbody": {
+    "name": "steel_chainbody",
+    "display_name": "Steel Chainbody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "A steel chainbody.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 22,
+    "requirements": {
+      "defense": 20
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "arrow_shaft": {
+    "item_name": "arrow_shaft",
+    "display_name": "Arrow Shaft",
+    "type": "component",
+    "level_required": 1,
+    "xp_per_item": 5,
+    "materials": {
+      "log": 1
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1
+  },
+  "magic_plank": {
+    "item_name": "magic_plank",
+    "display_name": "Magic Plank",
+    "type": "component",
+    "level_required": 75,
+    "xp_per_item": 175,
+    "materials": {
+      "magic_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  },
+  "maple_plank": {
+    "item_name": "maple_plank",
+    "display_name": "Maple Plank",
+    "type": "component",
+    "level_required": 45,
+    "xp_per_item": 90,
+    "materials": {
+      "maple_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  },
+  "maple_shortbow": {
+    "item_name": "maple_shortbow",
+    "display_name": "Maple Shortbow",
+    "type": "weapon",
+    "level_required": 50,
+    "xp_per_item": 50,
+    "materials": {
+      "maple_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1,
+    "combat_style": "ranged",
+    "attack_bonus": 29,
+    "strength_bonus": 0,
+    "requirements": {
+      "ranged": 30
+    }
+  },
+  "mithril_arrow": {
+    "item_name": "mithril_arrow",
+    "display_name": "Mithril Arrow",
+    "type": "ammunition",
+    "level_required": 45,
+    "xp_per_item": 8,
+    "materials": {
+      "arrow_shaft": 15,
+      "mithril_arrow_tip": 15
+    },
+    "output_quantity": 15,
+    "time_per_batch": 1,
+    "damage": 22,
+    "requirements": {}
+  },
+  "oak_plank": {
+    "item_name": "oak_plank",
+    "display_name": "Oak Plank",
+    "type": "component",
+    "level_required": 15,
+    "xp_per_item": 40,
+    "materials": {
+      "oak_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  },
+  "plank": {
+    "item_name": "plank",
+    "display_name": "Plank",
+    "type": "component",
+    "level_required": 1,
+    "xp_per_item": 20,
+    "materials": {
+      "log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  },
+  "willow_plank": {
+    "item_name": "willow_plank",
+    "display_name": "Willow Plank",
+    "type": "component",
+    "level_required": 30,
+    "xp_per_item": 60,
+    "materials": {
+      "willow_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  },
+  "yew_plank": {
+    "item_name": "yew_plank",
+    "display_name": "Yew Plank",
+    "type": "component",
+    "level_required": 60,
+    "xp_per_item": 130,
+    "materials": {
+      "yew_log": 1
+    },
+    "output_quantity": 1,
+    "time_per_batch": 1
+  }
+}

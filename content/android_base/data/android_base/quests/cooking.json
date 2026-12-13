@@ -1,0 +1,242 @@
+{
+  "cooking_fish_1": {
+    "id": "cooking_fish_1",
+    "name": "Cooking - Fish I",
+    "skill": "cooking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 500,
+    "description": "Cook 500 fish (any type)",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "cooking_fish_2": {
+    "id": "cooking_fish_2",
+    "name": "Cooking - Fish II",
+    "skill": "cooking",
+    "tier": 2,
+    "requires_previous": "cooking_fish_1",
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 750,
+    "description": "Cook 750 fish (any type)",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "cooking_fish_3": {
+    "id": "cooking_fish_3",
+    "name": "Cooking - Fish III",
+    "skill": "cooking",
+    "tier": 3,
+    "requires_previous": "cooking_fish_2",
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 1100,
+    "description": "Cook 1100 fish (any type)",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {}
+    }
+  },
+  "cooking_fish_4": {
+    "id": "cooking_fish_4",
+    "name": "Cooking - Fish IV",
+    "skill": "cooking",
+    "tier": 4,
+    "requires_previous": "cooking_fish_3",
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 1650,
+    "description": "Cook 1650 fish (any type)",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "cooking_fish_5": {
+    "id": "cooking_fish_5",
+    "name": "Cooking - Fish V",
+    "skill": "cooking",
+    "tier": 5,
+    "requires_previous": "cooking_fish_4",
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 2450,
+    "description": "Cook 2450 fish (any type)",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  },
+  "cooking_fish_6": {
+    "id": "cooking_fish_6",
+    "name": "Cooking - Fish VI",
+    "skill": "cooking",
+    "tier": 6,
+    "requires_previous": "cooking_fish_5",
+    "type": "craft_any",
+    "target": "any_fish",
+    "amount": 3650,
+    "description": "Cook 3650 fish (any type)",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  },
+  "cooking_beef_1": {
+    "id": "cooking_beef_1",
+    "name": "Cooking - Beef I",
+    "skill": "cooking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "cooked_beef",
+    "amount": 100,
+    "description": "Cook 100 Beef",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  },
+  "cooking_beef_2": {
+    "id": "cooking_beef_2",
+    "name": "Cooking - Beef II",
+    "skill": "cooking",
+    "tier": 2,
+    "requires_previous": "cooking_beef_1",
+    "type": "craft",
+    "target": "cooked_beef",
+    "amount": 250,
+    "description": "Cook 250 Beef",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "cooking_beef_3": {
+    "id": "cooking_beef_3",
+    "name": "Cooking - Beef III",
+    "skill": "cooking",
+    "tier": 3,
+    "requires_previous": "cooking_beef_2",
+    "type": "craft",
+    "target": "cooked_beef",
+    "amount": 500,
+    "description": "Cook 500 Beef",
+    "rewards": {
+      "coins": 2000,
+      "xp": 6000,
+      "items": {}
+    }
+  },
+  "cooking_chicken_1": {
+    "id": "cooking_chicken_1",
+    "name": "Cooking - Chicken I",
+    "skill": "cooking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "cooked_chicken",
+    "amount": 100,
+    "description": "Cook 100 Chicken",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  },
+  "cooking_chicken_2": {
+    "id": "cooking_chicken_2",
+    "name": "Cooking - Chicken II",
+    "skill": "cooking",
+    "tier": 2,
+    "requires_previous": "cooking_chicken_1",
+    "type": "craft",
+    "target": "cooked_chicken",
+    "amount": 250,
+    "description": "Cook 250 Chicken",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "cooking_chicken_3": {
+    "id": "cooking_chicken_3",
+    "name": "Cooking - Chicken III",
+    "skill": "cooking",
+    "tier": 3,
+    "requires_previous": "cooking_chicken_2",
+    "type": "craft",
+    "target": "cooked_chicken",
+    "amount": 500,
+    "description": "Cook 500 Chicken",
+    "rewards": {
+      "coins": 2000,
+      "xp": 6000,
+      "items": {}
+    }
+  },
+  "cooking_mutton_1": {
+    "id": "cooking_mutton_1",
+    "name": "Cooking - Mutton I",
+    "skill": "cooking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "cooked_mutton",
+    "amount": 100,
+    "description": "Cook 100 Mutton",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  },
+  "cooking_mutton_2": {
+    "id": "cooking_mutton_2",
+    "name": "Cooking - Mutton II",
+    "skill": "cooking",
+    "tier": 2,
+    "requires_previous": "cooking_mutton_1",
+    "type": "craft",
+    "target": "cooked_mutton",
+    "amount": 250,
+    "description": "Cook 250 Mutton",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "cooking_mutton_3": {
+    "id": "cooking_mutton_3",
+    "name": "Cooking - Mutton III",
+    "skill": "cooking",
+    "tier": 3,
+    "requires_previous": "cooking_mutton_2",
+    "type": "craft",
+    "target": "cooked_mutton",
+    "amount": 500,
+    "description": "Cook 500 Mutton",
+    "rewards": {
+      "coins": 2000,
+      "xp": 6000,
+      "items": {}
+    }
+  }
+}

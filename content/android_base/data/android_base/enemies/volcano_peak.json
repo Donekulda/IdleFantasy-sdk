@@ -1,0 +1,114 @@
+{
+  "ash_beast": {
+    "name": "ash_beast",
+    "display_name": "Ash Beast",
+    "hp": 340,
+    "combat_stats": {
+      "attack_level": 75,
+      "strength_level": 65,
+      "attack_bonus": 240,
+      "strength_bonus": 140,
+      "defense_level": 75
+    },
+    "defensive_stats": {
+      "attack_defense": 180,
+      "strength_defense": 180,
+      "ranged_defense": 180,
+      "magic_defense": 180
+    },
+    "xp_drops": {
+      "combat": 3100
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.7,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.6,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 2200,
+        "quantity_max": 3400
+      },
+      {
+        "item": "magma_salamander",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "cinder_hawk",
+        "chance": 0.0006,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "lava_wraith": {
+    "name": "lava_wraith",
+    "display_name": "Lava Wraith",
+    "hp": 380,
+    "combat_stats": {
+      "attack_level": 80,
+      "strength_level": 70,
+      "attack_bonus": 255,
+      "strength_bonus": 155,
+      "defense_level": 80
+    },
+    "defensive_stats": {
+      "attack_defense": 195,
+      "strength_defense": 195,
+      "ranged_defense": 195,
+      "magic_defense": 195
+    },
+    "xp_drops": {
+      "combat": 3600
+    },
+    "drop_table": [
+      {
+        "item": "elder_bone",
+        "chance": 0.8,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "elder_essence",
+        "chance": 0.6,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "elder_ruby",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 2600,
+        "quantity_max": 4200
+      },
+      {
+        "item": "magma_salamander",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "cinder_hawk",
+        "chance": 0.0008,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

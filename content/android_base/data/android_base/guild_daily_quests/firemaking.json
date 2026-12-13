@@ -1,0 +1,455 @@
+{
+  "firemaking_daily_1a": {
+    "order": 84,
+    "id": "firemaking_daily_1a",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Log Burn",
+    "type": "craft",
+    "target": "ashes",
+    "amount": 150,
+    "description": "Burn 150 logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "firemaking",
+      "items": {
+        "log": 80,
+        "raw_trout": 25
+      },
+      "reputation": 700
+    }
+  },
+  "firemaking_daily_1b": {
+    "order": 85,
+    "id": "firemaking_daily_1b",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Oak Pyre",
+    "type": "craft",
+    "target": "oak_ashes",
+    "amount": 150,
+    "description": "Burn 150 oak logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "firemaking",
+      "items": {
+        "oak_log": 80
+      },
+      "reputation": 800
+    }
+  },
+  "firemaking_daily_1c": {
+    "order": 86,
+    "id": "firemaking_daily_1c",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Willow Fire",
+    "type": "craft",
+    "target": "willow_ashes",
+    "amount": 150,
+    "description": "Burn 150 willow logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "firemaking",
+      "items": {
+        "willow_log": 80,
+        "raw_salmon": 20
+      },
+      "reputation": 900
+    }
+  },
+  "firemaking_daily_1d": {
+    "order": 87,
+    "id": "firemaking_daily_1d",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Ember Stockpile",
+    "type": "craft",
+    "target": "ashes",
+    "amount": 250,
+    "description": "Stockpile 250 ashes for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "firemaking",
+      "items": {
+        "log": 100
+      },
+      "reputation": 800
+    }
+  },
+  "firemaking_daily_1e": {
+    "order": 88,
+    "id": "firemaking_daily_1e",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Maple Blaze",
+    "type": "craft",
+    "target": "maple_ashes",
+    "amount": 100,
+    "description": "Burn 100 maple logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "firemaking",
+      "items": {
+        "maple_log": 60
+      },
+      "reputation": 1000
+    }
+  },
+  "firemaking_daily_1f": {
+    "order": 89,
+    "id": "firemaking_daily_1f",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Log Burn Reserve",
+    "type": "craft",
+    "target": "ashes",
+    "amount": 220,
+    "description": "Burn 220 logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2200,
+      "xp": 5850,
+      "xp_skill": "firemaking",
+      "items": {
+        "log": 117,
+        "raw_trout": 37
+      },
+      "reputation": 1050
+    }
+  },
+  "firemaking_daily_1g": {
+    "order": 90,
+    "id": "firemaking_daily_1g",
+    "guild": "firemaking",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Oak Pyre Reserve",
+    "type": "craft",
+    "target": "oak_ashes",
+    "amount": 220,
+    "description": "Burn 220 oak logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 2950,
+      "xp": 7350,
+      "xp_skill": "firemaking",
+      "items": {
+        "oak_log": 117
+      },
+      "reputation": 1150
+    }
+  },
+  "firemaking_daily_4a": {
+    "order": 91,
+    "id": "firemaking_daily_4a",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Inferno",
+    "type": "craft",
+    "target": "yew_ashes",
+    "amount": 120,
+    "description": "Burn 120 yew logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "firemaking",
+      "items": {
+        "yew_log": 60,
+        "raw_lobster": 25
+      },
+      "reputation": 4000
+    }
+  },
+  "firemaking_daily_4b": {
+    "order": 92,
+    "id": "firemaking_daily_4b",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Pyre",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 100,
+    "description": "Burn 100 magic logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "firemaking",
+      "items": {
+        "magic_log": 60
+      },
+      "reputation": 5000
+    }
+  },
+  "firemaking_daily_4c": {
+    "order": 93,
+    "id": "firemaking_daily_4c",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Maple Surplus",
+    "type": "craft",
+    "target": "maple_ashes",
+    "amount": 250,
+    "description": "Burn 250 maple logs for the guild vault.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "firemaking",
+      "items": {
+        "maple_log": 150,
+        "raw_swordfish": 20
+      },
+      "reputation": 3500
+    }
+  },
+  "firemaking_daily_4d": {
+    "order": 94,
+    "id": "firemaking_daily_4d",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Reserve",
+    "type": "craft",
+    "target": "yew_ashes",
+    "amount": 200,
+    "description": "Stockpile 200 yew ashes for the guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "firemaking",
+      "items": {
+        "yew_log": 80
+      },
+      "reputation": 4500
+    }
+  },
+  "firemaking_daily_4e": {
+    "order": 95,
+    "id": "firemaking_daily_4e",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Surge",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 180,
+    "description": "Burn 180 magic logs for the guild vault.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "firemaking",
+      "items": {
+        "magic_log": 80,
+        "raw_monkfish": 20
+      },
+      "reputation": 5000
+    }
+  },
+  "firemaking_daily_4f": {
+    "order": 96,
+    "id": "firemaking_daily_4f",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Yew Inferno Reserve",
+    "type": "craft",
+    "target": "yew_ashes",
+    "amount": 180,
+    "description": "Burn 180 yew logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "firemaking",
+      "items": {
+        "yew_log": 90,
+        "raw_lobster": 38
+      },
+      "reputation": 6000
+    }
+  },
+  "firemaking_daily_4g": {
+    "order": 97,
+    "id": "firemaking_daily_4g",
+    "guild": "firemaking",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Magic Pyre Reserve",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 150,
+    "description": "Burn 150 magic logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 37500,
+      "xp_skill": "firemaking",
+      "items": {
+        "magic_log": 90
+      },
+      "reputation": 7500
+    }
+  },
+  "firemaking_daily_7a": {
+    "order": 98,
+    "id": "firemaking_daily_7a",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Bonfire",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 19,
+    "description": "Burn 100 redwood logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 60,
+        "raw_shark": 25
+      },
+      "reputation": 15000
+    }
+  },
+  "firemaking_daily_7b": {
+    "order": 99,
+    "id": "firemaking_daily_7b",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Reserve",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 34,
+    "description": "Stockpile 180 redwood ashes for the guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 100
+      },
+      "reputation": 18000
+    }
+  },
+  "firemaking_daily_7c": {
+    "order": 100,
+    "id": "firemaking_daily_7c",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Ancient Flame",
+    "type": "craft",
+    "target": "magic_ashes",
+    "amount": 57,
+    "description": "Burn 300 magic logs for the guild vault.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 55000,
+      "xp_skill": "firemaking",
+      "items": {
+        "magic_log": 150,
+        "raw_manta_ray": 15
+      },
+      "reputation": 14000
+    }
+  },
+  "firemaking_daily_7d": {
+    "order": 101,
+    "id": "firemaking_daily_7d",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Eternal Blaze",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 48,
+    "description": "Deliver 250 redwood ashes to the guild vault.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "firemaking",
+      "items": {
+        "diamond": 2,
+        "redwood_log": 80
+      },
+      "reputation": 17000
+    }
+  },
+  "firemaking_daily_7e": {
+    "order": 102,
+    "id": "firemaking_daily_7e",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Pyre",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 67,
+    "description": "Burn 350 redwood logs for the grand pyre.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "firemaking",
+      "items": {
+        "diamond": 2,
+        "raw_sea_turtle": 10
+      },
+      "reputation": 20000
+    }
+  },
+  "firemaking_daily_7f": {
+    "order": 103,
+    "id": "firemaking_daily_7f",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Bonfire Reserve",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 30,
+    "description": "Burn 30 redwood logs for the Firemakers Guild.",
+    "rewards": {
+      "coins": 31500,
+      "xp": 94500,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 95,
+        "raw_shark": 39
+      },
+      "reputation": 23500
+    }
+  },
+  "firemaking_daily_7g": {
+    "order": 104,
+    "id": "firemaking_daily_7g",
+    "guild": "firemaking",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Redwood Reserve Surplus",
+    "type": "craft",
+    "target": "redwood_ashes",
+    "amount": 50,
+    "description": "Stockpile 50 redwood ashes for the guild.",
+    "rewards": {
+      "coins": 37000,
+      "xp": 103000,
+      "xp_skill": "firemaking",
+      "items": {
+        "redwood_log": 147
+      },
+      "reputation": 26500
+    }
+  }
+}

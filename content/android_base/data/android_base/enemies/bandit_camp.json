@@ -1,0 +1,114 @@
+{
+  "bandit": {
+    "name": "bandit",
+    "display_name": "Bandit",
+    "hp": 45,
+    "combat_stats": {
+      "attack_level": 7,
+      "strength_level": 6,
+      "defense_level": 5,
+      "attack_bonus": 10,
+      "strength_bonus": 9
+    },
+    "defensive_stats": {
+      "attack_defense": 12,
+      "strength_defense": 12,
+      "ranged_defense": 10,
+      "magic_defense": 8
+    },
+    "xp_drops": {
+      "combat": 165
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 25,
+        "quantity_max": 60
+      },
+      {
+        "item": "steel_sword",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "wooden_bow",
+        "chance": 0.12,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_med_helmet",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "rogue": {
+    "name": "rogue",
+    "display_name": "Rogue",
+    "hp": 38,
+    "combat_stats": {
+      "attack_level": 6,
+      "strength_level": 5,
+      "defense_level": 4,
+      "attack_bonus": 8,
+      "strength_bonus": 7
+    },
+    "defensive_stats": {
+      "attack_defense": 10,
+      "strength_defense": 10,
+      "ranged_defense": 12,
+      "magic_defense": 6
+    },
+    "xp_drops": {
+      "combat": 144
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 20,
+        "quantity_max": 50
+      },
+      {
+        "item": "bronze_dagger",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_dagger",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "lockpick",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "iron_square_shield",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

@@ -1,8 +1,6 @@
 //! The active set (spheres and effects), the policy and the potion pouch.
 
-use if_content::{
-    Action, Content, EffectId, ItemId, Layer, ModifierKind, SkillId, SourceClass, SphereId,
-};
+use if_content::{Action, Content, EffectId, ItemId, ModifierKind, SkillId, SourceClass, SphereId};
 use if_core::active::{ActiveError, ActiveSourceId, Applier, Policy, Reason, Subject, Until};
 use if_core::modifiers::{
     Modifier, ModifierContext, ModifierScope, ModifierSource, ModifierStack, Op, Origin,
@@ -27,9 +25,9 @@ fn content() -> Content {
             .extend(extra.as_object().unwrap().clone());
         base
     };
-    let layer = Mem::default()
-        .with(
-            "effects.json",
+    let layer = Mem::new()
+        .table(
+            "effects",
             json!({
                 "focus": effect(json!({})),
                 "stone_skin": effect(json!({ "modifiers": [] })),
@@ -40,8 +38,8 @@ fn content() -> Content {
                 "charged": { "doc": "test", "lasts": { "charges": 2 }, "refresh": "replace" },
             }),
         )
-        .with(
-            "spheres.json",
+        .table(
+            "spheres",
             json!({
                 "relic_night": { "doc": "Lets blessings work on the Isle.", "kind": "event", "activation": "always",
                     "rules": [ { "effect": "allow", "action": "apply_modifier", "selector": { "sources": { "blessing": "*" } } },
@@ -51,7 +49,7 @@ fn content() -> Content {
                     "rules": [ { "effect": "deny", "action": "buy", "selector": { "table": "shops", "except": ["bakery"] } } ] },
             }),
         );
-    let c = Content::embedded_with(&[Layer::new("test", &layer)]).unwrap();
+    let c = common::with_mod(&layer).unwrap();
     let report = c.validate();
     assert!(report.is_ok(), "{report:?}");
     c

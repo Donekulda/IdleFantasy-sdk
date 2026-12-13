@@ -1,0 +1,108 @@
+{
+  "fletching_1": {
+    "id": "fletching_1",
+    "name": "Fletching I",
+    "skill": "fletching",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "bronze_arrow",
+    "amount": 500,
+    "description": "Fletch 500 Bronze Arrows",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "iron_arrow": 100
+      }
+    }
+  },
+  "fletching_2": {
+    "id": "fletching_2",
+    "name": "Fletching II",
+    "skill": "fletching",
+    "tier": 2,
+    "requires_previous": "fletching_1",
+    "type": "craft",
+    "target": "iron_arrow",
+    "amount": 750,
+    "description": "Fletch 750 Iron Arrows",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "steel_arrow": 100
+      }
+    }
+  },
+  "fletching_3": {
+    "id": "fletching_3",
+    "name": "Fletching III",
+    "skill": "fletching",
+    "tier": 3,
+    "requires_previous": "fletching_2",
+    "type": "craft",
+    "target": "steel_arrow",
+    "amount": 1100,
+    "description": "Fletch 1100 Steel Arrows",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "mithril_arrow": 100
+      }
+    }
+  },
+  "fletching_4": {
+    "id": "fletching_4",
+    "name": "Fletching IV",
+    "skill": "fletching",
+    "tier": 4,
+    "requires_previous": "fletching_3",
+    "type": "craft",
+    "target": "mithril_arrow",
+    "amount": 1650,
+    "description": "Fletch 1650 Mithril Arrows",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "adamantite_arrow": 100
+      }
+    }
+  },
+  "fletching_5": {
+    "id": "fletching_5",
+    "name": "Fletching V",
+    "skill": "fletching",
+    "tier": 5,
+    "requires_previous": "fletching_4",
+    "type": "craft",
+    "target": "adamantite_arrow",
+    "amount": 2450,
+    "description": "Fletch 2450 Adamantite Arrows",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "runite_arrow": 100
+      }
+    }
+  },
+  "fletching_6": {
+    "id": "fletching_6",
+    "name": "Fletching VI",
+    "skill": "fletching",
+    "tier": 6,
+    "requires_previous": "fletching_5",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 3650,
+    "description": "Fletch 3650 Runite Arrows",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

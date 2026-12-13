@@ -1,0 +1,125 @@
+{
+  "chicken": {
+    "name": "chicken",
+    "display_name": "Chicken",
+    "hp": 5,
+    "combat_stats": {
+      "attack_level": 0,
+      "strength_level": 0,
+      "defense_level": 1,
+      "attack_bonus": 0,
+      "strength_bonus": 0
+    },
+    "defensive_stats": {
+      "attack_defense": 0,
+      "strength_defense": 0,
+      "ranged_defense": 0,
+      "magic_defense": 0
+    },
+    "xp_drops": {
+      "combat": 15
+    },
+    "drop_table": [
+      {
+        "item": "raw_chicken",
+        "chance": 1.0,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "feather",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "sheep": {
+    "name": "sheep",
+    "display_name": "Sheep",
+    "hp": 8,
+    "combat_stats": {
+      "attack_level": 0,
+      "strength_level": 0,
+      "defense_level": 2,
+      "attack_bonus": 0,
+      "strength_bonus": 0
+    },
+    "defensive_stats": {
+      "attack_defense": 2,
+      "strength_defense": 2,
+      "ranged_defense": 1,
+      "magic_defense": 1
+    },
+    "xp_drops": {
+      "combat": 24
+    },
+    "drop_table": [
+      {
+        "item": "raw_mutton",
+        "chance": 1.0,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "wool",
+        "chance": 0.75,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "cow": {
+    "name": "cow",
+    "display_name": "Cow",
+    "hp": 15,
+    "combat_stats": {
+      "attack_level": 0,
+      "strength_level": 0,
+      "defense_level": 3,
+      "attack_bonus": 0,
+      "strength_bonus": 0
+    },
+    "defensive_stats": {
+      "attack_defense": 4,
+      "strength_defense": 4,
+      "ranged_defense": 2,
+      "magic_defense": 2
+    },
+    "xp_drops": {
+      "combat": 36
+    },
+    "drop_table": [
+      {
+        "item": "raw_beef",
+        "chance": 1.0,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "cowhide",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

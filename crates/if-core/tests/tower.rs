@@ -5,6 +5,8 @@
     reason = "reads the shipped content files as a fixture"
 )]
 
+mod common;
+
 use std::borrow::Cow;
 
 use if_content::Content;
@@ -23,7 +25,7 @@ fn keys(c: &Content, floor: u32) -> Vec<(String, u32)> {
 
 #[test]
 fn floors_pick_their_tier() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let first = keys(&c, 1);
     assert_eq!(
         first,
@@ -59,7 +61,7 @@ fn floors_pick_their_tier() {
 
 #[test]
 fn multipliers_follow_the_progress() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let t = &c.tower;
     assert_eq!(scaling_progress(t, 100), 0.0);
     assert_eq!(hp_scaling_mult(t, 1), 1.0);
@@ -74,7 +76,7 @@ fn multipliers_follow_the_progress() {
 
 #[test]
 fn the_floor_dungeon_numbers() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     assert_eq!(floor_plan(&c.tower, 1).recommended_level, 2);
     assert_eq!(floor_plan(&c.tower, 100).recommended_level, 200);
     assert_eq!(floor_plan(&c.tower, 101).recommended_level, 200);
@@ -89,7 +91,7 @@ fn the_floor_dungeon_numbers() {
     reason = "the expected stats mirror the Kotlin Float scaling and `toInt()`"
 )]
 fn enemies_scale_one_at_a_time_from_floor_101() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let archon = &c.enemies["void_archon"];
     let at = |floor| scale_enemy(&floor_plan(&c.tower, floor), archon).into_owned();
     assert_eq!(archon.hp, 320);
@@ -127,7 +129,7 @@ fn enemies_scale_one_at_a_time_from_floor_101() {
 
 #[test]
 fn an_enemy_without_hit_points_scales_to_one() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let mut e = c.enemies["void_archon"].clone();
     e.hp = 0;
     assert_eq!(scale_enemy(&floor_plan(&c.tower, 250), &e).hp, 1);
@@ -135,7 +137,7 @@ fn an_enemy_without_hit_points_scales_to_one() {
 
 #[test]
 fn strength_label() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let pct = |f| enemy_strength_pct(&floor_plan(&c.tower, f));
     assert_eq!(pct(100), 0);
     assert_eq!(pct(175), 450);
@@ -146,7 +148,7 @@ fn strength_label() {
 
 #[test]
 fn hand_derived_void_archon_at_floor_175() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let s = scale_enemy(&floor_plan(&c.tower, 175), &c.enemies["void_archon"]);
     let got = (
         s.combat_stats.attack_bonus,
@@ -171,7 +173,7 @@ fn tower_hp_scaling_matches_the_android_dump() {
     let raw = std::fs::read_to_string(path)
         .expect("generate the dump first, see fixtures/android/README.md");
     let dump: serde_json::Value = serde_json::from_str(&raw).unwrap();
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let floors = dump["hp_mult"].as_object().unwrap();
     assert_eq!(floors.len(), 301, "floors 0..=300");
     for (floor, expected) in floors {

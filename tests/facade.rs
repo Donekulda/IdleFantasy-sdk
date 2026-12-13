@@ -6,11 +6,12 @@ use sdk::{CombatStyle, Content, EquipSlot};
 
 #[test]
 fn a_client_needs_only_the_sdk_crate() {
+    // `embedded()` is the small `example` pack (ADR 0011), not android_base.
     let c = Content::embedded().unwrap();
     assert_eq!(xp_for_level(Level::MAX), 13_034_431);
-    assert_eq!(c.equipment["heirloom_blade"].slot, EquipSlot::Weapon);
+    assert_eq!(c.equipment["adamantite_sword"].slot, EquipSlot::Weapon);
     assert_eq!(
-        c.equipment["heirloom_blade"].combat_style,
+        c.equipment["adamantite_sword"].combat_style,
         Some(CombatStyle::Attack)
     );
     assert_eq!(sdk::economy::mercantile::trade_pct(99), 25);

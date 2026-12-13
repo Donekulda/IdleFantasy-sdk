@@ -1,6 +1,8 @@
 //! The Phase 3 gate: invariants of the state, the clock and the random streams, and requirement checks against the
 //! shipped content.
 
+mod common;
+
 use if_content::{Content, ItemId, RequirementState, SKILLS, SkillId};
 use if_core::rng::{Domain, Rng, SeededRng};
 use if_core::state::{GameState, LoadoutSlot, StateError};
@@ -8,7 +10,7 @@ use if_core::time::{ClockVars, FakeClock, GameTime, Heartbeat, Rate, Timestamp};
 use proptest::prelude::*;
 use std::sync::LazyLock;
 
-static CONTENT: LazyLock<Content> = LazyLock::new(|| Content::embedded().unwrap());
+static CONTENT: LazyLock<Content> = LazyLock::new(|| common::android_base());
 
 const ITEMS: [&str; 4] = [
     "iron_ore",

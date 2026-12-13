@@ -8,7 +8,7 @@
 use std::collections::BTreeSet;
 
 use crate::schema::*;
-use crate::table::{Shape, Table};
+use crate::table::Table;
 use crate::{Content, ValidationIssue, ValidationReport};
 
 struct Check<'a> {
@@ -71,7 +71,7 @@ pub(crate) fn item_universe(c: &Content) -> BTreeSet<ItemId> {
     s.extend(made(c.construction_recipes.keys().collect()));
     for k in c.herblore_recipes.keys() {
         s.insert(ItemId::from(k.as_str()));
-        s.insert(ItemId::from(format!("enhanced_{k}")));
+        s.insert(ItemId::from(crate::id::prefixed("enhanced_", k.as_str())));
     }
     for crop in c.crops.values() {
         s.insert(crop.id.clone());
@@ -98,20 +98,19 @@ impl Check<'_> {
         let c = self.c;
         let entry = entry.as_ref();
         let (layer, file) = match c.origin(table, entry) {
-            Some(o) => (c.layers()[o.layer].name.clone(), o.path.to_string()),
-            None => (
-                c.layers()
-                    .first()
-                    .map(|l| l.name.clone())
-                    .unwrap_or_default(),
-                table.default_file(entry),
-            ),
+            Some(o) => (c.packs()[o.pack].id.clone(), o.path.to_string()),
+            None => {
+                let base = c.base_namespace();
+                (
+                    base.to_owned(),
+                    format!("{}/{base}/{}/", crate::table::DATA_DIR, table.dir()),
+                )
+            }
         };
-        // Family files hold one entry, so the key is the path inside the file.
-        let key = match (table.shape(), entry, path) {
-            (Shape::Family(_), _, p) | (_, "", p) => p.to_owned(),
-            (_, e, "") => e.to_owned(),
-            (_, e, p) => format!("{e}.{p}"),
+        let key = match (entry, path) {
+            ("", p) => p.to_owned(),
+            (e, "") => e.to_owned(),
+            (e, p) => format!("{e}.{p}"),
         };
         ValidationIssue {
             layer,
@@ -988,12 +987,15 @@ impl Check<'_> {
         }
     }
 
-    /// Every table key is `snake_case` (`docs/design/content-naming.md`, rule 1).
+    /// Every table key is `snake_case`, and so is the namespace of a qualified one (`docs/design/content-naming.md`,
+    /// rule 1).
     fn naming(&mut self) {
         let c = self.c;
         for (table, key) in c.entry_keys() {
             // A removed entry keeps its origin; only entries that exist are checked.
-            if c.contains(table, key) && !is_snake_case(key) {
+            // A qualified id (`my_mod:iron_ore`) is checked part by part: namespace and key.
+            let snake = key.split(':').all(is_snake_case) && key.matches(':').count() <= 1;
+            if c.contains(table, key) && !snake {
                 self.bad(table, key, "", "must be snake_case");
             }
         }

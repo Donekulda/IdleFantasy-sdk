@@ -1,0 +1,206 @@
+{
+  "farming_guild_1": {
+    "id": "farming_guild_1",
+    "guild": "farming",
+    "guild_level_required": 0,
+    "name": "Potato Harvest",
+    "type": "gather",
+    "target": "potato",
+    "amount": 60,
+    "description": "Harvest 60 potatoes for the Farming Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_trout": 60,
+        "copper_ore": 50
+      },
+      "reputation": 250
+    }
+  },
+  "farming_guild_2": {
+    "id": "farming_guild_2",
+    "guild": "farming",
+    "guild_level_required": 1,
+    "name": "Carrot Delivery",
+    "type": "gather",
+    "target": "carrot",
+    "amount": 80,
+    "description": "Harvest 80 carrots for the Farming Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_salmon": 60,
+        "iron_ore": 60
+      },
+      "reputation": 500
+    }
+  },
+  "farming_guild_3": {
+    "id": "farming_guild_3",
+    "guild": "farming",
+    "guild_level_required": 2,
+    "name": "Corn Stockpile",
+    "type": "gather",
+    "target": "corn",
+    "amount": 100,
+    "description": "Stockpile 100 corn for the Farming Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_tuna": 80,
+        "coal": 80,
+        "oak_log": 40
+      },
+      "reputation": 1250
+    }
+  },
+  "farming_guild_4": {
+    "id": "farming_guild_4",
+    "guild": "farming",
+    "guild_level_required": 3,
+    "name": "Pumpkin Patch",
+    "type": "gather",
+    "target": "pumpkin",
+    "amount": 40,
+    "description": "Harvest 40 pumpkins for the Farming Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_lobster": 60,
+        "mithril_ore": 60
+      },
+      "reputation": 2500
+    }
+  },
+  "farming_guild_5": {
+    "id": "farming_guild_5",
+    "guild": "farming",
+    "guild_level_required": 4,
+    "name": "Strawberry Season",
+    "type": "gather",
+    "target": "strawberry",
+    "amount": 60,
+    "description": "Harvest 60 strawberries for the Farming Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_swordfish": 60,
+        "adamantite_ore": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "farming_guild_6": {
+    "id": "farming_guild_6",
+    "guild": "farming",
+    "guild_level_required": 5,
+    "name": "Magic Herbs",
+    "type": "gather",
+    "target": "magic_herb",
+    "amount": 35,
+    "description": "Harvest 35 magic herbs for the Farming Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_monkfish": 60,
+        "yew_log": 30
+      },
+      "reputation": 10000
+    }
+  },
+  "farming_guild_7": {
+    "id": "farming_guild_7",
+    "guild": "farming",
+    "guild_level_required": 6,
+    "name": "Dragon Fruit Yield",
+    "type": "gather",
+    "target": "dragon_fruit",
+    "amount": 30,
+    "description": "Harvest 30 dragon fruits for the Farming Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_shark": 50,
+        "magic_log": 20
+      },
+      "reputation": 17500
+    }
+  },
+  "farming_guild_8": {
+    "id": "farming_guild_8",
+    "guild": "farming",
+    "guild_level_required": 7,
+    "name": "Golden Wheat",
+    "type": "gather",
+    "target": "golden_wheat",
+    "amount": 50,
+    "description": "Harvest 50 golden wheat for the Farming Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_manta_ray": 40,
+        "runite_ore": 30,
+        "redwood_log": 15
+      },
+      "reputation": 32500
+    }
+  },
+  "farming_guild_9": {
+    "id": "farming_guild_9",
+    "guild": "farming",
+    "guild_level_required": 8,
+    "name": "Spirit Herbs",
+    "type": "gather",
+    "target": "spirit_herb",
+    "amount": 30,
+    "description": "Harvest 30 spirit herbs for the Farming Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "farming",
+      "items": {
+        "raw_sea_turtle": 20,
+        "diamond": 2,
+        "runite_ore": 40
+      },
+      "reputation": 55000
+    }
+  },
+  "farming_guild_10": {
+    "id": "farming_guild_10",
+    "guild": "farming",
+    "guild_level_required": 9,
+    "name": "Master Farmer",
+    "type": "gather",
+    "target": "void_lotus",
+    "amount": 15,
+    "description": "Harvest 15 void lotus for the Farming Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "farming",
+      "items": {
+        "runite_ore": 50,
+        "redwood_log": 25,
+        "diamond": 4
+      },
+      "reputation": 100000
+    }
+  }
+}

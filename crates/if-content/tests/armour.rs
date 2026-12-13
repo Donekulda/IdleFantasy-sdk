@@ -1,10 +1,12 @@
 //! Validator rules V24 (armour recipes make wearable armour of their style) and V25 (armour materials can be obtained),
 //! the content half of Android `LightArmorTest` (`inspiration/android` @ `acb5e303`).
 
+mod common;
+
 use if_content::{CombatStyle, Content, EquipSlot};
 
 fn base() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 fn recipe_keys(c: &Content, kind: &str) -> Vec<String> {

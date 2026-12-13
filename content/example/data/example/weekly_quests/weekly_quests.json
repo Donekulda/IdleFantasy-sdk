@@ -1,0 +1,24 @@
+{
+  "weekly_boss_hunter": {
+    "order": 22,
+    "id": "weekly_boss_hunter",
+    "display_name": "Boss Hunter",
+    "skill": "combat",
+    "type": "boss",
+    "target": "any",
+    "amount": 10,
+    "description": "Defeat 10 bosses this week.",
+    "level_required": 50
+  },
+  "weekly_devout": {
+    "order": 27,
+    "id": "weekly_devout",
+    "display_name": "Devoted",
+    "skill": "prayer",
+    "type": "prayer",
+    "target": "any",
+    "amount": 450,
+    "description": "Bury 450 bones this week.",
+    "level_required": 1
+  }
+}

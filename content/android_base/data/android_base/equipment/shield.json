@@ -1,0 +1,216 @@
+{
+  "bronze_square_shield": {
+    "name": "bronze_square_shield",
+    "display_name": "Bronze Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A bronze square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "requirements": {}
+  },
+  "bronze_kiteshield": {
+    "name": "bronze_kiteshield",
+    "display_name": "Bronze Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A bronze kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 9,
+    "requirements": {}
+  },
+  "iron_square_shield": {
+    "name": "iron_square_shield",
+    "display_name": "Iron Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A iron square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "iron_kiteshield": {
+    "name": "iron_kiteshield",
+    "display_name": "Iron Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A iron kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 16,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "steel_square_shield": {
+    "name": "steel_square_shield",
+    "display_name": "Steel Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A steel square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 19,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "steel_kiteshield": {
+    "name": "steel_kiteshield",
+    "display_name": "Steel Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A steel kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 25,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "mithril_square_shield": {
+    "name": "mithril_square_shield",
+    "display_name": "Mithril Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A mithril square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 28,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "mithril_kiteshield": {
+    "name": "mithril_kiteshield",
+    "display_name": "Mithril Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A mithril kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 36,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "adamantite_square_shield": {
+    "name": "adamantite_square_shield",
+    "display_name": "Adamantite Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A adamantite square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 38,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "adamantite_kiteshield": {
+    "name": "adamantite_kiteshield",
+    "display_name": "Adamantite Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A adamantite kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 49,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "runite_square_shield": {
+    "name": "runite_square_shield",
+    "display_name": "Runite Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A runite square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 52,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "runite_kiteshield": {
+    "name": "runite_kiteshield",
+    "display_name": "Runite Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A runite kiteshield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 67,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "dwarven_shield": {
+    "name": "dwarven_shield",
+    "display_name": "Dwarven Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A dwarven shield that has withstood countless battles.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 68,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "tower_shield": {
+    "name": "tower_shield",
+    "display_name": "Tower Shield",
+    "slot": "shield",
+    "description": "A massive shield hewn from tower stone.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 80,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "divine_shield": {
+    "name": "divine_shield",
+    "display_name": "Divine Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A blessed shield that radiates a faint golden light.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 85,
+    "requirements": {
+      "defense": 85
+    }
+  },
+  "gilded_kiteshield": {
+    "name": "gilded_kiteshield",
+    "display_name": "Gilded Kiteshield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "Runite plate wrapped in monument gold. Dropped by the Vault Guardian.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 71,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "elder_shield": {
+    "name": "elder_shield",
+    "display_name": "Elder Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "Sigil-etched shield of the Elders.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 200,
+    "requirements": {}
+  }
+}
