@@ -97,15 +97,14 @@ impl Check<'_> {
     ) -> ValidationIssue {
         let c = self.c;
         let entry = entry.as_ref();
-        let (layer, file) = match c.origin(table, entry) {
-            Some(o) => (c.packs()[o.pack].id.clone(), o.path.to_string()),
-            None => {
-                let base = c.base_namespace();
-                (
-                    base.to_owned(),
-                    format!("{}/{base}/{}/", crate::table::DATA_DIR, table.dir()),
-                )
-            }
+        let (layer, file) = if let Some(o) = c.origin(table, entry) {
+            (c.packs()[o.pack].id.clone(), o.path.to_string())
+        } else {
+            let base = c.base_namespace();
+            (
+                base.to_owned(),
+                format!("{}/{base}/{}/", crate::table::DATA_DIR, table.dir()),
+            )
         };
         let key = match (entry, path) {
             ("", p) => p.to_owned(),

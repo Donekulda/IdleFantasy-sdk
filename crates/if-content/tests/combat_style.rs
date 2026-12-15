@@ -4,7 +4,7 @@ mod common;
 
 use std::collections::BTreeSet;
 
-use if_content::{CombatStyle, Content, EquipmentData, MercenaryStyle};
+use if_content::{CombatStyle, EquipmentData, MercenaryStyle};
 use serde_json::json;
 
 fn item(style: &str) -> Result<EquipmentData, serde_json::Error> {

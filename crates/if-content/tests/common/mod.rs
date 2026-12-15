@@ -4,6 +4,10 @@
     dead_code,
     reason = "each test binary uses a different part of the helpers"
 )]
+#![allow(
+    clippy::disallowed_methods,
+    reason = "test fixtures read the android_base pack from disk"
+)]
 
 use std::borrow::Cow;
 use std::collections::BTreeMap;
@@ -98,6 +102,10 @@ format = { min = 1, max = 1 }
     }
 
     /// One define section (`pet_arena`, `variables`, `curves`, ...) in the base namespace.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "test helper: callers build the JSON inline"
+    )]
     pub fn define(self, section: &str, value: Value) -> Self {
         let path = format!("data/android_base/defines/my_mod_{section}.json");
         self.with(&path, json!({ section: value }))

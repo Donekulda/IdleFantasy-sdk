@@ -10,7 +10,7 @@ use if_core::time::{ClockVars, FakeClock, GameTime, Heartbeat, Rate, Timestamp};
 use proptest::prelude::*;
 use std::sync::LazyLock;
 
-static CONTENT: LazyLock<Content> = LazyLock::new(|| common::android_base());
+static CONTENT: LazyLock<Content> = LazyLock::new(common::android_base);
 
 const ITEMS: [&str; 4] = [
     "iron_ore",

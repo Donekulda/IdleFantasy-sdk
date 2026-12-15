@@ -2,7 +2,7 @@
 
 mod common;
 
-use if_content::{Content, EquipmentData};
+use if_content::EquipmentData;
 use serde_json::json;
 
 #[expect(

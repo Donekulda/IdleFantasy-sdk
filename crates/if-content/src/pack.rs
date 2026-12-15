@@ -117,7 +117,7 @@ impl PackInfo {
             SourceError::Missing => ContentError::MissingIndex {
                 layer: name.to_owned(),
             },
-            other => other.at(name, INDEX),
+            other @ SourceError::Io(_) => other.at(name, INDEX),
         })?;
         Self::parse(None, &text)
     }
