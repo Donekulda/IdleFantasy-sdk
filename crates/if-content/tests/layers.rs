@@ -448,3 +448,102 @@ fn a_mod_cannot_be_the_base() {
         "{err}"
     );
 }
+
+#[test]
+fn a_base_cannot_be_a_mod() {
+    let other_base = Mem::new().index(
+        "id = \"my_mod\"\nname = \"x\"\nversion = \"1\"\nkind = \"base\"\nformat = { min = 1, max = 1 }\n",
+    );
+    let err = with_mod(&other_base).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::WrongKind { id, expected: "mod" } if id == "my_mod"),
+        "{err}"
+    );
+}
+
+#[test]
+fn only_the_data_folder_holds_rule_content() {
+    // `database/` merely starts with the letters `data`.
+    let m = Mem::new().raw("database/ores.json", "{}");
+    with_mod(&m).unwrap();
+}
+
+#[test]
+fn one_curve_written_twice_in_a_define_file_is_an_error() {
+    let curve = base_define("curves")["chaos_intervention"].clone();
+    let m = Mem::new().define(
+        "curves",
+        json!({ "my_curve": curve.clone(), "android_base:my_curve": curve }),
+    );
+    let err = with_mod(&m).unwrap_err();
+    assert!(
+        matches!(&err, ContentError::DuplicateKey { key, .. } if key == "my_curve"),
+        "{err}"
+    );
+}
+
+#[test]
+fn an_entry_in_a_mod_namespace_may_name_itself_bare_or_qualified() {
+    let npc = base_table("thieving_npcs")["peasant"].clone();
+    let (mut bare, mut full) = (npc.clone(), npc);
+    bare["key"] = json!("bandit");
+    full["key"] = json!("my_mod:thug");
+    let m = Mem::new().with(
+        "data/my_mod/thieving_npcs/gang.json",
+        json!({ "bandit": bare, "thug": full }),
+    );
+    let c = with_mod(&m).unwrap();
+    assert!(c.thieving_npcs.contains_key("my_mod:bandit"));
+    assert!(c.thieving_npcs.contains_key("my_mod:thug"));
+}
+
+#[test]
+fn entry_requirements_resolve_in_the_file_namespace() {
+    let mut quest = base_table("quests")["combat_kills_1"].clone();
+    // Skills are base entries too: a mod names them in full.
+    quest["skill"] = json!("android_base:combat");
+    let mut first = quest.clone();
+    first["id"] = json!("first");
+    let mut second = quest;
+    second["id"] = json!("second");
+    second["requires"] = json!([
+        { "entry": { "table": "quests", "key": "first" } },
+        { "entry": { "table": "quests", "key": "android_base:combat_kills_1" } }
+    ]);
+    let m = Mem::new().with(
+        "data/my_mod/quests/chain.json",
+        json!({ "first": first, "second": second }),
+    );
+    let c = with_mod(&m).unwrap();
+    let requires = format!("{:?}", c.quests["my_mod:second"].requires);
+    assert!(requires.contains("\"my_mod:first\""), "{requires}");
+    assert!(requires.contains("\"combat_kills_1\""), "{requires}");
+    let report = c.validate();
+    assert!(report.errors.is_empty(), "{report}");
+}
+
+#[test]
+fn infinite_runes_resolve_like_item_ids() {
+    let mut air = base_table("equipment")["staff_of_air"].clone();
+    air["infinite_runes"] = json!("android_base:air_rune");
+    let mut all = air.clone();
+    all["infinite_runes"] = json!("all");
+    let m = Mem::new().with(
+        "data/my_mod/equipment/staves.json",
+        json!({ "air_staff": air, "all_staff": all }),
+    );
+    let c = with_mod(&m).unwrap();
+    assert_eq!(
+        c.equipment["my_mod:air_staff"].infinite_runes.as_deref(),
+        Some("air_rune")
+    );
+    assert_eq!(
+        c.equipment["my_mod:all_staff"].infinite_runes.as_deref(),
+        Some("all")
+    );
+    let report = c.validate();
+    assert!(
+        !report.errors.iter().any(|e| e.message.contains("rune")),
+        "{report}"
+    );
+}

@@ -54,7 +54,8 @@ optional = false
   folder prefix (`drafts/`); a pattern containing `/` matches the whole relative path (`data/*/dungeons/*.json`);
   any other pattern matches any single path segment (`*.bak.json`). `*` matches any characters except `/`.
 - `replace_paths` lists tables by name (`mercenaries`, `variables`) whose entries from earlier packs are dropped
-  before this pack's files merge.
+  before this pack's files merge. A name that is no table with entries (a typo, or a single object such as
+  `pet_arena`, which a pack replaces whole by supplying it) is an index error.
 
 ### Discovery and selection
 
@@ -71,8 +72,12 @@ let content = set.load(&Selection::default())?;     // or Selection { base: Some
   there is none. Two non-`example` bases are `AmbiguousBase`.
 - Mods are ordered by `depends`, then by `id`. A missing required dependency (`MissingDependency`) and a cycle
   (`DependencyCycle`) are errors; an optional dependency only orders.
+- A host-given mod order must load every dependency before the mod that needs it, an optional one too when it is
+  selected (`MissingDependency`). A mod selected twice is `RepeatedPack`.
 - A duplicate pack id across roots is `DuplicatePack`, a folder without an index `MissingIndex`, an index whose
-  `id` differs from its folder `PackId`, and selecting a mod as base (or the reverse) `WrongKind`.
+  `id` differs from its folder `PackId`, and a mod as base or a base among the mods `WrongKind`.
+- `PackSet::load` loads what discovery saw: a pack whose index changed since is `PackChanged`, and the host
+  discovers again.
 
 `Content::embedded()`, `from_source()` and `from_dir()` load a single base pack. `Content::embedded_with(mods)`
 and `Content::load(base, mods)` take `Layer`s directly.
@@ -86,13 +91,13 @@ kept:
 
 | Storage | Meaning | Tables |
 | --- | --- | --- |
-| `Map` | entries keyed by id | most tables (`ores`, `items`, `equipment`, `dungeons`, ...) |
+| `Map` | entries keyed by id | most tables (`ores`, `trees`, `equipment`, `enemies`, `quests`, ...) |
 | `Keyed` | keyed by id and carrying the id in a field, checked to match (`KeyMismatch`) | `skills`, `dungeons`, `skilling_dungeons`, `trade_routes`, `thieving_npcs`, `prestige_trees` |
 | `Ordered` | kept as a list sorted by the entry's `order` field, ties by id | `mercenaries`, `blessings`, `daily_quests`, `weekly_quests`, `guild_daily_quests` |
 | `Define` | a section of `data/<ns>/defines/` | `pet_arena`, `house_tiles`, `tower` (one object each), `variables`, `curves` |
 
-- Files of one table merge in sorted file name order. Large tables are split by their natural field (items by
-  category, equipment by slot, quests by skill, enemies by dungeon); `00_`/`99_` prefixes order files where it
+- Files of one table merge in sorted file name order. Large tables are split by their natural field (equipment
+  by slot, recipes by product kind, quests by skill, enemies by dungeon); `00_`/`99_` prefixes order files where it
   matters.
 - Within one pack, the same id in two files of a table is `DuplicateKey`.
 - `defines/*.json` files merge by top-level key in file name order: `variables` and `curves` merge per entry,
@@ -139,7 +144,9 @@ Under `data/`, every `.json` file that does not belong to a known table folder o
 `ContentSource` is the port a content root is read through: `read(path)` and `files()` (every file of the tree,
 recursive, sorted, `/`-separated). Sources report `SourceError::{Missing, Io}`; the loader adds pack and path.
 The crate ships `EmbeddedContent` (feature `embedded-content`, the `example` pack) and `DirSource` (feature
-`fs`).
+`fs`). `DirSource` stays inside its root, because a mods folder may be written by someone the host does not
+trust: a path that leads out through `..` or a symbolic link is refused, and `files()` lists a symbolic link only
+when it is a file inside the root.
 
 ## Requirements
 

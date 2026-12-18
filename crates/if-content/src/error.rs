@@ -69,6 +69,10 @@ pub enum ContentError {
     MissingDependency { layer: String, dependency: String },
     #[error("packs depend on each other in a cycle: {packs}")]
     DependencyCycle { packs: String },
+    #[error("pack `{id}` is selected more than once")]
+    RepeatedPack { id: String },
+    #[error("pack `{id}` changed since it was discovered; discover the packs again")]
+    PackChanged { id: String },
 }
 
 /// One problem found by [`Content::validate`](crate::Content::validate).

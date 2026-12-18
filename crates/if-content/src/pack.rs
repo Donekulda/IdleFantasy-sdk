@@ -14,6 +14,7 @@ use crate::content::Content;
 use crate::error::ContentError;
 use crate::layer::Layer;
 use crate::source::{ContentSource, SourceError};
+use crate::table::Table;
 
 /// The index file at the root of every pack.
 pub const INDEX: &str = "content.index.toml";
@@ -107,6 +108,19 @@ impl PackInfo {
                 min: info.format.min,
                 max: info.format.max,
                 supported: FORMAT,
+            });
+        }
+        if let Some(name) = info
+            .replace_paths
+            .iter()
+            .find(|n| Table::from_name(n).is_none_or(Table::is_single))
+        {
+            return Err(ContentError::Index {
+                layer: info.id.clone(),
+                message: format!(
+                    "`replace_paths` names `{name}`, which is no table with entries \
+                     (single objects such as `pet_arena` are replaced whole by supplying them)"
+                ),
             });
         }
         Ok(info)
@@ -223,14 +237,27 @@ impl<'a> PackSet<'a> {
             .collect())
     }
 
-    /// Loads the packs [`resolve`](Self::resolve) picks for `selection`.
+    /// Loads the packs [`resolve`](Self::resolve) picks for `selection`. A pack whose index changed since
+    /// discovery is an error ([`ContentError::PackChanged`]): the selection was made on what discovery saw, so
+    /// the host discovers again and selects anew.
     pub fn load(&self, selection: &Selection) -> Result<Content, ContentError> {
         let order = self.resolve_indices(selection)?;
         let layers: Vec<Layer<'_>> = order
             .iter()
             .map(|&i| Layer::new(&self.packs[i].info.id, &*self.packs[i].source))
             .collect();
-        Content::load(layers[0], &layers[1..])
+        let content = Content::load(layers[0], &layers[1..])?;
+        if let Some(&i) = order
+            .iter()
+            .zip(content.packs())
+            .find(|&(&i, loaded)| *loaded != self.packs[i].info)
+            .map(|(i, _)| i)
+        {
+            return Err(ContentError::PackChanged {
+                id: self.packs[i].info.id.clone(),
+            });
+        }
+        Ok(content)
     }
 
     fn find(&self, id: &str) -> Result<usize, ContentError> {
@@ -284,6 +311,10 @@ impl<'a> PackSet<'a> {
         };
         let mods = match &selection.mods {
             Some(ids) => {
+                let mut seen = BTreeSet::new();
+                if let Some(id) = ids.iter().find(|id| !seen.insert(id.as_str())) {
+                    return Err(ContentError::RepeatedPack { id: id.clone() });
+                }
                 let mods = ids
                     .iter()
                     .map(|id| self.of_kind(id, PackKind::Mod))
@@ -296,16 +327,19 @@ impl<'a> PackSet<'a> {
         Ok(std::iter::once(base).chain(mods).collect())
     }
 
-    /// A host-given order must load every required dependency before the pack that needs it.
+    /// A host-given order must load every required dependency before the pack that needs it, and every
+    /// selected optional dependency too.
     fn check_given_order(&self, base: usize, mods: &[usize]) -> Result<(), ContentError> {
+        let selected: BTreeSet<&str> = mods
+            .iter()
+            .map(|&m| self.packs[m].info.id.as_str())
+            .collect();
         let mut loaded: BTreeSet<&str> = BTreeSet::from([self.packs[base].info.id.as_str()]);
         for &m in mods {
             let info = &self.packs[m].info;
-            if let Some(dep) = info
-                .depends
-                .iter()
-                .find(|d| !d.optional && !loaded.contains(d.id.as_str()))
-            {
+            if let Some(dep) = info.depends.iter().find(|d| {
+                (!d.optional || selected.contains(d.id.as_str())) && !loaded.contains(d.id.as_str())
+            }) {
                 return Err(ContentError::MissingDependency {
                     layer: info.id.clone(),
                     dependency: dep.id.clone(),

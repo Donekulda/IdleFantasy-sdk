@@ -32,8 +32,12 @@ CK3 mods (`descriptor.mod`, `replace_path`, `00_` file ordering) and Minecraft d
   - mods are ordered by `depends`, then by `id`. A dependency cycle or a missing required dependency is an error.
 - **The SDK owns discovery and loading; the host owns selection** (`PackSet::discover`, `PackSet::load`).
 - **The SDK embeds the `example` pack.** It is a small, reference-closed sample of every table and the fallback
-  base. It is replaced as base, never layered under another base. `android_base` (the Android game's content) is
-  an ordinary pack that hosts ship and select.
+  base. It is replaced as base, never layered under another base.
+- **`android_base` is one content pack among others.** It holds the Android game's content, converted once. The
+  SDK's rules live in its code, not in this pack, and no SDK code depends on it; hosts ship and select it like
+  any pack. Parts of it may later become the SDK's default base content; that is open and decided when the
+  default content is designed. SDK tests use it as the tested Android baseline, and new rule tests prefer small
+  fixtures.
 - **Pack layout:**
   - `data/<ns>/<table>/*.json`: rule data, one folder per table.
   - `data/<ns>/defines/*.json`: singletons and constants.
@@ -41,8 +45,8 @@ CK3 mods (`descriptor.mod`, `replace_path`, `00_` file ordering) and Minecraft d
   - `assets/<ns>/{gfx,gui}/`: graphics and UI.
   - Any `.*` or `_*` path (such as `_dev/`) is ignored by the loader.
 - **One table storage.** Every `.json` file in a table folder is an object `id -> entry`. Files merge in sorted
-  file name order, so large tables are split into descriptively named files (items by category, equipment by
-  slot) and `00_`/`99_` prefixes order them. A duplicate id within one pack is an error. Ordered tables carry an
+  file name order, so large tables are split into descriptively named files (equipment by slot, enemies by
+  dungeon) and `00_`/`99_` prefixes order them. A duplicate id within one pack is an error. Ordered tables carry an
   explicit `order` field, with ties broken by id. The five old shapes (`File`, `KeyedList`, `List`, `Family`,
   `Single`) are gone.
 - **Namespaced IDs.**

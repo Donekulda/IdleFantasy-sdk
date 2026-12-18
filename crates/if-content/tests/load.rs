@@ -265,4 +265,36 @@ mod loading_errors {
         assert!(matches!(err, ContentError::UnknownFile { .. }), "{err}");
         let _ = fs::remove_dir_all(dir);
     }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_dir_source_does_not_follow_links_out_of_its_root() {
+        use if_content::{ContentSource, DirSource, SourceError};
+        let dir = std::env::temp_dir().join(format!("if-content-links-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let (root, outside) = (dir.join("root"), dir.join("outside"));
+        fs::create_dir_all(root.join("pack")).unwrap();
+        fs::create_dir_all(&outside).unwrap();
+        fs::write(outside.join("secret.txt"), "secret").unwrap();
+        fs::write(root.join("pack/inside.txt"), "inside").unwrap();
+        std::os::unix::fs::symlink(outside.join("secret.txt"), root.join("pack/leak.txt")).unwrap();
+        std::os::unix::fs::symlink(&outside, root.join("pack/leak_dir")).unwrap();
+        std::os::unix::fs::symlink(root.join("pack/inside.txt"), root.join("pack/alias.txt"))
+            .unwrap();
+
+        let src = DirSource::new(&root);
+        assert_eq!(src.files().unwrap(), ["pack/alias.txt", "pack/inside.txt"]);
+        assert_eq!(src.read("pack/alias.txt").unwrap(), "inside");
+        for path in [
+            "pack/leak.txt",
+            "pack/leak_dir/secret.txt",
+            "../outside/secret.txt",
+        ] {
+            assert!(
+                matches!(src.read(path), Err(SourceError::Io(ref m)) if m.contains("outside the content root")),
+                "{path}"
+            );
+        }
+        let _ = fs::remove_dir_all(dir);
+    }
 }

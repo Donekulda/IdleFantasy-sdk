@@ -10,10 +10,15 @@ use super::ActiveError;
 
 /// Whether `item` is brewed by a herblore recipe, plain or enhanced.
 pub fn is_potion(content: &Content, item: &ItemId) -> bool {
-    let key = item.as_str();
-    content
-        .herblore_recipes
-        .contains_key(key.strip_prefix("enhanced_").unwrap_or(key))
+    let key = content.canonical(item.as_str());
+    let (ns, local) = key.split_once(':').map_or(("", key), |(ns, l)| (ns, l));
+    match local.strip_prefix("enhanced_") {
+        Some(plain) if ns.is_empty() => content.herblore_recipes.contains_key(plain),
+        Some(plain) => content
+            .herblore_recipes
+            .contains_key(format!("{ns}:{plain}").as_str()),
+        None => content.herblore_recipes.contains_key(key),
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

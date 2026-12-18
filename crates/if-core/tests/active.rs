@@ -382,3 +382,29 @@ fn the_pouch_is_locked_while_combat_runs_and_loses_the_used_potions() {
     s.pouch_clear(0).unwrap();
     assert_eq!(s.inventory().count("attack_potion"), 3);
 }
+
+#[test]
+fn an_enhanced_brew_of_a_mod_is_a_potion() {
+    let mut brew = common::base_table("herblore_recipes")["attack_brew"].clone();
+    brew["materials"] = json!({ "android_base:potato": 2 });
+    let layer = Mem::new().with(
+        "data/my_mod/herblore_recipes/brews.json",
+        json!({ "my_brew": brew }),
+    );
+    let c = common::with_mod(&layer).unwrap();
+    for item in [
+        "my_mod:my_brew",
+        "my_mod:enhanced_my_brew",
+        "attack_brew",
+        "enhanced_attack_brew",
+    ] {
+        assert!(
+            if_core::active::is_potion(&c, &ItemId::from(item)),
+            "{item}"
+        );
+    }
+    assert!(!if_core::active::is_potion(
+        &c,
+        &ItemId::from("my_mod:enhanced_attack_brew")
+    ));
+}

@@ -243,3 +243,25 @@ fn a_state_round_trips_and_errors_fold_into_command_errors() {
     let err: CommandError = StateError::InventoryFull { capacity: 1 }.into();
     assert!(matches!(err, CommandError::State(_)));
 }
+
+#[test]
+fn a_base_item_is_one_stack_whether_its_namespace_is_written_or_not() {
+    let c = content();
+    let mut s = state();
+    s.add_item(&c, &id("iron_sword"), 1).unwrap();
+    s.add_item(&c, &id("android_base:iron_sword"), 1).unwrap();
+    assert_eq!(s.inventory().count("iron_sword"), 2);
+    assert_eq!(s.inventory().iter().count(), 1);
+    s.add_item(&c, &id("android_base:bronze_sword"), 1).unwrap();
+    s.equip(
+        &c,
+        LoadoutSlot::WeaponAttack,
+        &id("android_base:bronze_sword"),
+    )
+    .unwrap();
+    assert!(
+        s.equipment()
+            .iter()
+            .any(|(_, item)| item.as_str() == "bronze_sword")
+    );
+}

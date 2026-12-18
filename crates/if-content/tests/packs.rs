@@ -244,3 +244,104 @@ fn the_sdk_content_root_loads_android_base_by_default() {
         .unwrap()
     );
 }
+
+#[test]
+fn a_mod_selected_twice_is_an_error() {
+    let root = Root::default()
+        .pack("base_a", "base", "")
+        .pack("m1", "mod", "");
+    let set = PackSet::discover(&[&root]).unwrap();
+    let selection = Selection {
+        base: Some("base_a".into()),
+        mods: Some(vec!["m1".into(), "m1".into()]),
+    };
+    assert!(matches!(
+        ids(&set, &selection).unwrap_err(),
+        ContentError::RepeatedPack { ref id } if id == "m1"
+    ));
+}
+
+#[test]
+fn a_selected_optional_dependency_must_load_first() {
+    let root = Root::default()
+        .pack("base_a", "base", "")
+        .pack("lib", "mod", "")
+        .pack("m1", "mod", &dep("lib", true));
+    let set = PackSet::discover(&[&root]).unwrap();
+    let selection = |mods: &[&str]| Selection {
+        base: Some("base_a".into()),
+        mods: Some(mods.iter().map(|m| (*m).to_owned()).collect()),
+    };
+    assert_eq!(ids(&set, &selection(&["m1"])).unwrap(), ["base_a", "m1"]);
+    assert_eq!(
+        ids(&set, &selection(&["lib", "m1"])).unwrap(),
+        ["base_a", "lib", "m1"]
+    );
+    assert!(matches!(
+        ids(&set, &selection(&["m1", "lib"])).unwrap_err(),
+        ContentError::MissingDependency { ref dependency, .. } if dependency == "lib"
+    ));
+}
+
+#[test]
+fn replace_paths_must_name_a_table_with_entries() {
+    for name in ["pet_arena", "tower", "ore"] {
+        let root = Root::default().pack("m1", "mod", &format!("replace_paths = [\"{name}\"]"));
+        let err = PackSet::discover(&[&root]).unwrap_err();
+        assert!(
+            matches!(err, ContentError::Index { ref message, .. } if message.contains(name)),
+            "{err}"
+        );
+    }
+    let ok = Root::default().pack("m1", "mod", "replace_paths = [\"ores\", \"variables\"]");
+    PackSet::discover(&[&ok]).unwrap();
+}
+
+/// A content root whose files can change after discovery.
+struct Live(std::cell::RefCell<BTreeMap<String, String>>);
+
+impl ContentSource for Live {
+    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
+        self.0
+            .borrow()
+            .get(path)
+            .map(|t| Cow::Owned(t.clone()))
+            .ok_or(SourceError::Missing)
+    }
+
+    fn files(&self) -> Result<Vec<String>, SourceError> {
+        Ok(self.0.borrow().keys().cloned().collect())
+    }
+}
+
+#[test]
+fn a_pack_changed_after_discovery_is_not_loaded() {
+    let root = Live(std::cell::RefCell::new(
+        Root::default().pack("m1", "mod", "").0,
+    ));
+    let set = PackSet::discover(&[&root]).unwrap();
+    let selection = Selection {
+        base: Some(EXAMPLE.into()),
+        mods: Some(vec!["m1".into()]),
+    };
+    set.load(&selection).unwrap();
+    root.0.borrow_mut().insert(
+        "m1/content.index.toml".into(),
+        "id = \"m1\"\nname = \"m1\"\nversion = \"2\"\nkind = \"base\"\nformat = { min = 1, max = 1 }\n"
+            .into(),
+    );
+    let err = set.load(&selection).unwrap_err();
+    assert!(
+        matches!(err, ContentError::PackChanged { ref id } | ContentError::WrongKind { ref id, .. } if id == "m1"),
+        "{err}"
+    );
+    root.0.borrow_mut().insert(
+        "m1/content.index.toml".into(),
+        "id = \"m1\"\nname = \"m1\"\nversion = \"2\"\nkind = \"mod\"\nformat = { min = 1, max = 1 }\n"
+            .into(),
+    );
+    assert!(matches!(
+        set.load(&selection).unwrap_err(),
+        ContentError::PackChanged { ref id } if id == "m1"
+    ));
+}

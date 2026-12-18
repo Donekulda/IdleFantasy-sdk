@@ -74,6 +74,30 @@ fn read_id<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Arc<str>
     }))
 }
 
+/// Deserializes an untyped key (`Key`) that names a content entry, qualified like a typed ID.
+pub(crate) fn read_key<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> Result<String, D::Error> {
+    read_id(deserializer).map(|k| k.to_string())
+}
+
+/// Deserializes an optional rune reference: an item ID, qualified like one, or the special value `all`.
+pub(crate) fn read_rune_or_all<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<String>, D::Error> {
+    let key = <Option<Cow<'de, str>> as serde::Deserialize>::deserialize(deserializer)?;
+    Ok(key.map(|key| {
+        if key == "all" {
+            key.into_owned()
+        } else {
+            READING.with(|r| match &*r.borrow() {
+                Some(ns) => qualify(&key, &ns.file, &ns.base).into_owned(),
+                None => key.into_owned(),
+            })
+        }
+    }))
+}
+
 macro_rules! id_type {
     ($($(#[$meta:meta])* $name:ident),+ $(,)?) => {$(
         $(#[$meta])*

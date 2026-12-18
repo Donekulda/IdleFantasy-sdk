@@ -62,7 +62,9 @@ impl<'a> OpenLayer<'a> {
         let mut tables: BTreeMap<Table, Vec<DataFile>> = BTreeMap::new();
         let mut unknown = None;
         for path in all {
-            if !path.starts_with(DATA_DIR)
+            if !path
+                .strip_prefix(DATA_DIR)
+                .is_some_and(|rest| rest.starts_with('/'))
                 || patterns.iter().any(|p| ignores(p, &path))
                 || !path.to_ascii_lowercase().ends_with(".json")
             {

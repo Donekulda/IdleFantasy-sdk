@@ -324,6 +324,12 @@ impl Content {
                 expected: "base",
             });
         }
+        if let Some(l) = layers[1..].iter().find(|l| l.info.kind != PackKind::Mod) {
+            return Err(ContentError::WrongKind {
+                id: l.info.id.clone(),
+                expected: "mod",
+            });
+        }
         if let Some(l) = layers.iter().find(|l| l.unknown.is_some()) {
             return Err(ContentError::UnknownFile {
                 layer: l.info.id.clone(),
@@ -686,8 +692,16 @@ impl Loader<'_> {
                 if let Some(blocks) = file.variables {
                     self.merge_variables(layer, &path, blocks, &mut variables)?;
                 }
+                let mut seen = BTreeSet::new();
                 for (raw, value) in file.curves.unwrap_or_default() {
                     let key: CurveId = self.key(&raw, &ns);
+                    if !seen.insert(key.clone()) {
+                        return Err(ContentError::DuplicateKey {
+                            layer: self.layers[layer].info.id.clone(),
+                            path: path.clone(),
+                            key: key.to_string(),
+                        });
+                    }
                     let o = value.is_some().then(|| origin.clone());
                     self.record(Table::Curves, key.as_str(), o);
                     match value {
