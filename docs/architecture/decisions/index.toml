@@ -72,3 +72,9 @@ path = "0011-content-packs.md"
 title = "ADR 0011: Content packs"
 summary = "Content roots of self-describing packs (content.index.toml), one base plus ordered mods, the embedded example pack, data/<ns>/<table>/ folders, namespaced IDs, replace_paths, text and assets in packs, compiled rkyv bundles."
 status = "draft"
+
+[[documents]]
+path = "0012-content-patches-and-build-parameters.md"
+title = "ADR 0012: Content patches and build parameters"
+summary = "Whole-entry overwrite by default, explicit $add/$remove patches that name their base or may fail, a four-step build order, a structured resolution record, build-time parameters with $if gates, and a selection-level build cache."
+status = "draft"
