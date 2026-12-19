@@ -1,0 +1,34 @@
+{
+  "combat_kills_1": {
+    "id": "combat_kills_1",
+    "name": "Monster Hunter I",
+    "skill": "combat",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "kill",
+    "target": "any",
+    "amount": 100,
+    "description": "Defeat 100 enemies",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "cooking_beef_1": {
+    "id": "cooking_beef_1",
+    "name": "Cooking - Beef I",
+    "skill": "cooking",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "cooked_beef",
+    "amount": 100,
+    "description": "Cook 100 Beef",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  }
+}

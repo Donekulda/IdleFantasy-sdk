@@ -5,23 +5,27 @@
 
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
+use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
 use crate::KeyMap;
 use crate::error::{ContentError, ValidationReport};
-use crate::layer::{Layer, LayerInfo, OpenLayer};
+use crate::id::{Namespaces, qualify, reading_in};
+use crate::layer::{Layer, OpenLayer};
+use crate::pack::{PackInfo, PackKind};
 use crate::schema::*;
 use crate::source::ContentSource;
-use crate::table::{Shape, Table};
+use crate::table::{DATA_DIR, DEFINES_DIR, Table};
 
 /// The whole static game data set, typed. Immutable after loading.
 ///
-/// Tables are keyed by the object's key (`BTreeMap`, so iteration order is deterministic). Directory
-/// families (`dungeons/`, `skills/`, ...) are keyed by the `name` inside each file, like Android does.
+/// Tables are keyed by entry id (`BTreeMap`, so iteration order is deterministic). Ids of the base pack's
+/// namespace are bare (`iron_ore`); ids of other namespaces are qualified (`mymod:iron_ore`), see [`crate::id`].
 ///
-/// Content is the merge of its [layers](Layer): the base first, then each mod; a later layer replaces whole
-/// entries. [`Content::origin`] tells which layer and file every entry came from.
+/// Content is the merge of its packs ([layers](Layer)): the base first, then each mod; a later pack replaces
+/// whole entries. [`Content::origin`] tells which pack and file every entry came from.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Content {
     /// `items.json`: item categories (`ores`, `bars`, `weapons`, ...) and their item keys.
@@ -78,38 +82,41 @@ pub struct Content {
     pub effects: KeyMap<EffectId, EffectData>,
     /// Every key an inventory can hold, collected once at load.
     items: BTreeSet<ItemId>,
-    layers: Vec<LayerInfo>,
+    packs: Vec<PackInfo>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
 
-/// Where an entry was defined: the last layer that set it, and the file inside that layer.
+/// Where an entry was defined: the last pack that set it, and the file inside that pack.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Origin {
-    /// Index into [`Content::layers`] (0 is the base).
-    pub layer: usize,
+    /// Index into [`Content::packs`] (0 is the base).
+    pub pack: usize,
     pub path: Cow<'static, str>,
 }
 
 impl Content {
-    /// The content shipped with this crate (the `sdk/content` directory, embedded at build time).
+    /// The `example` pack embedded in this crate (`sdk/content/example`): the documented sample and fallback base.
     #[cfg(feature = "embedded-content")]
     pub fn embedded() -> Result<Self, ContentError> {
         Self::embedded_with(&[])
     }
 
-    /// The embedded content with `mods` loaded over it, in order (the last one wins).
+    /// The embedded `example` pack with `mods` loaded over it, in order (the last one wins).
     #[cfg(feature = "embedded-content")]
     pub fn embedded_with(mods: &[Layer<'_>]) -> Result<Self, ContentError> {
-        Self::load(Layer::new("base", &crate::source::EmbeddedContent), mods)
+        Self::load(
+            Layer::new(crate::pack::EXAMPLE, &crate::source::EmbeddedContent),
+            mods,
+        )
     }
 
-    /// Loads content from a directory with the same layout as `sdk/content` (mods, tests) as the only layer.
+    /// Loads one base pack folder (`sdk/content/android_base`) as the only pack.
     #[cfg(feature = "fs")]
     pub fn from_dir(path: impl Into<std::path::PathBuf>) -> Result<Self, ContentError> {
         Self::from_source(&crate::source::DirSource::new(path))
     }
 
-    /// Loads content from any source (Android assets, memory, a download, ...) as the only layer.
+    /// Loads one base pack from any source (Android assets, memory, a download, ...) as the only pack.
     pub fn from_source(src: &dyn ContentSource) -> Result<Self, ContentError> {
         Self::load(Layer::new("base", src), &[])
     }
@@ -120,20 +127,28 @@ impl Content {
         crate::validate::run(self)
     }
 
-    /// The loaded layers, base first.
-    pub fn layers(&self) -> &[LayerInfo] {
-        &self.layers
+    /// The loaded packs, base first.
+    pub fn packs(&self) -> &[PackInfo] {
+        &self.packs
     }
 
-    /// The content format version declared by the base layer's manifest.
-    pub fn content_version(&self) -> Option<u32> {
-        self.layers.first().and_then(|l| l.content_version)
+    /// The base pack's id, which is also the namespace whose ids are written bare.
+    pub fn base_namespace(&self) -> &str {
+        self.packs.first().map_or("", |p| p.id.as_str())
+    }
+
+    /// `key` in its canonical form: a bare key stays bare (the base namespace), and the base namespace written
+    /// out (`android_base:iron_ore`) is dropped. Lookups by key go through this, so either form finds an entry.
+    pub fn canonical<'k>(&self, key: &'k str) -> &'k str {
+        key.strip_prefix(self.base_namespace())
+            .and_then(|rest| rest.strip_prefix(':'))
+            .unwrap_or(key)
     }
 
     /// Where the entry `key` of `table` was defined. Single-object tables (`pet_arena`, `house_tiles`) use
     /// the empty key.
     pub fn origin(&self, table: Table, key: &str) -> Option<&Origin> {
-        self.origins.get(&table)?.get(key)
+        self.origins.get(&table)?.get(self.canonical(key))
     }
 
     /// Whether `table` has an entry `key`. Single-object tables have no keyed entries.
@@ -143,6 +158,7 @@ impl Content {
     )]
     pub fn contains(&self, table: Table, key: &str) -> bool {
         use Table::*;
+        let key = self.canonical(key);
         match table {
             ItemCategories => self.item_categories.contains_key(key),
             Skills => self.skills.contains_key(key),
@@ -198,7 +214,7 @@ impl Content {
 
     /// Whether `item` is something an inventory can hold.
     pub fn has_item(&self, item: &str) -> bool {
-        self.items.contains(item)
+        self.items.contains(self.canonical(item))
     }
 
     /// The number behind the `int` or `float` variable `name`, following references; `None` when it is no
@@ -247,7 +263,7 @@ impl Content {
     /// The literal that `name` stands for, of a type its block allows.
     pub(crate) fn resolve_value(&self, name: &str) -> Result<&VarValue, String> {
         let mut seen = BTreeSet::new();
-        let mut name = name;
+        let mut name = self.canonical(name);
         let mut kind: Option<VarKind> = None;
         loop {
             if !seen.insert(name) {
@@ -286,29 +302,50 @@ impl Content {
     pub(crate) fn entry_keys(&self) -> impl Iterator<Item = (Table, &str)> {
         self.origins
             .iter()
-            .filter(|(t, _)| !matches!(t.shape(), Shape::Single(_)))
+            .filter(|(t, _)| !t.is_single())
             .flat_map(|(t, keys)| keys.keys().map(|k| (*t, k.as_str())))
     }
 
-    /// Loads the `base` layer, then every mod in `mods` over it.
+    /// Loads the `base` pack, then every mod in `mods` over it (ADR 0011).
     ///
-    /// Every table file of the base must exist; mods may be partial. Within each layer, an object entry
-    /// replaces the entry with the same key and `null` removes it; a folder-family file replaces the entry
-    /// named by its `name` and a file containing `null` removes the entry named by its file stem; list
-    /// files (`mercenaries.json`, ...) replace entries with the same id and append new ones; single-object
-    /// files replace the object. A `.json` file that no table reads is an error unless ignored.
+    /// Every table is the folder `data/<ns>/<table>/` of a pack; its `.json` files are objects `id -> entry`
+    /// read in path order. Within one pack an id may appear once per table. A later pack replaces whole entries,
+    /// `null` removes one, and `replace_paths` drops a table's earlier entries first. Ordered tables sort by
+    /// their `order` field, then id. Define files (`data/<ns>/defines/`) merge section by section. A `.json`
+    /// file under `data/` that no table reads is an error unless ignored.
     pub fn load(base: Layer<'_>, mods: &[Layer<'_>]) -> Result<Self, ContentError> {
         let layers = std::iter::once(base)
             .chain(mods.iter().copied())
             .map(OpenLayer::open)
             .collect::<Result<Vec<_>, _>>()?;
+        if layers[0].info.kind != PackKind::Base {
+            return Err(ContentError::WrongKind {
+                id: layers[0].info.id.clone(),
+                expected: "base",
+            });
+        }
+        if let Some(l) = layers[1..].iter().find(|l| l.info.kind != PackKind::Mod) {
+            return Err(ContentError::WrongKind {
+                id: l.info.id.clone(),
+                expected: "mod",
+            });
+        }
+        if let Some(l) = layers.iter().find(|l| l.unknown.is_some()) {
+            return Err(ContentError::UnknownFile {
+                layer: l.info.id.clone(),
+                path: l.unknown.clone().unwrap_or_default(),
+            });
+        }
+        let base_ns: Arc<str> = Arc::from(layers[0].info.id.as_str());
         let mut l = Loader {
             layers,
+            base_ns,
             origins: BTreeMap::new(),
         };
+        let defines = l.defines()?;
         let mut content = Self {
             item_categories: l.map(Table::ItemCategories)?,
-            skills: l.family(Table::Skills, |s: &SkillData| s.name.clone())?,
+            skills: l.keyed(Table::Skills, |s: &SkillData| s.name.as_str())?,
             ores: l.map(Table::Ores)?,
             trees: l.map(Table::Trees)?,
             gems: l.map(Table::Gems)?,
@@ -319,17 +356,17 @@ impl Content {
             runes: l.map(Table::Runes)?,
             spells: l.map(Table::Spells)?,
             crops: l.map(Table::Crops)?,
-            thieving_npcs: keyed(l.list(Table::ThievingNpcs, |n: &ThievingNpcData| n.key.clone())?),
+            thieving_npcs: l.keyed(Table::ThievingNpcs, |n: &ThievingNpcData| n.key.as_str())?,
             enemies: l.map(Table::Enemies)?,
-            dungeons: l.family(Table::Dungeons, |d: &DungeonData| d.name.clone())?,
-            skilling_dungeons: l.family(Table::SkillingDungeons, |d: &SkillingDungeonData| {
-                d.name.clone()
+            dungeons: l.keyed(Table::Dungeons, |d: &DungeonData| d.name.as_str())?,
+            skilling_dungeons: l.keyed(Table::SkillingDungeons, |d: &SkillingDungeonData| {
+                d.name.as_str()
             })?,
             bosses: l.map(Table::Bosses)?,
-            mercenaries: values(l.list(Table::Mercenaries, |m: &MercenaryData| m.id.clone())?),
+            mercenaries: l.ordered(Table::Mercenaries, |m: &MercenaryData| m.id.as_str())?,
             equipment: l.map(Table::Equipment)?,
             equipment_sets: l.map(Table::EquipmentSets)?,
-            blessings: values(l.list(Table::Blessings, |b: &BlessingData| b.key.clone())?),
+            blessings: l.ordered(Table::Blessings, |b: &BlessingData| b.key.as_str())?,
             slayer_tasks: l.map(Table::SlayerTasks)?,
             smithing_recipes: l.map(Table::SmithingRecipes)?,
             cooking_recipes: l.map(Table::CookingRecipes)?,
@@ -338,45 +375,39 @@ impl Content {
             herblore_recipes: l.map(Table::HerbloreRecipes)?,
             construction_recipes: l.map(Table::ConstructionRecipes)?,
             quests: l.map(Table::Quests)?,
-            daily_quests: values(
-                l.list(Table::DailyQuests, |q: &DailyQuestTemplate| q.id.clone())?,
-            ),
-            weekly_quests: values(
-                l.list(Table::WeeklyQuests, |q: &WeeklyQuestTemplate| q.id.clone())?,
-            ),
+            daily_quests: l.ordered(Table::DailyQuests, |q: &DailyQuestTemplate| q.id.as_str())?,
+            weekly_quests: l
+                .ordered(Table::WeeklyQuests, |q: &WeeklyQuestTemplate| q.id.as_str())?,
             guild_quests: l.map(Table::GuildQuests)?,
-            guild_daily_quests: values(
-                l.list(Table::GuildDailyQuests, |q: &GuildDailyTemplate| {
-                    q.id.clone()
-                })?,
-            ),
+            guild_daily_quests: l.ordered(Table::GuildDailyQuests, |q: &GuildDailyTemplate| {
+                q.id.as_str()
+            })?,
             seasonal_events: l.map(Table::SeasonalEvents)?,
             pets: l.map(Table::Pets)?,
-            pet_arena: l.single(Table::PetArena)?,
+            pet_arena: defines.pet_arena,
             marketplace: l.map(Table::Marketplace)?,
             carnival_prizes: l.map(Table::CarnivalPrizes)?,
             town_buildings: l.map(Table::TownBuildings)?,
-            house_tiles: l.single(Table::HouseTiles)?,
-            tower: l.single(Table::Tower)?,
+            house_tiles: defines.house_tiles,
+            tower: defines.tower,
             trade_routes: l
-                .family(Table::TradeRoutes, |r: &TradeRouteData| r.id.clone())?
+                .keyed::<TradeRouteId, _>(Table::TradeRoutes, |r: &TradeRouteData| r.id.as_str())?
                 .into_inner()
                 .into_values()
                 .collect(),
-            prestige_trees: keyed(l.list(Table::PrestigeTrees, |t: &PrestigeSkillTreeData| {
-                t.skill.clone()
-            })?),
-            variables: l.variables()?,
-            curves: l.map(Table::Curves)?,
+            prestige_trees: l.keyed(Table::PrestigeTrees, |t: &PrestigeSkillTreeData| {
+                t.skill.as_str()
+            })?,
+            variables: defines.variables,
+            curves: defines.curves,
             spheres: l.map(Table::Spheres)?,
             effects: l.map(Table::Effects)?,
             items: BTreeSet::new(),
-            layers: Vec::new(),
+            packs: Vec::new(),
             origins: BTreeMap::new(),
         };
-        l.check_unknown_files()?;
         content.trade_routes.sort_by_key(|r| r.level_required);
-        content.layers = l.layers.into_iter().map(|l| l.info).collect();
+        content.packs = l.layers.into_iter().map(|l| l.info).collect();
         content.origins = l.origins;
         content.fold_legacy();
         content.items = crate::validate::item_universe(&content);
@@ -384,52 +415,72 @@ impl Content {
     }
 }
 
-fn keyed<K: Ord, T>(list: Vec<(K, T)>) -> KeyMap<K, T> {
-    list.into_iter().collect()
+/// What a table key must offer to be read from content: a typed ID (see [`crate::id`]) or a plain key.
+trait ContentKey: Clone + Ord + AsRef<str> + From<String> {}
+
+impl<K> ContentKey for K where K: Clone + Ord + AsRef<str> + From<String> {}
+
+/// An entry of an ordered table: its `order` (kept from the earlier pack when left out) and the entry.
+#[derive(Deserialize)]
+struct Ordered<T> {
+    #[serde(default)]
+    order: Option<i64>,
+    #[serde(flatten)]
+    value: T,
 }
 
-fn values<K, T>(list: Vec<(K, T)>) -> Vec<T> {
-    list.into_iter().map(|(_, v)| v).collect()
+/// One file of `data/<ns>/defines/`: any of the sections, each optional.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DefinesFile {
+    pet_arena: Option<PetArenaData>,
+    house_tiles: Option<HouseTilesData>,
+    tower: Option<TowerData>,
+    variables: Option<VariablesFile>,
+    curves: Option<KeyMap<String, Option<CurveData>>>,
 }
 
-/// What a table key must offer to be read from content: a typed ID (see [`crate::id`]).
-trait ContentKey:
-    Clone + Ord + std::fmt::Display + AsRef<str> + From<String> + serde::de::DeserializeOwned
-{
+/// The merged define sections.
+struct Defines {
+    pet_arena: PetArenaData,
+    house_tiles: HouseTilesData,
+    tower: TowerData,
+    variables: KeyMap<VariableId, VariableData>,
+    curves: KeyMap<CurveId, CurveData>,
 }
 
-impl<K> ContentKey for K where
-    K: Clone + Ord + std::fmt::Display + AsRef<str> + From<String> + serde::de::DeserializeOwned
-{
-}
-
-/// The merge of all layers, table by table.
+/// The merge of all packs, table by table.
 struct Loader<'a> {
     layers: Vec<OpenLayer<'a>>,
+    base_ns: Arc<str>,
     origins: BTreeMap<Table, BTreeMap<Key, Origin>>,
 }
 
 impl Loader<'_> {
-    fn parse<T: DeserializeOwned>(&self, layer: usize, path: &str) -> Result<T, ContentError> {
+    /// Parses one data file with bare ids resolved in the file's namespace.
+    fn parse<T: DeserializeOwned>(
+        &self,
+        layer: usize,
+        ns: &str,
+        path: &str,
+    ) -> Result<T, ContentError> {
         let l = &self.layers[layer];
-        serde_json::from_str(&l.read(path)?).map_err(|source| ContentError::Parse {
-            layer: l.info.name.clone(),
-            path: path.to_owned(),
-            source,
+        let text = l.read(path)?;
+        let namespaces = Namespaces {
+            file: Arc::from(ns),
+            base: Arc::clone(&self.base_ns),
+        };
+        reading_in(&namespaces, || serde_json::from_str(&text)).map_err(|source| {
+            ContentError::Parse {
+                layer: l.info.id.clone(),
+                path: path.to_owned(),
+                source,
+            }
         })
     }
 
-    /// The layers that carry the file `path`; the base must.
-    fn layers_with(&self, path: &str) -> Result<Vec<usize>, ContentError> {
-        if !self.layers[0].has(path) {
-            return Err(ContentError::Missing {
-                layer: self.layers[0].info.name.clone(),
-                path: path.to_owned(),
-            });
-        }
-        Ok((0..self.layers.len())
-            .filter(|&i| self.layers[i].has(path))
-            .collect())
+    fn key<K: ContentKey>(&self, raw: &str, ns: &str) -> K {
+        K::from(qualify(raw, ns, &self.base_ns).into_owned())
     }
 
     fn record(&mut self, table: Table, key: &str, origin: Option<Origin>) {
@@ -440,192 +491,274 @@ impl Loader<'_> {
         };
     }
 
-    /// Applies one layer's entry: `Some` replaces, `None` removes.
-    fn apply<K: ContentKey, T>(
+    /// Every entry of `table`, pack by pack: `(pack, file, id, entry or None for a removal)`, with `replace`
+    /// called where a pack drops the earlier entries. Rejects an id defined twice within one pack.
+    fn each_entry<K: ContentKey, T: DeserializeOwned>(
         &mut self,
         table: Table,
-        map: &mut KeyMap<K, T>,
-        key: K,
-        value: Option<T>,
-        origin: Origin,
-    ) {
-        if let Some(v) = value {
-            self.record(table, key.as_ref(), Some(origin));
-            map.insert(key, v);
-        } else {
-            self.record(table, key.as_ref(), None);
-            map.remove(&key);
+        mut replace: impl FnMut(),
+        mut apply: impl FnMut(&mut Self, usize, &str, K, Option<T>) -> Result<(), ContentError>,
+    ) -> Result<(), ContentError> {
+        for layer in 0..self.layers.len() {
+            if self.layers[layer].replaces(table) {
+                replace();
+                self.origins.remove(&table);
+            }
+            let files: Vec<(String, String)> = self.layers[layer]
+                .files(table)
+                .iter()
+                .map(|f| (f.ns.clone(), f.path.clone()))
+                .collect();
+            let mut seen = BTreeSet::new();
+            for (ns, path) in files {
+                let entries: KeyMap<String, Option<T>> = self.parse(layer, &ns, &path)?;
+                for (raw, value) in entries {
+                    let key: K = self.key(&raw, &ns);
+                    if !seen.insert(key.as_ref().to_owned()) {
+                        return Err(ContentError::DuplicateKey {
+                            layer: self.layers[layer].info.id.clone(),
+                            path,
+                            key: key.as_ref().to_owned(),
+                        });
+                    }
+                    apply(self, layer, &path, key, value)?;
+                }
+            }
         }
+        Ok(())
     }
 
-    /// A JSON object keyed by entry key ([`crate::table::Shape::File`]).
+    /// A table of entries keyed by id.
     fn map<K: ContentKey, T: DeserializeOwned>(
         &mut self,
         table: Table,
     ) -> Result<KeyMap<K, T>, ContentError> {
-        let path = table.shape().path();
-        let mut map = KeyMap::new();
-        for layer in self.layers_with(path)? {
-            let entries: KeyMap<K, Option<T>> = self.parse(layer, path)?;
-            for (key, value) in entries {
-                let origin = Origin {
-                    layer,
-                    path: Cow::Borrowed(path),
+        let map = std::cell::RefCell::new(KeyMap::new());
+        self.each_entry(
+            table,
+            || map.borrow_mut().clear(),
+            |l, pack, path, key: K, value: Option<T>| {
+                let origin = value.is_some().then(|| Origin {
+                    pack,
+                    path: Cow::Owned(path.to_owned()),
+                });
+                l.record(table, key.as_ref(), origin);
+                match value {
+                    Some(v) => map.borrow_mut().insert(key, v),
+                    None => map.borrow_mut().remove(&key),
                 };
-                self.apply(table, &mut map, key, value, origin);
-            }
-        }
-        Ok(map)
+                Ok(())
+            },
+        )?;
+        Ok(map.into_inner())
     }
 
-    /// `variables.json`: blocks by type, merged by name across blocks and layers.
-    fn variables(&mut self) -> Result<KeyMap<VariableId, VariableData>, ContentError> {
-        let table = Table::Variables;
-        let path = table.shape().path();
-        let mut map = KeyMap::new();
-        for layer in self.layers_with(path)? {
-            let file: VariablesFile = self.parse(layer, path)?;
-            let mut seen = BTreeSet::new();
-            let blocks = [
-                (VarKind::Int, file.int),
-                (VarKind::Float, file.float),
-                (VarKind::Bool, file.bool),
-                (VarKind::String, file.string),
-            ];
-            for (kind, block) in blocks {
-                for (key, value) in block {
+    /// Checks that an entry's own id field names its key.
+    fn check_inner(
+        &self,
+        pack: usize,
+        path: &str,
+        key: &str,
+        inner: &str,
+    ) -> Result<(), ContentError> {
+        let ns = path.split('/').nth(1).unwrap_or_default();
+        if inner == key || qualify(inner, ns, &self.base_ns) == key {
+            Ok(())
+        } else {
+            Err(ContentError::KeyMismatch {
+                layer: self.layers[pack].info.id.clone(),
+                path: path.to_owned(),
+                key: key.to_owned(),
+                inner: inner.to_owned(),
+            })
+        }
+    }
+
+    /// A table whose entries also carry their id in a field (`name`, `key`, ...), checked to match.
+    fn keyed<K: ContentKey, T: DeserializeOwned>(
+        &mut self,
+        table: Table,
+        inner: impl Fn(&T) -> &str,
+    ) -> Result<KeyMap<K, T>, ContentError> {
+        let map = std::cell::RefCell::new(KeyMap::new());
+        self.each_entry(
+            table,
+            || map.borrow_mut().clear(),
+            |l, pack, path, key: K, value: Option<T>| {
+                if let Some(v) = &value {
+                    l.check_inner(pack, path, key.as_ref(), inner(v))?;
+                }
+                let origin = value.is_some().then(|| Origin {
+                    pack,
+                    path: Cow::Owned(path.to_owned()),
+                });
+                l.record(table, key.as_ref(), origin);
+                match value {
+                    Some(v) => map.borrow_mut().insert(key, v),
+                    None => map.borrow_mut().remove(&key),
+                };
+                Ok(())
+            },
+        )?;
+        Ok(map.into_inner())
+    }
+
+    /// A table kept as a list sorted by `order`, then id. An entry without `order` keeps the order of the
+    /// entry it replaces, or goes last when it is new.
+    fn ordered<T: DeserializeOwned>(
+        &mut self,
+        table: Table,
+        inner: impl Fn(&T) -> &str,
+    ) -> Result<Vec<T>, ContentError> {
+        let map: std::cell::RefCell<KeyMap<String, (i64, T)>> =
+            std::cell::RefCell::new(KeyMap::new());
+        self.each_entry(
+            table,
+            || map.borrow_mut().clear(),
+            |l, pack, path, key: String, value: Option<Ordered<T>>| {
+                if let Some(v) = &value {
+                    l.check_inner(pack, path, &key, inner(&v.value))?;
+                }
+                let origin = value.is_some().then(|| Origin {
+                    pack,
+                    path: Cow::Owned(path.to_owned()),
+                });
+                l.record(table, &key, origin);
+                let mut map = map.borrow_mut();
+                match value {
+                    Some(v) => {
+                        let order = v
+                            .order
+                            .or_else(|| map.get(&key).map(|(o, _)| *o))
+                            .unwrap_or(i64::MAX);
+                        map.insert(key, (order, v.value));
+                    }
+                    None => {
+                        map.remove(&key);
+                    }
+                }
+                Ok(())
+            },
+        )?;
+        let mut list: Vec<(i64, String, T)> = map
+            .into_inner()
+            .into_inner()
+            .into_iter()
+            .map(|(k, (o, v))| (o, k, v))
+            .collect();
+        list.sort_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
+        Ok(list.into_iter().map(|(_, _, v)| v).collect())
+    }
+
+    /// `data/<ns>/defines/`: single objects replace whole, variables and curves merge by name; within a pack,
+    /// a later file (by path) overrides an earlier one.
+    fn defines(&mut self) -> Result<Defines, ContentError> {
+        let (mut pet_arena, mut house_tiles, mut tower) = (None, None, None);
+        let mut variables: KeyMap<VariableId, VariableData> = KeyMap::new();
+        let mut curves: KeyMap<CurveId, CurveData> = KeyMap::new();
+        for layer in 0..self.layers.len() {
+            for table in [Table::Variables, Table::Curves] {
+                if self.layers[layer].replaces(table) {
+                    match table {
+                        Table::Variables => variables.clear(),
+                        _ => curves.clear(),
+                    }
+                    self.origins.remove(&table);
+                }
+            }
+            let files: Vec<(String, String)> = self.layers[layer]
+                .files(Table::Variables)
+                .iter()
+                .map(|f| (f.ns.clone(), f.path.clone()))
+                .collect();
+            for (ns, path) in files {
+                let file: DefinesFile = self.parse(layer, &ns, &path)?;
+                let origin = Origin {
+                    pack: layer,
+                    path: Cow::Owned(path.clone()),
+                };
+                if let Some(v) = file.pet_arena {
+                    pet_arena = Some(v);
+                    self.record(Table::PetArena, "", Some(origin.clone()));
+                }
+                if let Some(v) = file.house_tiles {
+                    house_tiles = Some(v);
+                    self.record(Table::HouseTiles, "", Some(origin.clone()));
+                }
+                if let Some(v) = file.tower {
+                    tower = Some(v);
+                    self.record(Table::Tower, "", Some(origin.clone()));
+                }
+                if let Some(blocks) = file.variables {
+                    self.merge_variables(layer, &path, blocks, &mut variables)?;
+                }
+                let mut seen = BTreeSet::new();
+                for (raw, value) in file.curves.unwrap_or_default() {
+                    let key: CurveId = self.key(&raw, &ns);
                     if !seen.insert(key.clone()) {
                         return Err(ContentError::DuplicateKey {
-                            layer: self.layers[layer].info.name.clone(),
-                            path: path.to_owned(),
+                            layer: self.layers[layer].info.id.clone(),
+                            path: path.clone(),
                             key: key.to_string(),
                         });
                     }
-                    let origin = Origin {
-                        layer,
-                        path: Cow::Borrowed(path),
+                    let o = value.is_some().then(|| origin.clone());
+                    self.record(Table::Curves, key.as_str(), o);
+                    match value {
+                        Some(v) => curves.insert(key, v),
+                        None => curves.remove(&key),
                     };
-                    let value = value.map(|v| VariableData { kind, ..v });
-                    self.apply(table, &mut map, key, value, origin);
                 }
             }
         }
-        Ok(map)
-    }
-
-    /// A folder with one object per file ([`crate::table::Shape::Family`]), keyed by `key`.
-    fn family<K: ContentKey, T: DeserializeOwned>(
-        &mut self,
-        table: Table,
-        key: impl Fn(&T) -> K,
-    ) -> Result<KeyMap<K, T>, ContentError> {
-        let shape = table.shape();
-        let dir = shape.path();
-        let mut map = KeyMap::new();
-        for layer in 0..self.layers.len() {
-            let files: Vec<String> = self.layers[layer]
-                .files
-                .iter()
-                .filter(|f| shape.recognises(f))
-                .cloned()
-                .collect();
-            let mut seen = BTreeSet::new();
-            for path in files {
-                let value: Option<T> = self.parse(layer, &path)?;
-                let k = match &value {
-                    Some(v) => key(v),
-                    // `<dir>/<stem>.json` holding `null` removes the entry `<stem>`.
-                    None => K::from(path[dir.len() + 1..path.len() - ".json".len()].to_owned()),
-                };
-                if !seen.insert(k.clone()) {
-                    return Err(ContentError::DuplicateName {
-                        layer: self.layers[layer].info.name.clone(),
-                        dir: dir.to_owned(),
-                        key: k.to_string(),
-                    });
-                }
-                let origin = Origin {
-                    layer,
-                    path: Cow::Owned(path),
-                };
-                self.apply(table, &mut map, k, value, origin);
-            }
-        }
-        Ok(map)
-    }
-
-    /// A JSON array of entries carrying their id (`List`, `KeyedList` shapes). A later layer
-    /// replaces the entry with the same id in place and appends new ids; entries cannot be removed.
-    fn list<K: ContentKey, T: DeserializeOwned>(
-        &mut self,
-        table: Table,
-        key: impl Fn(&T) -> K,
-    ) -> Result<Vec<(K, T)>, ContentError> {
-        let path = table.shape().path();
-        let mut list: Vec<(K, T)> = Vec::new();
-        let mut index: BTreeMap<K, usize> = BTreeMap::new();
-        for layer in self.layers_with(path)? {
-            let entries: Vec<T> = self.parse(layer, path)?;
-            let mut seen = BTreeSet::new();
-            for value in entries {
-                let k = key(&value);
-                if !seen.insert(k.clone()) {
-                    return Err(ContentError::DuplicateKey {
-                        layer: self.layers[layer].info.name.clone(),
-                        path: path.to_owned(),
-                        key: k.to_string(),
-                    });
-                }
-                let origin = Origin {
-                    layer,
-                    path: Cow::Borrowed(path),
-                };
-                self.record(table, k.as_ref(), Some(origin));
-                if let Some(&i) = index.get(&k) {
-                    list[i].1 = value;
-                } else {
-                    index.insert(k.clone(), list.len());
-                    list.push((k, value));
-                }
-            }
-        }
-        Ok(list)
-    }
-
-    /// A file that is one object ([`crate::table::Shape::Single`]); a later layer replaces it whole.
-    fn single<T: DeserializeOwned>(&mut self, table: Table) -> Result<T, ContentError> {
-        let path = table.shape().path();
-        let mut value = None;
-        for layer in self.layers_with(path)? {
-            value = Some(self.parse(layer, path)?);
-            let origin = Origin {
-                layer,
-                path: Cow::Borrowed(path),
-            };
-            self.record(table, "", Some(origin));
-        }
-        value.ok_or_else(|| ContentError::Missing {
-            layer: self.layers[0].info.name.clone(),
-            path: path.to_owned(),
+        let base = self.layers[0].info.id.clone();
+        let missing = |section: &str| ContentError::Missing {
+            layer: base.clone(),
+            path: format!("{DATA_DIR}/{base}/{DEFINES_DIR}/ (section `{section}`)"),
+        };
+        Ok(Defines {
+            pet_arena: pet_arena.ok_or_else(|| missing("pet_arena"))?,
+            house_tiles: house_tiles.ok_or_else(|| missing("house_tiles"))?,
+            tower: tower.ok_or_else(|| missing("tower"))?,
+            variables,
+            curves,
         })
     }
 
-    /// Every `.json` file a layer carries must belong to a table (or be ignored).
-    #[expect(
-        clippy::case_sensitive_file_extension_comparisons,
-        reason = "content file names are lower case by contract"
-    )]
-    fn check_unknown_files(&self) -> Result<(), ContentError> {
-        for l in &self.layers {
-            if let Some(path) = l
-                .files
-                .iter()
-                .find(|f| f.ends_with(".json") && !Table::recognises(f))
-            {
-                return Err(ContentError::UnknownFile {
-                    layer: l.info.name.clone(),
-                    path: path.clone(),
+    /// One `variables` section: blocks by type, merged by name; a name in two blocks of one file is an error.
+    fn merge_variables(
+        &mut self,
+        layer: usize,
+        path: &str,
+        file: VariablesFile,
+        map: &mut KeyMap<VariableId, VariableData>,
+    ) -> Result<(), ContentError> {
+        let mut seen = BTreeSet::new();
+        let blocks = [
+            (VarKind::Int, file.int),
+            (VarKind::Float, file.float),
+            (VarKind::Bool, file.bool),
+            (VarKind::String, file.string),
+        ];
+        for (kind, block) in blocks {
+            // The keys are typed ids, already resolved in the file's namespace while parsing.
+            for (key, value) in block {
+                if !seen.insert(key.clone()) {
+                    return Err(ContentError::DuplicateKey {
+                        layer: self.layers[layer].info.id.clone(),
+                        path: path.to_owned(),
+                        key: key.to_string(),
+                    });
+                }
+                let origin = value.is_some().then(|| Origin {
+                    pack: layer,
+                    path: Cow::Owned(path.to_owned()),
                 });
+                self.record(Table::Variables, key.as_str(), origin);
+                match value.map(|v| VariableData { kind, ..v }) {
+                    Some(v) => map.insert(key, v),
+                    None => map.remove(&key),
+                };
             }
         }
         Ok(())

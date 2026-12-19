@@ -246,7 +246,7 @@ pub(crate) fn cycles(c: &Content, gates: &[Gate<'_>]) -> Vec<Problem> {
             let (table, key) = nodes[i];
             let layer = c
                 .origin(table, key)
-                .map_or("?", |o| c.layers()[o.layer].name.as_str());
+                .map_or("?", |o| c.packs()[o.pack].id.as_str());
             format!("{table}/{key} [{layer}]")
         };
         let chain: Vec<String> = path.iter().map(|&i| describe(i)).collect();

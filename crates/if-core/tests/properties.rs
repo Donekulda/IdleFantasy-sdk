@@ -1,6 +1,7 @@
 //! Phase 2 property tests: XP and levels, prestige points and tower scaling.
 
-use if_content::Content;
+mod common;
+
 use if_core::modifiers::{
     Modifier, ModifierContext, ModifierKind, ModifierScope, ModifierSource, ModifierStack, Op,
     Origin, Provenance,
@@ -62,7 +63,7 @@ proptest! {
 
     #[test]
     fn tower_scaling_is_monotonic_and_bounded(a in 0u32..100_000, b in 0u32..100_000) {
-        let c = Content::embedded().unwrap();
+        let c = common::android_base();
         let (lo, hi) = if a <= b { (a, b) } else { (b, a) };
         prop_assert!(scaling_progress(&c.tower, lo) <= scaling_progress(&c.tower, hi));
         prop_assert!((0.0..=1.0).contains(&scaling_progress(&c.tower, hi)));

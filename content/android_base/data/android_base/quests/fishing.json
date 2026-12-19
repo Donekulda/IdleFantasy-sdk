@@ -1,0 +1,98 @@
+{
+  "fishing_1": {
+    "id": "fishing_1",
+    "name": "Fishing I",
+    "skill": "fishing",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 500,
+    "description": "Catch 500 fish (any type)",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "fishing_2": {
+    "id": "fishing_2",
+    "name": "Fishing II",
+    "skill": "fishing",
+    "tier": 2,
+    "requires_previous": "fishing_1",
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 750,
+    "description": "Catch 750 fish (any type)",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "fishing_3": {
+    "id": "fishing_3",
+    "name": "Fishing III",
+    "skill": "fishing",
+    "tier": 3,
+    "requires_previous": "fishing_2",
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 1100,
+    "description": "Catch 1100 fish (any type)",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {}
+    }
+  },
+  "fishing_4": {
+    "id": "fishing_4",
+    "name": "Fishing IV",
+    "skill": "fishing",
+    "tier": 4,
+    "requires_previous": "fishing_3",
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 1650,
+    "description": "Catch 1650 fish (any type)",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "fishing_5": {
+    "id": "fishing_5",
+    "name": "Fishing V",
+    "skill": "fishing",
+    "tier": 5,
+    "requires_previous": "fishing_4",
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 2450,
+    "description": "Catch 2450 fish (any type)",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  },
+  "fishing_6": {
+    "id": "fishing_6",
+    "name": "Fishing VI",
+    "skill": "fishing",
+    "tier": 6,
+    "requires_previous": "fishing_5",
+    "type": "gather_any",
+    "target": "any_fish",
+    "amount": 3650,
+    "description": "Catch 3650 fish (any type)",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

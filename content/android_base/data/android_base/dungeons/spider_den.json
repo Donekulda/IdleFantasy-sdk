@@ -1,0 +1,18 @@
+{
+  "spider_den": {
+    "name": "spider_den",
+    "display_name": "Spider Den",
+    "description": "A web-filled cavern crawling with venomous spiders. Bring antivenom!",
+    "recommended_level": 6,
+    "enemy_spawns": [
+      {
+        "enemy": "spider",
+        "weight": 8
+      },
+      {
+        "enemy": "wild_monkey",
+        "weight": 2
+      }
+    ]
+  }
+}

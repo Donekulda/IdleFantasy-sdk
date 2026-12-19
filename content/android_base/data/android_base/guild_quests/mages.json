@@ -1,0 +1,212 @@
+{
+  "mages_guild_1": {
+    "id": "mages_guild_1",
+    "guild": "mages",
+    "guild_level_required": 0,
+    "name": "Apprentice Spellcaster",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies using magic combat.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "magic",
+      "items": {
+        "air_rune": 100,
+        "raw_trout": 50,
+        "copper_ore": 40
+      },
+      "reputation": 250
+    }
+  },
+  "mages_guild_2": {
+    "id": "mages_guild_2",
+    "guild": "mages",
+    "guild_level_required": 1,
+    "name": "Arcane Student",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies using magic combat.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "magic",
+      "items": {
+        "earth_rune": 150,
+        "raw_salmon": 60,
+        "iron_ore": 40
+      },
+      "reputation": 500
+    }
+  },
+  "mages_guild_3": {
+    "id": "mages_guild_3",
+    "guild": "mages",
+    "guild_level_required": 2,
+    "name": "Journeyman Mage",
+    "type": "kill",
+    "target": "any",
+    "amount": 1000,
+    "description": "Defeat 1,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "magic",
+      "items": {
+        "fire_rune": 200,
+        "raw_tuna": 80,
+        "coal": 60
+      },
+      "reputation": 1250
+    }
+  },
+  "mages_guild_4": {
+    "id": "mages_guild_4",
+    "guild": "mages",
+    "guild_level_required": 3,
+    "name": "Chaos Wielder",
+    "type": "kill",
+    "target": "any",
+    "amount": 2000,
+    "description": "Defeat 2,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "magic",
+      "items": {
+        "chaos_rune": 200,
+        "raw_lobster": 60,
+        "mithril_ore": 40
+      },
+      "reputation": 2500
+    }
+  },
+  "mages_guild_5": {
+    "id": "mages_guild_5",
+    "guild": "mages",
+    "guild_level_required": 4,
+    "name": "Sorcerer",
+    "type": "kill",
+    "target": "any",
+    "amount": 4000,
+    "description": "Defeat 4,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "magic",
+      "items": {
+        "death_rune": 200,
+        "raw_swordfish": 60,
+        "gold_ore": 30
+      },
+      "reputation": 5500
+    }
+  },
+  "mages_guild_6": {
+    "id": "mages_guild_6",
+    "guild": "mages",
+    "guild_level_required": 5,
+    "name": "Warlock",
+    "type": "kill",
+    "target": "any",
+    "amount": 7000,
+    "description": "Defeat 7,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "magic",
+      "items": {
+        "blood_rune": 200,
+        "raw_monkfish": 60,
+        "adamantite_ore": 30
+      },
+      "reputation": 10000
+    }
+  },
+  "mages_guild_7": {
+    "id": "mages_guild_7",
+    "guild": "mages",
+    "guild_level_required": 6,
+    "name": "Archmage",
+    "type": "kill",
+    "target": "any",
+    "amount": 12000,
+    "description": "Defeat 12,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "magic",
+      "items": {
+        "blood_rune": 400,
+        "raw_shark": 50,
+        "platinum_ore": 25
+      },
+      "reputation": 17500
+    }
+  },
+  "mages_guild_8": {
+    "id": "mages_guild_8",
+    "guild": "mages",
+    "guild_level_required": 7,
+    "name": "Lich",
+    "type": "kill",
+    "target": "any",
+    "amount": 18000,
+    "description": "Defeat 18,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "magic",
+      "items": {
+        "blood_rune": 600,
+        "raw_manta_ray": 40,
+        "runite_ore": 25
+      },
+      "reputation": 32500
+    }
+  },
+  "mages_guild_9": {
+    "id": "mages_guild_9",
+    "guild": "mages",
+    "guild_level_required": 8,
+    "name": "Spellweaver",
+    "type": "kill",
+    "target": "any",
+    "amount": 25000,
+    "description": "Defeat 25,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "magic",
+      "items": {
+        "blood_rune": 1000,
+        "raw_sea_turtle": 20,
+        "diamond": 2
+      },
+      "reputation": 55000
+    }
+  },
+  "mages_guild_10": {
+    "id": "mages_guild_10",
+    "guild": "mages",
+    "guild_level_required": 9,
+    "name": "Grand Magus",
+    "type": "kill",
+    "target": "any",
+    "amount": 35000,
+    "description": "Prove your mastery -- defeat 35,000 enemies using magic combat.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "magic",
+      "items": {
+        "blood_rune": 2000,
+        "diamond": 5,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "attack_brew": {
+    "display_name": "Attack Brew",
+    "level_required": 1,
+    "materials": {
+      "potato": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 10.0,
+    "time_per_item": 120,
+    "effects": {
+      "attack": 3
+    }
+  },
+  "attack_potion": {
+    "display_name": "Attack Potion",
+    "level_required": 8,
+    "materials": {
+      "potato": 1,
+      "imp_hide": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 25.0,
+    "time_per_item": 120,
+    "effects": {
+      "attack": 5
+    }
+  },
+  "defense_potion": {
+    "display_name": "Defense Potion",
+    "level_required": 14,
+    "materials": {
+      "cabbage": 1,
+      "goblin_mail": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 38.0,
+    "time_per_item": 120,
+    "effects": {
+      "defense": 5
+    }
+  },
+  "strength_potion": {
+    "display_name": "Strength Potion",
+    "level_required": 26,
+    "materials": {
+      "corn": 1,
+      "spider_silk": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 55.0,
+    "time_per_item": 120,
+    "effects": {
+      "strength": 5
+    }
+  }
+}

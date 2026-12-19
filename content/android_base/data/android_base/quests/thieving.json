@@ -1,0 +1,77 @@
+{
+  "thieving_1": {
+    "id": "thieving_1",
+    "name": "Thieving I",
+    "skill": "thieving",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "pickpocket",
+    "target": "peasant",
+    "amount": 100,
+    "description": "Pickpocket 100 Peasants",
+    "rewards": {
+      "coins": 1500,
+      "xp": 2000
+    }
+  },
+  "thieving_2": {
+    "id": "thieving_2",
+    "name": "Thieving II",
+    "skill": "thieving",
+    "tier": 2,
+    "requires_previous": "thieving_1",
+    "type": "pickpocket",
+    "target": "merchant",
+    "amount": 100,
+    "description": "Pickpocket 100 Merchants",
+    "rewards": {
+      "coins": 5000,
+      "xp": 8000
+    }
+  },
+  "thieving_3": {
+    "id": "thieving_3",
+    "name": "Thieving III",
+    "skill": "thieving",
+    "tier": 3,
+    "requires_previous": "thieving_2",
+    "type": "pickpocket",
+    "target": "noble",
+    "amount": 100,
+    "description": "Pickpocket 100 Nobles",
+    "rewards": {
+      "coins": 20000,
+      "xp": 40000
+    }
+  },
+  "thieving_4": {
+    "id": "thieving_4",
+    "name": "Thieving IV",
+    "skill": "thieving",
+    "tier": 4,
+    "requires_previous": "thieving_3",
+    "type": "steal",
+    "target": "gold_necklace",
+    "amount": 5,
+    "description": "Steal 5 Gold Necklaces",
+    "rewards": {
+      "coins": 35000,
+      "xp": 60000
+    }
+  },
+  "thieving_5": {
+    "id": "thieving_5",
+    "name": "Thieving V",
+    "skill": "thieving",
+    "tier": 5,
+    "requires_previous": "thieving_4",
+    "type": "pickpocket",
+    "target": "high_priest",
+    "amount": 50,
+    "description": "Pickpocket 50 High Priests",
+    "rewards": {
+      "coins": 100000,
+      "xp": 150000
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "corrupted_mage": {
+    "name": "corrupted_mage",
+    "display_name": "Corrupted Mage",
+    "hp": 95,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 18,
+      "defense_level": 15,
+      "attack_bonus": 48,
+      "strength_bonus": 40
+    },
+    "defensive_stats": {
+      "attack_defense": 30,
+      "strength_defense": 28,
+      "ranged_defense": 25,
+      "magic_defense": 80
+    },
+    "xp_drops": {
+      "combat": 430
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 70,
+        "quantity_max": 200
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.4,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.35,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "magic_log",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "arcane_construct": {
+    "name": "arcane_construct",
+    "display_name": "Arcane Construct",
+    "hp": 115,
+    "combat_stats": {
+      "attack_level": 25,
+      "strength_level": 20,
+      "defense_level": 30,
+      "attack_bonus": 52,
+      "strength_bonus": 44
+    },
+    "defensive_stats": {
+      "attack_defense": 60,
+      "strength_defense": 55,
+      "ranged_defense": 50,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 500
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 80,
+        "quantity_max": 250
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.4,
+        "quantity_min": 4,
+        "quantity_max": 10
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 5
+      }
+    ],
+    "always_drops": []
+  }
+}

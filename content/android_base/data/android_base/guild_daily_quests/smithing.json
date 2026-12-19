@@ -1,0 +1,463 @@
+{
+  "smithing_daily_1a": {
+    "order": 126,
+    "id": "smithing_daily_1a",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Bronze Batch",
+    "type": "craft",
+    "target": "bronze_bar",
+    "amount": 80,
+    "description": "Smelt 80 bronze bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "smithing",
+      "items": {
+        "copper_ore": 100,
+        "tin_ore": 100
+      },
+      "reputation": 700
+    }
+  },
+  "smithing_daily_1b": {
+    "order": 127,
+    "id": "smithing_daily_1b",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Run",
+    "type": "craft",
+    "target": "iron_bar",
+    "amount": 80,
+    "description": "Smelt 80 iron bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 100,
+        "coal": 50
+      },
+      "reputation": 800
+    }
+  },
+  "smithing_daily_1c": {
+    "order": 128,
+    "id": "smithing_daily_1c",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Steel Delivery",
+    "type": "craft",
+    "target": "steel_bar",
+    "amount": 60,
+    "description": "Smelt 60 steel bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 80,
+        "coal": 120
+      },
+      "reputation": 900
+    }
+  },
+  "smithing_daily_1d": {
+    "order": 129,
+    "id": "smithing_daily_1d",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Surplus",
+    "type": "craft",
+    "target": "iron_bar",
+    "amount": 120,
+    "description": "Smelt 120 iron bars for the guild vault.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 150
+      },
+      "reputation": 1000
+    }
+  },
+  "smithing_daily_1e": {
+    "order": 130,
+    "id": "smithing_daily_1e",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Steel Reserve",
+    "type": "craft",
+    "target": "steel_bar",
+    "amount": 100,
+    "description": "Smelt 100 steel bars for the guild vault.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 130,
+        "coal": 200
+      },
+      "reputation": 1100
+    }
+  },
+  "smithing_daily_1f": {
+    "order": 131,
+    "id": "smithing_daily_1f",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Bronze Batch Reserve",
+    "type": "craft",
+    "target": "bronze_bar",
+    "amount": 120,
+    "description": "Smelt 120 bronze bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "smithing",
+      "items": {
+        "copper_ore": 150,
+        "tin_ore": 150
+      },
+      "reputation": 1050
+    }
+  },
+  "smithing_daily_1g": {
+    "order": 132,
+    "id": "smithing_daily_1g",
+    "guild": "smithing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Run Reserve",
+    "type": "craft",
+    "target": "iron_bar",
+    "amount": 140,
+    "description": "Smelt 140 iron bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 3500,
+      "xp": 8750,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 175,
+        "coal": 88
+      },
+      "reputation": 1400
+    }
+  },
+  "smithing_daily_4a": {
+    "order": 133,
+    "id": "smithing_daily_4a",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Batch",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 60,
+    "description": "Smelt 60 mithril bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "smithing",
+      "items": {
+        "mithril_ore": 80,
+        "coal": 120
+      },
+      "reputation": 4000
+    }
+  },
+  "smithing_daily_4b": {
+    "order": 134,
+    "id": "smithing_daily_4b",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Run",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 50,
+    "description": "Smelt 50 adamantite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "smithing",
+      "items": {
+        "adamantite_ore": 70,
+        "coal": 150
+      },
+      "reputation": 5000
+    }
+  },
+  "smithing_daily_4c": {
+    "order": 135,
+    "id": "smithing_daily_4c",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Platinum Batch",
+    "type": "craft",
+    "target": "platinum_bar",
+    "amount": 40,
+    "description": "Smelt 40 platinum bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "smithing",
+      "items": {
+        "platinum_ore": 55,
+        "coal": 150
+      },
+      "reputation": 5500
+    }
+  },
+  "smithing_daily_4d": {
+    "order": 136,
+    "id": "smithing_daily_4d",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Reserve",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 100,
+    "description": "Stockpile 100 mithril bars for the guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "smithing",
+      "items": {
+        "mithril_ore": 130,
+        "coal": 200
+      },
+      "reputation": 4500
+    }
+  },
+  "smithing_daily_4e": {
+    "order": 137,
+    "id": "smithing_daily_4e",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Reserve",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 80,
+    "description": "Stockpile 80 adamantite bars for the guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "smithing",
+      "items": {
+        "adamantite_ore": 110,
+        "coal": 240
+      },
+      "reputation": 5500
+    }
+  },
+  "smithing_daily_4f": {
+    "order": 138,
+    "id": "smithing_daily_4f",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Batch Reserve",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 90,
+    "description": "Smelt 90 mithril bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "smithing",
+      "items": {
+        "mithril_ore": 120,
+        "coal": 180
+      },
+      "reputation": 6000
+    }
+  },
+  "smithing_daily_4g": {
+    "order": 139,
+    "id": "smithing_daily_4g",
+    "guild": "smithing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Run Reserve",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 75,
+    "description": "Smelt 75 adamantite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 37500,
+      "xp_skill": "smithing",
+      "items": {
+        "adamantite_ore": 105,
+        "coal": 225
+      },
+      "reputation": 7500
+    }
+  },
+  "smithing_daily_7a": {
+    "order": 140,
+    "id": "smithing_daily_7a",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Batch",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 19,
+    "description": "Smelt 30 runite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 45,
+        "coal": 150
+      },
+      "reputation": 15000
+    }
+  },
+  "smithing_daily_7b": {
+    "order": 141,
+    "id": "smithing_daily_7b",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Reserve",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 37,
+    "description": "Smelt 60 runite bars for the guild vault.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 90000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 85,
+        "coal": 280
+      },
+      "reputation": 22000
+    }
+  },
+  "smithing_daily_7c": {
+    "order": 142,
+    "id": "smithing_daily_7c",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Vault",
+    "type": "craft",
+    "target": "platinum_bar",
+    "amount": 62,
+    "description": "Fill the vault with 100 platinum bars.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "smithing",
+      "items": {
+        "platinum_ore": 130,
+        "coal": 300
+      },
+      "reputation": 17000
+    }
+  },
+  "smithing_daily_7d": {
+    "order": 143,
+    "id": "smithing_daily_7d",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Forge",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 62,
+    "description": "Smelt 100 runite bars for the grand forge.",
+    "rewards": {
+      "coins": 35000,
+      "xp": 110000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 140,
+        "diamond": 2
+      },
+      "reputation": 26000
+    }
+  },
+  "smithing_daily_7e": {
+    "order": 144,
+    "id": "smithing_daily_7e",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Batch Reserve",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 30,
+    "description": "Smelt 30 runite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 31500,
+      "xp": 94500,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 71,
+        "coal": 237
+      },
+      "reputation": 23500
+    }
+  },
+  "smithing_daily_7f": {
+    "order": 145,
+    "id": "smithing_daily_7f",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Reserve Surplus",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 55,
+    "description": "Smelt 55 runite bars for the guild vault.",
+    "rewards": {
+      "coins": 44500,
+      "xp": 134000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 126,
+        "coal": 416
+      },
+      "reputation": 32500
+    }
+  },
+  "smithing_daily_7g": {
+    "order": 146,
+    "id": "smithing_daily_7g",
+    "guild": "smithing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Vault Reserve",
+    "type": "craft",
+    "target": "platinum_bar",
+    "amount": 95,
+    "description": "Fill the vault with 95 platinum bars.",
+    "rewards": {
+      "coins": 33500,
+      "xp": 99500,
+      "xp_skill": "smithing",
+      "items": {
+        "platinum_ore": 199,
+        "coal": 460
+      },
+      "reputation": 26000
+    }
+  }
+}

@@ -5,8 +5,8 @@ use std::borrow::Cow;
 
 use crate::error::ContentError;
 
-/// Read access to one content tree (a layer), addressed by `/`-separated paths relative to its root
-/// (`ores.json`, `dungeons/spider_den.json`).
+/// Read access to one content tree (a pack, or a content root of packs), addressed by `/`-separated paths
+/// relative to its root (`content.index.toml`, `data/android_base/ores/ores.json`).
 pub trait ContentSource {
     /// The text of one file; [`SourceError::Missing`] if it does not exist.
     fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError>;
@@ -36,7 +36,8 @@ impl SourceError {
     }
 }
 
-/// The content shipped with the crate (`sdk/content`, embedded at build time). Reading it copies nothing.
+/// The `example` pack shipped with the crate (`sdk/content/example`, embedded at build time). Reading it copies
+/// nothing.
 #[cfg(feature = "embedded-content")]
 #[derive(Debug, Clone, Copy, Default)]
 pub struct EmbeddedContent;
@@ -66,7 +67,7 @@ impl ContentSource for EmbeddedContent {
     }
 }
 
-/// A content tree on disk (mods, tests). File access is opt-in through the `fs` feature.
+/// A content tree on disk (a pack folder or a content root). File access is opt-in through the `fs` feature.
 #[cfg(feature = "fs")]
 #[derive(Debug, Clone)]
 pub struct DirSource(std::path::PathBuf);
@@ -84,30 +85,56 @@ impl DirSource {
     reason = "the opt-in `fs` feature is the one place the SDK reads a directory"
 )]
 impl ContentSource for DirSource {
+    /// Reads `path` under the root. A path that leads outside the root, through `..` or a symbolic link, is
+    /// refused: content roots such as a mods folder may be written by someone the host does not trust.
     fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
-        std::fs::read_to_string(self.0.join(path))
-            .map(Cow::Owned)
-            .map_err(|e| match e.kind() {
-                std::io::ErrorKind::NotFound => SourceError::Missing,
-                _ => SourceError::Io(e.to_string()),
-            })
+        let io = |e: std::io::Error| match e.kind() {
+            std::io::ErrorKind::NotFound => SourceError::Missing,
+            _ => SourceError::Io(e.to_string()),
+        };
+        let root = self.0.canonicalize().map_err(io)?;
+        let real = self.0.join(path).canonicalize().map_err(io)?;
+        if !real.starts_with(&root) {
+            return Err(SourceError::Io(format!(
+                "`{path}` leads outside the content root"
+            )));
+        }
+        std::fs::read_to_string(real).map(Cow::Owned).map_err(io)
     }
 
+    /// Every file under the root. A symbolic link is listed only when it is a file inside the root.
     fn files(&self) -> Result<Vec<String>, SourceError> {
-        fn walk(dir: &std::path::Path, prefix: &str, out: &mut Vec<String>) -> std::io::Result<()> {
+        fn walk(
+            root: &std::path::Path,
+            dir: &std::path::Path,
+            prefix: &str,
+            out: &mut Vec<String>,
+        ) -> std::io::Result<()> {
             for entry in std::fs::read_dir(dir)? {
                 let entry = entry?;
                 let name = format!("{prefix}{}", entry.file_name().to_string_lossy());
-                if entry.file_type()?.is_dir() {
-                    walk(&entry.path(), &format!("{name}/"), out)?;
+                let kind = entry.file_type()?;
+                if kind.is_symlink() {
+                    // Only links to files inside the root: a linked folder could lead out or loop.
+                    if entry
+                        .path()
+                        .canonicalize()
+                        .is_ok_and(|real| real.starts_with(root) && real.is_file())
+                    {
+                        out.push(name);
+                    }
+                } else if kind.is_dir() {
+                    walk(root, &entry.path(), &format!("{name}/"), out)?;
                 } else {
                     out.push(name);
                 }
             }
             Ok(())
         }
+        let io = |e: std::io::Error| SourceError::Io(e.to_string());
+        let root = self.0.canonicalize().map_err(io)?;
         let mut files = Vec::new();
-        walk(&self.0, "", &mut files).map_err(|e| SourceError::Io(e.to_string()))?;
+        walk(&root, &root, "", &mut files).map_err(io)?;
         files.sort();
         Ok(files)
     }

@@ -1,0 +1,158 @@
+{
+  "bronze_fishing_rod": {
+    "name": "bronze_fishing_rod",
+    "display_name": "Bronze Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A bronze fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 1.0,
+    "requirements": {
+      "fishing": 1
+    }
+  },
+  "iron_fishing_rod": {
+    "name": "iron_fishing_rod",
+    "display_name": "Iron Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "An iron fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 1.25,
+    "requirements": {
+      "fishing": 15
+    }
+  },
+  "steel_fishing_rod": {
+    "name": "steel_fishing_rod",
+    "display_name": "Steel Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A steel fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 1.5,
+    "requirements": {
+      "fishing": 30
+    }
+  },
+  "mithril_fishing_rod": {
+    "name": "mithril_fishing_rod",
+    "display_name": "Mithril Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A mithril fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 1.75,
+    "requirements": {
+      "fishing": 45
+    }
+  },
+  "adamantite_fishing_rod": {
+    "name": "adamantite_fishing_rod",
+    "display_name": "Adamantite Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "An adamantite fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 2.0,
+    "requirements": {
+      "fishing": 60
+    }
+  },
+  "runite_fishing_rod": {
+    "name": "runite_fishing_rod",
+    "display_name": "Runite Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A runite fishing rod for fishing.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 2.25,
+    "requirements": {
+      "fishing": 75
+    }
+  },
+  "blessed_fishing_rod": {
+    "name": "blessed_fishing_rod",
+    "display_name": "Blessed Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "Crafted from driftwood recovered from the Drowned Temple, blessed by ancient sea rites.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 2.5,
+    "requirements": {
+      "fishing": 40
+    }
+  },
+  "dwarven_fishing_rod": {
+    "name": "dwarven_fishing_rod",
+    "display_name": "Dwarven Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A dwarven-crafted fishing rod. Practically hauls fish out of the water.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 2.75,
+    "requirements": {
+      "fishing": 60
+    }
+  },
+  "abyssal_rod": {
+    "name": "abyssal_rod",
+    "display_name": "Abyssal Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "Woven from void-touched filament recovered from the Abyssal Ruins. Fish practically leap onto it.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 3.25,
+    "requirements": {
+      "fishing": 70
+    }
+  },
+  "divine_fishing_rod": {
+    "name": "divine_fishing_rod",
+    "display_name": "Divine Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "A rod blessed by the sea gods. Fish practically leap onto it.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 3.5,
+    "requirements": {
+      "fishing": 85
+    }
+  },
+  "heirloom_fishing_rod": {
+    "name": "heirloom_fishing_rod",
+    "display_name": "Heirloom Fishing Rod",
+    "slot": "fishing_rod",
+    "combat_style": null,
+    "description": "An old rod that has landed catches beyond counting. It learns the water with every cast.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "fishing_efficiency": 5.25,
+    "requirements": {},
+    "heirloom_skill": "fishing",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

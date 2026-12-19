@@ -1,16 +1,12 @@
 //! Equipment sets (`equipment_sets.json`): parsing, layering and validator rule V23.
 
-use std::borrow::Cow;
-use std::collections::BTreeMap;
+mod common;
 
-use if_content::{
-    Content, ContentSource, EmbeddedContent, EquipmentSetData, Layer, SetStacking, SourceError,
-    Table,
-};
+use if_content::{Content, EquipmentSetData, SetStacking, Table};
 use serde_json::{Value, json};
 
 fn base() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 fn set(v: Value) -> EquipmentSetData {
@@ -46,9 +42,8 @@ fn has(messages: &[String], needle: &str) -> bool {
 }
 
 #[test]
-fn the_shipped_content_has_no_sets_yet_but_the_file_is_embedded() {
+fn the_shipped_content_has_no_sets_yet() {
     assert!(base().equipment_sets.is_empty());
-    assert!(EmbeddedContent.read("equipment_sets.json").is_ok());
 }
 
 #[test]
@@ -79,34 +74,16 @@ fn stacking_is_a_closed_enum() {
     assert!(serde_json::from_value::<EquipmentSetData>(v).is_err());
 }
 
-#[derive(Default)]
-struct Mem(BTreeMap<String, String>);
-
-impl ContentSource for Mem {
-    fn read(&self, path: &str) -> Result<Cow<'static, str>, SourceError> {
-        self.0
-            .get(path)
-            .map(|t| Cow::Owned(t.clone()))
-            .ok_or(SourceError::Missing)
-    }
-
-    fn files(&self) -> Result<Vec<String>, SourceError> {
-        Ok(self.0.keys().cloned().collect())
-    }
-}
-
 #[test]
 fn a_mod_can_add_a_set_through_its_layer() {
-    let mut mem = Mem::default();
-    mem.0.insert(
-        "equipment_sets.json".to_owned(),
+    let mem = common::Mem::new().table(
+        "equipment_sets",
         json!({ "mod_set": named(json!(["bronze_med_helmet", "bronze_chainbody"]),
-            json!([{ "pieces": 2, "modifiers": [xp(10.0)] }])) })
-        .to_string(),
+            json!([{ "pieces": 2, "modifiers": [xp(10.0)] }])) }),
     );
-    let c = Content::embedded_with(&[Layer::new("my_mod", &mem)]).unwrap();
+    let c = common::with_mod(&mem).unwrap();
     assert_eq!(c.equipment_sets.len(), 1);
-    assert_eq!(c.origin(Table::EquipmentSets, "mod_set").unwrap().layer, 1);
+    assert_eq!(c.origin(Table::EquipmentSets, "mod_set").unwrap().pack, 1);
     let report = c.validate();
     assert!(report.is_clean(), "{report}");
 }

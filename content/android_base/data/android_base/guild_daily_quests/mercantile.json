@@ -1,0 +1,401 @@
+{
+  "mercantile_daily_1a": {
+    "order": 343,
+    "id": "mercantile_daily_1a",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Quick Deal",
+    "type": "trade",
+    "target": "local_market",
+    "amount": 1,
+    "description": "Complete 1 Local Market trade route for the Merchants Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 800
+    }
+  },
+  "mercantile_daily_1b": {
+    "order": 344,
+    "id": "mercantile_daily_1b",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Run",
+    "type": "trade",
+    "target": "river_trading_post",
+    "amount": 2,
+    "description": "Complete 2 River Trading Post trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 4500,
+      "xp": 11000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 1500
+    }
+  },
+  "mercantile_daily_1c": {
+    "order": 345,
+    "id": "mercantile_daily_1c",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Busy Day",
+    "type": "trade",
+    "target": "local_market",
+    "amount": 3,
+    "description": "Complete 3 Local Market trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 6000,
+      "xp": 15000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 2000
+    }
+  },
+  "mercantile_daily_1d": {
+    "order": 346,
+    "id": "mercantile_daily_1d",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Coin Earner",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 5000,
+    "description": "Earn 5,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 1400
+    }
+  },
+  "mercantile_daily_1e": {
+    "order": 347,
+    "id": "mercantile_daily_1e",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Profits",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 8000,
+    "description": "Earn 8,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 2500
+    }
+  },
+  "mercantile_daily_1f": {
+    "order": 348,
+    "id": "mercantile_daily_1f",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Quick Deal Reserve",
+    "type": "trade",
+    "target": "local_market",
+    "amount": 5,
+    "description": "Complete 5 Local Market trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 12500,
+      "xp": 30000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 4000
+    }
+  },
+  "mercantile_daily_1g": {
+    "order": 349,
+    "id": "mercantile_daily_1g",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Run Reserve",
+    "type": "trade",
+    "target": "river_trading_post",
+    "amount": 5,
+    "description": "Complete 5 River Trading Post trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27500,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 3750
+    }
+  },
+  "mercantile_daily_4a": {
+    "order": 350,
+    "id": "mercantile_daily_4a",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Active Trader",
+    "type": "trade",
+    "target": "eastern_caravan",
+    "amount": 2,
+    "description": "Complete 2 Eastern Caravan trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 4000
+    }
+  },
+  "mercantile_daily_4b": {
+    "order": 351,
+    "id": "mercantile_daily_4b",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "High Volume",
+    "type": "trade",
+    "target": "northern_ports",
+    "amount": 3,
+    "description": "Complete 3 Northern Ports trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 45000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 6000
+    }
+  },
+  "mercantile_daily_4c": {
+    "order": 352,
+    "id": "mercantile_daily_4c",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Port Connections",
+    "type": "trade",
+    "target": "eastern_caravan",
+    "amount": 4,
+    "description": "Complete 4 Eastern Caravan trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 60000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 8000
+    }
+  },
+  "mercantile_daily_4d": {
+    "order": 353,
+    "id": "mercantile_daily_4d",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Coin Haul",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 20000,
+    "description": "Earn 20,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 50000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 7000
+    }
+  },
+  "mercantile_daily_4e": {
+    "order": 354,
+    "id": "mercantile_daily_4e",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Profit Drive",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 40000,
+    "description": "Earn 40,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 70000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 9000
+    }
+  },
+  "mercantile_daily_4f": {
+    "order": 355,
+    "id": "mercantile_daily_4f",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Active Trader Reserve",
+    "type": "trade",
+    "target": "eastern_caravan",
+    "amount": 5,
+    "description": "Complete 5 Eastern Caravan trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 75000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 10000
+    }
+  },
+  "mercantile_daily_4g": {
+    "order": 356,
+    "id": "mercantile_daily_4g",
+    "guild": "mercantile",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "High Volume Reserve",
+    "type": "trade",
+    "target": "northern_ports",
+    "amount": 5,
+    "description": "Complete 5 Northern Ports trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 75000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 10000
+    }
+  },
+  "mercantile_daily_7a": {
+    "order": 357,
+    "id": "mercantile_daily_7a",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Trade",
+    "type": "trade",
+    "target": "merchants_quarter",
+    "amount": 3,
+    "description": "Complete 3 Merchant's Quarter trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 50000,
+      "xp": 130000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 15000
+    }
+  },
+  "mercantile_daily_7b": {
+    "order": 358,
+    "id": "mercantile_daily_7b",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Elite Routes",
+    "type": "trade",
+    "target": "grand_exchange",
+    "amount": 4,
+    "description": "Complete 4 Grand Exchange trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 70000,
+      "xp": 180000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 20000
+    }
+  },
+  "mercantile_daily_7c": {
+    "order": 359,
+    "id": "mercantile_daily_7c",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Quarter Master",
+    "type": "trade",
+    "target": "merchants_quarter",
+    "amount": 5,
+    "description": "Complete 5 Merchant's Quarter trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 90000,
+      "xp": 230000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 26000
+    }
+  },
+  "mercantile_daily_7d": {
+    "order": 360,
+    "id": "mercantile_daily_7d",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Fortune Run",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 100000,
+    "description": "Earn 100,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 75000,
+      "xp": 190000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 22000
+    }
+  },
+  "mercantile_daily_7e": {
+    "order": 361,
+    "id": "mercantile_daily_7e",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Profit",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 200000,
+    "description": "Earn 200,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 110000,
+      "xp": 280000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 30000
+    }
+  },
+  "mercantile_daily_7f": {
+    "order": 362,
+    "id": "mercantile_daily_7f",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Trade Reserve",
+    "type": "trade",
+    "target": "merchants_quarter",
+    "amount": 5,
+    "description": "Complete 5 Merchant's Quarter trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 250000,
+      "xp": 650000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 75000
+    }
+  },
+  "mercantile_daily_7g": {
+    "order": 363,
+    "id": "mercantile_daily_7g",
+    "guild": "mercantile",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Elite Routes Reserve",
+    "type": "trade",
+    "target": "grand_exchange",
+    "amount": 5,
+    "description": "Complete 5 Grand Exchange trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 350000,
+      "xp": 900000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 100000
+    }
+  }
+}

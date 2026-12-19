@@ -1,5 +1,7 @@
 //! The closed `PrestigeEffect` set and the prestige node validator rules.
 
+mod common;
+
 use std::collections::BTreeSet;
 
 use if_content::{Content, PrestigeEffect, PrestigeNodeData};
@@ -30,7 +32,7 @@ fn an_unknown_effect_is_a_parse_error() {
 #[test]
 fn shipped_prestige_effects_are_all_known() {
     // Parsing the embedded content already proves this; the count guards against an empty table.
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let nodes: usize = c
         .prestige_trees
         .values()
@@ -46,7 +48,7 @@ fn messages(c: &Content) -> Vec<String> {
 
 #[test]
 fn unlock_recipe_needs_an_unlock_and_only_it_may_have_one() {
-    let mut c = Content::embedded().unwrap();
+    let mut c = common::android_base();
     let tree = c.prestige_trees.values_mut().next().unwrap();
     let first = &mut tree.paths[0].nodes[0];
     assert_ne!(first.effect, PrestigeEffect::UnlockRecipe);

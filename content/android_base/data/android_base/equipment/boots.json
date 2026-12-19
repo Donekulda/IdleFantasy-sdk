@@ -1,0 +1,391 @@
+{
+  "bronze_boots": {
+    "name": "bronze_boots",
+    "display_name": "Bronze Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of bronze boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "iron_boots": {
+    "name": "iron_boots",
+    "display_name": "Iron Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of iron boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 9,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "steel_boots": {
+    "name": "steel_boots",
+    "display_name": "Steel Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of steel boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 14,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "mithril_boots": {
+    "name": "mithril_boots",
+    "display_name": "Mithril Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of mithril boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 20,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "adamantite_boots": {
+    "name": "adamantite_boots",
+    "display_name": "Adamantite Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of adamantite boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 27,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "runite_boots": {
+    "name": "runite_boots",
+    "display_name": "Runite Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of runite boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 37,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "dwarven_boots": {
+    "name": "dwarven_boots",
+    "display_name": "Dwarven Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Masterwork dwarven boots, heavier than steel but nearly indestructible.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 50,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "dragon_boots": {
+    "name": "dragon_boots",
+    "display_name": "Dragon Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of dragon boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "tower_boots": {
+    "name": "tower_boots",
+    "display_name": "Tower Boots",
+    "slot": "boots",
+    "description": "Boots forged in the tower's deepest forge.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 58,
+    "requirements": {
+      "defense": 70
+    }
+  },
+  "divine_boots": {
+    "name": "divine_boots",
+    "display_name": "Divine Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Boots of divine make. Leave no footprints.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 63,
+    "requirements": {
+      "defense": 85
+    }
+  },
+  "coastal_boots": {
+    "name": "coastal_boots",
+    "display_name": "Coastal Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Boots that keep the tide out.",
+    "attack_bonus": 4,
+    "strength_bonus": 5,
+    "defense_bonus": 73,
+    "requirements": {}
+  },
+  "grove_boots": {
+    "name": "grove_boots",
+    "display_name": "Grove Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Rooted boots — silent on any forest floor.",
+    "attack_bonus": 7,
+    "strength_bonus": 13,
+    "defense_bonus": 115,
+    "requirements": {}
+  },
+  "volcanic_boots": {
+    "name": "volcanic_boots",
+    "display_name": "Volcanic Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Basalt-soled boots. Impervious to heat.",
+    "attack_bonus": 12,
+    "strength_bonus": 20,
+    "defense_bonus": 153,
+    "requirements": {}
+  },
+  "elder_boots": {
+    "name": "elder_boots",
+    "display_name": "Elder Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Sigil-bound boots. Silent as absence.",
+    "attack_bonus": 18,
+    "strength_bonus": 29,
+    "defense_bonus": 193,
+    "requirements": {}
+  },
+  "leather_boots": {
+    "name": "leather_boots",
+    "display_name": "Leather Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "ranged_attack_bonus": 1,
+    "ranged_strength_bonus": 0,
+    "requirements": {}
+  },
+  "hardleather_boots": {
+    "name": "hardleather_boots",
+    "display_name": "Hard Leather Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hard leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "ranged_attack_bonus": 1,
+    "ranged_strength_bonus": 0,
+    "requirements": {
+      "ranged": 10,
+      "defense": 5
+    }
+  },
+  "trollhide_boots": {
+    "name": "trollhide_boots",
+    "display_name": "Troll Hide Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from troll hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 8,
+    "ranged_attack_bonus": 2,
+    "ranged_strength_bonus": 1,
+    "requirements": {
+      "ranged": 20,
+      "defense": 10
+    }
+  },
+  "hellhound_boots": {
+    "name": "hellhound_boots",
+    "display_name": "Hellhound Hide Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hellhound hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 11,
+    "ranged_attack_bonus": 3,
+    "ranged_strength_bonus": 1,
+    "requirements": {
+      "ranged": 30,
+      "defense": 15
+    }
+  },
+  "dragonhide_boots": {
+    "name": "dragonhide_boots",
+    "display_name": "Dragonhide Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from dragonhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 15,
+    "ranged_attack_bonus": 4,
+    "ranged_strength_bonus": 2,
+    "requirements": {
+      "ranged": 40,
+      "defense": 20
+    }
+  },
+  "serpentskin_boots": {
+    "name": "serpentskin_boots",
+    "display_name": "Serpentskin Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from serpentskin.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 21,
+    "ranged_attack_bonus": 5,
+    "ranged_strength_bonus": 2,
+    "requirements": {
+      "ranged": 50,
+      "defense": 25
+    }
+  },
+  "wyvernhide_boots": {
+    "name": "wyvernhide_boots",
+    "display_name": "Wyvernhide Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from wyvernhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 31,
+    "ranged_attack_bonus": 7,
+    "ranged_strength_bonus": 3,
+    "requirements": {
+      "ranged": 70,
+      "defense": 35
+    }
+  },
+  "wool_boots": {
+    "name": "wool_boots",
+    "display_name": "Wool Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A wool robe piece woven from cloth.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "magic_attack_bonus": 1,
+    "magic_damage_bonus": 0,
+    "requirements": {}
+  },
+  "apprentice_boots": {
+    "name": "apprentice_boots",
+    "display_name": "Apprentice Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A apprentice robe piece woven from cloth and earth runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 1,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 10,
+      "defense": 5
+    }
+  },
+  "silk_boots": {
+    "name": "silk_boots",
+    "display_name": "Silk Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A silk robe piece woven from silk cloth and fire runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 2,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 20,
+      "defense": 10
+    }
+  },
+  "mystic_boots": {
+    "name": "mystic_boots",
+    "display_name": "Mystic Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A mystic robe piece woven from silk cloth and mind runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "magic_attack_bonus": 3,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 30,
+      "defense": 15
+    }
+  },
+  "warlock_boots": {
+    "name": "warlock_boots",
+    "display_name": "Warlock Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A warlock robe piece woven from silk cloth and chaos runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 10,
+    "magic_attack_bonus": 4,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 40,
+      "defense": 20
+    }
+  },
+  "arcane_boots": {
+    "name": "arcane_boots",
+    "display_name": "Arcane Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A arcane robe piece woven from shadow silk and death runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 14,
+    "magic_attack_bonus": 5,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 50,
+      "defense": 25
+    }
+  },
+  "celestial_boots": {
+    "name": "celestial_boots",
+    "display_name": "Celestial Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "A celestial robe piece woven from shadow silk and blood runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 21,
+    "magic_attack_bonus": 7,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 70,
+      "defense": 35
+    }
+  }
+}

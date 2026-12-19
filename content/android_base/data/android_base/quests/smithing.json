@@ -1,0 +1,108 @@
+{
+  "smithing_1": {
+    "id": "smithing_1",
+    "name": "Smithing I",
+    "skill": "smithing",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "bronze_bar",
+    "amount": 500,
+    "description": "Smith 500 Bronze Bars",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {
+        "iron_bar": 100
+      }
+    }
+  },
+  "smithing_2": {
+    "id": "smithing_2",
+    "name": "Smithing II",
+    "skill": "smithing",
+    "tier": 2,
+    "requires_previous": "smithing_1",
+    "type": "craft",
+    "target": "iron_bar",
+    "amount": 750,
+    "description": "Smith 750 Iron Bars",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {
+        "steel_bar": 100
+      }
+    }
+  },
+  "smithing_3": {
+    "id": "smithing_3",
+    "name": "Smithing III",
+    "skill": "smithing",
+    "tier": 3,
+    "requires_previous": "smithing_2",
+    "type": "craft",
+    "target": "steel_bar",
+    "amount": 1100,
+    "description": "Smith 1100 Steel Bars",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {
+        "mithril_bar": 100
+      }
+    }
+  },
+  "smithing_4": {
+    "id": "smithing_4",
+    "name": "Smithing IV",
+    "skill": "smithing",
+    "tier": 4,
+    "requires_previous": "smithing_3",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 1650,
+    "description": "Smith 1650 Mithril Bars",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {
+        "adamantite_bar": 100
+      }
+    }
+  },
+  "smithing_5": {
+    "id": "smithing_5",
+    "name": "Smithing V",
+    "skill": "smithing",
+    "tier": 5,
+    "requires_previous": "smithing_4",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 2450,
+    "description": "Smith 2450 Adamantite Bars",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {
+        "runite_bar": 100
+      }
+    }
+  },
+  "smithing_6": {
+    "id": "smithing_6",
+    "name": "Smithing VI",
+    "skill": "smithing",
+    "tier": 6,
+    "requires_previous": "smithing_5",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 3650,
+    "description": "Smith 3650 Runite Bars",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "mining_daily_1a": {
+    "order": 0,
+    "id": "mining_daily_1a",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Delivery",
+    "type": "gather",
+    "target": "iron_ore",
+    "amount": 200,
+    "description": "Mine 200 iron ore for the Mining Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_trout": 30,
+        "log": 20
+      },
+      "reputation": 800
+    }
+  },
+  "mining_daily_1b": {
+    "order": 1,
+    "id": "mining_daily_1b",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Copper Quota",
+    "type": "gather",
+    "target": "copper_ore",
+    "amount": 300,
+    "description": "Mine 300 copper ore for the Mining Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_shrimp": 50,
+        "log": 30
+      },
+      "reputation": 700
+    }
+  },
+  "mining_daily_1c": {
+    "order": 2,
+    "id": "mining_daily_1c",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Coal Run",
+    "type": "gather",
+    "target": "coal",
+    "amount": 150,
+    "description": "Mine 150 coal for the Mining Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_salmon": 25
+      },
+      "reputation": 900
+    }
+  },
+  "mining_daily_1d": {
+    "order": 3,
+    "id": "mining_daily_1d",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Tin Supply",
+    "type": "gather",
+    "target": "tin_ore",
+    "amount": 300,
+    "description": "Mine 300 tin ore for the Mining Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "mining",
+      "items": {
+        "oak_log": 25
+      },
+      "reputation": 700
+    }
+  },
+  "mining_daily_1e": {
+    "order": 4,
+    "id": "mining_daily_1e",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Silver Find",
+    "type": "gather",
+    "target": "silver_ore",
+    "amount": 100,
+    "description": "Mine 100 silver ore for the Mining Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_tuna": 25
+      },
+      "reputation": 1000
+    }
+  },
+  "mining_daily_1f": {
+    "order": 5,
+    "id": "mining_daily_1f",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Iron Delivery Reserve",
+    "type": "gather",
+    "target": "iron_ore",
+    "amount": 300,
+    "description": "Mine 300 iron ore for the Mining Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "mining",
+      "items": {
+        "raw_trout": 45,
+        "log": 30
+      },
+      "reputation": 1200
+    }
+  },
+  "mining_daily_1g": {
+    "order": 6,
+    "id": "mining_daily_1g",
+    "guild": "mining",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Copper Quota Reserve",
+    "type": "gather",
+    "target": "copper_ore",
+    "amount": 450,
+    "description": "Mine 450 copper ore for the Mining Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_shrimp": 75,
+        "log": 45
+      },
+      "reputation": 1050
+    }
+  },
+  "mining_daily_4a": {
+    "order": 7,
+    "id": "mining_daily_4a",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Batch",
+    "type": "gather",
+    "target": "mithril_ore",
+    "amount": 250,
+    "description": "Mine 250 mithril ore for the Mining Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_lobster": 40,
+        "maple_log": 20
+      },
+      "reputation": 4000
+    }
+  },
+  "mining_daily_4b": {
+    "order": 8,
+    "id": "mining_daily_4b",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Gold Haul",
+    "type": "gather",
+    "target": "gold_ore",
+    "amount": 200,
+    "description": "Mine 200 gold ore for the Mining Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_swordfish": 30
+      },
+      "reputation": 4500
+    }
+  },
+  "mining_daily_4c": {
+    "order": 9,
+    "id": "mining_daily_4c",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Adamantite Run",
+    "type": "gather",
+    "target": "adamantite_ore",
+    "amount": 200,
+    "description": "Mine 200 adamantite ore for the Mining Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_monkfish": 30,
+        "yew_log": 15
+      },
+      "reputation": 5000
+    }
+  },
+  "mining_daily_4d": {
+    "order": 10,
+    "id": "mining_daily_4d",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Coal Reserve",
+    "type": "gather",
+    "target": "coal",
+    "amount": 400,
+    "description": "Mine 400 coal for the Mining Guild.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_tuna": 50
+      },
+      "reputation": 3500
+    }
+  },
+  "mining_daily_4e": {
+    "order": 11,
+    "id": "mining_daily_4e",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Iron Surplus",
+    "type": "gather",
+    "target": "iron_ore",
+    "amount": 500,
+    "description": "Mine 500 iron ore for the Mining Guild vault.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_lobster": 35
+      },
+      "reputation": 4000
+    }
+  },
+  "mining_daily_4f": {
+    "order": 12,
+    "id": "mining_daily_4f",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Mithril Batch Reserve",
+    "type": "gather",
+    "target": "mithril_ore",
+    "amount": 380,
+    "description": "Mine 380 mithril ore for the Mining Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30500,
+      "xp_skill": "mining",
+      "items": {
+        "raw_lobster": 61,
+        "maple_log": 30
+      },
+      "reputation": 6100
+    }
+  },
+  "mining_daily_4g": {
+    "order": 13,
+    "id": "mining_daily_4g",
+    "guild": "mining",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Gold Haul Reserve",
+    "type": "gather",
+    "target": "gold_ore",
+    "amount": 300,
+    "description": "Mine 300 gold ore for the Mining Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 33000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_swordfish": 45
+      },
+      "reputation": 6750
+    }
+  },
+  "mining_daily_7a": {
+    "order": 14,
+    "id": "mining_daily_7a",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Run",
+    "type": "gather",
+    "target": "platinum_ore",
+    "amount": 56,
+    "description": "Mine 200 platinum ore for the Mining Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_shark": 40,
+        "magic_log": 15
+      },
+      "reputation": 15000
+    }
+  },
+  "mining_daily_7b": {
+    "order": 15,
+    "id": "mining_daily_7b",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Quota",
+    "type": "gather",
+    "target": "runite_ore",
+    "amount": 42,
+    "description": "Mine 150 runite ore for the Mining Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_manta_ray": 25,
+        "redwood_log": 10
+      },
+      "reputation": 18000
+    }
+  },
+  "mining_daily_7c": {
+    "order": 16,
+    "id": "mining_daily_7c",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Adamantite Surge",
+    "type": "gather",
+    "target": "adamantite_ore",
+    "amount": 111,
+    "description": "Mine 400 adamantite ore for the Mining Guild vault.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 55000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_shark": 35
+      },
+      "reputation": 14000
+    }
+  },
+  "mining_daily_7d": {
+    "order": 17,
+    "id": "mining_daily_7d",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Stockpile",
+    "type": "gather",
+    "target": "platinum_ore",
+    "amount": 97,
+    "description": "Mine 350 platinum ore for the Mining Guild vault.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_sea_turtle": 15
+      },
+      "reputation": 17000
+    }
+  },
+  "mining_daily_7e": {
+    "order": 18,
+    "id": "mining_daily_7e",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Deep Haul",
+    "type": "gather",
+    "target": "runite_ore",
+    "amount": 69,
+    "description": "Mine 250 runite ore from the deep veins.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "mining",
+      "items": {
+        "diamond": 2,
+        "raw_manta_ray": 30
+      },
+      "reputation": 20000
+    }
+  },
+  "mining_daily_7f": {
+    "order": 19,
+    "id": "mining_daily_7f",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Run Reserve",
+    "type": "gather",
+    "target": "platinum_ore",
+    "amount": 85,
+    "description": "Mine 85 platinum ore for the Mining Guild.",
+    "rewards": {
+      "coins": 30500,
+      "xp": 91000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_shark": 61,
+        "magic_log": 23
+      },
+      "reputation": 23000
+    }
+  },
+  "mining_daily_7g": {
+    "order": 20,
+    "id": "mining_daily_7g",
+    "guild": "mining",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Runite Quota Reserve",
+    "type": "gather",
+    "target": "runite_ore",
+    "amount": 65,
+    "description": "Mine 65 runite ore for the Mining Guild.",
+    "rewards": {
+      "coins": 38500,
+      "xp": 108000,
+      "xp_skill": "mining",
+      "items": {
+        "raw_manta_ray": 39,
+        "redwood_log": 15
+      },
+      "reputation": 28000
+    }
+  }
+}

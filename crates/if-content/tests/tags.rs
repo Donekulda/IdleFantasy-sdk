@@ -1,6 +1,8 @@
 //! Open equipment `tags` (ADR 0003): parsing, defaults and the tag rules.
 
-use if_content::{Content, EquipmentData};
+mod common;
+
+use if_content::EquipmentData;
 use serde_json::json;
 
 #[expect(
@@ -33,12 +35,12 @@ fn tags_are_open_strings() {
 
 #[test]
 fn the_shipped_content_declares_no_tags_yet() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     assert!(c.equipment.values().all(|e| e.tags.is_empty()));
 }
 
 fn report_for(tags: serde_json::Value) -> (Vec<String>, Vec<String>) {
-    let mut c = Content::embedded().unwrap();
+    let mut c = common::android_base();
     let e = c.equipment.values_mut().next().unwrap();
     e.tags = serde_json::from_value(tags).unwrap();
     let r = c.validate();

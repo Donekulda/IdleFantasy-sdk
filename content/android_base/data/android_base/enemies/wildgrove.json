@@ -1,0 +1,155 @@
+{
+  "thorn_stalker": {
+    "name": "thorn_stalker",
+    "display_name": "Thorn Stalker",
+    "hp": 170,
+    "combat_stats": {
+      "attack_level": 42,
+      "strength_level": 40,
+      "defense_level": 34,
+      "attack_bonus": 70,
+      "strength_bonus": 68
+    },
+    "defensive_stats": {
+      "attack_defense": 64,
+      "strength_defense": 62,
+      "ranged_defense": 45,
+      "magic_defense": 68
+    },
+    "xp_drops": {
+      "combat": 1150
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 300,
+        "quantity_max": 650
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.45,
+        "quantity_min": 8,
+        "quantity_max": 16
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ]
+  },
+  "blossom_treant": {
+    "name": "blossom_treant",
+    "display_name": "Blossom Treant",
+    "hp": 280,
+    "combat_stats": {
+      "attack_level": 50,
+      "strength_level": 52,
+      "defense_level": 45,
+      "attack_bonus": 88,
+      "strength_bonus": 92
+    },
+    "defensive_stats": {
+      "attack_defense": 90,
+      "strength_defense": 88,
+      "ranged_defense": 60,
+      "magic_defense": 86
+    },
+    "xp_drops": {
+      "combat": 1900
+    },
+    "always_drops": [
+      {
+        "item": "yew_log",
+        "quantity": 3
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 500,
+        "quantity_max": 1000
+      },
+      {
+        "item": "magic_log",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.45,
+        "quantity_min": 6,
+        "quantity_max": 12
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ]
+  },
+  "bramble_titan": {
+    "name": "bramble_titan",
+    "display_name": "Bramble Titan",
+    "hp": 500,
+    "combat_stats": {
+      "attack_level": 60,
+      "strength_level": 62,
+      "defense_level": 55,
+      "attack_bonus": 110,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 110,
+      "strength_defense": 105,
+      "ranged_defense": 75,
+      "magic_defense": 106
+    },
+    "xp_drops": {
+      "combat": 3600
+    },
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 2
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 900,
+        "quantity_max": 2000
+      },
+      {
+        "item": "nature_rune",
+        "chance": 0.6,
+        "quantity_min": 25,
+        "quantity_max": 45
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.35,
+        "quantity_min": 8,
+        "quantity_max": 15
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "diamond",
+        "chance": 0.12,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

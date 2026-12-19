@@ -1,0 +1,98 @@
+{
+  "herblore_1": {
+    "id": "herblore_1",
+    "name": "Herblore I",
+    "skill": "herblore",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "attack_brew",
+    "amount": 100,
+    "description": "Brew 100 Attack Brews",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  },
+  "herblore_2": {
+    "id": "herblore_2",
+    "name": "Herblore II",
+    "skill": "herblore",
+    "tier": 2,
+    "requires_previous": "herblore_1",
+    "type": "craft",
+    "target": "defense_potion",
+    "amount": 250,
+    "description": "Mix 250 Defense Potions",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "herblore_3": {
+    "id": "herblore_3",
+    "name": "Herblore III",
+    "skill": "herblore",
+    "tier": 3,
+    "requires_previous": "herblore_2",
+    "type": "craft",
+    "target": "strength_potion",
+    "amount": 500,
+    "description": "Mix 500 Strength Potions",
+    "rewards": {
+      "coins": 2000,
+      "xp": 6000,
+      "items": {}
+    }
+  },
+  "herblore_4": {
+    "id": "herblore_4",
+    "name": "Herblore IV",
+    "skill": "herblore",
+    "tier": 4,
+    "requires_previous": "herblore_3",
+    "type": "craft",
+    "target": "ranging_potion",
+    "amount": 750,
+    "description": "Mix 750 Ranging Potions",
+    "rewards": {
+      "coins": 4000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "herblore_5": {
+    "id": "herblore_5",
+    "name": "Herblore V",
+    "skill": "herblore",
+    "tier": 5,
+    "requires_previous": "herblore_4",
+    "type": "craft",
+    "target": "magic_potion",
+    "amount": 1000,
+    "description": "Mix 1000 Magic Potions",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "herblore_6": {
+    "id": "herblore_6",
+    "name": "Herblore VI",
+    "skill": "herblore",
+    "tier": 6,
+    "requires_previous": "herblore_5",
+    "type": "craft",
+    "target": "super_strength_potion",
+    "amount": 1500,
+    "description": "Mix 1500 Super Strength Potions",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  }
+}

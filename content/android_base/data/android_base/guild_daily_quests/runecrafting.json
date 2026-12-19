@@ -1,0 +1,445 @@
+{
+  "runecrafting_daily_1a": {
+    "order": 210,
+    "id": "runecrafting_daily_1a",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Air Runes",
+    "type": "craft",
+    "target": "air_rune",
+    "amount": 300,
+    "description": "Craft 300 air runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 360
+      },
+      "reputation": 700
+    }
+  },
+  "runecrafting_daily_1b": {
+    "order": 211,
+    "id": "runecrafting_daily_1b",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Water Runes",
+    "type": "craft",
+    "target": "water_rune",
+    "amount": 300,
+    "description": "Craft 300 water runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 360
+      },
+      "reputation": 800
+    }
+  },
+  "runecrafting_daily_1c": {
+    "order": 212,
+    "id": "runecrafting_daily_1c",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Earth Runes",
+    "type": "craft",
+    "target": "earth_rune",
+    "amount": 300,
+    "description": "Craft 300 earth runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 360
+      },
+      "reputation": 800
+    }
+  },
+  "runecrafting_daily_1d": {
+    "order": 213,
+    "id": "runecrafting_daily_1d",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Fire Runes",
+    "type": "craft",
+    "target": "fire_rune",
+    "amount": 300,
+    "description": "Craft 300 fire runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 360
+      },
+      "reputation": 900
+    }
+  },
+  "runecrafting_daily_1e": {
+    "order": 214,
+    "id": "runecrafting_daily_1e",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Mind Runes",
+    "type": "craft",
+    "target": "mind_rune",
+    "amount": 300,
+    "description": "Craft 300 mind runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 360
+      },
+      "reputation": 1000
+    }
+  },
+  "runecrafting_daily_1f": {
+    "order": 215,
+    "id": "runecrafting_daily_1f",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Air Runes Reserve",
+    "type": "craft",
+    "target": "air_rune",
+    "amount": 450,
+    "description": "Craft 450 air runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 540
+      },
+      "reputation": 1050
+    }
+  },
+  "runecrafting_daily_1g": {
+    "order": 216,
+    "id": "runecrafting_daily_1g",
+    "guild": "runecrafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Water Runes Reserve",
+    "type": "craft",
+    "target": "water_rune",
+    "amount": 450,
+    "description": "Craft 450 water runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 540
+      },
+      "reputation": 1200
+    }
+  },
+  "runecrafting_daily_4a": {
+    "order": 217,
+    "id": "runecrafting_daily_4a",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Chaos Batch",
+    "type": "craft",
+    "target": "chaos_rune",
+    "amount": 250,
+    "description": "Craft 250 chaos runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 300
+      },
+      "reputation": 4000
+    }
+  },
+  "runecrafting_daily_4b": {
+    "order": 218,
+    "id": "runecrafting_daily_4b",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Death Batch",
+    "type": "craft",
+    "target": "death_rune",
+    "amount": 250,
+    "description": "Craft 250 death runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 300
+      },
+      "reputation": 5000
+    }
+  },
+  "runecrafting_daily_4c": {
+    "order": 219,
+    "id": "runecrafting_daily_4c",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Blood Reserve",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 200,
+    "description": "Craft 200 blood runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 240
+      },
+      "reputation": 5500
+    }
+  },
+  "runecrafting_daily_4d": {
+    "order": 220,
+    "id": "runecrafting_daily_4d",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Death Reserve",
+    "type": "craft",
+    "target": "death_rune",
+    "amount": 400,
+    "description": "Stockpile 400 death runes for the guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 480
+      },
+      "reputation": 6000
+    }
+  },
+  "runecrafting_daily_4e": {
+    "order": 221,
+    "id": "runecrafting_daily_4e",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Blood Batch",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 350,
+    "description": "Craft 350 blood runes for the guild vault.",
+    "rewards": {
+      "coins": 13000,
+      "xp": 32000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 420
+      },
+      "reputation": 6500
+    }
+  },
+  "runecrafting_daily_4f": {
+    "order": 222,
+    "id": "runecrafting_daily_4f",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Chaos Batch Reserve",
+    "type": "craft",
+    "target": "chaos_rune",
+    "amount": 380,
+    "description": "Craft 380 chaos runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30500,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 456
+      },
+      "reputation": 6100
+    }
+  },
+  "runecrafting_daily_4g": {
+    "order": 223,
+    "id": "runecrafting_daily_4g",
+    "guild": "runecrafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Death Batch Reserve",
+    "type": "craft",
+    "target": "death_rune",
+    "amount": 380,
+    "description": "Craft 380 death runes for the Runecrafting Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 38000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 456
+      },
+      "reputation": 7600
+    }
+  },
+  "runecrafting_daily_7a": {
+    "order": 224,
+    "id": "runecrafting_daily_7a",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Blood Vault",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 261,
+    "description": "Fill the blood rune vault for the guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 720
+      },
+      "reputation": 15000
+    }
+  },
+  "runecrafting_daily_7b": {
+    "order": 225,
+    "id": "runecrafting_daily_7b",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Arcane Reserve",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 436,
+    "description": "Stockpile 1000 blood runes for the arcane vault.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 1200
+      },
+      "reputation": 20000
+    }
+  },
+  "runecrafting_daily_7c": {
+    "order": 226,
+    "id": "runecrafting_daily_7c",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Stockpile",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 653,
+    "description": "Deliver 1500 blood runes to the grand vault.",
+    "rewards": {
+      "coins": 35000,
+      "xp": 100000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 1800,
+        "diamond": 2
+      },
+      "reputation": 26000
+    }
+  },
+  "runecrafting_daily_7d": {
+    "order": 227,
+    "id": "runecrafting_daily_7d",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Blood Reserve Batch",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 300,
+    "description": "Craft 300 blood runes for the guild vault.",
+    "rewards": {
+      "coins": 24000,
+      "xp": 70000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 900
+      },
+      "reputation": 18000
+    }
+  },
+  "runecrafting_daily_7e": {
+    "order": 228,
+    "id": "runecrafting_daily_7e",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Blood Vault Reserve",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 390,
+    "description": "Fill the blood rune vault for the guild.",
+    "rewards": {
+      "coins": 30000,
+      "xp": 89500,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 1076
+      },
+      "reputation": 22500
+    }
+  },
+  "runecrafting_daily_7f": {
+    "order": 229,
+    "id": "runecrafting_daily_7f",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Arcane Reserve Surplus",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 650,
+    "description": "Stockpile 650 blood runes for the arcane vault.",
+    "rewards": {
+      "coins": 41500,
+      "xp": 119000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 1789
+      },
+      "reputation": 30000
+    }
+  },
+  "runecrafting_daily_7g": {
+    "order": 230,
+    "id": "runecrafting_daily_7g",
+    "guild": "runecrafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Grand Stockpile Reserve",
+    "type": "craft",
+    "target": "blood_rune",
+    "amount": 980,
+    "description": "Deliver 980 blood runes to the grand vault.",
+    "rewards": {
+      "coins": 52500,
+      "xp": 150000,
+      "xp_skill": "runecrafting",
+      "items": {
+        "rune_essence": 2701,
+        "diamond": 3
+      },
+      "reputation": 39000
+    }
+  }
+}

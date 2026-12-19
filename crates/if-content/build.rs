@@ -1,4 +1,5 @@
-//! Generates the table of embedded content files (`<sdk>/content/**/*.json`) as `include_str!` entries.
+//! Generates the table of the embedded `example` pack's files (`<sdk>/content/example/**`) as `include_str!`
+//! entries. Only the files the loader reads are embedded: the index, data (`.json`) and text (`.ftl`).
 
 #![allow(
     clippy::disallowed_methods,
@@ -17,9 +18,18 @@ fn collect(root: &Path, dir: &Path, out: &mut Vec<(String, PathBuf)>) {
         .collect();
     entries.sort();
     for path in entries {
+        let hidden = path
+            .file_name()
+            .is_some_and(|n| n.to_string_lossy().starts_with(['.', '_']));
+        if hidden {
+            continue;
+        }
         if path.is_dir() {
             collect(root, &path, out);
-        } else if path.extension().is_some_and(|e| e == "json") {
+        } else if path
+            .extension()
+            .is_some_and(|e| e == "json" || e == "toml" || e == "ftl")
+        {
             let rel = path
                 .strip_prefix(root)
                 .unwrap()
@@ -32,9 +42,9 @@ fn collect(root: &Path, dir: &Path, out: &mut Vec<(String, PathBuf)>) {
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../content");
+    println!("cargo:rerun-if-changed=../../content/example");
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let root = manifest.join("../../content");
+    let root = manifest.join("../../content/example");
     let mut files = Vec::new();
     if env::var_os("CARGO_FEATURE_EMBEDDED_CONTENT").is_some() {
         collect(&root, &root, &mut files);

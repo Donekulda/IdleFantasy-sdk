@@ -1,0 +1,55 @@
+{
+  "imp": {
+    "name": "imp",
+    "display_name": "Imp",
+    "hp": 12,
+    "combat_stats": {
+      "attack_level": 2,
+      "strength_level": 1,
+      "defense_level": 2,
+      "attack_bonus": 1,
+      "strength_bonus": 1
+    },
+    "defensive_stats": {
+      "attack_defense": 3,
+      "strength_defense": 3,
+      "ranged_defense": 4,
+      "magic_defense": 5
+    },
+    "xp_drops": {
+      "combat": 45
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.4,
+        "quantity_min": 2,
+        "quantity_max": 8
+      },
+      {
+        "item": "imp_hide",
+        "chance": 0.35,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "bronze_square_shield",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 //! Gear boosts: the modifier vocabulary, folding of the legacy `*_efficiency` fields and validator rule V20.
 
+mod common;
+
 use if_content::{
     CombatStat, Content, EquipmentData, GearModifier, ModifierKind, ModifierOp, ModifierValue,
     SkillId,
@@ -11,7 +13,7 @@ fn modifier(v: serde_json::Value) -> Result<GearModifier, serde_json::Error> {
 }
 
 fn base() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 #[test]

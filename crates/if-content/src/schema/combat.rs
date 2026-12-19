@@ -327,7 +327,8 @@ pub struct EquipmentData {
     pub magic_damage_bonus: Option<i32>,
     #[serde(default)]
     pub requirements: KeyMap<SkillId, u32>,
-    #[serde(default)]
+    /// A rune the item supplies without limit, or `all`.
+    #[serde(default, deserialize_with = "crate::id::read_rune_or_all")]
     pub infinite_runes: Option<String>,
     #[serde(default)]
     pub attack_speed: Option<f64>,

@@ -1,0 +1,14 @@
+{
+  "gold_ruby_ring": {
+    "type": "jewelry",
+    "display_name": "Gold Ruby Ring",
+    "level_required": 54,
+    "materials": {
+      "gold_bar": 1,
+      "ruby": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 170,
+    "time_per_item": 60
+  }
+}

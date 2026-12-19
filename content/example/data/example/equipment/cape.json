@@ -1,0 +1,24 @@
+{
+  "gloomweave_cape": {
+    "name": "gloomweave_cape",
+    "display_name": "Gloomweave Cape",
+    "slot": "cape",
+    "combat_style": null,
+    "description": "Woven from dusk and lantern smoke at the Night Market. Only sold during the Gloomharvest.",
+    "attack_bonus": 3,
+    "strength_bonus": 3,
+    "defense_bonus": 8,
+    "requirements": {}
+  },
+  "sunweave_cape": {
+    "name": "sunweave_cape",
+    "display_name": "Sunweave Cape",
+    "slot": "cape",
+    "combat_style": null,
+    "description": "Woven from midsummer light at the Night Market. Only sold during the Sunspire Solstice.",
+    "attack_bonus": 4,
+    "strength_bonus": 4,
+    "defense_bonus": 6,
+    "requirements": {}
+  }
+}

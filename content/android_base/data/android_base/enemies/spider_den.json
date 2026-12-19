@@ -1,0 +1,90 @@
+{
+  "spider": {
+    "name": "spider",
+    "display_name": "Giant Spider",
+    "hp": 25,
+    "combat_stats": {
+      "attack_level": 3,
+      "strength_level": 4,
+      "defense_level": 2,
+      "attack_bonus": 4,
+      "strength_bonus": 5
+    },
+    "defensive_stats": {
+      "attack_defense": 6,
+      "strength_defense": 6,
+      "ranged_defense": 8,
+      "magic_defense": 4
+    },
+    "xp_drops": {
+      "combat": 90
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.45,
+        "quantity_min": 8,
+        "quantity_max": 20
+      },
+      {
+        "item": "spider_silk",
+        "chance": 0.6,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "spider_fang",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "wild_monkey": {
+    "name": "wild_monkey",
+    "display_name": "Wild Monkey",
+    "hp": 18,
+    "combat_stats": {
+      "attack_level": 3,
+      "strength_level": 2,
+      "defense_level": 2,
+      "attack_bonus": 3,
+      "strength_bonus": 2
+    },
+    "defensive_stats": {
+      "attack_defense": 4,
+      "strength_defense": 4,
+      "ranged_defense": 6,
+      "magic_defense": 2
+    },
+    "xp_drops": {
+      "combat": 54
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 12
+      },
+      {
+        "item": "raw_meat",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

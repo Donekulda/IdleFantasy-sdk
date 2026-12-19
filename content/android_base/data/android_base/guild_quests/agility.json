@@ -1,0 +1,207 @@
+{
+  "agility_guild_1": {
+    "id": "agility_guild_1",
+    "guild": "agility",
+    "guild_level_required": 0,
+    "name": "First Laps",
+    "type": "sessions",
+    "target": "beginner_course",
+    "amount": 1,
+    "description": "Complete 1 Beginner Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_trout": 60,
+        "copper_ore": 50
+      },
+      "reputation": 250
+    }
+  },
+  "agility_guild_2": {
+    "id": "agility_guild_2",
+    "guild": "agility",
+    "guild_level_required": 1,
+    "name": "Dedicated Runner",
+    "type": "sessions",
+    "target": "novice_course",
+    "amount": 4,
+    "description": "Complete 4 Novice Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_salmon": 60,
+        "iron_ore": 60
+      },
+      "reputation": 500
+    }
+  },
+  "agility_guild_3": {
+    "id": "agility_guild_3",
+    "guild": "agility",
+    "guild_level_required": 2,
+    "name": "Endurance Run",
+    "type": "sessions",
+    "target": "intermediate_course",
+    "amount": 8,
+    "description": "Complete 8 Intermediate Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_tuna": 80,
+        "coal": 80,
+        "oak_log": 40
+      },
+      "reputation": 1250
+    }
+  },
+  "agility_guild_4": {
+    "id": "agility_guild_4",
+    "guild": "agility",
+    "guild_level_required": 3,
+    "name": "Obstacle Expert",
+    "type": "sessions",
+    "target": "expert_course",
+    "amount": 12,
+    "description": "Complete 12 Expert Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_lobster": 60,
+        "mithril_ore": 50
+      },
+      "reputation": 2500
+    }
+  },
+  "agility_guild_5": {
+    "id": "agility_guild_5",
+    "guild": "agility",
+    "guild_level_required": 4,
+    "name": "Swift Feet",
+    "type": "sessions",
+    "target": "master_course",
+    "amount": 18,
+    "description": "Complete 18 Master Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_swordfish": 60,
+        "adamantite_ore": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "agility_guild_6": {
+    "id": "agility_guild_6",
+    "guild": "agility",
+    "guild_level_required": 5,
+    "name": "Course Master",
+    "type": "sessions",
+    "target": "champion_course",
+    "amount": 25,
+    "description": "Complete 25 Champion Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_monkfish": 60,
+        "yew_log": 30,
+        "gold_ore": 30
+      },
+      "reputation": 10000
+    }
+  },
+  "agility_guild_7": {
+    "id": "agility_guild_7",
+    "guild": "agility",
+    "guild_level_required": 6,
+    "name": "Elite Runner",
+    "type": "sessions",
+    "target": "legendary_course",
+    "amount": 34,
+    "description": "Complete 34 Legendary Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_shark": 50,
+        "platinum_ore": 30,
+        "magic_log": 20
+      },
+      "reputation": 17500
+    }
+  },
+  "agility_guild_8": {
+    "id": "agility_guild_8",
+    "guild": "agility",
+    "guild_level_required": 7,
+    "name": "Relentless",
+    "type": "sessions",
+    "target": "mythic_course",
+    "amount": 45,
+    "description": "Complete 45 Mythic Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_manta_ray": 40,
+        "runite_ore": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "agility_guild_9": {
+    "id": "agility_guild_9",
+    "guild": "agility",
+    "guild_level_required": 8,
+    "name": "Indomitable",
+    "type": "sessions",
+    "target": "divine_course",
+    "amount": 60,
+    "description": "Complete 60 Divine Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "agility",
+      "items": {
+        "raw_sea_turtle": 20,
+        "diamond": 2,
+        "redwood_log": 20
+      },
+      "reputation": 55000
+    }
+  },
+  "agility_guild_10": {
+    "id": "agility_guild_10",
+    "guild": "agility",
+    "guild_level_required": 9,
+    "name": "Master of Movement",
+    "type": "sessions",
+    "target": "transcendent_course",
+    "amount": 75,
+    "description": "Prove your mastery — complete 75 Transcendent Course sessions for the Agility Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "agility",
+      "items": {
+        "diamond": 5,
+        "runite_ore": 50,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "ancient_forest_ruins": {
+    "name": "ancient_forest_ruins",
+    "display_name": "Ancient Forest Ruins",
+    "description": "Stone ruins swallowed by the primeval forest, now haunted by corrupted druids, vine beasts, and forest spirits who guard the grove's ancient secrets.",
+    "recommended_level": 20,
+    "lore_unlock_only": true,
+    "enemy_spawns": [
+      {
+        "enemy": "corrupted_druid",
+        "weight": 4
+      },
+      {
+        "enemy": "vine_beast",
+        "weight": 3
+      },
+      {
+        "enemy": "forest_spirit",
+        "weight": 3
+      }
+    ],
+    "rare_drops": [
+      {
+        "item": "ironwood_axe",
+        "chance": 0.02
+      }
+    ]
+  },
+  "blightwood": {
+    "name": "blightwood",
+    "display_name": "The Blightwood",
+    "description": "A rotting forest deep past the Hollowfen, where the Gloomharvest's strongest horrors gather. Part of the Gloomharvest event.",
+    "recommended_level": 62,
+    "enemy_spawns": [
+      {
+        "enemy": "shade_stalker",
+        "weight": 8
+      },
+      {
+        "enemy": "bone_colossus",
+        "weight": 4
+      },
+      {
+        "enemy": "dread_dullahan",
+        "weight": 1
+      }
+    ],
+    "event_key": "gloomharvest"
+  },
+  "corrupted_sanctum": {
+    "name": "corrupted_sanctum",
+    "display_name": "Corrupted Sanctum",
+    "description": "A shadow-drenched sanctum at the heart of the corrupted canopy. Shadow beasts stalk the halls, twisted treants block the passages, and corrupted mages channel the darkness.",
+    "recommended_level": 55,
+    "lore_unlock_only": true,
+    "enemy_spawns": [
+      {
+        "enemy": "shadow_beast",
+        "weight": 3
+      },
+      {
+        "enemy": "twisted_treant",
+        "weight": 3
+      },
+      {
+        "enemy": "corrupted_mage",
+        "weight": 4
+      }
+    ],
+    "rare_drops": [
+      {
+        "item": "sanctum_axe",
+        "chance": 0.002
+      }
+    ]
+  },
+  "hollowfen": {
+    "name": "hollowfen",
+    "display_name": "The Hollowfen",
+    "description": "A mist-drowned marsh of sunken barrows where the harvest dead walk. Part of the Gloomharvest event.",
+    "recommended_level": 45,
+    "enemy_spawns": [
+      {
+        "enemy": "will_o_wisp",
+        "weight": 8
+      },
+      {
+        "enemy": "grave_ghoul",
+        "weight": 5
+      },
+      {
+        "enemy": "husk_horror",
+        "weight": 3
+      },
+      {
+        "enemy": "barrow_wight",
+        "weight": 1
+      }
+    ],
+    "event_key": "gloomharvest"
+  },
+  "spider_den": {
+    "name": "spider_den",
+    "display_name": "Spider Den",
+    "description": "A web-filled cavern crawling with venomous spiders. Bring antivenom!",
+    "recommended_level": 6,
+    "enemy_spawns": [
+      {
+        "enemy": "spider",
+        "weight": 8
+      },
+      {
+        "enemy": "wild_monkey",
+        "weight": 2
+      }
+    ]
+  },
+  "sunspire": {
+    "name": "sunspire",
+    "display_name": "The Sunspire",
+    "description": "A sun-tower ruin cracked open by the solstice, spilling heat spirits into the region. Part of the Sunspire Solstice event.",
+    "recommended_level": 40,
+    "enemy_spawns": [
+      {
+        "enemy": "sun_wisp",
+        "weight": 8
+      },
+      {
+        "enemy": "ember_hound",
+        "weight": 5
+      },
+      {
+        "enemy": "cinder_colossus",
+        "weight": 1
+      }
+    ],
+    "event_key": "sunspire_solstice"
+  },
+  "volcano_peak": {
+    "name": "volcano_peak",
+    "display_name": "Volcano Peak",
+    "description": "Ash slopes and lava vents. Only cooked Deepwater Ray keeps you upright at these vents.",
+    "recommended_level": 60,
+    "enemy_spawns": [
+      {
+        "enemy": "ash_beast",
+        "weight": 3
+      },
+      {
+        "enemy": "lava_wraith",
+        "weight": 2
+      }
+    ],
+    "rare_drops": [
+      {
+        "chance": 0.8,
+        "comment": "80% chance per clear",
+        "item": "ancient_sigil"
+      }
+    ]
+  }
+}

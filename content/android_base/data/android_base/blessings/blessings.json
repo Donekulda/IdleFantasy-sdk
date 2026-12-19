@@ -1,0 +1,212 @@
+{
+  "blessed_focus": {
+    "order": 0,
+    "key": "blessed_focus",
+    "prayer_level_required": 1,
+    "type": "XP",
+    "magnitude": 1.05
+  },
+  "stone_skin": {
+    "order": 1,
+    "key": "stone_skin",
+    "prayer_level_required": 1,
+    "type": "DEFENSE",
+    "magnitude": 2
+  },
+  "blessed_focus_ii": {
+    "order": 2,
+    "key": "blessed_focus_ii",
+    "prayer_level_required": 10,
+    "type": "XP",
+    "magnitude": 1.1
+  },
+  "stone_skin_ii": {
+    "order": 3,
+    "key": "stone_skin_ii",
+    "prayer_level_required": 10,
+    "type": "DEFENSE",
+    "magnitude": 4
+  },
+  "blessed_focus_iii": {
+    "order": 4,
+    "key": "blessed_focus_iii",
+    "prayer_level_required": 20,
+    "type": "XP",
+    "magnitude": 1.15
+  },
+  "stone_skin_iii": {
+    "order": 5,
+    "key": "stone_skin_iii",
+    "prayer_level_required": 20,
+    "type": "DEFENSE",
+    "magnitude": 6
+  },
+  "tithe_blessing": {
+    "order": 6,
+    "key": "tithe_blessing",
+    "prayer_level_required": 30,
+    "type": "XP",
+    "magnitude": 1.18
+  },
+  "stone_skin_iv": {
+    "order": 7,
+    "key": "stone_skin_iv",
+    "prayer_level_required": 30,
+    "type": "DEFENSE",
+    "magnitude": 9
+  },
+  "fortune_i": {
+    "order": 8,
+    "key": "fortune_i",
+    "prayer_level_required": 30,
+    "type": "COINS",
+    "magnitude": 0.08
+  },
+  "tithe_blessing_ii": {
+    "order": 9,
+    "key": "tithe_blessing_ii",
+    "prayer_level_required": 40,
+    "type": "XP",
+    "magnitude": 1.2
+  },
+  "iron_ward": {
+    "order": 10,
+    "key": "iron_ward",
+    "prayer_level_required": 40,
+    "type": "DEFENSE",
+    "magnitude": 12
+  },
+  "fortune_ii": {
+    "order": 11,
+    "key": "fortune_ii",
+    "prayer_level_required": 40,
+    "type": "COINS",
+    "magnitude": 0.1
+  },
+  "tithe_blessing_iii": {
+    "order": 12,
+    "key": "tithe_blessing_iii",
+    "prayer_level_required": 50,
+    "type": "XP",
+    "magnitude": 1.25
+  },
+  "iron_ward_ii": {
+    "order": 13,
+    "key": "iron_ward_ii",
+    "prayer_level_required": 50,
+    "type": "DEFENSE",
+    "magnitude": 15
+  },
+  "fortune_iii": {
+    "order": 14,
+    "key": "fortune_iii",
+    "prayer_level_required": 50,
+    "type": "COINS",
+    "magnitude": 0.13
+  },
+  "divine_focus": {
+    "order": 15,
+    "key": "divine_focus",
+    "prayer_level_required": 60,
+    "type": "XP",
+    "magnitude": 1.28
+  },
+  "diamond_skin": {
+    "order": 16,
+    "key": "diamond_skin",
+    "prayer_level_required": 60,
+    "type": "DEFENSE",
+    "magnitude": 18
+  },
+  "fortune_iv": {
+    "order": 17,
+    "key": "fortune_iv",
+    "prayer_level_required": 60,
+    "type": "COINS",
+    "magnitude": 0.15
+  },
+  "divine_focus_ii": {
+    "order": 18,
+    "key": "divine_focus_ii",
+    "prayer_level_required": 70,
+    "type": "XP",
+    "magnitude": 1.32
+  },
+  "diamond_skin_ii": {
+    "order": 19,
+    "key": "diamond_skin_ii",
+    "prayer_level_required": 70,
+    "type": "DEFENSE",
+    "magnitude": 22
+  },
+  "fortune_v": {
+    "order": 20,
+    "key": "fortune_v",
+    "prayer_level_required": 70,
+    "type": "COINS",
+    "magnitude": 0.18
+  },
+  "divine_grace": {
+    "order": 21,
+    "key": "divine_grace",
+    "prayer_level_required": 80,
+    "type": "XP",
+    "magnitude": 1.37
+  },
+  "holy_shield": {
+    "order": 22,
+    "key": "holy_shield",
+    "prayer_level_required": 80,
+    "type": "DEFENSE",
+    "magnitude": 26
+  },
+  "abundance": {
+    "order": 23,
+    "key": "abundance",
+    "prayer_level_required": 80,
+    "type": "COINS",
+    "magnitude": 0.2
+  },
+  "divine_grace_ii": {
+    "order": 24,
+    "key": "divine_grace_ii",
+    "prayer_level_required": 90,
+    "type": "XP",
+    "magnitude": 1.43
+  },
+  "holy_shield_ii": {
+    "order": 25,
+    "key": "holy_shield_ii",
+    "prayer_level_required": 90,
+    "type": "DEFENSE",
+    "magnitude": 30
+  },
+  "abundance_ii": {
+    "order": 26,
+    "key": "abundance_ii",
+    "prayer_level_required": 90,
+    "type": "COINS",
+    "magnitude": 0.23
+  },
+  "sacred_grace": {
+    "order": 27,
+    "key": "sacred_grace",
+    "prayer_level_required": 99,
+    "type": "XP",
+    "magnitude": 1.5
+  },
+  "aegis": {
+    "order": 28,
+    "key": "aegis",
+    "prayer_level_required": 99,
+    "type": "DEFENSE",
+    "magnitude": 35
+  },
+  "abundance_iii": {
+    "order": 29,
+    "key": "abundance_iii",
+    "prayer_level_required": 99,
+    "type": "COINS",
+    "magnitude": 0.25
+  }
+}

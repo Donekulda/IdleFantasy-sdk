@@ -1,0 +1,114 @@
+{
+  "guard": {
+    "name": "guard",
+    "display_name": "Guard",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 9,
+      "strength_level": 8,
+      "defense_level": 8,
+      "attack_bonus": 15,
+      "strength_bonus": 14
+    },
+    "defensive_stats": {
+      "attack_defense": 18,
+      "strength_defense": 18,
+      "ranged_defense": 15,
+      "magic_defense": 12
+    },
+    "xp_drops": {
+      "combat": 210
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.75,
+        "quantity_min": 40,
+        "quantity_max": 80
+      },
+      {
+        "item": "steel_scimitar",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "iron_ore",
+        "chance": 0.2,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "steel_med_helmet",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "steel_square_shield",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "dark_wizard": {
+    "name": "dark_wizard",
+    "display_name": "Dark Wizard",
+    "hp": 40,
+    "combat_stats": {
+      "attack_level": 8,
+      "strength_level": 7,
+      "defense_level": 4,
+      "attack_bonus": 12,
+      "strength_bonus": 11
+    },
+    "defensive_stats": {
+      "attack_defense": 8,
+      "strength_defense": 8,
+      "ranged_defense": 10,
+      "magic_defense": 20
+    },
+    "xp_drops": {
+      "combat": 195
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 30,
+        "quantity_max": 70
+      },
+      {
+        "item": "basic_staff",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "apprentice_staff",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "magic_bean",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

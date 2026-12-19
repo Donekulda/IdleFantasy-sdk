@@ -1,0 +1,130 @@
+{
+  "mining": {
+    "skill": "mining",
+    "paths": [
+      {
+        "key": "xp",
+        "auto": true,
+        "nodes": [
+          {
+            "id": "mining_xp_1",
+            "cost": 1,
+            "effect": "xp_pct",
+            "value": 5
+          },
+          {
+            "id": "mining_xp_2",
+            "cost": 1,
+            "effect": "xp_pct",
+            "value": 10
+          },
+          {
+            "id": "mining_xp_3",
+            "cost": 2,
+            "effect": "xp_pct",
+            "value": 20
+          },
+          {
+            "id": "mining_xp_4",
+            "cost": 4,
+            "effect": "xp_pct",
+            "value": 30
+          },
+          {
+            "id": "mining_xp_5",
+            "cost": 4,
+            "effect": "xp_pct",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "key": "yield",
+        "nodes": [
+          {
+            "id": "mining_yield_1",
+            "cost": 1,
+            "effect": "yield_pct",
+            "value": 5
+          },
+          {
+            "id": "mining_yield_2",
+            "cost": 2,
+            "effect": "yield_pct",
+            "value": 10
+          },
+          {
+            "id": "mining_yield_3",
+            "cost": 4,
+            "effect": "yield_pct",
+            "value": 25
+          },
+          {
+            "id": "mining_yield_4",
+            "cost": 3,
+            "effect": "yield_pct",
+            "value": 35,
+            "races": [
+              "dwarf"
+            ]
+          },
+          {
+            "id": "mining_yield_5",
+            "cost": 4,
+            "effect": "yield_pct",
+            "value": 40,
+            "races": [
+              "dwarf"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gem",
+        "nodes": [
+          {
+            "id": "mining_gem_1",
+            "cost": 1,
+            "effect": "bonus_roll_pct",
+            "value": 50
+          },
+          {
+            "id": "mining_gem_2",
+            "cost": 2,
+            "effect": "bonus_roll_pct",
+            "value": 100
+          },
+          {
+            "id": "mining_gem_3",
+            "cost": 3,
+            "effect": "bonus_roll_pct",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "key": "race_human",
+        "nodes": [
+          {
+            "id": "mining_race_human_1",
+            "cost": 2,
+            "effect": "per_level_bonus",
+            "value": 0.025,
+            "races": [
+              "human"
+            ]
+          },
+          {
+            "id": "mining_race_human_2",
+            "cost": 3,
+            "effect": "per_level_bonus",
+            "value": 0.05,
+            "races": [
+              "human"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "bronze_grappling_hook": {
+    "name": "bronze_grappling_hook",
+    "display_name": "Bronze Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A bronze grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 1.0,
+    "requirements": {
+      "agility": 1
+    }
+  },
+  "iron_grappling_hook": {
+    "name": "iron_grappling_hook",
+    "display_name": "Iron Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "An iron grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 1.25,
+    "requirements": {
+      "agility": 15
+    }
+  },
+  "steel_grappling_hook": {
+    "name": "steel_grappling_hook",
+    "display_name": "Steel Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A steel grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 1.5,
+    "requirements": {
+      "agility": 30
+    }
+  },
+  "mithril_grappling_hook": {
+    "name": "mithril_grappling_hook",
+    "display_name": "Mithril Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A mithril grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 1.75,
+    "requirements": {
+      "agility": 55
+    }
+  },
+  "adamantite_grappling_hook": {
+    "name": "adamantite_grappling_hook",
+    "display_name": "Adamantite Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "An adamantite grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 2.0,
+    "requirements": {
+      "agility": 70
+    }
+  },
+  "runite_grappling_hook": {
+    "name": "runite_grappling_hook",
+    "display_name": "Runite Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A runite grappling hook for agility.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 2.25,
+    "requirements": {
+      "agility": 85
+    }
+  },
+  "shadow_grappling_hook": {
+    "name": "shadow_grappling_hook",
+    "display_name": "Shadow Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A grappling hook woven from shadow. Grips even where there's nothing to grip.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 2.5,
+    "requirements": {
+      "agility": 40
+    }
+  },
+  "dwarven_grappling_hook": {
+    "name": "dwarven_grappling_hook",
+    "display_name": "Dwarven Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A dwarven-forged grappling hook. Never slips.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 2.75,
+    "requirements": {
+      "agility": 60
+    }
+  },
+  "arcane_grappling_hook": {
+    "name": "arcane_grappling_hook",
+    "display_name": "Arcane Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A grappling hook humming with arcane energy. Pulls you across gaps in an instant.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 3.0,
+    "requirements": {
+      "agility": 70
+    }
+  },
+  "divine_grappling_hook": {
+    "name": "divine_grappling_hook",
+    "display_name": "Divine Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A grappling hook touched by divine light. Finds purchase anywhere it's thrown.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 3.5,
+    "requirements": {
+      "agility": 85
+    }
+  },
+  "heirloom_grappling_hook": {
+    "name": "heirloom_grappling_hook",
+    "display_name": "Heirloom Grappling Hook",
+    "slot": "grappling_hook",
+    "combat_style": null,
+    "description": "A climber's hook that has held on ledges beyond counting. It grows surer with every course.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "agility_efficiency": 5.25,
+    "requirements": {},
+    "heirloom_skill": "agility",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

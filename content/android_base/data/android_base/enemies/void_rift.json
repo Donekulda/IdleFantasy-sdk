@@ -1,0 +1,149 @@
+{
+  "void_stalker": {
+    "name": "void_stalker",
+    "display_name": "Void Stalker",
+    "hp": 200,
+    "combat_stats": {
+      "attack_level": 30,
+      "strength_level": 32,
+      "defense_level": 22,
+      "attack_bonus": 88,
+      "strength_bonus": 95
+    },
+    "defensive_stats": {
+      "attack_defense": 65,
+      "strength_defense": 60,
+      "ranged_defense": 55,
+      "magic_defense": 70
+    },
+    "xp_drops": {
+      "combat": 1200
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 400,
+        "quantity_max": 900
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "diamond",
+        "chance": 0.012,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "rift_guardian": {
+    "name": "rift_guardian",
+    "display_name": "Rift Guardian",
+    "hp": 260,
+    "combat_stats": {
+      "attack_level": 30,
+      "strength_level": 35,
+      "defense_level": 35,
+      "attack_bonus": 90,
+      "strength_bonus": 100
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 85,
+      "ranged_defense": 70,
+      "magic_defense": 65
+    },
+    "xp_drops": {
+      "combat": 1400
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 500,
+        "quantity_max": 1200
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "diamond",
+        "chance": 0.008,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "chaos_elemental": {
+    "name": "chaos_elemental",
+    "display_name": "Chaos Elemental",
+    "hp": 240,
+    "combat_stats": {
+      "attack_level": 35,
+      "strength_level": 28,
+      "defense_level": 20,
+      "attack_bonus": 100,
+      "strength_bonus": 80
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 50,
+      "ranged_defense": 45,
+      "magic_defense": 75
+    },
+    "xp_drops": {
+      "combat": 1350
+    },
+    "always_drops": [
+      {
+        "item": "chaos_rune",
+        "quantity": 5
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 300,
+        "quantity_max": 800
+      },
+      {
+        "item": "chaos_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      }
+    ]
+  }
+}

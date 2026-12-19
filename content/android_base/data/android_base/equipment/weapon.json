@@ -1,0 +1,1264 @@
+{
+  "bronze_dagger": {
+    "name": "bronze_dagger",
+    "display_name": "Bronze Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A bronze dagger.",
+    "attack_bonus": 5,
+    "strength_bonus": 4,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "bronze_sword": {
+    "name": "bronze_sword",
+    "display_name": "Bronze Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A bronze sword.",
+    "attack_bonus": 6,
+    "strength_bonus": 5,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "bronze_scimitar": {
+    "name": "bronze_scimitar",
+    "display_name": "Bronze Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A bronze scimitar.",
+    "attack_bonus": 5,
+    "strength_bonus": 7,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "bronze_longsword": {
+    "name": "bronze_longsword",
+    "display_name": "Bronze Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A bronze longsword.",
+    "attack_bonus": 8,
+    "strength_bonus": 6,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "bronze_2h_sword": {
+    "name": "bronze_2h_sword",
+    "display_name": "Bronze 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A bronze 2h sword.",
+    "attack_bonus": 10,
+    "strength_bonus": 10,
+    "defense_bonus": 0,
+    "requirements": {},
+    "two_handed": true
+  },
+  "bronze_warhammer": {
+    "name": "bronze_warhammer",
+    "display_name": "Bronze Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A bronze warhammer.",
+    "attack_bonus": 7,
+    "strength_bonus": 9,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "bronze_battleaxe": {
+    "name": "bronze_battleaxe",
+    "display_name": "Bronze Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A bronze battleaxe.",
+    "attack_bonus": 8,
+    "strength_bonus": 8,
+    "defense_bonus": 0,
+    "requirements": {}
+  },
+  "iron_dagger": {
+    "name": "iron_dagger",
+    "display_name": "Iron Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron dagger.",
+    "attack_bonus": 9,
+    "strength_bonus": 7,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "iron_sword": {
+    "name": "iron_sword",
+    "display_name": "Iron Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron sword.",
+    "attack_bonus": 10,
+    "strength_bonus": 9,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "iron_scimitar": {
+    "name": "iron_scimitar",
+    "display_name": "Iron Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron scimitar.",
+    "attack_bonus": 9,
+    "strength_bonus": 12,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "iron_longsword": {
+    "name": "iron_longsword",
+    "display_name": "Iron Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron longsword.",
+    "attack_bonus": 14,
+    "strength_bonus": 10,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "iron_2h_sword": {
+    "name": "iron_2h_sword",
+    "display_name": "Iron 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron 2h sword.",
+    "attack_bonus": 18,
+    "strength_bonus": 18,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    },
+    "two_handed": true
+  },
+  "iron_warhammer": {
+    "name": "iron_warhammer",
+    "display_name": "Iron Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A iron warhammer.",
+    "attack_bonus": 12,
+    "strength_bonus": 16,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 10
+    }
+  },
+  "iron_battleaxe": {
+    "name": "iron_battleaxe",
+    "display_name": "Iron Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A iron battleaxe.",
+    "attack_bonus": 14,
+    "strength_bonus": 14,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 10
+    }
+  },
+  "shadow_dagger": {
+    "name": "shadow_dagger",
+    "display_name": "Shadow Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A black-bladed dagger recovered from the Shadow Den. Wickedly sharp and perfectly balanced for close work.",
+    "attack_bonus": 16,
+    "strength_bonus": 24,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 15
+    }
+  },
+  "steel_dagger": {
+    "name": "steel_dagger",
+    "display_name": "Steel Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel dagger.",
+    "attack_bonus": 14,
+    "strength_bonus": 11,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "steel_sword": {
+    "name": "steel_sword",
+    "display_name": "Steel Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel sword.",
+    "attack_bonus": 16,
+    "strength_bonus": 14,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "steel_scimitar": {
+    "name": "steel_scimitar",
+    "display_name": "Steel Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel scimitar.",
+    "attack_bonus": 14,
+    "strength_bonus": 19,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "steel_longsword": {
+    "name": "steel_longsword",
+    "display_name": "Steel Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel longsword.",
+    "attack_bonus": 22,
+    "strength_bonus": 16,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "steel_2h_sword": {
+    "name": "steel_2h_sword",
+    "display_name": "Steel 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel 2h sword.",
+    "attack_bonus": 28,
+    "strength_bonus": 28,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    },
+    "two_handed": true
+  },
+  "steel_warhammer": {
+    "name": "steel_warhammer",
+    "display_name": "Steel Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A steel warhammer.",
+    "attack_bonus": 19,
+    "strength_bonus": 25,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 20
+    }
+  },
+  "steel_battleaxe": {
+    "name": "steel_battleaxe",
+    "display_name": "Steel Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A steel battleaxe.",
+    "attack_bonus": 22,
+    "strength_bonus": 22,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 20
+    }
+  },
+  "mithril_dagger": {
+    "name": "mithril_dagger",
+    "display_name": "Mithril Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A mithril dagger.",
+    "attack_bonus": 20,
+    "strength_bonus": 16,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    }
+  },
+  "mithril_sword": {
+    "name": "mithril_sword",
+    "display_name": "Mithril Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A mithril sword.",
+    "attack_bonus": 24,
+    "strength_bonus": 20,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    }
+  },
+  "mithril_scimitar": {
+    "name": "mithril_scimitar",
+    "display_name": "Mithril Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A mithril scimitar.",
+    "attack_bonus": 20,
+    "strength_bonus": 28,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    }
+  },
+  "mithril_longsword": {
+    "name": "mithril_longsword",
+    "display_name": "Mithril Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A mithril longsword.",
+    "attack_bonus": 32,
+    "strength_bonus": 24,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    }
+  },
+  "mithril_2h_sword": {
+    "name": "mithril_2h_sword",
+    "display_name": "Mithril 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A mithril 2h sword.",
+    "attack_bonus": 40,
+    "strength_bonus": 40,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 30
+    },
+    "two_handed": true
+  },
+  "mithril_warhammer": {
+    "name": "mithril_warhammer",
+    "display_name": "Mithril Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A mithril warhammer.",
+    "attack_bonus": 28,
+    "strength_bonus": 36,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 30
+    }
+  },
+  "mithril_battleaxe": {
+    "name": "mithril_battleaxe",
+    "display_name": "Mithril Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A mithril battleaxe.",
+    "attack_bonus": 32,
+    "strength_bonus": 32,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 30
+    }
+  },
+  "adamantite_dagger": {
+    "name": "adamantite_dagger",
+    "display_name": "Adamantite Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite dagger.",
+    "attack_bonus": 27,
+    "strength_bonus": 22,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "adamantite_sword": {
+    "name": "adamantite_sword",
+    "display_name": "Adamantite Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite sword.",
+    "attack_bonus": 33,
+    "strength_bonus": 27,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "adamantite_scimitar": {
+    "name": "adamantite_scimitar",
+    "display_name": "Adamantite Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite scimitar.",
+    "attack_bonus": 27,
+    "strength_bonus": 38,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "adamantite_longsword": {
+    "name": "adamantite_longsword",
+    "display_name": "Adamantite Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite longsword.",
+    "attack_bonus": 44,
+    "strength_bonus": 33,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "adamantite_2h_sword": {
+    "name": "adamantite_2h_sword",
+    "display_name": "Adamantite 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite 2h sword.",
+    "attack_bonus": 55,
+    "strength_bonus": 55,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    },
+    "two_handed": true
+  },
+  "adamantite_warhammer": {
+    "name": "adamantite_warhammer",
+    "display_name": "Adamantite Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A adamantite warhammer.",
+    "attack_bonus": 38,
+    "strength_bonus": 49,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 40
+    }
+  },
+  "adamantite_battleaxe": {
+    "name": "adamantite_battleaxe",
+    "display_name": "Adamantite Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A adamantite battleaxe.",
+    "attack_bonus": 44,
+    "strength_bonus": 44,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 40
+    }
+  },
+  "runite_dagger": {
+    "name": "runite_dagger",
+    "display_name": "Runite Dagger",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A runite dagger.",
+    "attack_bonus": 37,
+    "strength_bonus": 30,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 50
+    }
+  },
+  "runite_sword": {
+    "name": "runite_sword",
+    "display_name": "Runite Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A runite sword.",
+    "attack_bonus": 45,
+    "strength_bonus": 37,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 50
+    }
+  },
+  "runite_scimitar": {
+    "name": "runite_scimitar",
+    "display_name": "Runite Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A runite scimitar.",
+    "attack_bonus": 37,
+    "strength_bonus": 52,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 50
+    }
+  },
+  "runite_longsword": {
+    "name": "runite_longsword",
+    "display_name": "Runite Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A runite longsword.",
+    "attack_bonus": 60,
+    "strength_bonus": 45,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 50
+    }
+  },
+  "runite_2h_sword": {
+    "name": "runite_2h_sword",
+    "display_name": "Runite 2H Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A runite 2h sword.",
+    "attack_bonus": 75,
+    "strength_bonus": 75,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 50
+    },
+    "two_handed": true
+  },
+  "runite_warhammer": {
+    "name": "runite_warhammer",
+    "display_name": "Runite Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A runite warhammer.",
+    "attack_bonus": 52,
+    "strength_bonus": 67,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 50
+    }
+  },
+  "runite_battleaxe": {
+    "name": "runite_battleaxe",
+    "display_name": "Runite Battleaxe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A runite battleaxe.",
+    "attack_bonus": 60,
+    "strength_bonus": 60,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 50
+    }
+  },
+  "abyssal_whip": {
+    "name": "abyssal_whip",
+    "display_name": "Abyssal Whip",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A whip forged from abyssal energy.",
+    "attack_bonus": 60,
+    "strength_bonus": 80,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 50
+    }
+  },
+  "dragon_scimitar": {
+    "name": "dragon_scimitar",
+    "display_name": "Dragon Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A razor-sharp scimitar forged from dragon metal.",
+    "attack_bonus": 47,
+    "strength_bonus": 65,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 60
+    }
+  },
+  "dragon_longsword": {
+    "name": "dragon_longsword",
+    "display_name": "Dragon Longsword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A powerful longsword forged from dragon metal.",
+    "attack_bonus": 68,
+    "strength_bonus": 50,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 60
+    }
+  },
+  "dwarven_sword": {
+    "name": "dwarven_sword",
+    "display_name": "Dwarven Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "An ancient dwarven blade, forged in the depths of the earth.",
+    "attack_bonus": 65,
+    "strength_bonus": 52,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 60
+    }
+  },
+  "dwarven_scimitar": {
+    "name": "dwarven_scimitar",
+    "display_name": "Dwarven Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A curved dwarven blade, perfect for rapid strikes.",
+    "attack_bonus": 60,
+    "strength_bonus": 58,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 60
+    }
+  },
+  "dwarven_warhammer": {
+    "name": "dwarven_warhammer",
+    "display_name": "Dwarven Warhammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A massive dwarven hammer that crushes all in its path.",
+    "attack_bonus": 55,
+    "strength_bonus": 70,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 60
+    }
+  },
+  "tower_sword": {
+    "name": "tower_sword",
+    "display_name": "Tower Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A blade that has cleaved through countless tower floors.",
+    "attack_bonus": 72,
+    "strength_bonus": 75,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 70
+    }
+  },
+  "balrog_whip": {
+    "name": "balrog_whip",
+    "display_name": "Gothic Ember's Flaming Whip",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A whip of pure flame, torn from the Gothic Ember itself. Burns with an eternal fire.",
+    "attack_bonus": 85,
+    "strength_bonus": 95,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 80,
+      "strength": 80
+    }
+  },
+  "divine_sword": {
+    "name": "divine_sword",
+    "display_name": "Divine Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A blade of pure divine light, said to be wielded only by the chosen.",
+    "attack_bonus": 82,
+    "strength_bonus": 65,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 85
+    }
+  },
+  "divine_greatblade": {
+    "name": "divine_greatblade",
+    "display_name": "Divine Greatblade",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A massive divine blade that channels raw power into every swing.",
+    "attack_bonus": 70,
+    "strength_bonus": 88,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 85
+    }
+  },
+  "void_reaver": {
+    "name": "void_reaver",
+    "display_name": "Void Reaver",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A blade forged from crystallised void energy. Its edge cuts through armour as if it were cloth.",
+    "attack_bonus": 120,
+    "strength_bonus": 130,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 90,
+      "strength": 90
+    }
+  },
+  "wooden_bow": {
+    "name": "wooden_bow",
+    "display_name": "Wooden Bow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "description": "A simple wooden bow. Good for training ranged.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 4,
+    "requirements": {},
+    "ranged_strength_bonus": 0
+  },
+  "shortbow": {
+    "name": "shortbow",
+    "display_name": "Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "description": "A shortbow crafted from regular logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 8,
+    "requirements": {},
+    "ranged_strength_bonus": 3
+  },
+  "oak_bow": {
+    "name": "oak_bow",
+    "display_name": "Oak Bow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "description": "A sturdy oak bow. Better range weapon.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 9,
+    "requirements": {
+      "ranged": 5
+    },
+    "ranged_strength_bonus": 7
+  },
+  "oak_shortbow": {
+    "name": "oak_shortbow",
+    "display_name": "Oak Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 2.0,
+    "description": "A shortbow crafted from oak logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 14,
+    "requirements": {
+      "ranged": 5
+    },
+    "ranged_strength_bonus": 9
+  },
+  "willow_shortbow": {
+    "name": "willow_shortbow",
+    "display_name": "Willow Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 2.0,
+    "description": "A shortbow crafted from willow logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 20,
+    "requirements": {
+      "ranged": 20
+    },
+    "ranged_strength_bonus": 18
+  },
+  "maple_shortbow": {
+    "name": "maple_shortbow",
+    "display_name": "Maple Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 2.0,
+    "description": "A shortbow crafted from maple logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 29,
+    "requirements": {
+      "ranged": 30
+    },
+    "ranged_strength_bonus": 26
+  },
+  "yew_shortbow": {
+    "name": "yew_shortbow",
+    "display_name": "Yew Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.5,
+    "description": "A shortbow crafted from yew logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 47,
+    "requirements": {
+      "ranged": 40
+    },
+    "ranged_strength_bonus": 34
+  },
+  "yew_longbow": {
+    "name": "yew_longbow",
+    "display_name": "Yew Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "A longbow crafted from yew logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 70,
+    "requirements": {
+      "ranged": 50
+    },
+    "ranged_strength_bonus": 48
+  },
+  "magic_shortbow": {
+    "name": "magic_shortbow",
+    "display_name": "Magic Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.5,
+    "description": "A shortbow crafted from magic logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 69,
+    "requirements": {
+      "ranged": 50
+    },
+    "ranged_strength_bonus": 42
+  },
+  "elven_shortbow": {
+    "name": "elven_shortbow",
+    "display_name": "Elven Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.5,
+    "description": "A swift bow strung with elven silk. Only elven hands know the fletching.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 85,
+    "requirements": {
+      "ranged": 75
+    },
+    "ranged_strength_bonus": 55
+  },
+  "elven_longbow": {
+    "name": "elven_longbow",
+    "display_name": "Elven Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "A tall elven warbow of layered redwood. Only elven hands know the fletching.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 100,
+    "requirements": {
+      "ranged": 85
+    },
+    "ranged_strength_bonus": 80
+  },
+  "magic_longbow": {
+    "name": "magic_longbow",
+    "display_name": "Magic Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "A longbow crafted from magic logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 92,
+    "requirements": {
+      "ranged": 60
+    },
+    "ranged_strength_bonus": 60
+  },
+  "tower_crossbow": {
+    "name": "tower_crossbow",
+    "display_name": "Tower Crossbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "attack_speed": 1.5,
+    "description": "A precision crossbow wrought from tower metal.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 78,
+    "requirements": {
+      "ranged": 70
+    },
+    "ranged_strength_bonus": 52
+  },
+  "basic_staff": {
+    "name": "basic_staff",
+    "display_name": "Basic Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A simple wooden staff. Good for training magic.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 1,
+    "requirements": {}
+  },
+  "apprentice_staff": {
+    "name": "apprentice_staff",
+    "display_name": "Apprentice Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A magical staff for apprentices.",
+    "attack_bonus": 8,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "requirements": {
+      "magic": 5
+    }
+  },
+  "staff_of_air": {
+    "name": "staff_of_air",
+    "display_name": "Staff of Air",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A staff infused with air runes. Provides infinite air runes.",
+    "attack_bonus": 5,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "magic_attack_bonus": 5,
+    "magic_damage_bonus": 2,
+    "infinite_runes": "air_rune",
+    "requirements": {
+      "magic": 1
+    }
+  },
+  "staff_of_water": {
+    "name": "staff_of_water",
+    "display_name": "Staff of Water",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A staff infused with water runes. Provides infinite water runes.",
+    "attack_bonus": 7,
+    "strength_bonus": 0,
+    "defense_bonus": 3,
+    "magic_attack_bonus": 8,
+    "magic_damage_bonus": 3,
+    "infinite_runes": "water_rune",
+    "requirements": {
+      "magic": 5
+    }
+  },
+  "staff_of_earth": {
+    "name": "staff_of_earth",
+    "display_name": "Staff of Earth",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 2.0,
+    "description": "A staff infused with earth runes. Provides infinite earth runes.",
+    "attack_bonus": 10,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "magic_attack_bonus": 12,
+    "magic_damage_bonus": 4,
+    "infinite_runes": "earth_rune",
+    "requirements": {
+      "magic": 10
+    }
+  },
+  "staff_of_fire": {
+    "name": "staff_of_fire",
+    "display_name": "Staff of Fire",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 2.0,
+    "description": "A staff infused with fire runes. Provides infinite fire runes.",
+    "attack_bonus": 14,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 17,
+    "magic_damage_bonus": 5,
+    "infinite_runes": "fire_rune",
+    "requirements": {
+      "magic": 15
+    }
+  },
+  "staff_of_mind": {
+    "name": "staff_of_mind",
+    "display_name": "Staff of Mind",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 2.0,
+    "description": "A staff infused with mind runes. Provides infinite mind runes.",
+    "attack_bonus": 19,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "magic_attack_bonus": 24,
+    "magic_damage_bonus": 7,
+    "infinite_runes": "mind_rune",
+    "requirements": {
+      "magic": 25
+    }
+  },
+  "staff_of_chaos": {
+    "name": "staff_of_chaos",
+    "display_name": "Staff of Chaos",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 2.0,
+    "description": "A staff infused with chaos runes. Provides infinite chaos runes.",
+    "attack_bonus": 25,
+    "strength_bonus": 0,
+    "defense_bonus": 8,
+    "magic_attack_bonus": 33,
+    "magic_damage_bonus": 9,
+    "infinite_runes": "chaos_rune",
+    "requirements": {
+      "magic": 35
+    }
+  },
+  "staff_of_death": {
+    "name": "staff_of_death",
+    "display_name": "Staff of Death",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 2.0,
+    "description": "A staff infused with death runes. Provides infinite death runes.",
+    "attack_bonus": 32,
+    "strength_bonus": 0,
+    "defense_bonus": 10,
+    "magic_attack_bonus": 44,
+    "magic_damage_bonus": 12,
+    "infinite_runes": "death_rune",
+    "requirements": {
+      "magic": 50
+    }
+  },
+  "arcane_staff": {
+    "name": "arcane_staff",
+    "display_name": "Arcane Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff recovered from the Arcane Ruins, still humming with contained magical energy from the catastrophe that destroyed the spire above.",
+    "attack_bonus": 38,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "magic_attack_bonus": 52,
+    "magic_damage_bonus": 15,
+    "requirements": {
+      "magic": 55
+    }
+  },
+  "staff_of_blood": {
+    "name": "staff_of_blood",
+    "display_name": "Staff of Blood",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff infused with blood runes. Provides infinite blood runes.",
+    "attack_bonus": 40,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "magic_attack_bonus": 58,
+    "magic_damage_bonus": 15,
+    "infinite_runes": "blood_rune",
+    "requirements": {
+      "magic": 65
+    }
+  },
+  "hellfire_staff": {
+    "name": "hellfire_staff",
+    "display_name": "Hellfire Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff wreathed in demonic flame, torn from the Demon Lord's grasp.",
+    "attack_bonus": 48,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "magic_attack_bonus": 72,
+    "magic_damage_bonus": 20,
+    "requirements": {
+      "magic": 70
+    }
+  },
+  "void_staff": {
+    "name": "void_staff",
+    "display_name": "Void Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff of pure void energy. Grants infinite runes for all spells.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 15,
+    "magic_attack_bonus": 95,
+    "magic_damage_bonus": 28,
+    "infinite_runes": "all",
+    "requirements": {
+      "magic": 75
+    }
+  },
+  "trident_of_the_seas": {
+    "name": "trident_of_the_seas",
+    "display_name": "Trident of the Seas",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A fearsome trident imbued with the power of the deep, taken from the Kraken's lair.",
+    "attack_bonus": 55,
+    "strength_bonus": 0,
+    "defense_bonus": 15,
+    "magic_attack_bonus": 88,
+    "magic_damage_bonus": 25,
+    "requirements": {
+      "magic": 85
+    }
+  },
+  "reaper_scythe": {
+    "name": "reaper_scythe",
+    "display_name": "Reaper's Scythe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "The Hollow King's own harvest tool. It reaps more than wheat.",
+    "attack_bonus": 58,
+    "strength_bonus": 75,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 55
+    }
+  },
+  "heirloom_blade": {
+    "name": "heirloom_blade",
+    "display_name": "Heirloom Blade",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "An ancestral blade that wakes a little more with every battle its line survives.",
+    "attack_bonus": 128,
+    "strength_bonus": 143,
+    "defense_bonus": 0,
+    "requirements": {},
+    "heirloom_skill": "attack",
+    "heirloom_base": {
+      "attack_bonus": 9,
+      "strength_bonus": 12
+    }
+  },
+  "heirloom_greathammer": {
+    "name": "heirloom_greathammer",
+    "display_name": "Heirloom Greathammer",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A colossal warhammer of forgotten make. Each blow it lands adds to its legend.",
+    "attack_bonus": 180,
+    "strength_bonus": 195,
+    "defense_bonus": 0,
+    "requirements": {},
+    "heirloom_skill": "strength",
+    "heirloom_base": {
+      "attack_bonus": 12,
+      "strength_bonus": 16
+    }
+  },
+  "heirloom_longbow": {
+    "name": "heirloom_longbow",
+    "display_name": "Heirloom Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "A bow strung and restrung across generations of archers. Every arrow teaches it something.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 150,
+    "ranged_strength_bonus": 120,
+    "requirements": {},
+    "heirloom_skill": "ranged",
+    "heirloom_base": {
+      "ranged_attack_bonus": 9,
+      "ranged_strength_bonus": 7
+    }
+  },
+  "heirloom_staff": {
+    "name": "heirloom_staff",
+    "display_name": "Heirloom Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff steeped in the castings of every mage who ever bore it. Its power still deepens.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "magic_attack_bonus": 132,
+    "magic_damage_bonus": 38,
+    "requirements": {},
+    "heirloom_skill": "magic",
+    "heirloom_base": {
+      "magic_attack_bonus": 12,
+      "magic_damage_bonus": 4
+    }
+  },
+  "sunforged_sabre": {
+    "name": "sunforged_sabre",
+    "display_name": "Sunforged Sabre",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "Forged in the heart of the Sunspire bonfire. Its edge never quite cools.",
+    "attack_bonus": 64,
+    "strength_bonus": 56,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 55
+    }
+  },
+  "glacial_longbow": {
+    "name": "glacial_longbow",
+    "display_name": "Glacial Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "Carved from glacier ice that never thaws. Awarded to the Frostfall's most tireless defenders.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 82,
+    "ranged_strength_bonus": 56,
+    "requirements": {
+      "ranged": 55
+    }
+  },
+  "bloomwood_staff": {
+    "name": "bloomwood_staff",
+    "display_name": "Bloomwood Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A flowering branch from the Wildgrove that never wilts. Spells bloom from its tip.",
+    "attack_bonus": 38,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "magic_attack_bonus": 56,
+    "magic_damage_bonus": 16,
+    "requirements": {
+      "magic": 55
+    }
+  }
+}

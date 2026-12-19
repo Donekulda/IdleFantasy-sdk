@@ -1,0 +1,15 @@
+{
+  "adamantite_square_shield": {
+    "name": "adamantite_square_shield",
+    "display_name": "Adamantite Square Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A adamantite square shield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 38,
+    "requirements": {
+      "defense": 40
+    }
+  }
+}

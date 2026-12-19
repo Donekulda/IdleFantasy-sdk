@@ -1,0 +1,205 @@
+{
+  "smithing_guild_1": {
+    "id": "smithing_guild_1",
+    "guild": "smithing",
+    "guild_level_required": 0,
+    "name": "Bronze Basics",
+    "type": "craft",
+    "target": "bronze_bar",
+    "amount": 200,
+    "description": "Smelt 200 bronze bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "smithing",
+      "items": {
+        "copper_ore": 100,
+        "tin_ore": 100
+      },
+      "reputation": 250
+    }
+  },
+  "smithing_guild_2": {
+    "id": "smithing_guild_2",
+    "guild": "smithing",
+    "guild_level_required": 1,
+    "name": "Iron Works",
+    "type": "craft",
+    "target": "iron_bar",
+    "amount": 400,
+    "description": "Smelt 400 iron bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 250,
+        "coal": 100
+      },
+      "reputation": 500
+    }
+  },
+  "smithing_guild_3": {
+    "id": "smithing_guild_3",
+    "guild": "smithing",
+    "guild_level_required": 2,
+    "name": "Steel Production",
+    "type": "craft",
+    "target": "steel_bar",
+    "amount": 600,
+    "description": "Smelt 600 steel bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "smithing",
+      "items": {
+        "iron_ore": 300,
+        "coal": 200
+      },
+      "reputation": 1250
+    }
+  },
+  "smithing_guild_4": {
+    "id": "smithing_guild_4",
+    "guild": "smithing",
+    "guild_level_required": 3,
+    "name": "Mithril Foundry",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 400,
+    "description": "Smelt 400 mithril bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "smithing",
+      "items": {
+        "mithril_ore": 200,
+        "coal": 300
+      },
+      "reputation": 2500
+    }
+  },
+  "smithing_guild_5": {
+    "id": "smithing_guild_5",
+    "guild": "smithing",
+    "guild_level_required": 4,
+    "name": "Adamantite Forge",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 300,
+    "description": "Smelt 300 adamantite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "smithing",
+      "items": {
+        "adamantite_ore": 180,
+        "coal": 400
+      },
+      "reputation": 5500
+    }
+  },
+  "smithing_guild_6": {
+    "id": "smithing_guild_6",
+    "guild": "smithing",
+    "guild_level_required": 5,
+    "name": "Platinum Smelter",
+    "type": "craft",
+    "target": "platinum_bar",
+    "amount": 200,
+    "description": "Smelt 200 platinum bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "smithing",
+      "items": {
+        "platinum_ore": 150,
+        "coal": 400
+      },
+      "reputation": 10000
+    }
+  },
+  "smithing_guild_7": {
+    "id": "smithing_guild_7",
+    "guild": "smithing",
+    "guild_level_required": 6,
+    "name": "Runite Smelter",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 150,
+    "description": "Smelt 150 runite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 120,
+        "coal": 400
+      },
+      "reputation": 17500
+    }
+  },
+  "smithing_guild_8": {
+    "id": "smithing_guild_8",
+    "guild": "smithing",
+    "guild_level_required": 7,
+    "name": "Weapons Cache",
+    "type": "craft",
+    "target": "mithril_bar",
+    "amount": 700,
+    "description": "Smelt 700 mithril bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "smithing",
+      "items": {
+        "mithril_ore": 400,
+        "coal": 600,
+        "raw_shark": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "smithing_guild_9": {
+    "id": "smithing_guild_9",
+    "guild": "smithing",
+    "guild_level_required": 8,
+    "name": "Armour Vault",
+    "type": "craft",
+    "target": "adamantite_bar",
+    "amount": 500,
+    "description": "Smelt 500 adamantite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "smithing",
+      "items": {
+        "adamantite_ore": 400,
+        "runite_ore": 50,
+        "diamond": 3
+      },
+      "reputation": 55000
+    }
+  },
+  "smithing_guild_10": {
+    "id": "smithing_guild_10",
+    "guild": "smithing",
+    "guild_level_required": 9,
+    "name": "Master Smith",
+    "type": "craft",
+    "target": "runite_bar",
+    "amount": 350,
+    "description": "Prove your mastery — smelt 350 runite bars for the Smithing Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "smithing",
+      "items": {
+        "runite_ore": 250,
+        "diamond": 5,
+        "raw_manta_ray": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

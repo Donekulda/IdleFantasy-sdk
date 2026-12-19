@@ -1,0 +1,128 @@
+{
+  "bronze_hoe": {
+    "name": "bronze_hoe",
+    "display_name": "Bronze Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A basic hoe for Farming.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 1.0,
+    "requirements": {}
+  },
+  "iron_hoe": {
+    "name": "iron_hoe",
+    "display_name": "Iron Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "An iron hoe. Increases harvest yield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 1.25,
+    "requirements": {
+      "farming": 10
+    }
+  },
+  "steel_hoe": {
+    "name": "steel_hoe",
+    "display_name": "Steel Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A steel hoe. Noticeably increases harvest yield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 1.5,
+    "requirements": {
+      "farming": 20
+    }
+  },
+  "mithril_hoe": {
+    "name": "mithril_hoe",
+    "display_name": "Mithril Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A mithril hoe. Greatly increases harvest yield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 1.75,
+    "requirements": {
+      "farming": 35
+    }
+  },
+  "adamantite_hoe": {
+    "name": "adamantite_hoe",
+    "display_name": "Adamantite Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "An adamantite hoe. Substantially increases harvest yield.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 2.0,
+    "requirements": {
+      "farming": 50
+    }
+  },
+  "runite_hoe": {
+    "name": "runite_hoe",
+    "display_name": "Runite Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A runite hoe. The finest farming tool available.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 2.25,
+    "requirements": {
+      "farming": 65
+    }
+  },
+  "dwarven_hoe": {
+    "name": "dwarven_hoe",
+    "display_name": "Dwarven Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A legendary dwarven hoe. Doubles the harvest of any crop.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 2.75,
+    "requirements": {
+      "farming": 60
+    }
+  },
+  "divine_hoe": {
+    "name": "divine_hoe",
+    "display_name": "Divine Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A hoe blessed by divine light. Crops flourish at its touch.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 3.0,
+    "requirements": {
+      "farming": 85
+    }
+  },
+  "heirloom_hoe": {
+    "name": "heirloom_hoe",
+    "display_name": "Heirloom Hoe",
+    "slot": "hoe",
+    "combat_style": null,
+    "description": "A humble hoe that has turned soil for generations. Each harvest leaves it keener than before.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "farming_efficiency": 4.5,
+    "requirements": {},
+    "heirloom_skill": "farming",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

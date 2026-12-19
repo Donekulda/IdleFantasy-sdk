@@ -1,0 +1,14 @@
+{
+  "curves": {
+    "chaos_intervention": {
+      "doc": "Chance of chaos intervention for a given entropy: the maximum times entropy squared.",
+      "curve": {
+        "quadratic": {
+          "coefficient": {
+            "var": "chaos_intervention_max"
+          }
+        }
+      }
+    }
+  }
+}

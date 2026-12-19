@@ -1,0 +1,454 @@
+{
+  "fishing_daily_1a": {
+    "order": 21,
+    "id": "fishing_daily_1a",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Shrimp Haul",
+    "type": "gather",
+    "target": "raw_shrimp",
+    "amount": 200,
+    "description": "Catch 200 shrimp for the Fishing Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "fishing",
+      "items": {
+        "copper_ore": 40,
+        "log": 25
+      },
+      "reputation": 700
+    }
+  },
+  "fishing_daily_1b": {
+    "order": 22,
+    "id": "fishing_daily_1b",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Trout Run",
+    "type": "gather",
+    "target": "raw_trout",
+    "amount": 150,
+    "description": "Catch 150 trout for the Fishing Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "fishing",
+      "items": {
+        "iron_ore": 40
+      },
+      "reputation": 800
+    }
+  },
+  "fishing_daily_1c": {
+    "order": 23,
+    "id": "fishing_daily_1c",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Salmon Batch",
+    "type": "gather",
+    "target": "raw_salmon",
+    "amount": 150,
+    "description": "Catch 150 salmon for the Fishing Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "fishing",
+      "items": {
+        "coal": 50,
+        "oak_log": 20
+      },
+      "reputation": 900
+    }
+  },
+  "fishing_daily_1d": {
+    "order": 24,
+    "id": "fishing_daily_1d",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sardine Catch",
+    "type": "gather",
+    "target": "raw_sardine",
+    "amount": 250,
+    "description": "Catch 250 sardine for the Fishing Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "fishing",
+      "items": {
+        "copper_ore": 50
+      },
+      "reputation": 700
+    }
+  },
+  "fishing_daily_1e": {
+    "order": 25,
+    "id": "fishing_daily_1e",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Tuna Delivery",
+    "type": "gather",
+    "target": "raw_tuna",
+    "amount": 100,
+    "description": "Catch 100 tuna for the Fishing Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "fishing",
+      "items": {
+        "willow_log": 20
+      },
+      "reputation": 1000
+    }
+  },
+  "fishing_daily_1f": {
+    "order": 26,
+    "id": "fishing_daily_1f",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Shrimp Haul Reserve",
+    "type": "gather",
+    "target": "raw_shrimp",
+    "amount": 300,
+    "description": "Catch 300 shrimp for the Fishing Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "fishing",
+      "items": {
+        "copper_ore": 60,
+        "log": 38
+      },
+      "reputation": 1050
+    }
+  },
+  "fishing_daily_1g": {
+    "order": 27,
+    "id": "fishing_daily_1g",
+    "guild": "fishing",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Trout Run Reserve",
+    "type": "gather",
+    "target": "raw_trout",
+    "amount": 220,
+    "description": "Catch 220 trout for the Fishing Guild.",
+    "rewards": {
+      "coins": 2950,
+      "xp": 7350,
+      "xp_skill": "fishing",
+      "items": {
+        "iron_ore": 59
+      },
+      "reputation": 1150
+    }
+  },
+  "fishing_daily_4a": {
+    "order": 28,
+    "id": "fishing_daily_4a",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Lobster Catch",
+    "type": "gather",
+    "target": "raw_lobster",
+    "amount": 150,
+    "description": "Catch 150 lobster for the Fishing Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "fishing",
+      "items": {
+        "mithril_ore": 50,
+        "maple_log": 15
+      },
+      "reputation": 4000
+    }
+  },
+  "fishing_daily_4b": {
+    "order": 29,
+    "id": "fishing_daily_4b",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Swordfish Run",
+    "type": "gather",
+    "target": "raw_swordfish",
+    "amount": 120,
+    "description": "Catch 120 swordfish for the Fishing Guild.",
+    "rewards": {
+      "coins": 9000,
+      "xp": 22000,
+      "xp_skill": "fishing",
+      "items": {
+        "gold_ore": 35
+      },
+      "reputation": 4500
+    }
+  },
+  "fishing_daily_4c": {
+    "order": 30,
+    "id": "fishing_daily_4c",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Monkfish Haul",
+    "type": "gather",
+    "target": "raw_monkfish",
+    "amount": 120,
+    "description": "Catch 120 monkfish for the Fishing Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "fishing",
+      "items": {
+        "adamantite_ore": 30,
+        "yew_log": 12
+      },
+      "reputation": 5000
+    }
+  },
+  "fishing_daily_4d": {
+    "order": 31,
+    "id": "fishing_daily_4d",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Tuna Surplus",
+    "type": "gather",
+    "target": "raw_tuna",
+    "amount": 250,
+    "description": "Catch 250 tuna for the Fishing Guild vault.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "fishing",
+      "items": {
+        "mithril_ore": 40
+      },
+      "reputation": 3500
+    }
+  },
+  "fishing_daily_4e": {
+    "order": 32,
+    "id": "fishing_daily_4e",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Salmon Reserve",
+    "type": "gather",
+    "target": "raw_salmon",
+    "amount": 300,
+    "description": "Catch 300 salmon for the Fishing Guild vault.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "fishing",
+      "items": {
+        "adamantite_ore": 25
+      },
+      "reputation": 4000
+    }
+  },
+  "fishing_daily_4f": {
+    "order": 33,
+    "id": "fishing_daily_4f",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Lobster Catch Reserve",
+    "type": "gather",
+    "target": "raw_lobster",
+    "amount": 220,
+    "description": "Catch 220 lobster for the Fishing Guild.",
+    "rewards": {
+      "coins": 11500,
+      "xp": 29500,
+      "xp_skill": "fishing",
+      "items": {
+        "mithril_ore": 73,
+        "maple_log": 22
+      },
+      "reputation": 5850
+    }
+  },
+  "fishing_daily_4g": {
+    "order": 34,
+    "id": "fishing_daily_4g",
+    "guild": "fishing",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Swordfish Run Reserve",
+    "type": "gather",
+    "target": "raw_swordfish",
+    "amount": 180,
+    "description": "Catch 180 swordfish for the Fishing Guild.",
+    "rewards": {
+      "coins": 13500,
+      "xp": 33000,
+      "xp_skill": "fishing",
+      "items": {
+        "gold_ore": 52
+      },
+      "reputation": 6750
+    }
+  },
+  "fishing_daily_7a": {
+    "order": 35,
+    "id": "fishing_daily_7a",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Hunt",
+    "type": "gather",
+    "target": "raw_shark",
+    "amount": 68,
+    "description": "Catch 100 shark for the Fishing Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "fishing",
+      "items": {
+        "platinum_ore": 30,
+        "magic_log": 12
+      },
+      "reputation": 15000
+    }
+  },
+  "fishing_daily_7b": {
+    "order": 36,
+    "id": "fishing_daily_7b",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Manta Haul",
+    "type": "gather",
+    "target": "raw_manta_ray",
+    "amount": 55,
+    "description": "Catch 80 manta ray for the Fishing Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "fishing",
+      "items": {
+        "runite_ore": 25,
+        "redwood_log": 8
+      },
+      "reputation": 18000
+    }
+  },
+  "fishing_daily_7c": {
+    "order": 37,
+    "id": "fishing_daily_7c",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Surge",
+    "type": "gather",
+    "target": "raw_shark",
+    "amount": 123,
+    "description": "Catch 180 shark for the Fishing Guild vault.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 55000,
+      "xp_skill": "fishing",
+      "items": {
+        "runite_ore": 20
+      },
+      "reputation": 14000
+    }
+  },
+  "fishing_daily_7d": {
+    "order": 38,
+    "id": "fishing_daily_7d",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Sea Turtle Catch",
+    "type": "gather",
+    "target": "raw_sea_turtle",
+    "amount": 27,
+    "description": "Catch 40 sea turtle for the Fishing Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "fishing",
+      "items": {
+        "diamond": 2,
+        "runite_ore": 20
+      },
+      "reputation": 20000
+    }
+  },
+  "fishing_daily_7e": {
+    "order": 39,
+    "id": "fishing_daily_7e",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Manta Stockpile",
+    "type": "gather",
+    "target": "raw_manta_ray",
+    "amount": 102,
+    "description": "Stockpile 150 manta ray for the Fishing Guild.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "fishing",
+      "items": {
+        "raw_sea_turtle": 10
+      },
+      "reputation": 17000
+    }
+  },
+  "fishing_daily_7f": {
+    "order": 40,
+    "id": "fishing_daily_7f",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Shark Hunt Reserve",
+    "type": "gather",
+    "target": "raw_shark",
+    "amount": 100,
+    "description": "Catch 100 shark for the Fishing Guild.",
+    "rewards": {
+      "coins": 29500,
+      "xp": 88000,
+      "xp_skill": "fishing",
+      "items": {
+        "platinum_ore": 44,
+        "magic_log": 18
+      },
+      "reputation": 22000
+    }
+  },
+  "fishing_daily_7g": {
+    "order": 41,
+    "id": "fishing_daily_7g",
+    "guild": "fishing",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Manta Haul Reserve",
+    "type": "gather",
+    "target": "raw_manta_ray",
+    "amount": 80,
+    "description": "Catch 80 manta ray for the Fishing Guild.",
+    "rewards": {
+      "coins": 36500,
+      "xp": 102000,
+      "xp_skill": "fishing",
+      "items": {
+        "runite_ore": 36,
+        "redwood_log": 12
+      },
+      "reputation": 26000
+    }
+  }
+}

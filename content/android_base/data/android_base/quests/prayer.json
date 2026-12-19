@@ -1,0 +1,98 @@
+{
+  "prayer_1": {
+    "id": "prayer_1",
+    "name": "Prayer I",
+    "skill": "prayer",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "prayer",
+    "target": "bones",
+    "amount": 500,
+    "description": "Bury 500 Bones of any type",
+    "rewards": {
+      "coins": 1000,
+      "xp": 2000,
+      "items": {}
+    }
+  },
+  "prayer_2": {
+    "id": "prayer_2",
+    "name": "Prayer II",
+    "skill": "prayer",
+    "tier": 2,
+    "requires_previous": "prayer_1",
+    "type": "prayer",
+    "target": "bones",
+    "amount": 750,
+    "description": "Bury 750 Bones of any type",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "items": {}
+    }
+  },
+  "prayer_3": {
+    "id": "prayer_3",
+    "name": "Prayer III",
+    "skill": "prayer",
+    "tier": 3,
+    "requires_previous": "prayer_2",
+    "type": "prayer",
+    "target": "bones",
+    "amount": 1100,
+    "description": "Bury 1100 Bones of any type",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "items": {}
+    }
+  },
+  "prayer_4": {
+    "id": "prayer_4",
+    "name": "Prayer IV",
+    "skill": "prayer",
+    "tier": 4,
+    "requires_previous": "prayer_3",
+    "type": "prayer",
+    "target": "bones",
+    "amount": 1650,
+    "description": "Bury 1650 Bones of any type",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "prayer_5": {
+    "id": "prayer_5",
+    "name": "Prayer V",
+    "skill": "prayer",
+    "tier": 5,
+    "requires_previous": "prayer_4",
+    "type": "prayer",
+    "target": "bones",
+    "amount": 2450,
+    "description": "Bury 2450 Bones of any type",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  },
+  "prayer_6": {
+    "id": "prayer_6",
+    "name": "Prayer VI",
+    "skill": "prayer",
+    "tier": 6,
+    "requires_previous": "prayer_5",
+    "type": "prayer",
+    "target": "bones",
+    "amount": 3650,
+    "description": "Bury 3650 Bones of any type",
+    "rewards": {
+      "coins": 32000,
+      "xp": 80000,
+      "items": {}
+    }
+  }
+}

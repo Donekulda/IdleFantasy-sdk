@@ -1,6 +1,8 @@
 //! The Phase 3 gate: invariants of the state, the clock and the random streams, and requirement checks against the
 //! shipped content.
 
+mod common;
+
 use if_content::{Content, ItemId, RequirementState, SKILLS, SkillId};
 use if_core::rng::{Domain, Rng, SeededRng};
 use if_core::state::{GameState, LoadoutSlot, StateError};
@@ -8,7 +10,7 @@ use if_core::time::{ClockVars, FakeClock, GameTime, Heartbeat, Rate, Timestamp};
 use proptest::prelude::*;
 use std::sync::LazyLock;
 
-static CONTENT: LazyLock<Content> = LazyLock::new(|| Content::embedded().unwrap());
+static CONTENT: LazyLock<Content> = LazyLock::new(common::android_base);
 
 const ITEMS: [&str; 4] = [
     "iron_ore",
@@ -44,7 +46,9 @@ fn op() -> impl Strategy<Value = Op> {
 fn apply(s: &mut GameState, op: &Op) -> Result<(), StateError> {
     match *op {
         Op::Add(i, n) => s.add_item(&CONTENT, &ItemId::from(ITEMS[i]), n).map(|_| ()),
-        Op::Remove(i, n) => s.remove_item(&ItemId::from(ITEMS[i]), n).map(|_| ()),
+        Op::Remove(i, n) => s
+            .remove_item(&CONTENT, &ItemId::from(ITEMS[i]), n)
+            .map(|_| ()),
         Op::Equip(slot, i) => s.equip(&CONTENT, slot, &ItemId::from(ITEMS[i])).map(|_| ()),
         Op::Unequip(slot) => {
             s.unequip(slot);

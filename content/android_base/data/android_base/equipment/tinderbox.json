@@ -1,0 +1,130 @@
+{
+  "bronze_tinderbox": {
+    "name": "bronze_tinderbox",
+    "display_name": "Bronze Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A bronze tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 1.0,
+    "requirements": {
+      "firemaking": 1
+    }
+  },
+  "iron_tinderbox": {
+    "name": "iron_tinderbox",
+    "display_name": "Iron Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "An iron tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 1.25,
+    "requirements": {
+      "firemaking": 15
+    }
+  },
+  "steel_tinderbox": {
+    "name": "steel_tinderbox",
+    "display_name": "Steel Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A steel tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 1.5,
+    "requirements": {
+      "firemaking": 30
+    }
+  },
+  "mithril_tinderbox": {
+    "name": "mithril_tinderbox",
+    "display_name": "Mithril Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A mithril tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 1.75,
+    "requirements": {
+      "firemaking": 55
+    }
+  },
+  "adamantite_tinderbox": {
+    "name": "adamantite_tinderbox",
+    "display_name": "Adamantite Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "An adamantite tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 2.0,
+    "requirements": {
+      "firemaking": 70
+    }
+  },
+  "runite_tinderbox": {
+    "name": "runite_tinderbox",
+    "display_name": "Runite Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A runite tinderbox for firemaking.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 2.25,
+    "requirements": {
+      "firemaking": 85
+    }
+  },
+  "dwarven_tinderbox": {
+    "name": "dwarven_tinderbox",
+    "display_name": "Dwarven Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A dwarven-forged tinderbox. Sparks a roaring flame instantly.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 2.5,
+    "requirements": {
+      "firemaking": 60
+    }
+  },
+  "divine_tinderbox": {
+    "name": "divine_tinderbox",
+    "display_name": "Divine Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A tinderbox touched by divine light. Kindles flame from the faintest spark.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 3.0,
+    "requirements": {
+      "firemaking": 85
+    }
+  },
+  "heirloom_tinderbox": {
+    "name": "heirloom_tinderbox",
+    "display_name": "Heirloom Tinderbox",
+    "slot": "tinderbox",
+    "combat_style": null,
+    "description": "A battered tinderbox that has never failed to spark. Every fire it lights burns a little brighter.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "firemaking_efficiency": 4.5,
+    "requirements": {},
+    "heirloom_skill": "firemaking",
+    "heirloom_base": {
+      "efficiency": 1.25
+    }
+  }
+}

@@ -137,12 +137,22 @@ impl GameState {
         if !content.has_item(item.as_str()) {
             return Err(StateError::UnknownItem { item: item.clone() });
         }
+        // One stack per item, whether the caller wrote the base namespace out or not.
+        let item = ItemId::new(content.canonical(item.as_str()));
         self.inventory
-            .add(item, qty, &Limits::from_content(content))
+            .add(&item, qty, &Limits::from_content(content))
     }
 
-    /// Removes `qty` of `item`. Running out also empties the slots that wear it, which are returned.
-    pub fn remove_item(&mut self, item: &ItemId, qty: u32) -> Result<Vec<LoadoutSlot>, StateError> {
+    /// Removes `qty` of `item`, written bare or with the base namespace. Running out also empties the slots
+    /// that wear it, which are returned.
+    pub fn remove_item(
+        &mut self,
+        content: &Content,
+        item: &ItemId,
+        qty: u32,
+    ) -> Result<Vec<LoadoutSlot>, StateError> {
+        let canonical = ItemId::new(content.canonical(item.as_str()));
+        let item = &canonical;
         self.inventory.remove(item, qty)?;
         Ok(if self.inventory.count(item.as_str()) == 0 {
             self.equipment.clear_item(item)
@@ -164,6 +174,8 @@ impl GameState {
         slot: LoadoutSlot,
         item: &ItemId,
     ) -> Result<Vec<LoadoutSlot>, StateError> {
+        let canonical = ItemId::new(content.canonical(item.as_str()));
+        let item = &canonical;
         let data = content
             .equipment
             .get(item.as_str())

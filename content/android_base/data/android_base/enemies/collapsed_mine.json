@@ -1,0 +1,151 @@
+{
+  "cave_troll": {
+    "name": "cave_troll",
+    "display_name": "Cave Troll",
+    "hp": 55,
+    "combat_stats": {
+      "attack_level": 8,
+      "strength_level": 12,
+      "defense_level": 6,
+      "attack_bonus": 18,
+      "strength_bonus": 25
+    },
+    "defensive_stats": {
+      "attack_defense": 20,
+      "strength_defense": 25,
+      "ranged_defense": 15,
+      "magic_defense": 5
+    },
+    "xp_drops": {
+      "combat": 190
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 20,
+        "quantity_max": 60
+      },
+      {
+        "item": "iron_ore",
+        "chance": 0.4,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "coal",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "troll_hide",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "mine_spider": {
+    "name": "mine_spider",
+    "display_name": "Mine Spider",
+    "hp": 35,
+    "combat_stats": {
+      "attack_level": 10,
+      "strength_level": 8,
+      "defense_level": 5,
+      "attack_bonus": 15,
+      "strength_bonus": 12
+    },
+    "defensive_stats": {
+      "attack_defense": 12,
+      "strength_defense": 12,
+      "ranged_defense": 10,
+      "magic_defense": 8
+    },
+    "xp_drops": {
+      "combat": 130
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.45,
+        "quantity_min": 10,
+        "quantity_max": 35
+      },
+      {
+        "item": "copper_ore",
+        "chance": 0.35,
+        "quantity_min": 1,
+        "quantity_max": 4
+      },
+      {
+        "item": "tin_ore",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": []
+  },
+  "rock_golem": {
+    "name": "rock_golem",
+    "display_name": "Rock Golem",
+    "hp": 80,
+    "combat_stats": {
+      "attack_level": 12,
+      "strength_level": 15,
+      "defense_level": 14,
+      "attack_bonus": 22,
+      "strength_bonus": 28
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 50,
+      "ranged_defense": 40,
+      "magic_defense": 10
+    },
+    "xp_drops": {
+      "combat": 280
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 30,
+        "quantity_max": 80
+      },
+      {
+        "item": "iron_ore",
+        "chance": 0.55,
+        "quantity_min": 2,
+        "quantity_max": 6
+      },
+      {
+        "item": "coal",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "mithril_ore",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "mithril_plateskirt",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": []
+  }
+}

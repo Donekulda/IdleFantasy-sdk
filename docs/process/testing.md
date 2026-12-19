@@ -48,10 +48,11 @@ strategies small enough to run in a few seconds.
 
 ## Content tests
 
-Every validation rule has a unit test with a deliberately broken fixture that asserts the exact error (layer, file,
-path and field). `embedded_content_validates` requires `Content::embedded().validate().is_clean()`: the shipped base
-content has neither validation errors nor warnings. Tests that build content on disk use a temporary directory and
-the opt-in `fs` feature.
+Every validation rule has a unit test with a deliberately broken fixture that asserts the exact error (pack, file,
+path and field). `android_base_validates` and `the_embedded_example_pack_loads_and_validates` (`if-content`
+`tests/load.rs`) require both shipped packs to validate clean, with neither errors nor warnings. Tests that need
+the Android data load `content/android_base` with the opt-in `fs` feature (`common::android_base()`); small
+fixtures are built in memory (`common::Mem`).
 
 ## Determinism check
 

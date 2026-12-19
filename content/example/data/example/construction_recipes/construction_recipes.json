@@ -1,0 +1,22 @@
+{
+  "carved_stone": {
+    "display_name": "Carved Stone",
+    "level_required": 15,
+    "materials": {
+      "stone": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 25.0,
+    "time_per_item": 60
+  },
+  "stone_block": {
+    "display_name": "Stone Block",
+    "level_required": 40,
+    "materials": {
+      "carved_stone": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 60.0,
+    "time_per_item": 60
+  }
+}

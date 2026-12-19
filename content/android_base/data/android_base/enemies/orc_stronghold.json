@@ -1,0 +1,126 @@
+{
+  "orc_warrior": {
+    "name": "orc_warrior",
+    "display_name": "Orc Warrior",
+    "hp": 65,
+    "combat_stats": {
+      "attack_level": 12,
+      "strength_level": 12,
+      "defense_level": 10,
+      "attack_bonus": 20,
+      "strength_bonus": 22
+    },
+    "defensive_stats": {
+      "attack_defense": 25,
+      "strength_defense": 25,
+      "ranged_defense": 18,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 270
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.8,
+        "quantity_min": 60,
+        "quantity_max": 120
+      },
+      {
+        "item": "steel_scimitar",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "oak_bow",
+        "chance": 0.18,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "coal",
+        "chance": 0.3,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "steel_chainbody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "giant_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "troll": {
+    "name": "troll",
+    "display_name": "Mountain Troll",
+    "hp": 95,
+    "combat_stats": {
+      "attack_level": 16,
+      "strength_level": 18,
+      "defense_level": 14,
+      "attack_bonus": 30,
+      "strength_bonus": 35
+    },
+    "defensive_stats": {
+      "attack_defense": 32,
+      "strength_defense": 32,
+      "ranged_defense": 20,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 390
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.75,
+        "quantity_min": 90,
+        "quantity_max": 180
+      },
+      {
+        "item": "mithril_scimitar",
+        "chance": 0.18,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "troll_bone",
+        "chance": 0.4,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "coal",
+        "chance": 0.35,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "steel_plateskirt",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "troll_hide",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "giant_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

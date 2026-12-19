@@ -1,0 +1,492 @@
+{
+  "bronze_platelegs": {
+    "name": "bronze_platelegs",
+    "display_name": "Bronze Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A bronze platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 10,
+    "requirements": {}
+  },
+  "bronze_plateskirt": {
+    "name": "bronze_plateskirt",
+    "display_name": "Bronze Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A bronze plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 10,
+    "requirements": {}
+  },
+  "iron_platelegs": {
+    "name": "iron_platelegs",
+    "display_name": "Iron Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A iron platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 18,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "iron_plateskirt": {
+    "name": "iron_plateskirt",
+    "display_name": "Iron Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A iron plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 18,
+    "requirements": {
+      "defense": 10
+    }
+  },
+  "steel_platelegs": {
+    "name": "steel_platelegs",
+    "display_name": "Steel Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A steel platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 28,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "steel_plateskirt": {
+    "name": "steel_plateskirt",
+    "display_name": "Steel Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A steel plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 28,
+    "requirements": {
+      "defense": 20
+    }
+  },
+  "mithril_platelegs": {
+    "name": "mithril_platelegs",
+    "display_name": "Mithril Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A mithril platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 40,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "mithril_plateskirt": {
+    "name": "mithril_plateskirt",
+    "display_name": "Mithril Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A mithril plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 40,
+    "requirements": {
+      "defense": 30
+    }
+  },
+  "adamantite_platelegs": {
+    "name": "adamantite_platelegs",
+    "display_name": "Adamantite Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A adamantite platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "adamantite_plateskirt": {
+    "name": "adamantite_plateskirt",
+    "display_name": "Adamantite Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A adamantite plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "requirements": {
+      "defense": 40
+    }
+  },
+  "slayer_platelegs": {
+    "name": "slayer_platelegs",
+    "display_name": "Slayer Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Protective legs crafted for extended dungeon runs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 65,
+    "requirements": {
+      "defense": 45
+    }
+  },
+  "slayer_plateskirt": {
+    "name": "slayer_plateskirt",
+    "display_name": "Slayer Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Protective skirt crafted for extended dungeon runs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 65,
+    "requirements": {
+      "defense": 45
+    }
+  },
+  "runite_platelegs": {
+    "name": "runite_platelegs",
+    "display_name": "Runite Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A runite platelegs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 75,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "runite_plateskirt": {
+    "name": "runite_plateskirt",
+    "display_name": "Runite Plateskirt",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "A runite plateskirt.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 75,
+    "requirements": {
+      "defense": 50
+    }
+  },
+  "dwarven_platelegs": {
+    "name": "dwarven_platelegs",
+    "display_name": "Dwarven Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Dwarven leg armor, perfectly balanced for combat.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 110,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "tower_legs": {
+    "name": "tower_legs",
+    "display_name": "Tower Greaves",
+    "slot": "legs",
+    "description": "Greaves forged in the tower's deepest forge.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 125,
+    "requirements": {
+      "defense": 70
+    }
+  },
+  "tower_plateskirt": {
+    "name": "tower_plateskirt",
+    "display_name": "Tower Plateskirt",
+    "slot": "legs",
+    "description": "A plateskirt forged in the tower's deepest forge.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 125,
+    "requirements": {
+      "defense": 70
+    }
+  },
+  "divine_platelegs": {
+    "name": "divine_platelegs",
+    "display_name": "Divine Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Leg armour of divine craft. Heavier than it looks, lighter than it should be.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 138,
+    "requirements": {
+      "defense": 85
+    }
+  },
+  "coastal_platelegs": {
+    "name": "coastal_platelegs",
+    "display_name": "Coastal Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Barnacle-grey plate for the legs.",
+    "attack_bonus": 4,
+    "strength_bonus": 7,
+    "defense_bonus": 148,
+    "requirements": {}
+  },
+  "grove_platelegs": {
+    "name": "grove_platelegs",
+    "display_name": "Grove Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Bark-armour for the legs.",
+    "attack_bonus": 8,
+    "strength_bonus": 13,
+    "defense_bonus": 200,
+    "requirements": {}
+  },
+  "volcanic_platelegs": {
+    "name": "volcanic_platelegs",
+    "display_name": "Volcanic Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Molten steel for the legs.",
+    "attack_bonus": 13,
+    "strength_bonus": 20,
+    "defense_bonus": 278,
+    "requirements": {}
+  },
+  "elder_platelegs": {
+    "name": "elder_platelegs",
+    "display_name": "Elder Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Sigil-bound plate for the legs.",
+    "attack_bonus": 20,
+    "strength_bonus": 32,
+    "defense_bonus": 338,
+    "requirements": {}
+  },
+  "leather_chaps": {
+    "name": "leather_chaps",
+    "display_name": "Leather Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "ranged_attack_bonus": 1,
+    "ranged_strength_bonus": 0,
+    "requirements": {}
+  },
+  "hardleather_chaps": {
+    "name": "hardleather_chaps",
+    "display_name": "Hard Leather Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hard leather.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 11,
+    "ranged_attack_bonus": 2,
+    "ranged_strength_bonus": 1,
+    "requirements": {
+      "ranged": 10,
+      "defense": 5
+    }
+  },
+  "trollhide_chaps": {
+    "name": "trollhide_chaps",
+    "display_name": "Troll Hide Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from troll hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 17,
+    "ranged_attack_bonus": 4,
+    "ranged_strength_bonus": 2,
+    "requirements": {
+      "ranged": 20,
+      "defense": 10
+    }
+  },
+  "hellhound_chaps": {
+    "name": "hellhound_chaps",
+    "display_name": "Hellhound Hide Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from hellhound hide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 25,
+    "ranged_attack_bonus": 6,
+    "ranged_strength_bonus": 2,
+    "requirements": {
+      "ranged": 30,
+      "defense": 15
+    }
+  },
+  "dragonhide_chaps": {
+    "name": "dragonhide_chaps",
+    "display_name": "Dragonhide Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from dragonhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 34,
+    "ranged_attack_bonus": 8,
+    "ranged_strength_bonus": 3,
+    "requirements": {
+      "ranged": 40,
+      "defense": 20
+    }
+  },
+  "serpentskin_chaps": {
+    "name": "serpentskin_chaps",
+    "display_name": "Serpentskin Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from serpentskin.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 46,
+    "ranged_attack_bonus": 10,
+    "ranged_strength_bonus": 4,
+    "requirements": {
+      "ranged": 50,
+      "defense": 25
+    }
+  },
+  "wyvernhide_chaps": {
+    "name": "wyvernhide_chaps",
+    "display_name": "Wyvernhide Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Light ranged armour made from wyvernhide.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 69,
+    "ranged_attack_bonus": 13,
+    "ranged_strength_bonus": 6,
+    "requirements": {
+      "ranged": 70,
+      "defense": 35
+    }
+  },
+  "wool_robe_bottom": {
+    "name": "wool_robe_bottom",
+    "display_name": "Wool Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A wool robe piece woven from cloth.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "magic_attack_bonus": 1,
+    "magic_damage_bonus": 0,
+    "requirements": {}
+  },
+  "apprentice_robe_bottom": {
+    "name": "apprentice_robe_bottom",
+    "display_name": "Apprentice Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A apprentice robe piece woven from cloth and earth runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "magic_attack_bonus": 2,
+    "magic_damage_bonus": 0,
+    "requirements": {
+      "magic": 10,
+      "defense": 5
+    }
+  },
+  "silk_robe_bottom": {
+    "name": "silk_robe_bottom",
+    "display_name": "Silk Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A silk robe piece woven from silk cloth and fire runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 11,
+    "magic_attack_bonus": 4,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 20,
+      "defense": 10
+    }
+  },
+  "mystic_robe_bottom": {
+    "name": "mystic_robe_bottom",
+    "display_name": "Mystic Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A mystic robe piece woven from silk cloth and mind runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 16,
+    "magic_attack_bonus": 6,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 30,
+      "defense": 15
+    }
+  },
+  "warlock_robe_bottom": {
+    "name": "warlock_robe_bottom",
+    "display_name": "Warlock Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A warlock robe piece woven from silk cloth and chaos runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 22,
+    "magic_attack_bonus": 8,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 40,
+      "defense": 20
+    }
+  },
+  "arcane_robe_bottom": {
+    "name": "arcane_robe_bottom",
+    "display_name": "Arcane Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A arcane robe piece woven from shadow silk and death runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 31,
+    "magic_attack_bonus": 10,
+    "magic_damage_bonus": 1,
+    "requirements": {
+      "magic": 50,
+      "defense": 25
+    }
+  },
+  "celestial_robe_bottom": {
+    "name": "celestial_robe_bottom",
+    "display_name": "Celestial Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "A celestial robe piece woven from shadow silk and blood runes.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 46,
+    "magic_attack_bonus": 13,
+    "magic_damage_bonus": 2,
+    "requirements": {
+      "magic": 70,
+      "defense": 35
+    }
+  }
+}

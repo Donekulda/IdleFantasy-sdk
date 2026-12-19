@@ -1,0 +1,193 @@
+{
+  "abyssal_whip": {
+    "name": "abyssal_whip",
+    "display_name": "Abyssal Whip",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "A whip forged from abyssal energy.",
+    "attack_bonus": 60,
+    "strength_bonus": 80,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 50
+    }
+  },
+  "adamantite_sword": {
+    "name": "adamantite_sword",
+    "display_name": "Adamantite Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A adamantite sword.",
+    "attack_bonus": 33,
+    "strength_bonus": 27,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 40
+    }
+  },
+  "apprentice_staff": {
+    "name": "apprentice_staff",
+    "display_name": "Apprentice Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A magical staff for apprentices.",
+    "attack_bonus": 8,
+    "strength_bonus": 0,
+    "defense_bonus": 2,
+    "requirements": {
+      "magic": 5
+    }
+  },
+  "basic_staff": {
+    "name": "basic_staff",
+    "display_name": "Basic Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "description": "A simple wooden staff. Good for training magic.",
+    "attack_bonus": 3,
+    "strength_bonus": 0,
+    "defense_bonus": 1,
+    "requirements": {}
+  },
+  "hellfire_staff": {
+    "name": "hellfire_staff",
+    "display_name": "Hellfire Staff",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "A staff wreathed in demonic flame, torn from the Demon Lord's grasp.",
+    "attack_bonus": 48,
+    "strength_bonus": 0,
+    "defense_bonus": 12,
+    "magic_attack_bonus": 72,
+    "magic_damage_bonus": 20,
+    "requirements": {
+      "magic": 70
+    }
+  },
+  "iron_scimitar": {
+    "name": "iron_scimitar",
+    "display_name": "Iron Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron scimitar.",
+    "attack_bonus": 9,
+    "strength_bonus": 12,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "iron_sword": {
+    "name": "iron_sword",
+    "display_name": "Iron Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A iron sword.",
+    "attack_bonus": 10,
+    "strength_bonus": 9,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 10
+    }
+  },
+  "maple_shortbow": {
+    "name": "maple_shortbow",
+    "display_name": "Maple Shortbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 2.0,
+    "description": "A shortbow crafted from maple logs.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 29,
+    "requirements": {
+      "ranged": 30
+    },
+    "ranged_strength_bonus": 26
+  },
+  "oak_bow": {
+    "name": "oak_bow",
+    "display_name": "Oak Bow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "description": "A sturdy oak bow. Better range weapon.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 9,
+    "requirements": {
+      "ranged": 5
+    },
+    "ranged_strength_bonus": 7
+  },
+  "reaper_scythe": {
+    "name": "reaper_scythe",
+    "display_name": "Reaper's Scythe",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "The Hollow King's own harvest tool. It reaps more than wheat.",
+    "attack_bonus": 58,
+    "strength_bonus": 75,
+    "defense_bonus": 0,
+    "requirements": {
+      "strength": 55
+    }
+  },
+  "steel_scimitar": {
+    "name": "steel_scimitar",
+    "display_name": "Steel Scimitar",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel scimitar.",
+    "attack_bonus": 14,
+    "strength_bonus": 19,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "steel_sword": {
+    "name": "steel_sword",
+    "display_name": "Steel Sword",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "A steel sword.",
+    "attack_bonus": 16,
+    "strength_bonus": 14,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 20
+    }
+  },
+  "sunforged_sabre": {
+    "name": "sunforged_sabre",
+    "display_name": "Sunforged Sabre",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "Forged in the heart of the Sunspire bonfire. Its edge never quite cools.",
+    "attack_bonus": 64,
+    "strength_bonus": 56,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 55
+    }
+  },
+  "wooden_bow": {
+    "name": "wooden_bow",
+    "display_name": "Wooden Bow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "description": "A simple wooden bow. Good for training ranged.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 4,
+    "requirements": {},
+    "ranged_strength_bonus": 0
+  }
+}

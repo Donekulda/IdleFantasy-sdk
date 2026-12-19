@@ -1,5 +1,7 @@
 //! Prestige tree maths over the shipped `prestige_paths.json`.
 
+mod common;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use if_content::{Content, PrestigeEffect, SkillId};
@@ -64,7 +66,7 @@ fn race_is_lowercased_and_blank_is_human() {
 
 #[test]
 fn auto_paths_follow_the_prestige_count_and_values_are_totals() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let xp = |n| {
         let p = Player::new().prestiged("mining", n);
@@ -78,7 +80,7 @@ fn auto_paths_follow_the_prestige_count_and_values_are_totals() {
 
 #[test]
 fn bought_paths_need_the_node_and_paths_add_up() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let p = Player::new().prestiged("mining", 3).owns(
         "mining",
@@ -104,7 +106,7 @@ fn bought_paths_need_the_node_and_paths_add_up() {
 
 #[test]
 fn spent_and_unspent_points_ignore_auto_ids() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let p = Player::new().earned("mining", 10).owns(
         "mining",
@@ -128,7 +130,7 @@ fn spent_and_unspent_points_ignore_auto_ids() {
 
 #[test]
 fn point_cap_counts_bought_paths_and_locks_by_race_for_ironmen() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let tree = c.prestige_trees.get("mining");
     assert_eq!(PrestigeBoosts::point_cap(tree, "human", false), 25);
     assert_eq!(PrestigeBoosts::point_cap(tree, "human", true), 18); // no dwarf yield nodes
@@ -140,7 +142,7 @@ fn point_cap_counts_bought_paths_and_locks_by_race_for_ironmen() {
 
 #[test]
 fn prestiging_has_a_reward_until_points_and_tiers_run_out() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let reward = |p: &Player| b.has_reward(&p.progress(), "mining");
     assert!(reward(&Player::new()));
@@ -161,7 +163,7 @@ fn prestiging_has_a_reward_until_points_and_tiers_run_out() {
 
 #[test]
 fn race_proficiencies_are_sorted_and_deduplicated() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let map = boosts(&c).race_proficiencies();
     assert!(map["dwarf"].contains(&SkillId::from("mining")));
     assert!(map["dwarf"].windows(2).all(|w| w[0] < w[1]));
@@ -181,7 +183,7 @@ fn race_proficiencies_are_sorted_and_deduplicated() {
 
 #[test]
 fn flow_adds_the_rate_per_full_interval_up_to_the_cap() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let min = 60_000u64;
     let flow = |owned: &[&str], elapsed: u64| {
@@ -205,7 +207,7 @@ fn flow_adds_the_rate_per_full_interval_up_to_the_cap() {
 
 #[test]
 fn the_shipped_content_has_no_cape_scaling_yet() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let b = boosts(&c);
     let p = Player::new();
     assert!(b.cape_scaling_by_skill(&p.progress()).is_empty());

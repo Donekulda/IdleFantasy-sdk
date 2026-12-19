@@ -1,18 +1,18 @@
-//! Content layers: the base content and the mods loaded over it, each with an optional `layer.json` manifest.
+//! Content layers: the packs being loaded, base first, each opened from its [`ContentSource`].
 
-use serde::Deserialize;
+use std::collections::BTreeMap;
 
 use crate::error::ContentError;
+use crate::pack::{INDEX, PackInfo};
 use crate::source::{ContentSource, SourceError};
+use crate::table::{DATA_DIR, Storage, Table};
 
-/// The manifest file name at the root of a layer.
-pub const MANIFEST: &str = "layer.json";
+/// Patterns every pack ignores: hidden files and folders (`.build/`), `_`-prefixed drafts (`_dev/`) and the
+/// index itself.
+const DEFAULT_IGNORE: [&str; 3] = [".*", "_*", INDEX];
 
-/// Patterns every layer ignores: hidden files and folders, `_`-prefixed drafts and the manifest itself.
-const DEFAULT_IGNORE: [&str; 3] = [".*", "_*", MANIFEST];
-
-/// One content tree to load: the base (SDK content) or a mod. `name` identifies the layer in errors and
-/// provenance unless its manifest names it.
+/// One pack to load: the base or a mod. `name` labels the pack in errors until its index is read; then the
+/// index `id` does.
 #[derive(Clone, Copy)]
 pub struct Layer<'a> {
     name: &'a str,
@@ -20,6 +20,7 @@ pub struct Layer<'a> {
 }
 
 impl<'a> Layer<'a> {
+    /// A pack whose files `source` holds, relative to the pack folder (`content.index.toml`, `data/...`).
     pub fn new(name: &'a str, source: &'a dyn ContentSource) -> Self {
         Self { name, source }
     }
@@ -31,77 +32,84 @@ impl std::fmt::Debug for Layer<'_> {
     }
 }
 
-/// What is known about a loaded layer.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct LayerInfo {
-    /// The manifest `name`, else the name the client gave the layer.
-    pub name: String,
-    pub version: Option<String>,
-    /// Version of the content format; set by the base layer and recorded in saves.
-    pub content_version: Option<u32>,
+/// A data file of a pack: the namespace folder it sits in and its pack-relative path.
+pub(crate) struct DataFile {
+    pub ns: String,
+    pub path: String,
 }
 
-/// `layer.json`. Unknown keys are ignored, as everywhere in the content.
-#[derive(Debug, Default, Deserialize)]
-struct Manifest {
-    name: Option<String>,
-    version: Option<String>,
-    content_version: Option<u32>,
-    #[serde(default)]
-    ignore: Vec<String>,
-}
-
-/// A layer opened for loading: its manifest read and its file list filtered by the ignore patterns.
+/// A pack opened for loading: its index read and its data files sorted by table.
 pub(crate) struct OpenLayer<'a> {
-    pub info: LayerInfo,
+    pub info: PackInfo,
     pub source: &'a dyn ContentSource,
-    /// Every file that is not ignored, sorted, `/`-separated.
-    pub files: Vec<String>,
+    /// Data files per table, in path order; the define files under [`Table::Variables`].
+    pub tables: BTreeMap<Table, Vec<DataFile>>,
+    /// The first `.json` file under `data/` that no table reads.
+    pub unknown: Option<String>,
 }
 
 impl<'a> OpenLayer<'a> {
     pub fn open(layer: Layer<'a>) -> Result<Self, ContentError> {
         let source = layer.source;
-        let at = |path: &str, e: SourceError| e.at(layer.name, path);
-        let all = source.files().map_err(|e| at("", e))?;
-        let manifest = if all.iter().any(|f| f == MANIFEST) {
-            let text = source.read(MANIFEST).map_err(|e| at(MANIFEST, e))?;
-            serde_json::from_str(&text).map_err(|e| ContentError::Manifest {
-                layer: layer.name.to_owned(),
-                source: e,
-            })?
-        } else {
-            Manifest::default()
-        };
+        let info = PackInfo::read(layer.name, source)?;
+        let all = source
+            .files()
+            .map_err(|e: SourceError| e.at(&info.id, ""))?;
         let patterns: Vec<&str> = DEFAULT_IGNORE
             .into_iter()
-            .chain(manifest.ignore.iter().map(String::as_str))
+            .chain(info.ignore.iter().map(String::as_str))
             .collect();
-        let files = all
-            .into_iter()
-            .filter(|f| !patterns.iter().any(|p| ignores(p, f)))
-            .collect();
+        let mut tables: BTreeMap<Table, Vec<DataFile>> = BTreeMap::new();
+        let mut unknown = None;
+        for path in all {
+            if !path
+                .strip_prefix(DATA_DIR)
+                .is_some_and(|rest| rest.starts_with('/'))
+                || patterns.iter().any(|p| ignores(p, &path))
+                || !path.to_ascii_lowercase().ends_with(".json")
+            {
+                continue;
+            }
+            match Table::of_path(&path) {
+                Some((ns, table)) => {
+                    let ns = ns.to_owned();
+                    tables.entry(table).or_default().push(DataFile { ns, path });
+                }
+                None => {
+                    unknown.get_or_insert(path);
+                }
+            }
+        }
+        for files in tables.values_mut() {
+            files.sort_by(|a, b| a.path.cmp(&b.path));
+        }
         Ok(Self {
-            info: LayerInfo {
-                name: manifest.name.unwrap_or_else(|| layer.name.to_owned()),
-                version: manifest.version,
-                content_version: manifest.content_version,
-            },
+            info,
             source,
-            files,
+            tables,
+            unknown,
         })
     }
 
-    pub fn has(&self, path: &str) -> bool {
-        self.files
-            .binary_search_by(|f| f.as_str().cmp(path))
-            .is_ok()
+    /// The data files of `table`; for any define section, every define file.
+    pub fn files(&self, table: Table) -> &[DataFile] {
+        let key = if table.storage() == Storage::Define {
+            Table::Variables
+        } else {
+            table
+        };
+        self.tables.get(&key).map_or(&[], Vec::as_slice)
+    }
+
+    /// Whether this pack drops the earlier entries of `table` before loading its own.
+    pub fn replaces(&self, table: Table) -> bool {
+        self.info.replace_paths.iter().any(|p| p == table.name())
     }
 
     pub fn read(&self, path: &str) -> Result<std::borrow::Cow<'static, str>, ContentError> {
         self.source
             .read(path)
-            .map_err(|e| e.at(&self.info.name, path))
+            .map_err(|e| e.at(&self.info.id, path))
     }
 }
 
@@ -161,7 +169,7 @@ mod tests {
         assert!(ignores("_*", "_draft.json"));
         assert!(ignores("*.bak.json", "dungeons/a.bak.json"));
         assert!(!ignores("*.bak.json", "dungeons/a.json"));
-        assert!(ignores("layer.json", "layer.json"));
+        assert!(ignores("content.index.toml", "content.index.toml"));
         assert!(!ignores("_*", "ores.json"));
     }
 

@@ -1,0 +1,196 @@
+{
+  "shadow_assassin": {
+    "name": "shadow_assassin",
+    "display_name": "Shadow Assassin",
+    "hp": 160,
+    "combat_stats": {
+      "attack_level": 24,
+      "strength_level": 26,
+      "defense_level": 14,
+      "attack_bonus": 58,
+      "strength_bonus": 65
+    },
+    "defensive_stats": {
+      "attack_defense": 42,
+      "strength_defense": 38,
+      "ranged_defense": 35,
+      "magic_defense": 30
+    },
+    "xp_drops": {
+      "combat": 900
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 200,
+        "quantity_max": 600
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "ruby",
+        "chance": 0.06,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "vault_guardian": {
+    "name": "vault_guardian",
+    "display_name": "Vault Guardian",
+    "hp": 195,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 24,
+      "defense_level": 28,
+      "attack_bonus": 55,
+      "strength_bonus": 58
+    },
+    "defensive_stats": {
+      "attack_defense": 72,
+      "strength_defense": 65,
+      "ranged_defense": 55,
+      "magic_defense": 50
+    },
+    "xp_drops": {
+      "combat": 1000
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 300,
+        "quantity_max": 700
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "diamond",
+        "chance": 0.009,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "guild_master": {
+    "name": "guild_master",
+    "display_name": "Guild Master",
+    "hp": 175,
+    "combat_stats": {
+      "attack_level": 26,
+      "strength_level": 22,
+      "defense_level": 18,
+      "attack_bonus": 62,
+      "strength_bonus": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 50,
+      "strength_defense": 45,
+      "ranged_defense": 45,
+      "magic_defense": 70
+    },
+    "xp_drops": {
+      "combat": 950
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 250,
+        "quantity_max": 650
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.45,
+        "quantity_min": 3,
+        "quantity_max": 6
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "diamond",
+        "chance": 0.01,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "shadow_signet",
+        "chance": 0.002,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "shadow_thief": {
+    "name": "shadow_thief",
+    "display_name": "Shadow Thief",
+    "hp": 260,
+    "combat_stats": {
+      "attack_level": 44,
+      "strength_level": 46,
+      "defense_level": 32,
+      "attack_bonus": 120,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 85,
+      "strength_defense": 80,
+      "ranged_defense": 90,
+      "magic_defense": 75
+    },
+    "xp_drops": {
+      "combat": 2400
+    },
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 700,
+        "quantity_max": 1800
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.45,
+        "quantity_min": 4,
+        "quantity_max": 8
+      },
+      {
+        "item": "ruby",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "diamond",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  }
+}

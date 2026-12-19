@@ -265,6 +265,7 @@ struct GuildLevelJson {
 #[derive(serde::Deserialize)]
 struct EntryJson {
     table: Table,
+    #[serde(deserialize_with = "crate::id::read_key")]
     key: Key,
 }
 

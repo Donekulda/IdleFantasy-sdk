@@ -1,0 +1,203 @@
+{
+  "fletching_guild_1": {
+    "id": "fletching_guild_1",
+    "guild": "fletching",
+    "guild_level_required": 0,
+    "name": "Arrow Shafts",
+    "type": "craft",
+    "target": "arrow_shaft",
+    "amount": 500,
+    "description": "Fletch 500 arrow shafts for the Fletchers Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 100,
+        "copper_ore": 40
+      },
+      "reputation": 250
+    }
+  },
+  "fletching_guild_2": {
+    "id": "fletching_guild_2",
+    "guild": "fletching",
+    "guild_level_required": 1,
+    "name": "Bronze Arrows",
+    "type": "craft",
+    "target": "bronze_arrow",
+    "amount": 800,
+    "description": "Fletch 800 bronze arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "fletching",
+      "items": {
+        "log": 120,
+        "iron_ore": 60
+      },
+      "reputation": 500
+    }
+  },
+  "fletching_guild_3": {
+    "id": "fletching_guild_3",
+    "guild": "fletching",
+    "guild_level_required": 2,
+    "name": "Iron Flight",
+    "type": "craft",
+    "target": "iron_arrow",
+    "amount": 1200,
+    "description": "Fletch 1,200 iron arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "fletching",
+      "items": {
+        "oak_log": 100,
+        "coal": 80
+      },
+      "reputation": 1250
+    }
+  },
+  "fletching_guild_4": {
+    "id": "fletching_guild_4",
+    "guild": "fletching",
+    "guild_level_required": 3,
+    "name": "Steel Volley",
+    "type": "craft",
+    "target": "steel_arrow",
+    "amount": 1500,
+    "description": "Fletch 1,500 steel arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "fletching",
+      "items": {
+        "willow_log": 100,
+        "mithril_ore": 50
+      },
+      "reputation": 2500
+    }
+  },
+  "fletching_guild_5": {
+    "id": "fletching_guild_5",
+    "guild": "fletching",
+    "guild_level_required": 4,
+    "name": "Mithril Rain",
+    "type": "craft",
+    "target": "mithril_arrow",
+    "amount": 2000,
+    "description": "Fletch 2,000 mithril arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "fletching",
+      "items": {
+        "maple_log": 80,
+        "adamantite_ore": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "fletching_guild_6": {
+    "id": "fletching_guild_6",
+    "guild": "fletching",
+    "guild_level_required": 5,
+    "name": "Adamantite Arsenal",
+    "type": "craft",
+    "target": "adamantite_arrow",
+    "amount": 2500,
+    "description": "Fletch 2,500 adamantite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 60,
+        "platinum_ore": 30
+      },
+      "reputation": 10000
+    }
+  },
+  "fletching_guild_7": {
+    "id": "fletching_guild_7",
+    "guild": "fletching",
+    "guild_level_required": 6,
+    "name": "Runite Quiver",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 3000,
+    "description": "Fletch 3,000 runite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 50,
+        "runite_ore": 30
+      },
+      "reputation": 17500
+    }
+  },
+  "fletching_guild_8": {
+    "id": "fletching_guild_8",
+    "guild": "fletching",
+    "guild_level_required": 7,
+    "name": "Yew Longbows",
+    "type": "craft",
+    "target": "yew_longbow",
+    "amount": 150,
+    "description": "Fletch 150 yew longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "fletching",
+      "items": {
+        "yew_log": 120,
+        "raw_shark": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "fletching_guild_9": {
+    "id": "fletching_guild_9",
+    "guild": "fletching",
+    "guild_level_required": 8,
+    "name": "Magic Longbows",
+    "type": "craft",
+    "target": "magic_longbow",
+    "amount": 120,
+    "description": "Fletch 120 magic longbows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "fletching",
+      "items": {
+        "magic_log": 100,
+        "diamond": 2
+      },
+      "reputation": 55000
+    }
+  },
+  "fletching_guild_10": {
+    "id": "fletching_guild_10",
+    "guild": "fletching",
+    "guild_level_required": 9,
+    "name": "Master Fletcher",
+    "type": "craft",
+    "target": "runite_arrow",
+    "amount": 5000,
+    "description": "Prove your mastery — fletch 5,000 runite arrows for the Fletchers Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "fletching",
+      "items": {
+        "runite_ore": 50,
+        "magic_log": 80,
+        "diamond": 4
+      },
+      "reputation": 100000
+    }
+  }
+}

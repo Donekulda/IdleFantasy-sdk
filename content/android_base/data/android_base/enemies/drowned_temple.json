@@ -1,0 +1,138 @@
+{
+  "drowned_cultist": {
+    "name": "drowned_cultist",
+    "display_name": "Drowned Cultist",
+    "hp": 50,
+    "combat_stats": {
+      "attack_level": 9,
+      "strength_level": 8,
+      "defense_level": 7,
+      "attack_bonus": 16,
+      "strength_bonus": 14
+    },
+    "defensive_stats": {
+      "attack_defense": 18,
+      "strength_defense": 16,
+      "ranged_defense": 14,
+      "magic_defense": 25
+    },
+    "xp_drops": {
+      "combat": 175
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.55,
+        "quantity_min": 15,
+        "quantity_max": 50
+      },
+      {
+        "item": "water_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "seaweed",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "sea_spirit": {
+    "name": "sea_spirit",
+    "display_name": "Sea Spirit",
+    "hp": 45,
+    "combat_stats": {
+      "attack_level": 11,
+      "strength_level": 9,
+      "defense_level": 6,
+      "attack_bonus": 20,
+      "strength_bonus": 16
+    },
+    "defensive_stats": {
+      "attack_defense": 15,
+      "strength_defense": 12,
+      "ranged_defense": 18,
+      "magic_defense": 40
+    },
+    "xp_drops": {
+      "combat": 160
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.5,
+        "quantity_min": 10,
+        "quantity_max": 40
+      },
+      {
+        "item": "water_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "pearl",
+        "chance": 0.15,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ],
+    "always_drops": []
+  },
+  "cursed_fisherman": {
+    "name": "cursed_fisherman",
+    "display_name": "Cursed Fisherman",
+    "hp": 60,
+    "combat_stats": {
+      "attack_level": 10,
+      "strength_level": 11,
+      "defense_level": 8,
+      "attack_bonus": 18,
+      "strength_bonus": 20
+    },
+    "defensive_stats": {
+      "attack_defense": 22,
+      "strength_defense": 20,
+      "ranged_defense": 18,
+      "magic_defense": 15
+    },
+    "xp_drops": {
+      "combat": 210
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.6,
+        "quantity_min": 20,
+        "quantity_max": 65
+      },
+      {
+        "item": "raw_tuna",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "water_rune",
+        "chance": 0.25,
+        "quantity_min": 3,
+        "quantity_max": 7
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

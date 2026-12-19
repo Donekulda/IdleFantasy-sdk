@@ -1,0 +1,203 @@
+{
+  "woodcutting_guild_1": {
+    "id": "woodcutting_guild_1",
+    "guild": "woodcutting",
+    "guild_level_required": 0,
+    "name": "Normal Logs",
+    "type": "gather",
+    "target": "log",
+    "amount": 400,
+    "description": "Chop 400 logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_trout": 50,
+        "copper_ore": 40
+      },
+      "reputation": 250
+    }
+  },
+  "woodcutting_guild_2": {
+    "id": "woodcutting_guild_2",
+    "guild": "woodcutting",
+    "guild_level_required": 1,
+    "name": "Oak Delivery",
+    "type": "gather",
+    "target": "oak_log",
+    "amount": 700,
+    "description": "Chop 700 oak logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_salmon": 60,
+        "iron_ore": 50
+      },
+      "reputation": 500
+    }
+  },
+  "woodcutting_guild_3": {
+    "id": "woodcutting_guild_3",
+    "guild": "woodcutting",
+    "guild_level_required": 2,
+    "name": "Willow Run",
+    "type": "gather",
+    "target": "willow_log",
+    "amount": 1200,
+    "description": "Chop 1,200 willow logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_tuna": 80,
+        "coal": 80
+      },
+      "reputation": 1250
+    }
+  },
+  "woodcutting_guild_4": {
+    "id": "woodcutting_guild_4",
+    "guild": "woodcutting",
+    "guild_level_required": 3,
+    "name": "Maple Order",
+    "type": "gather",
+    "target": "maple_log",
+    "amount": 1500,
+    "description": "Chop 1,500 maple logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_lobster": 60,
+        "mithril_ore": 50
+      },
+      "reputation": 2500
+    }
+  },
+  "woodcutting_guild_5": {
+    "id": "woodcutting_guild_5",
+    "guild": "woodcutting",
+    "guild_level_required": 4,
+    "name": "Yew Haul",
+    "type": "gather",
+    "target": "yew_log",
+    "amount": 1000,
+    "description": "Chop 1,000 yew logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_swordfish": 60,
+        "gold_ore": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "woodcutting_guild_6": {
+    "id": "woodcutting_guild_6",
+    "guild": "woodcutting",
+    "guild_level_required": 5,
+    "name": "Magic Timber",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 700,
+    "description": "Chop 700 magic logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_monkfish": 60,
+        "adamantite_ore": 40
+      },
+      "reputation": 10000
+    }
+  },
+  "woodcutting_guild_7": {
+    "id": "woodcutting_guild_7",
+    "guild": "woodcutting",
+    "guild_level_required": 6,
+    "name": "Redwood Stockpile",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 1200,
+    "description": "Chop 1,200 redwood logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_shark": 50,
+        "platinum_ore": 30
+      },
+      "reputation": 17500
+    }
+  },
+  "woodcutting_guild_8": {
+    "id": "woodcutting_guild_8",
+    "guild": "woodcutting",
+    "guild_level_required": 7,
+    "name": "Ancient Timber",
+    "type": "gather",
+    "target": "magic_log",
+    "amount": 2500,
+    "description": "Chop 2,500 magic logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_manta_ray": 40,
+        "runite_ore": 30
+      },
+      "reputation": 32500
+    }
+  },
+  "woodcutting_guild_9": {
+    "id": "woodcutting_guild_9",
+    "guild": "woodcutting",
+    "guild_level_required": 8,
+    "name": "Redwood Legacy",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 3500,
+    "description": "Chop 3,500 redwood logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "raw_sea_turtle": 20,
+        "diamond": 2
+      },
+      "reputation": 55000
+    }
+  },
+  "woodcutting_guild_10": {
+    "id": "woodcutting_guild_10",
+    "guild": "woodcutting",
+    "guild_level_required": 9,
+    "name": "Master Woodcutter",
+    "type": "gather",
+    "target": "redwood_log",
+    "amount": 5000,
+    "description": "Prove your mastery — chop 5,000 magic logs for the Woodcutting Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "woodcutting",
+      "items": {
+        "runite_ore": 50,
+        "diamond": 4,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

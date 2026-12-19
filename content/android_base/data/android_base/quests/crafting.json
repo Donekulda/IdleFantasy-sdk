@@ -1,0 +1,98 @@
+{
+  "crafting_1": {
+    "id": "crafting_1",
+    "name": "Crafting I",
+    "skill": "crafting",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "silver_ring",
+    "amount": 100,
+    "description": "Craft 100 Silver Rings",
+    "rewards": {
+      "coins": 500,
+      "xp": 1000,
+      "items": {}
+    }
+  },
+  "crafting_2": {
+    "id": "crafting_2",
+    "name": "Crafting II",
+    "skill": "crafting",
+    "tier": 2,
+    "requires_previous": "crafting_1",
+    "type": "craft",
+    "target": "gold_ring",
+    "amount": 250,
+    "description": "Craft 250 Gold Rings",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "items": {}
+    }
+  },
+  "crafting_3": {
+    "id": "crafting_3",
+    "name": "Crafting III",
+    "skill": "crafting",
+    "tier": 3,
+    "requires_previous": "crafting_2",
+    "type": "craft",
+    "target": "platinum_ring",
+    "amount": 500,
+    "description": "Craft 500 Platinum Rings",
+    "rewards": {
+      "coins": 2000,
+      "xp": 6000,
+      "items": {}
+    }
+  },
+  "crafting_4": {
+    "id": "crafting_4",
+    "name": "Crafting IV",
+    "skill": "crafting",
+    "tier": 4,
+    "requires_previous": "crafting_3",
+    "type": "craft",
+    "target": "silver_sapphire_ring",
+    "amount": 750,
+    "description": "Craft 750 Silver Sapphire Rings",
+    "rewards": {
+      "coins": 4000,
+      "xp": 12000,
+      "items": {}
+    }
+  },
+  "crafting_5": {
+    "id": "crafting_5",
+    "name": "Crafting V",
+    "skill": "crafting",
+    "tier": 5,
+    "requires_previous": "crafting_4",
+    "type": "craft",
+    "target": "gold_sapphire_ring",
+    "amount": 1000,
+    "description": "Craft 1000 Gold Sapphire Rings",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "items": {}
+    }
+  },
+  "crafting_6": {
+    "id": "crafting_6",
+    "name": "Crafting VI",
+    "skill": "crafting",
+    "tier": 6,
+    "requires_previous": "crafting_5",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 1500,
+    "description": "Craft 1500 Platinum Diamond Rings",
+    "rewards": {
+      "coins": 16000,
+      "xp": 40000,
+      "items": {}
+    }
+  }
+}

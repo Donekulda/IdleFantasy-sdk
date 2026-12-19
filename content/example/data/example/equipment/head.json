@@ -1,0 +1,26 @@
+{
+  "bronze_med_helmet": {
+    "name": "bronze_med_helmet",
+    "display_name": "Bronze Med Helmet",
+    "slot": "head",
+    "combat_style": null,
+    "description": "A bronze med helmet.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 4,
+    "requirements": {}
+  },
+  "iron_med_helmet": {
+    "name": "iron_med_helmet",
+    "display_name": "Iron Med Helmet",
+    "slot": "head",
+    "combat_style": null,
+    "description": "A iron med helmet.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 7,
+    "requirements": {
+      "defense": 10
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "abyssal_bar": {
+    "type": "bar",
+    "display_name": "Abyssal Bar",
+    "level_required": 30,
+    "materials": {
+      "abyssal_ore": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 240,
+    "time_per_item": 60
+  },
+  "adamantite_bar": {
+    "type": "bar",
+    "display_name": "Adamantite Bar",
+    "level_required": 70,
+    "materials": {
+      "adamantite_ore": 1,
+      "coal": 6
+    },
+    "output_quantity": 1,
+    "xp_per_item": 37.5,
+    "time_per_item": 60
+  },
+  "bronze_bar": {
+    "type": "bar",
+    "display_name": "Bronze Bar",
+    "level_required": 1,
+    "materials": {
+      "copper_ore": 1,
+      "tin_ore": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 6.2,
+    "time_per_item": 60
+  },
+  "gold_bar": {
+    "type": "bar",
+    "display_name": "Gold Bar",
+    "level_required": 40,
+    "materials": {
+      "gold_ore": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 22.5,
+    "time_per_item": 60
+  },
+  "iron_bar": {
+    "type": "bar",
+    "display_name": "Iron Bar",
+    "level_required": 15,
+    "materials": {
+      "iron_ore": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 12.5,
+    "time_per_item": 60
+  },
+  "mithril_bar": {
+    "type": "bar",
+    "display_name": "Mithril Bar",
+    "level_required": 50,
+    "materials": {
+      "mithril_ore": 1,
+      "coal": 4
+    },
+    "output_quantity": 1,
+    "xp_per_item": 30.0,
+    "time_per_item": 60
+  },
+  "runite_bar": {
+    "type": "bar",
+    "display_name": "Runite Bar",
+    "level_required": 85,
+    "materials": {
+      "runite_ore": 1,
+      "coal": 8
+    },
+    "output_quantity": 1,
+    "xp_per_item": 50.0,
+    "time_per_item": 60
+  },
+  "steel_bar": {
+    "type": "bar",
+    "display_name": "Steel Bar",
+    "level_required": 30,
+    "materials": {
+      "iron_ore": 1,
+      "coal": 2
+    },
+    "output_quantity": 1,
+    "xp_per_item": 17.5,
+    "time_per_item": 60
+  }
+}

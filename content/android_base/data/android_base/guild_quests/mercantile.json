@@ -1,0 +1,172 @@
+{
+  "mercantile_guild_1": {
+    "id": "mercantile_guild_1",
+    "guild": "mercantile",
+    "guild_level_required": 0,
+    "name": "First Trade",
+    "type": "trade",
+    "target": "local_market",
+    "amount": 1,
+    "description": "Complete 1 Local Market trade for the Merchants Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 5000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 250
+    }
+  },
+  "mercantile_guild_2": {
+    "id": "mercantile_guild_2",
+    "guild": "mercantile",
+    "guild_level_required": 1,
+    "name": "Budding Merchant",
+    "type": "trade",
+    "target": "river_trading_post",
+    "amount": 4,
+    "description": "Complete 4 River Trading Post trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 15000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 500
+    }
+  },
+  "mercantile_guild_3": {
+    "id": "mercantile_guild_3",
+    "guild": "mercantile",
+    "guild_level_required": 2,
+    "name": "River Trader",
+    "type": "trade",
+    "target": "river_trading_post",
+    "amount": 8,
+    "description": "Complete 8 River Trading Post trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 40000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 1250
+    }
+  },
+  "mercantile_guild_4": {
+    "id": "mercantile_guild_4",
+    "guild": "mercantile",
+    "guild_level_required": 3,
+    "name": "Caravan Master",
+    "type": "trade",
+    "target": "eastern_caravan",
+    "amount": 12,
+    "description": "Complete 12 Eastern Caravan trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 90000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 2500
+    }
+  },
+  "mercantile_guild_5": {
+    "id": "mercantile_guild_5",
+    "guild": "mercantile",
+    "guild_level_required": 4,
+    "name": "Port Authority",
+    "type": "trade",
+    "target": "eastern_caravan",
+    "amount": 18,
+    "description": "Complete 18 Eastern Caravan trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 150000,
+      "xp": 200000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 5500
+    }
+  },
+  "mercantile_guild_6": {
+    "id": "mercantile_guild_6",
+    "guild": "mercantile",
+    "guild_level_required": 5,
+    "name": "Merchant Prince",
+    "type": "trade",
+    "target": "northern_ports",
+    "amount": 25,
+    "description": "Complete 25 Northern Ports trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 400000,
+      "xp": 500000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 10000
+    }
+  },
+  "mercantile_guild_7": {
+    "id": "mercantile_guild_7",
+    "guild": "mercantile",
+    "guild_level_required": 6,
+    "name": "Trade Baron",
+    "type": "trade",
+    "target": "northern_ports",
+    "amount": 34,
+    "description": "Complete 34 Northern Ports trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 800000,
+      "xp": 1000000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 17500
+    }
+  },
+  "mercantile_guild_8": {
+    "id": "mercantile_guild_8",
+    "guild": "mercantile",
+    "guild_level_required": 7,
+    "name": "Grand Merchant",
+    "type": "trade",
+    "target": "merchants_quarter",
+    "amount": 45,
+    "description": "Complete 45 Merchant's Quarter trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 2000000,
+      "xp": 2500000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 32500
+    }
+  },
+  "mercantile_guild_9": {
+    "id": "mercantile_guild_9",
+    "guild": "mercantile",
+    "guild_level_required": 8,
+    "name": "Legendary Trader",
+    "type": "trade",
+    "target": "merchants_quarter",
+    "amount": 60,
+    "description": "Complete 60 Merchant's Quarter trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 5000000,
+      "xp": 6000000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 55000
+    }
+  },
+  "mercantile_guild_10": {
+    "id": "mercantile_guild_10",
+    "guild": "mercantile",
+    "guild_level_required": 9,
+    "name": "Exchange Master",
+    "type": "trade",
+    "target": "grand_exchange",
+    "amount": 75,
+    "description": "Prove your mastery — complete 75 Grand Exchange trades for the Merchants Guild.",
+    "rewards": {
+      "coins": 10000000,
+      "xp": 12000000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 100000
+    }
+  }
+}

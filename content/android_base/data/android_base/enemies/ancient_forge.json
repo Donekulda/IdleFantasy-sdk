@@ -1,0 +1,178 @@
+{
+  "iron_golem": {
+    "name": "iron_golem",
+    "display_name": "Iron Golem",
+    "hp": 120,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 28,
+      "defense_level": 25,
+      "attack_bonus": 45,
+      "strength_bonus": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 70,
+      "strength_defense": 75,
+      "ranged_defense": 60,
+      "magic_defense": 20
+    },
+    "xp_drops": {
+      "combat": 520
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 80,
+        "quantity_max": 200
+      },
+      {
+        "item": "iron_bar",
+        "chance": 0.55,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "steel_bar",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mithril_ore",
+        "chance": 0.2,
+        "quantity_min": 2,
+        "quantity_max": 4
+      },
+      {
+        "item": "mithril_boots",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "adamantite_plateskirt",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": []
+  },
+  "forge_demon": {
+    "name": "forge_demon",
+    "display_name": "Forge Demon",
+    "hp": 105,
+    "combat_stats": {
+      "attack_level": 25,
+      "strength_level": 24,
+      "defense_level": 18,
+      "attack_bonus": 52,
+      "strength_bonus": 50
+    },
+    "defensive_stats": {
+      "attack_defense": 45,
+      "strength_defense": 40,
+      "ranged_defense": 35,
+      "magic_defense": 65
+    },
+    "xp_drops": {
+      "combat": 490
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.7,
+        "quantity_min": 100,
+        "quantity_max": 250
+      },
+      {
+        "item": "coal",
+        "chance": 0.6,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "mithril_bar",
+        "chance": 0.25,
+        "quantity_min": 1,
+        "quantity_max": 2
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.4,
+        "quantity_min": 5,
+        "quantity_max": 15
+      },
+      {
+        "item": "adamantite_chainbody",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [],
+    "tags": [
+      "demon"
+    ]
+  },
+  "dwarven_guardian": {
+    "name": "dwarven_guardian",
+    "display_name": "Dwarven Guardian",
+    "hp": 95,
+    "combat_stats": {
+      "attack_level": 20,
+      "strength_level": 22,
+      "defense_level": 22,
+      "attack_bonus": 40,
+      "strength_bonus": 45
+    },
+    "defensive_stats": {
+      "attack_defense": 55,
+      "strength_defense": 60,
+      "ranged_defense": 50,
+      "magic_defense": 30
+    },
+    "xp_drops": {
+      "combat": 460
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.65,
+        "quantity_min": 70,
+        "quantity_max": 180
+      },
+      {
+        "item": "mithril_ore",
+        "chance": 0.45,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "mithril_platebody",
+        "chance": 0.05,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mithril_square_shield",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ]
+  }
+}

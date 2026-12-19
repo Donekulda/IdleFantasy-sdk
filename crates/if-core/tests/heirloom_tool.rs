@@ -1,5 +1,7 @@
 //! Heirloom resolve and tool efficiency against the shipped content (parity cases of the two proposals).
 
+mod common;
+
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 
@@ -17,7 +19,7 @@ use if_core::modifiers::{ModifierContext, ModifierScope, ModifierStack, gear_mod
 use serde_json::json;
 
 fn content() -> Content {
-    Content::embedded().unwrap()
+    common::android_base()
 }
 
 type Levels = BTreeMap<SkillId, u32>;

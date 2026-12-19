@@ -1,0 +1,32 @@
+{
+  "bran_the_sellsword": {
+    "order": 0,
+    "id": "bran_the_sellsword",
+    "display_name": "Bran the Sellsword",
+    "emoji": "⚔️",
+    "tier": "cheap",
+    "combat_style": "melee",
+    "attack_level": 40,
+    "strength_level": 40,
+    "defense_level": 35,
+    "hp": 100,
+    "attack_bonus": 20,
+    "strength_bonus": 30,
+    "hire_cost": 25000
+  },
+  "dorn_shieldbreaker": {
+    "order": 6,
+    "id": "dorn_shieldbreaker",
+    "display_name": "Dorn Shieldbreaker",
+    "emoji": "🛡️",
+    "tier": "seasoned",
+    "combat_style": "melee",
+    "attack_level": 68,
+    "strength_level": 74,
+    "defense_level": 72,
+    "hp": 180,
+    "attack_bonus": 50,
+    "strength_bonus": 60,
+    "hire_cost": 100000
+  }
+}

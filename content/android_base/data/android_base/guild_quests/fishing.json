@@ -1,0 +1,205 @@
+{
+  "fishing_guild_1": {
+    "id": "fishing_guild_1",
+    "guild": "fishing",
+    "guild_level_required": 0,
+    "name": "Shrimp Haul",
+    "type": "gather",
+    "target": "raw_shrimp",
+    "amount": 300,
+    "description": "Catch 300 raw shrimp for the Fishing Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "fishing",
+      "items": {
+        "copper_ore": 60,
+        "log": 40
+      },
+      "reputation": 250
+    }
+  },
+  "fishing_guild_2": {
+    "id": "fishing_guild_2",
+    "guild": "fishing",
+    "guild_level_required": 1,
+    "name": "Trout Run",
+    "type": "gather",
+    "target": "raw_trout",
+    "amount": 600,
+    "description": "Catch 600 raw trout for the Fishing Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "fishing",
+      "items": {
+        "iron_ore": 80,
+        "oak_log": 30
+      },
+      "reputation": 500
+    }
+  },
+  "fishing_guild_3": {
+    "id": "fishing_guild_3",
+    "guild": "fishing",
+    "guild_level_required": 2,
+    "name": "Salmon Haul",
+    "type": "gather",
+    "target": "raw_salmon",
+    "amount": 1000,
+    "description": "Catch 1,000 raw salmon for the Fishing Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "fishing",
+      "items": {
+        "coal": 100,
+        "willow_log": 40
+      },
+      "reputation": 1250
+    }
+  },
+  "fishing_guild_4": {
+    "id": "fishing_guild_4",
+    "guild": "fishing",
+    "guild_level_required": 3,
+    "name": "Tuna Delivery",
+    "type": "gather",
+    "target": "raw_tuna",
+    "amount": 800,
+    "description": "Catch 800 raw tuna for the Fishing Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "fishing",
+      "items": {
+        "silver_ore": 60,
+        "emerald": 2
+      },
+      "reputation": 2500
+    }
+  },
+  "fishing_guild_5": {
+    "id": "fishing_guild_5",
+    "guild": "fishing",
+    "guild_level_required": 4,
+    "name": "Lobster Catch",
+    "type": "gather",
+    "target": "raw_lobster",
+    "amount": 1500,
+    "description": "Catch 1,500 raw lobster for the Fishing Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "fishing",
+      "items": {
+        "mithril_ore": 80,
+        "maple_log": 40
+      },
+      "reputation": 5500
+    }
+  },
+  "fishing_guild_6": {
+    "id": "fishing_guild_6",
+    "guild": "fishing",
+    "guild_level_required": 5,
+    "name": "Swordfish Quota",
+    "type": "gather",
+    "target": "raw_swordfish",
+    "amount": 1200,
+    "description": "Catch 1,200 raw swordfish for the Fishing Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "fishing",
+      "items": {
+        "gold_ore": 50,
+        "sapphire": 5
+      },
+      "reputation": 10000
+    }
+  },
+  "fishing_guild_7": {
+    "id": "fishing_guild_7",
+    "guild": "fishing",
+    "guild_level_required": 6,
+    "name": "Monkfish Order",
+    "type": "gather",
+    "target": "raw_monkfish",
+    "amount": 2000,
+    "description": "Catch 2,000 raw monkfish for the Fishing Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "fishing",
+      "items": {
+        "adamantite_ore": 60,
+        "yew_log": 30
+      },
+      "reputation": 17500
+    }
+  },
+  "fishing_guild_8": {
+    "id": "fishing_guild_8",
+    "guild": "fishing",
+    "guild_level_required": 7,
+    "name": "Shark Hunt",
+    "type": "gather",
+    "target": "raw_shark",
+    "amount": 2000,
+    "description": "Catch 2,000 raw shark for the Fishing Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "fishing",
+      "items": {
+        "platinum_ore": 50,
+        "magic_log": 20,
+        "ruby": 3
+      },
+      "reputation": 32500
+    }
+  },
+  "fishing_guild_9": {
+    "id": "fishing_guild_9",
+    "guild": "fishing",
+    "guild_level_required": 8,
+    "name": "Manta Ray Reserve",
+    "type": "gather",
+    "target": "raw_manta_ray",
+    "amount": 3000,
+    "description": "Catch 3,000 raw manta ray for the Fishing Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "fishing",
+      "items": {
+        "runite_ore": 40,
+        "redwood_log": 15,
+        "diamond": 2
+      },
+      "reputation": 55000
+    }
+  },
+  "fishing_guild_10": {
+    "id": "fishing_guild_10",
+    "guild": "fishing",
+    "guild_level_required": 9,
+    "name": "Master Fisher",
+    "type": "gather",
+    "target": "raw_sea_turtle",
+    "amount": 1500,
+    "description": "Prove your mastery — catch 1,500 raw sea turtle for the Fishing Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "fishing",
+      "items": {
+        "runite_ore": 60,
+        "diamond": 4,
+        "redwood_log": 25
+      },
+      "reputation": 100000
+    }
+  }
+}

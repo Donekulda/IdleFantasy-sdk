@@ -1,0 +1,32 @@
+{
+  "deepwater_serpent": {
+    "id": "deepwater_serpent",
+    "display_name": "Deepwater Serpent",
+    "emoji": "🐍",
+    "description": "A slender coil of the deepest reef. Rarely surfaces.",
+    "source": "Abyssal Depths elder-tier ultra-rare drop",
+    "effect_type": "xp_boost",
+    "boosted_skill": "magic",
+    "boost_percent": 10,
+    "battle_type": "magic",
+    "rarity": "legendary",
+    "base_attack": 72,
+    "base_defense": 58,
+    "base_hp": 62
+  },
+  "elder_familiar": {
+    "id": "elder_familiar",
+    "display_name": "Elder Familiar",
+    "emoji": "🕯️",
+    "description": "A soft-glowing shape that follows the Elder's final chamber home.",
+    "source": "The Last Elder — legendary drop",
+    "effect_type": "xp_boost",
+    "boosted_skill": "combat",
+    "boost_percent": 15,
+    "battle_type": "magic",
+    "rarity": "legendary",
+    "base_attack": 64,
+    "base_defense": 64,
+    "base_hp": 64
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "crafting_daily_1a": {
+    "order": 189,
+    "id": "crafting_daily_1a",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Silver Rings",
+    "type": "craft",
+    "target": "silver_ring",
+    "amount": 50,
+    "description": "Craft 50 silver rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 4000,
+      "xp_skill": "crafting",
+      "items": {
+        "silver_ore": 60
+      },
+      "reputation": 700
+    }
+  },
+  "crafting_daily_1b": {
+    "order": 190,
+    "id": "crafting_daily_1b",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Gold Rings",
+    "type": "craft",
+    "target": "gold_ring",
+    "amount": 50,
+    "description": "Craft 50 gold rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 60
+      },
+      "reputation": 800
+    }
+  },
+  "crafting_daily_1c": {
+    "order": 191,
+    "id": "crafting_daily_1c",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Sapphire Gems",
+    "type": "craft",
+    "target": "gold_sapphire_ring",
+    "amount": 40,
+    "description": "Craft 40 gold sapphire rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 50,
+        "sapphire": 50
+      },
+      "reputation": 900
+    }
+  },
+  "crafting_daily_1d": {
+    "order": 192,
+    "id": "crafting_daily_1d",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Silver Necklaces",
+    "type": "craft",
+    "target": "silver_necklace",
+    "amount": 50,
+    "description": "Craft 50 silver necklaces for the Crafters Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 5000,
+      "xp_skill": "crafting",
+      "items": {
+        "silver_ore": 60
+      },
+      "reputation": 800
+    }
+  },
+  "crafting_daily_1e": {
+    "order": 193,
+    "id": "crafting_daily_1e",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Gold Necklaces",
+    "type": "craft",
+    "target": "gold_necklace",
+    "amount": 50,
+    "description": "Craft 50 gold necklaces for the Crafters Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 60
+      },
+      "reputation": 1000
+    }
+  },
+  "crafting_daily_1f": {
+    "order": 194,
+    "id": "crafting_daily_1f",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Silver Rings Reserve",
+    "type": "craft",
+    "target": "silver_ring",
+    "amount": 75,
+    "description": "Craft 75 silver rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 2250,
+      "xp": 6000,
+      "xp_skill": "crafting",
+      "items": {
+        "silver_ore": 90
+      },
+      "reputation": 1050
+    }
+  },
+  "crafting_daily_1g": {
+    "order": 195,
+    "id": "crafting_daily_1g",
+    "guild": "crafting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Gold Rings Reserve",
+    "type": "craft",
+    "target": "gold_ring",
+    "amount": 75,
+    "description": "Craft 75 gold rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 7500,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 90
+      },
+      "reputation": 1200
+    }
+  },
+  "crafting_daily_4a": {
+    "order": 196,
+    "id": "crafting_daily_4a",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Emerald Rings",
+    "type": "craft",
+    "target": "gold_emerald_ring",
+    "amount": 40,
+    "description": "Craft 40 gold emerald rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 50,
+        "emerald": 50
+      },
+      "reputation": 4000
+    }
+  },
+  "crafting_daily_4b": {
+    "order": 197,
+    "id": "crafting_daily_4b",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Ruby Gems",
+    "type": "craft",
+    "target": "gold_ruby_ring",
+    "amount": 40,
+    "description": "Craft 40 gold ruby rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 25000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 50,
+        "ruby": 50
+      },
+      "reputation": 5000
+    }
+  },
+  "crafting_daily_4c": {
+    "order": 198,
+    "id": "crafting_daily_4c",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Platinum Rings",
+    "type": "craft",
+    "target": "platinum_ring",
+    "amount": 50,
+    "description": "Craft 50 platinum rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 60
+      },
+      "reputation": 5500
+    }
+  },
+  "crafting_daily_4d": {
+    "order": 199,
+    "id": "crafting_daily_4d",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Diamond Set",
+    "type": "craft",
+    "target": "gold_diamond_ring",
+    "amount": 30,
+    "description": "Craft 30 gold diamond rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 40,
+        "diamond": 40
+      },
+      "reputation": 6000
+    }
+  },
+  "crafting_daily_4e": {
+    "order": 200,
+    "id": "crafting_daily_4e",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Platinum Necklaces",
+    "type": "craft",
+    "target": "platinum_necklace",
+    "amount": 50,
+    "description": "Craft 50 platinum necklaces for the Crafters Guild.",
+    "rewards": {
+      "coins": 11000,
+      "xp": 27000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 60
+      },
+      "reputation": 5500
+    }
+  },
+  "crafting_daily_4f": {
+    "order": 201,
+    "id": "crafting_daily_4f",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Emerald Rings Reserve",
+    "type": "craft",
+    "target": "gold_emerald_ring",
+    "amount": 60,
+    "description": "Craft 60 gold emerald rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 30000,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 75,
+        "emerald": 75
+      },
+      "reputation": 6000
+    }
+  },
+  "crafting_daily_4g": {
+    "order": 202,
+    "id": "crafting_daily_4g",
+    "guild": "crafting",
+    "guild_level_min": 4,
+    "guild_level_max": 6,
+    "name": "Ruby Gems Reserve",
+    "type": "craft",
+    "target": "gold_ruby_ring",
+    "amount": 60,
+    "description": "Craft 60 gold ruby rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 37500,
+      "xp_skill": "crafting",
+      "items": {
+        "gold_ore": 75,
+        "ruby": 75
+      },
+      "reputation": 7500
+    }
+  },
+  "crafting_daily_7a": {
+    "order": 203,
+    "id": "crafting_daily_7a",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Diamonds",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 36,
+    "description": "Craft 40 platinum diamond rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 20000,
+      "xp": 60000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 50,
+        "diamond": 50
+      },
+      "reputation": 15000
+    }
+  },
+  "crafting_daily_7b": {
+    "order": 204,
+    "id": "crafting_daily_7b",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Diamond Necklaces",
+    "type": "craft",
+    "target": "platinum_diamond_necklace",
+    "amount": 36,
+    "description": "Craft 40 platinum diamond necklaces for the Crafters Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 70000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 50,
+        "diamond": 50
+      },
+      "reputation": 18000
+    }
+  },
+  "crafting_daily_7c": {
+    "order": 205,
+    "id": "crafting_daily_7c",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Gem Vault",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 63,
+    "description": "Fill the gem vault with 70 platinum diamond rings.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 80000,
+      "xp_skill": "crafting",
+      "items": {
+        "diamond": 80,
+        "platinum_ore": 80
+      },
+      "reputation": 20000
+    }
+  },
+  "crafting_daily_7d": {
+    "order": 206,
+    "id": "crafting_daily_7d",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Diamond Vault",
+    "type": "craft",
+    "target": "platinum_diamond_necklace",
+    "amount": 30,
+    "description": "Craft 30 platinum diamond necklaces for the guild vault.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 65000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 40,
+        "diamond": 40
+      },
+      "reputation": 17000
+    }
+  },
+  "crafting_daily_7e": {
+    "order": 207,
+    "id": "crafting_daily_7e",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Platinum Diamonds Reserve",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 55,
+    "description": "Craft 55 platinum diamond rings for the Crafters Guild.",
+    "rewards": {
+      "coins": 30500,
+      "xp": 91500,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 76,
+        "diamond": 76
+      },
+      "reputation": 23000
+    }
+  },
+  "crafting_daily_7f": {
+    "order": 208,
+    "id": "crafting_daily_7f",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Diamond Necklaces Reserve",
+    "type": "craft",
+    "target": "platinum_diamond_necklace",
+    "amount": 55,
+    "description": "Craft 55 platinum diamond necklaces for the Crafters Guild.",
+    "rewards": {
+      "coins": 38000,
+      "xp": 107000,
+      "xp_skill": "crafting",
+      "items": {
+        "platinum_ore": 76,
+        "diamond": 76
+      },
+      "reputation": 27500
+    }
+  },
+  "crafting_daily_7g": {
+    "order": 209,
+    "id": "crafting_daily_7g",
+    "guild": "crafting",
+    "guild_level_min": 7,
+    "guild_level_max": 10,
+    "name": "Gem Vault Reserve",
+    "type": "craft",
+    "target": "platinum_diamond_ring",
+    "amount": 95,
+    "description": "Fill the gem vault with 95 platinum diamond rings.",
+    "rewards": {
+      "coins": 42000,
+      "xp": 121000,
+      "xp_skill": "crafting",
+      "items": {
+        "diamond": 121,
+        "platinum_ore": 121
+      },
+      "reputation": 30000
+    }
+  }
+}

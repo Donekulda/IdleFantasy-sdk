@@ -1,8 +1,6 @@
 //! The active set (spheres and effects), the policy and the potion pouch.
 
-use if_content::{
-    Action, Content, EffectId, ItemId, Layer, ModifierKind, SkillId, SourceClass, SphereId,
-};
+use if_content::{Action, Content, EffectId, ItemId, ModifierKind, SkillId, SourceClass, SphereId};
 use if_core::active::{ActiveError, ActiveSourceId, Applier, Policy, Reason, Subject, Until};
 use if_core::modifiers::{
     Modifier, ModifierContext, ModifierScope, ModifierSource, ModifierStack, Op, Origin,
@@ -27,9 +25,9 @@ fn content() -> Content {
             .extend(extra.as_object().unwrap().clone());
         base
     };
-    let layer = Mem::default()
-        .with(
-            "effects.json",
+    let layer = Mem::new()
+        .table(
+            "effects",
             json!({
                 "focus": effect(json!({})),
                 "stone_skin": effect(json!({ "modifiers": [] })),
@@ -40,8 +38,8 @@ fn content() -> Content {
                 "charged": { "doc": "test", "lasts": { "charges": 2 }, "refresh": "replace" },
             }),
         )
-        .with(
-            "spheres.json",
+        .table(
+            "spheres",
             json!({
                 "relic_night": { "doc": "Lets blessings work on the Isle.", "kind": "event", "activation": "always",
                     "rules": [ { "effect": "allow", "action": "apply_modifier", "selector": { "sources": { "blessing": "*" } } },
@@ -51,7 +49,7 @@ fn content() -> Content {
                     "rules": [ { "effect": "deny", "action": "buy", "selector": { "table": "shops", "except": ["bakery"] } } ] },
             }),
         );
-    let c = Content::embedded_with(&[Layer::new("test", &layer)]).unwrap();
+    let c = common::with_mod(&layer).unwrap();
     let report = c.validate();
     assert!(report.is_ok(), "{report:?}");
     c
@@ -383,4 +381,30 @@ fn the_pouch_is_locked_while_combat_runs_and_loses_the_used_potions() {
     assert_eq!(s.pouch().contents().collect::<Vec<_>>(), [(&potion, 1)]);
     s.pouch_clear(0).unwrap();
     assert_eq!(s.inventory().count("attack_potion"), 3);
+}
+
+#[test]
+fn an_enhanced_brew_of_a_mod_is_a_potion() {
+    let mut brew = common::base_table("herblore_recipes")["attack_brew"].clone();
+    brew["materials"] = json!({ "android_base:potato": 2 });
+    let layer = Mem::new().with(
+        "data/my_mod/herblore_recipes/brews.json",
+        json!({ "my_brew": brew }),
+    );
+    let c = common::with_mod(&layer).unwrap();
+    for item in [
+        "my_mod:my_brew",
+        "my_mod:enhanced_my_brew",
+        "attack_brew",
+        "enhanced_attack_brew",
+    ] {
+        assert!(
+            if_core::active::is_potion(&c, &ItemId::from(item)),
+            "{item}"
+        );
+    }
+    assert!(!if_core::active::is_potion(
+        &c,
+        &ItemId::from("my_mod:enhanced_attack_brew")
+    ));
 }

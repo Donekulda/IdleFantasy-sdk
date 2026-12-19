@@ -3,17 +3,14 @@
 mod common;
 
 use common::Mem;
-use if_content::{Content, ItemId, Layer};
+use if_content::{Content, ItemId};
 use if_core::active::ActiveError;
 use if_core::state::{GameState, Limits, StateError};
 use if_core::time::{ClockKind, ClockVars, Timestamp};
 use serde_json::{Value, json};
 
 fn content(file: Value) -> Content {
-    let layer = Mem::default()
-        .with("layer.json", json!({ "name": "test" }))
-        .with("variables.json", file);
-    Content::embedded_with(&[Layer::new("test", &layer)]).unwrap()
+    common::with_mod(&Mem::new().define("variables", file)).unwrap()
 }
 
 fn int(name: &str, value: u32) -> Content {
@@ -31,7 +28,7 @@ fn id(item: &str) -> ItemId {
 #[test]
 fn the_shipped_limits_are_the_defaults() {
     assert_eq!(
-        Limits::from_content(&Content::embedded().unwrap()),
+        Limits::from_content(&common::android_base()),
         Limits::default()
     );
 }

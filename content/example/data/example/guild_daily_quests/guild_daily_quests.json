@@ -1,0 +1,40 @@
+{
+  "mercantile_daily_1d": {
+    "order": 346,
+    "id": "mercantile_daily_1d",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Coin Earner",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 5000,
+    "description": "Earn 5,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 4000,
+      "xp": 10000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 1400
+    }
+  },
+  "mercantile_daily_1e": {
+    "order": 347,
+    "id": "mercantile_daily_1e",
+    "guild": "mercantile",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Market Profits",
+    "type": "earn_coins",
+    "target": "",
+    "amount": 8000,
+    "description": "Earn 8,000 coins from trade routes for the Merchants Guild.",
+    "rewards": {
+      "coins": 7000,
+      "xp": 18000,
+      "xp_skill": "mercantile",
+      "items": {},
+      "reputation": 2500
+    }
+  }
+}

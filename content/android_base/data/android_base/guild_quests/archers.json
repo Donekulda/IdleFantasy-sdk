@@ -1,0 +1,212 @@
+{
+  "archers_guild_1": {
+    "id": "archers_guild_1",
+    "guild": "archers",
+    "guild_level_required": 0,
+    "name": "First Arrow",
+    "type": "kill",
+    "target": "any",
+    "amount": 200,
+    "description": "Defeat 200 enemies using ranged combat.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 3000,
+      "xp_skill": "ranged",
+      "items": {
+        "log": 80,
+        "raw_trout": 50,
+        "copper_ore": 40
+      },
+      "reputation": 250
+    }
+  },
+  "archers_guild_2": {
+    "id": "archers_guild_2",
+    "guild": "archers",
+    "guild_level_required": 1,
+    "name": "Keen Eye",
+    "type": "kill",
+    "target": "any",
+    "amount": 500,
+    "description": "Defeat 500 enemies using ranged combat.",
+    "rewards": {
+      "coins": 2500,
+      "xp": 6000,
+      "xp_skill": "ranged",
+      "items": {
+        "oak_log": 60,
+        "raw_salmon": 60,
+        "iron_ore": 50
+      },
+      "reputation": 500
+    }
+  },
+  "archers_guild_3": {
+    "id": "archers_guild_3",
+    "guild": "archers",
+    "guild_level_required": 2,
+    "name": "Marksman",
+    "type": "kill",
+    "target": "any",
+    "amount": 1000,
+    "description": "Defeat 1,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 12000,
+      "xp_skill": "ranged",
+      "items": {
+        "willow_log": 80,
+        "raw_tuna": 80,
+        "coal": 80
+      },
+      "reputation": 1250
+    }
+  },
+  "archers_guild_4": {
+    "id": "archers_guild_4",
+    "guild": "archers",
+    "guild_level_required": 3,
+    "name": "Sharpshooter",
+    "type": "kill",
+    "target": "any",
+    "amount": 2000,
+    "description": "Defeat 2,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 8000,
+      "xp": 20000,
+      "xp_skill": "ranged",
+      "items": {
+        "maple_log": 60,
+        "raw_lobster": 60,
+        "mithril_ore": 40
+      },
+      "reputation": 2500
+    }
+  },
+  "archers_guild_5": {
+    "id": "archers_guild_5",
+    "guild": "archers",
+    "guild_level_required": 4,
+    "name": "Eagle Eye",
+    "type": "kill",
+    "target": "any",
+    "amount": 4000,
+    "description": "Defeat 4,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 35000,
+      "xp_skill": "ranged",
+      "items": {
+        "yew_log": 50,
+        "raw_swordfish": 60,
+        "adamantite_ore": 30
+      },
+      "reputation": 5500
+    }
+  },
+  "archers_guild_6": {
+    "id": "archers_guild_6",
+    "guild": "archers",
+    "guild_level_required": 5,
+    "name": "Deadshot",
+    "type": "kill",
+    "target": "any",
+    "amount": 7000,
+    "description": "Defeat 7,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 55000,
+      "xp_skill": "ranged",
+      "items": {
+        "magic_log": 35,
+        "raw_monkfish": 60,
+        "platinum_ore": 25
+      },
+      "reputation": 10000
+    }
+  },
+  "archers_guild_7": {
+    "id": "archers_guild_7",
+    "guild": "archers",
+    "guild_level_required": 6,
+    "name": "Sniper",
+    "type": "kill",
+    "target": "any",
+    "amount": 12000,
+    "description": "Defeat 12,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 90000,
+      "xp_skill": "ranged",
+      "items": {
+        "redwood_log": 25,
+        "raw_shark": 50,
+        "sapphire": 10
+      },
+      "reputation": 17500
+    }
+  },
+  "archers_guild_8": {
+    "id": "archers_guild_8",
+    "guild": "archers",
+    "guild_level_required": 7,
+    "name": "Hawkeye",
+    "type": "kill",
+    "target": "any",
+    "amount": 18000,
+    "description": "Defeat 18,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 140000,
+      "xp_skill": "ranged",
+      "items": {
+        "runite_ore": 35,
+        "raw_manta_ray": 40,
+        "emerald": 5
+      },
+      "reputation": 32500
+    }
+  },
+  "archers_guild_9": {
+    "id": "archers_guild_9",
+    "guild": "archers",
+    "guild_level_required": 8,
+    "name": "Phantom",
+    "type": "kill",
+    "target": "any",
+    "amount": 25000,
+    "description": "Defeat 25,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 200000,
+      "xp_skill": "ranged",
+      "items": {
+        "runite_ore": 50,
+        "raw_sea_turtle": 20,
+        "ruby": 5
+      },
+      "reputation": 55000
+    }
+  },
+  "archers_guild_10": {
+    "id": "archers_guild_10",
+    "guild": "archers",
+    "guild_level_required": 9,
+    "name": "Master Archer",
+    "type": "kill",
+    "target": "any",
+    "amount": 35000,
+    "description": "Prove your mastery -- defeat 35,000 enemies using ranged combat.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 350000,
+      "xp_skill": "ranged",
+      "items": {
+        "magic_log": 60,
+        "diamond": 5,
+        "raw_sea_turtle": 30
+      },
+      "reputation": 100000
+    }
+  }
+}

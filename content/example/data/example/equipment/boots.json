@@ -1,0 +1,13 @@
+{
+  "bronze_boots": {
+    "name": "bronze_boots",
+    "display_name": "Bronze Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "A pair of bronze boots.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "requirements": {}
+  }
+}

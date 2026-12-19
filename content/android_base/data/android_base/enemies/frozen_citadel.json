@@ -1,0 +1,214 @@
+{
+  "frost_giant": {
+    "name": "frost_giant",
+    "display_name": "Frost Giant",
+    "hp": 300,
+    "combat_stats": {
+      "attack_level": 35,
+      "strength_level": 38,
+      "defense_level": 25,
+      "attack_bonus": 100,
+      "strength_bonus": 115
+    },
+    "defensive_stats": {
+      "attack_defense": 80,
+      "strength_defense": 75,
+      "ranged_defense": 60,
+      "magic_defense": 40
+    },
+    "xp_drops": {
+      "combat": 1800
+    },
+    "always_drops": [
+      {
+        "item": "blood_rune",
+        "quantity": 2
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 600,
+        "quantity_max": 1500
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.35,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.45,
+        "quantity_min": 3,
+        "quantity_max": 6
+      }
+    ]
+  },
+  "ice_golem": {
+    "name": "ice_golem",
+    "display_name": "Ice Golem",
+    "hp": 350,
+    "combat_stats": {
+      "attack_level": 32,
+      "strength_level": 35,
+      "defense_level": 42,
+      "attack_bonus": 95,
+      "strength_bonus": 100
+    },
+    "defensive_stats": {
+      "attack_defense": 120,
+      "strength_defense": 110,
+      "ranged_defense": 90,
+      "magic_defense": 60
+    },
+    "xp_drops": {
+      "combat": 2000
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 700,
+        "quantity_max": 1500
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.2,
+        "quantity_min": 1,
+        "quantity_max": 3
+      },
+      {
+        "item": "diamond",
+        "chance": 0.01,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "glacial_mage": {
+    "name": "glacial_mage",
+    "display_name": "Glacial Mage",
+    "hp": 260,
+    "combat_stats": {
+      "attack_level": 40,
+      "strength_level": 30,
+      "defense_level": 22,
+      "attack_bonus": 110,
+      "strength_bonus": 70
+    },
+    "defensive_stats": {
+      "attack_defense": 65,
+      "strength_defense": 55,
+      "ranged_defense": 50,
+      "magic_defense": 90
+    },
+    "xp_drops": {
+      "combat": 1900
+    },
+    "always_drops": [
+      {
+        "item": "blood_rune",
+        "quantity": 3
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 500,
+        "quantity_max": 1200
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.5,
+        "quantity_min": 5,
+        "quantity_max": 12
+      },
+      {
+        "item": "death_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "diamond",
+        "chance": 0.015,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "ring_of_dragons_might",
+        "chance": 0.004,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ]
+  },
+  "frost_wyvern": {
+    "name": "frost_wyvern",
+    "display_name": "Frost Wyvern",
+    "hp": 280,
+    "combat_stats": {
+      "attack_level": 40,
+      "strength_level": 36,
+      "defense_level": 42,
+      "attack_bonus": 110,
+      "strength_bonus": 90
+    },
+    "defensive_stats": {
+      "attack_defense": 90,
+      "strength_defense": 85,
+      "ranged_defense": 65,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 1900
+    },
+    "always_drops": [
+      {
+        "item": "big_bones",
+        "quantity": 1
+      }
+    ],
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 400,
+        "quantity_max": 1000
+      },
+      {
+        "item": "runite_ore",
+        "chance": 0.3,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "blood_rune",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "diamond",
+        "chance": 0.02,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "wyvern_hide",
+        "chance": 0.5,
+        "quantity_min": 1,
+        "quantity_max": 2
+      }
+    ]
+  }
+}

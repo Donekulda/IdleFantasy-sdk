@@ -15,11 +15,11 @@ fn var(value: &Value) -> Value {
     reason = "test helper: callers build the JSON inline"
 )]
 fn load(entries: Value) -> Content {
-    with_mod(&Mem::default().with("variables.json", json!({ "float": entries }))).unwrap()
+    with_mod(&Mem::new().put("variables", json!({ "float": entries }))).unwrap()
 }
 
 fn blocks(file: Value) -> Result<Content, if_content::ContentError> {
-    with_mod(&Mem::default().with("variables.json", file))
+    with_mod(&Mem::new().put("variables", file))
 }
 
 fn errors(c: &Content, key: &str) -> Vec<String> {
@@ -33,7 +33,7 @@ fn errors(c: &Content, key: &str) -> Vec<String> {
 
 #[test]
 fn shipped_variables_hold_the_chance_defaults() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     assert_eq!(c.variable("chance_scale"), Some(10_000.0));
     assert_eq!(c.variable("entropy"), Some(0.0));
     assert_eq!(c.variable("chaos_intervention_max"), Some(0.5));
@@ -43,7 +43,7 @@ fn shipped_variables_hold_the_chance_defaults() {
 
 #[test]
 fn shipped_chaos_curve_is_quadratic_in_a_variable() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     let curve = &c.curves.get("chaos_intervention").unwrap().curve;
     let CurveForm::Quadratic { coefficient } = curve;
     assert_eq!(
@@ -101,8 +101,8 @@ fn a_variable_needs_a_doc() {
 
 #[test]
 fn a_curve_needs_a_doc_and_a_known_variable() {
-    let layer = Mem::default().with(
-        "curves.json",
+    let layer = Mem::new().put(
+        "curves",
         json!({ "c": { "doc": "", "curve": { "quadratic": { "coefficient": { "var": "missing" } } } } }),
     );
     let c = with_mod(&layer).unwrap();
@@ -131,7 +131,7 @@ fn a_clock_variable_out_of_range_is_an_error() {
 
 #[test]
 fn each_block_gives_its_type() {
-    let c = Content::embedded().unwrap();
+    let c = common::android_base();
     assert_eq!(c.variable("pouch_slots"), Some(1.0));
     assert_eq!(c.flag("anticheat_enabled"), Some(true));
     assert_eq!(c.text("clock_daily_quests"), Some("real"));

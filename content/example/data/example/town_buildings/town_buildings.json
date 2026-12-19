@@ -1,0 +1,60 @@
+{
+  "chronos_spire": {
+    "key": "chronos_spire",
+    "tiers": [
+      {
+        "construction_level_required": 82,
+        "coin_cost": 3000000,
+        "materials": {
+          "magic_plank": 800,
+          "stone_block": 1000,
+          "mithril_nail": 3000
+        },
+        "bonuses": {
+          "player_session_speed_reduction": 0.02
+        }
+      },
+      {
+        "construction_level_required": 92,
+        "coin_cost": 7500000,
+        "materials": {
+          "magic_plank": 1800,
+          "stone_block": 2000,
+          "mithril_nail": 6000
+        },
+        "bonuses": {
+          "player_session_speed_reduction": 0.04
+        }
+      },
+      {
+        "construction_level_required": 99,
+        "coin_cost": 15000000,
+        "materials": {
+          "magic_plank": 4000,
+          "stone_block": 4000,
+          "mithril_nail": 12000
+        },
+        "bonuses": {
+          "player_session_speed_reduction": 0.06
+        }
+      }
+    ]
+  },
+  "dock": {
+    "key": "dock",
+    "tiers": [
+      {
+        "construction_level_required": 90,
+        "coin_cost": 5000000,
+        "materials": {
+          "magic_plank": 2000,
+          "yew_plank": 2000,
+          "mithril_nail": 8000
+        },
+        "bonuses": {
+          "dock_built": 1.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "knight": {
+    "name": "knight",
+    "display_name": "Knight",
+    "hp": 70,
+    "combat_stats": {
+      "attack_level": 15,
+      "strength_level": 14,
+      "defense_level": 15,
+      "attack_bonus": 28,
+      "strength_bonus": 26
+    },
+    "defensive_stats": {
+      "attack_defense": 35,
+      "strength_defense": 35,
+      "ranged_defense": 30,
+      "magic_defense": 20
+    },
+    "xp_drops": {
+      "combat": 360
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 80,
+        "quantity_max": 150
+      },
+      {
+        "item": "mithril_sword",
+        "chance": 0.12,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "steel_platebody",
+        "chance": 0.08,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "mithril_ore",
+        "chance": 0.25,
+        "quantity_min": 2,
+        "quantity_max": 5
+      },
+      {
+        "item": "mithril_med_helmet",
+        "chance": 0.04,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "giant_bones",
+        "quantity": 1
+      }
+    ]
+  },
+  "demon": {
+    "name": "demon",
+    "display_name": "Lesser Demon",
+    "hp": 110,
+    "combat_stats": {
+      "attack_level": 22,
+      "strength_level": 24,
+      "defense_level": 18,
+      "attack_bonus": 42,
+      "strength_bonus": 48
+    },
+    "defensive_stats": {
+      "attack_defense": 40,
+      "strength_defense": 40,
+      "ranged_defense": 35,
+      "magic_defense": 45
+    },
+    "xp_drops": {
+      "combat": 540
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.85,
+        "quantity_min": 150,
+        "quantity_max": 300
+      },
+      {
+        "item": "adamantite_sword",
+        "chance": 0.1,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "demon_horn",
+        "chance": 0.3,
+        "quantity_min": 1,
+        "quantity_max": 1
+      },
+      {
+        "item": "adamantite_ore",
+        "chance": 0.4,
+        "quantity_min": 3,
+        "quantity_max": 8
+      },
+      {
+        "item": "fire_rune",
+        "chance": 0.6,
+        "quantity_min": 10,
+        "quantity_max": 25
+      },
+      {
+        "item": "adamantite_square_shield",
+        "chance": 0.03,
+        "quantity_min": 1,
+        "quantity_max": 1
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ]
+  }
+}
