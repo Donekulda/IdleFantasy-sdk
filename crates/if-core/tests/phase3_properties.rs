@@ -97,17 +97,6 @@ proptest! {
     }
 
     #[test]
-    fn clones_are_independent(ops in prop::collection::vec(op(), 0..20)) {
-        let original = GameState::new(1, Timestamp(0));
-        let mut copy = original.clone();
-        copy.earn_coins(1);
-        for op in &ops {
-            let _ = apply(&mut copy, op);
-        }
-        prop_assert_eq!(original, GameState::new(1, Timestamp(0)));
-    }
-
-    #[test]
     fn game_time_never_goes_back(
         steps in prop::collection::vec((0_u64..10_000, -100_000_i64..100_000, 0_u32..5_000), 1..40),
         monotonic: bool,

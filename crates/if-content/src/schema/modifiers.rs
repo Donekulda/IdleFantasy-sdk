@@ -194,3 +194,42 @@ impl From<GearModifier> for RawGearModifier {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Each kind's place in [`ModifierKind::ALL`]. The match is exhaustive: a new kind does not compile until it is
+    /// given the next number here and appended to `ALL` in the same place.
+    fn position(kind: ModifierKind) -> usize {
+        match kind {
+            ModifierKind::Xp => 0,
+            ModifierKind::Yield => 1,
+            ModifierKind::Coins => 2,
+            ModifierKind::ToolEfficiency => 3,
+            ModifierKind::SessionDuration => 4,
+            ModifierKind::BonusRoll => 5,
+            ModifierKind::DeathKeep => 6,
+            ModifierKind::InputSave => 7,
+            ModifierKind::BuyPrice => 8,
+            ModifierKind::SellPrice => 9,
+            ModifierKind::BlessingCost => 10,
+            ModifierKind::BlessingDuration => 11,
+            ModifierKind::WorkerXp => 12,
+            ModifierKind::DamageDealt => 13,
+            ModifierKind::DamageTaken => 14,
+            ModifierKind::CombatStat => 15,
+            ModifierKind::Luck => 16,
+            ModifierKind::AntiLuck => 17,
+            ModifierKind::Entropy => 18,
+            ModifierKind::ChaosIntervention => 19,
+        }
+    }
+
+    #[test]
+    fn all_lists_every_kind_once() {
+        let positions: Vec<usize> = ModifierKind::ALL.iter().map(|k| position(*k)).collect();
+        let expected: Vec<usize> = (0..ModifierKind::ALL.len()).collect();
+        assert_eq!(positions, expected);
+    }
+}
