@@ -14,6 +14,9 @@ Instructions for AI coding agents (and humans) working in the Idle Fantasy SDK.
 - The SDK owns game rules and state. It contains no rendering, audio, input, notifications, file or database
   access, networking or wall-clock reads; those belong to clients and reach the SDK through injected ports.
 - Keep every `.md` under `docs/` listed in the `index.toml` of its folder.
+- Behaviour-preserving cleanup follows [`docs/process/simplification.md`](docs/process/simplification.md):
+  `simplify/<topic>` branches, design docs checked before deleting code that does nothing, uncertain items listed
+  for the reviewer.
 
 ## Core principle: stability and performance
 
