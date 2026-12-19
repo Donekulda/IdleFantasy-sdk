@@ -2,7 +2,7 @@
 
 Rules, formulas and data tables of the domain as implemented by the SDK, with links to the proposals they came from.
 
-> Status: Phase 1 (pure rules) implemented in `if-core::skills` and `if-core::modifiers::tool`.
+> Status: pure rules (roadmap phase 2) implemented in `if-core::skills` and `if-core::modifiers::tool`.
 
 ## XP curve and levels
 

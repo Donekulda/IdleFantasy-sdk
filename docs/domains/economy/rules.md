@@ -2,7 +2,7 @@
 
 Rules, formulas and data tables of the domain as implemented by the SDK, with links to the proposals they came from.
 
-> Status: Phase 1 implemented for the Mercantile ladder and the sigil quantity helper in `if-core::economy`. Shops, prices and drops are later phases.
+> Status: implemented (roadmap phase 2) for the Mercantile ladder and the sigil quantity helper in `if-core::economy`. Shops, prices and drops are later phases.
 
 ## Mercantile trading
 
@@ -20,5 +20,5 @@ Proposal: [sigil-scaled-qty](../../proposals/economy/sigil-scaled-qty.md). Code:
   `max(whole + extra, qty)`. The roll `u` in `[0, 1)` is an argument; the engine will draw it from the seeded `Rng` for every item whose
   multiplier is not 1, in item-id order, also for whole multiples.
 - `qty` is `u32` and the final addition saturates; an infinite multiplier gives `u32::MAX`, NaN gives `qty`.
-- Not covered yet: the statistical 15% case (needs the Phase 3 `Rng`), the stones themselves and their multipliers (see the
+- Not covered yet: the stones themselves and their multipliers (see the
   [sockets and sigils proposal](../../proposals/core/sockets-and-sigils.md)).

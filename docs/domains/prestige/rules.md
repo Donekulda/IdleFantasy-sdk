@@ -2,8 +2,8 @@
 
 Rules, formulas and data tables of the domain as implemented by the SDK, with links to the proposals they came from.
 
-> Status: Phase 1 implemented in `if-core::skills::prestige` and `skills::prestige_boosts`. The prestige source in the modifier
-> stack (`Mul(1 + pct/100)`) arrives with Phase 3.
+> Status: implemented (roadmap phase 2) in `if-core::skills::prestige` and `skills::prestige_boosts`. The prestige source in
+> the modifier stack (`Mul(1 + pct/100)`) is not wired yet (roadmap phase 6).
 
 ## Points
 
@@ -14,7 +14,7 @@ Proposal: [prestige-points](../../proposals/prestige/prestige-points.md). Code: 
 - `award_points(earned, xp, cap)`: `earned + points_for_xp(xp)`, limited to `cap` when `cap > 0` (a cap of 0 means no purchasable
   nodes and no limit, as in Android).
 - `LEGACY_POINTS_PER_LEVEL` = 3 is the constant for Android's one-time v1.14.0 migration; the migration itself belongs to the
-  save importer (Phase 5).
+  save importer (roadmap phase 7).
 
 ## Boosts
 
