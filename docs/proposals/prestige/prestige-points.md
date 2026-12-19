@@ -145,7 +145,7 @@ pub fn award_points(earned: u32, xp: Xp, cap: u32) -> u32;   // name and argumen
 
 - `2026-12-06` — open: proposal written against Android `acb5e30`.
 - `2026-12-06` — adapted: authors answered the open questions. (1) The prestige threshold level derives from the single
-  `MAX_LEVEL`. (3) Unsigned core types, saturating FFI. (6) The v1.14.0 legacy points migration is deferred to roadmap phase 7
+  `MAX_LEVEL`. (3) Unsigned core types, saturating FFI. (6) The v1.14.0 legacy points migration is deferred to Phase 5
   (`import_android_export`); Phase 1 keeps only `LEGACY_POINTS_PER_LEVEL`; skills without a prestige tree keep unlimited
   prestige (`PrestigeBoosts.kt:149`, decided in `prestige-boosts.md`). (7) `BASE_POINTS` (3) and
   `LEGACY_POINTS_PER_LEVEL` (3) are Rust constants in `if-core`, not content. Still open: whether the cap clamp is
@@ -157,3 +157,6 @@ pub fn award_points(earned: u32, xp: Xp, cap: u32) -> u32;   // name and argumen
 - `2026-12-06` — code exists (commit `5a479b6`): `if-core/src/skills/prestige.rs` has `BASE_POINTS`,
   `LEGACY_POINTS_PER_LEVEL`, `points_for_xp` and `award_points`. The decision stays `adapted` (not `implemented`: no
   `docs/domains/prestige/rules.md` yet); the proposal's function name and argument order were aligned to the code.
+- `2026-12-19` — renumbered (decision value unchanged): the legacy points migration belongs to the save importer, which
+  is roadmap phase 7 (`docs/sdk/roadmap.md` in the parent repo); the "Phase 5" of the entries above used the earlier SDK
+  numbering. The body now says roadmap phase 7.

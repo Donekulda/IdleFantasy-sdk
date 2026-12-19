@@ -491,3 +491,5 @@ pub fn gear_modifiers<'c>(equipped: impl IntoIterator<Item = (&'c ItemId, &'c Eq
   (`Add` -1000..=1000, `Mul` 0.001..=100). `ModifierKind::value_range(op)` moves to `ModifierOp::value_range()`; the per-kind
   `KindSpec::value_range` sketched above is not built. Decided in the SDK simplification grilling; the move lands with the
   `simplify/shared-helpers` cleanup (the one public API removal that cleanup allows).
+- `2026-12-19` — renumbered (decision value unchanged): the combat simulators that read `DamageDealt`, `DamageTaken` and
+  `CombatStat` are roadmap phase 4; the body's "Phase 2" used the earlier SDK numbering and now says roadmap phase 4.
