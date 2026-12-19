@@ -1,4 +1,4 @@
-//! The Phase 3 gate: invariants of the state, the clock and the random streams, and requirement checks against the
+//! Invariants of the state, the clock and the random streams, and requirement checks against the
 //! shipped content.
 
 mod common;

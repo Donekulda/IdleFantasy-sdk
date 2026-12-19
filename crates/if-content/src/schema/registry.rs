@@ -3,14 +3,12 @@
 
 /// Every skill key (Android `Skills.ALL`), in display order.
 pub const SKILLS: &[&str] = &[
-    // Gathering
     "mining",
     "fishing",
     "woodcutting",
     "farming",
     "agility",
     "thieving",
-    // Crafting
     "smithing",
     "cooking",
     "fletching",
@@ -19,7 +17,6 @@ pub const SKILLS: &[&str] = &[
     "runecrafting",
     "herblore",
     "construction",
-    // Combat
     "attack",
     "strength",
     "defense",
@@ -27,7 +24,6 @@ pub const SKILLS: &[&str] = &[
     "magic",
     "hitpoints",
     "prayer",
-    // Support
     "mercantile",
     "slayer",
 ];
@@ -41,13 +37,11 @@ pub const COMBAT_XP: &str = "combat";
 /// Items that appear in drop tables, recipes or shops but belong to no data table, so only a name
 /// string defines them on Android. Update when a file references an item that is not listed anywhere.
 pub const UNLISTED_ITEMS: &[&str] = &[
-    // Currencies and tokens.
     "coins",
     "rune_essence",
     "carnival_ticket",
     "race_change_token",
     "ancient_treasure",
-    // Skill drop tables and quest rewards.
     "abyss_wisp",
     "ancient_branch",
     "ancient_turtle",

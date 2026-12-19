@@ -1,4 +1,4 @@
-//! Phase 1 exit criterion: every case of the Android `XpTableTest`, `PrestigePointsTest`, `HeirloomStatsTest` and
+//! Every case of the Android `XpTableTest`, `PrestigePointsTest`, `HeirloomStatsTest` and
 //! `BonusAttributionTest`
 //! (`inspiration/android` @ `acb5e303`), one Rust test per Kotlin test, same numbers. Real content stands in for the
 //! Kotlin fixtures (`heirloom_blade`: 9/12 to 128/143; `heirloom_pickaxe`: 1.25 to 5.25).

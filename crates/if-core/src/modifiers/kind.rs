@@ -15,8 +15,7 @@ pub enum ValueUnit {
 ///
 /// Bounds follow Android where it has one (death keep at most 0.60, input save at most 0.5, blessing cost and buy
 /// price at least 0.5, speed kinds at least 0.1 so a duration can never be infinite). The floors of 0 on the other
-/// kinds are ours: they only matter when penalties push a result below zero. `BonusRoll` and `BlessingDuration`
-/// are provisional until the prestige and blessing sources are wired.
+/// kinds are ours: they only matter when penalties push a result below zero.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct KindSpec {
     /// The starting value of a resolve (1.0 for multipliers).
