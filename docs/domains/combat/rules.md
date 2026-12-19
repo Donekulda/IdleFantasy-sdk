@@ -2,7 +2,8 @@
 
 Rules, formulas and data tables of the domain as implemented by the SDK, with links to the proposals they came from.
 
-> Status: Phase 1 implemented for heirlooms and the Infinite Tower in `if-core`. Fighting itself (damage, hit chance) is Phase 3.
+> Status: implemented (roadmap phase 2) for heirlooms and the Infinite Tower in `if-core`. Fighting itself (damage, hit chance)
+> comes with the simulators (roadmap phase 4).
 
 ## Heirloom items
 

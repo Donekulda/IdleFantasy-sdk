@@ -130,6 +130,14 @@ fn a_clock_variable_out_of_range_is_an_error() {
 }
 
 #[test]
+fn pouch_slots_accepts_up_to_128() {
+    for (n, ok) in [(0, false), (1, true), (128, true), (129, false)] {
+        let c = blocks(json!({ "int": { "pouch_slots": var(&json!(n)) } })).unwrap();
+        assert_eq!(errors(&c, "pouch_slots").is_empty(), ok, "{n}");
+    }
+}
+
+#[test]
 fn each_block_gives_its_type() {
     let c = common::android_base();
     assert_eq!(c.variable("pouch_slots"), Some(1.0));

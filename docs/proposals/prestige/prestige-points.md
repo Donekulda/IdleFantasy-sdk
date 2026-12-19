@@ -73,7 +73,7 @@ object PrestigePoints {
 ```rust
 // if-core/src/skills/prestige.rs
 pub const BASE_POINTS: u32 = 3;
-/// Kept only as the constant used by the v1.14.0 legacy migration; the migration itself is deferred to Phase 5
+/// Kept only as the constant used by the v1.14.0 legacy migration; the migration itself is deferred to roadmap phase 7
 /// (`import_android_export`, `docs/design/persistence.md`). Phase 1 ships no migration function.
 pub const LEGACY_POINTS_PER_LEVEL: u32 = 3;
 
@@ -107,7 +107,7 @@ pub fn award_points(earned: u32, xp: Xp, cap: u32) -> u32;   // name and argumen
   2. **Threshold level derived from `MAX_LEVEL`** instead of Android's `XpTable.xpForLevel(99)` literal at `:16`
      (decision 1): same value today, one place to change the cap.
   3. **Legacy points migration not ported in Phase 1** (decision 6). Android runs `lvl * LEGACY_POINTS_PER_LEVEL` once
-     per old prestige level (`PlayerRepository.kt:1729`); the SDK keeps only the constant until Phase 5 decides the
+     per old prestige level (`PlayerRepository.kt:1729`); the SDK keeps only the constant until roadmap phase 7 decides the
      `import_android_export` handling. No player-visible effect while Android still owns the migration.
 - **Alternatives:**
   - Put `base_points` in a content table `prestige_rules.json` (also `flow` constants, see `prestige-boosts.md`): lets
@@ -137,7 +137,7 @@ pub fn award_points(earned: u32, xp: Xp, cap: u32) -> u32;   // name and argumen
 ## Open questions
 
 - **Documents outside `proposals/` that should change:** `docs/design/persistence.md` (record that the v1.14.0 legacy
-  points migration is deferred to Phase 5 and handled by `import_android_export`, using `LEGACY_POINTS_PER_LEVEL`);
+  points migration is deferred to roadmap phase 7 and handled by `import_android_export`, using `LEGACY_POINTS_PER_LEVEL`);
   `docs/design/crate-layout.md` (small rule tables are `if-core` constants); `docs/domains/prestige/rules.md` (3 points at
   the level cap, nothing for banked XP) once implemented.
 
@@ -145,7 +145,7 @@ pub fn award_points(earned: u32, xp: Xp, cap: u32) -> u32;   // name and argumen
 
 - `2026-12-06` — open: proposal written against Android `acb5e30`.
 - `2026-12-06` — adapted: authors answered the open questions. (1) The prestige threshold level derives from the single
-  `MAX_LEVEL`. (3) Unsigned core types, saturating FFI. (6) The v1.14.0 legacy points migration is deferred to Phase 5
+  `MAX_LEVEL`. (3) Unsigned core types, saturating FFI. (6) The v1.14.0 legacy points migration is deferred to roadmap phase 7
   (`import_android_export`); Phase 1 keeps only `LEGACY_POINTS_PER_LEVEL`; skills without a prestige tree keep unlimited
   prestige (`PrestigeBoosts.kt:149`, decided in `prestige-boosts.md`). (7) `BASE_POINTS` (3) and
   `LEGACY_POINTS_PER_LEVEL` (3) are Rust constants in `if-core`, not content. Still open: whether the cap clamp is
