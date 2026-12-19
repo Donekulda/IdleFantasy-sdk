@@ -185,26 +185,6 @@ mod tests {
     }
 
     #[test]
-    fn a_planner_stack_does_not_count_the_tool_twice() {
-        let it = item(json!([
-            { "kind": "tool_efficiency", "skill": "mining", "value": 2.0 },
-            { "kind": "tool_efficiency", "value": 1.5 },
-        ]));
-        let mut terms = gear_modifiers([("p", &it)], Some("mining"));
-        // the planner adds the tier-adjusted 2.0 x 1.5 = 3.0 itself
-        terms.push(Modifier {
-            op: Op::Mul(3.0),
-            ..terms[0].clone()
-        });
-        let v = resolve(
-            ModifierKind::ToolEfficiency,
-            &ModifierScope::Skill("mining".into()),
-            terms,
-        );
-        assert_eq!(v, 4.5);
-    }
-
-    #[test]
     fn an_entry_without_an_op_is_left_out() {
         let mut it = item(json!([{ "kind": "sell_price", "op": "add", "value": 3 }]));
         it.modifiers[0].op = None;

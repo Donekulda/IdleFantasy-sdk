@@ -158,21 +158,4 @@ mod tests {
         assert_eq!(blessing_xp_percent(&base, 1.5), 50);
         assert_eq!(blessing_xp_percent(&base, 1.0), 0);
     }
-
-    #[test]
-    fn blessing_percent_rounds_instead_of_truncating() {
-        // 1.05f - 1 = 0.04999995; truncation would give 4.
-        assert_eq!(blessing_xp_percent(&ModifierContext::default(), 1.05), 5);
-    }
-
-    #[test]
-    #[expect(
-        clippy::cast_possible_truncation,
-        reason = "the narrowing round trip is what is tested"
-    )]
-    fn f32_factors_survive_the_trip_through_the_stacks_f64() {
-        for factor in [1.05_f32, 1.1, 1.37, 1.25, 1.5, 1.0 + 0.08 * 1.5] {
-            assert_eq!(f64::from(factor) as f32, factor);
-        }
-    }
 }

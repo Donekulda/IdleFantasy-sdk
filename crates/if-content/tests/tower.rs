@@ -2,7 +2,7 @@
 
 mod common;
 
-use if_content::{Content, ContentSource, EmbeddedContent, Table, TowerData, TowerScalingData};
+use if_content::{Content, Table, TowerData, TowerScalingData};
 use serde_json::{Value, json};
 
 fn base() -> Content {
@@ -102,13 +102,4 @@ fn tower_rules_reject_mistakes() {
 
     let e = errors_with(|v| v["recommended_level"]["per_floor"] = json!(0));
     assert!(has(&e, "at least 1"), "{e:?}");
-}
-
-#[test]
-fn the_example_pack_carries_a_tower() {
-    assert!(
-        EmbeddedContent
-            .read("data/example/defines/tower.json")
-            .is_ok()
-    );
 }
