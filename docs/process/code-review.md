@@ -29,3 +29,8 @@ that blocks a merge.
 
 The GitHub App must be installed on the repository (free for public repositories). Nothing in the repository
 installs it.
+
+## Simplification pull requests
+
+`simplify/` branches follow [`simplification.md`](simplification.md). Their descriptions carry a
+"Needs reviewer decision" list; review those items first.
