@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
+use serde_json::value::RawValue;
 
 use crate::KeyMap;
 use crate::error::{ContentError, ValidationReport};
@@ -17,7 +18,7 @@ use crate::layer::{Layer, OpenLayer};
 use crate::pack::{PackInfo, PackKind};
 use crate::schema::*;
 use crate::source::ContentSource;
-use crate::table::{DATA_DIR, DEFINES_DIR, Table};
+use crate::table::{DATA_DIR, DEFINES_DIR, Storage, Table};
 
 /// The whole static game data set, typed. Immutable after loading.
 ///
@@ -420,13 +421,20 @@ trait ContentKey: Clone + Ord + AsRef<str> + From<String> {}
 
 impl<K> ContentKey for K where K: Clone + Ord + AsRef<str> + From<String> {}
 
-/// An entry of an ordered table: its `order` (kept from the earlier pack when left out) and the entry.
+/// Only the `order` of an ordered entry, read before the entry itself.
 #[derive(Deserialize)]
-struct Ordered<T> {
+struct OrderOnly {
     #[serde(default)]
     order: Option<i64>,
-    #[serde(flatten)]
-    value: T,
+}
+
+/// One merged entry before deserialization: its JSON text and the file that set it.
+struct RawEntry {
+    json: Box<RawValue>,
+    pack: usize,
+    ns: Arc<str>,
+    path: Arc<str>,
+    order: Option<i64>,
 }
 
 /// One file of `data/<ns>/defines/`: any of the sections, each optional.
@@ -491,17 +499,16 @@ impl Loader<'_> {
         };
     }
 
-    /// Every entry of `table`, pack by pack: `(pack, file, id, entry or None for a removal)`, with `replace`
-    /// called where a pack drops the earlier entries. Rejects an id defined twice within one pack.
-    fn each_entry<K: ContentKey, T: DeserializeOwned>(
-        &mut self,
-        table: Table,
-        mut replace: impl FnMut(),
-        mut apply: impl FnMut(&mut Self, usize, &str, K, Option<T>) -> Result<(), ContentError>,
-    ) -> Result<(), ContentError> {
+    /// The merged entries of `table` (ADR 0011): pack by pack, a later entry replaces the earlier one whole,
+    /// `null` removes it, and `replace_paths` drops the earlier entries first. Entries stay unparsed JSON until
+    /// the merge is done, so each surviving entry is deserialized once, in the namespace of the file that set
+    /// it. Rejects an id defined twice within one pack.
+    fn merged(&mut self, table: Table) -> Result<BTreeMap<String, RawEntry>, ContentError> {
+        let mut merged: BTreeMap<String, RawEntry> = BTreeMap::new();
+        let ordered = table.storage() == Storage::Ordered;
         for layer in 0..self.layers.len() {
             if self.layers[layer].replaces(table) {
-                replace();
+                merged.clear();
                 self.origins.remove(&table);
             }
             let files: Vec<(String, String)> = self.layers[layer]
@@ -511,21 +518,68 @@ impl Loader<'_> {
                 .collect();
             let mut seen = BTreeSet::new();
             for (ns, path) in files {
-                let entries: KeyMap<String, Option<T>> = self.parse(layer, &ns, &path)?;
+                let entries: KeyMap<String, Option<Box<RawValue>>> =
+                    self.parse(layer, &ns, &path)?;
+                // Shared by every entry of the file.
+                let (file_ns, file_path): (Arc<str>, Arc<str>) =
+                    (Arc::from(ns.as_str()), Arc::from(path.as_str()));
                 for (raw, value) in entries {
-                    let key: K = self.key(&raw, &ns);
-                    if !seen.insert(key.as_ref().to_owned()) {
+                    let key = qualify(&raw, &ns, &self.base_ns).into_owned();
+                    if !seen.insert(key.clone()) {
                         return Err(ContentError::DuplicateKey {
                             layer: self.layers[layer].info.id.clone(),
                             path,
-                            key: key.as_ref().to_owned(),
+                            key,
                         });
                     }
-                    apply(self, layer, &path, key, value)?;
+                    let Some(json) = value else {
+                        self.record(table, &key, None);
+                        merged.remove(&key);
+                        continue;
+                    };
+                    let mut order = None;
+                    if ordered {
+                        // An entry without `order` keeps the order of the entry it replaces.
+                        order = serde_json::from_str::<OrderOnly>(json.get())
+                            .map_err(|source| self.parse_error(layer, &path, source))?
+                            .order
+                            .or_else(|| merged.get(&key).and_then(|e| e.order));
+                    }
+                    let origin = Origin {
+                        pack: layer,
+                        path: Cow::Owned(path.clone()),
+                    };
+                    self.record(table, &key, Some(origin));
+                    let entry = RawEntry {
+                        json,
+                        pack: layer,
+                        ns: Arc::clone(&file_ns),
+                        path: Arc::clone(&file_path),
+                        order,
+                    };
+                    merged.insert(key, entry);
                 }
             }
         }
-        Ok(())
+        Ok(merged)
+    }
+
+    fn parse_error(&self, layer: usize, path: &str, source: serde_json::Error) -> ContentError {
+        ContentError::Parse {
+            layer: self.layers[layer].info.id.clone(),
+            path: path.to_owned(),
+            source,
+        }
+    }
+
+    /// Deserializes one merged entry in the namespace of the file it came from.
+    fn entry<T: DeserializeOwned>(&self, e: &RawEntry) -> Result<T, ContentError> {
+        let namespaces = Namespaces {
+            file: Arc::clone(&e.ns),
+            base: Arc::clone(&self.base_ns),
+        };
+        reading_in(&namespaces, || serde_json::from_str(e.json.get()))
+            .map_err(|source| self.parse_error(e.pack, &e.path, source))
     }
 
     /// A table of entries keyed by id.
@@ -533,24 +587,11 @@ impl Loader<'_> {
         &mut self,
         table: Table,
     ) -> Result<KeyMap<K, T>, ContentError> {
-        let map = std::cell::RefCell::new(KeyMap::new());
-        self.each_entry(
-            table,
-            || map.borrow_mut().clear(),
-            |l, pack, path, key: K, value: Option<T>| {
-                let origin = value.is_some().then(|| Origin {
-                    pack,
-                    path: Cow::Owned(path.to_owned()),
-                });
-                l.record(table, key.as_ref(), origin);
-                match value {
-                    Some(v) => map.borrow_mut().insert(key, v),
-                    None => map.borrow_mut().remove(&key),
-                };
-                Ok(())
-            },
-        )?;
-        Ok(map.into_inner())
+        let mut map = KeyMap::new();
+        for (key, e) in self.merged(table)? {
+            map.insert(K::from(key), self.entry(&e)?);
+        }
+        Ok(map)
     }
 
     /// Checks that an entry's own id field names its key.
@@ -580,27 +621,13 @@ impl Loader<'_> {
         table: Table,
         inner: impl Fn(&T) -> &str,
     ) -> Result<KeyMap<K, T>, ContentError> {
-        let map = std::cell::RefCell::new(KeyMap::new());
-        self.each_entry(
-            table,
-            || map.borrow_mut().clear(),
-            |l, pack, path, key: K, value: Option<T>| {
-                if let Some(v) = &value {
-                    l.check_inner(pack, path, key.as_ref(), inner(v))?;
-                }
-                let origin = value.is_some().then(|| Origin {
-                    pack,
-                    path: Cow::Owned(path.to_owned()),
-                });
-                l.record(table, key.as_ref(), origin);
-                match value {
-                    Some(v) => map.borrow_mut().insert(key, v),
-                    None => map.borrow_mut().remove(&key),
-                };
-                Ok(())
-            },
-        )?;
-        Ok(map.into_inner())
+        let mut map = KeyMap::new();
+        for (key, e) in self.merged(table)? {
+            let value: T = self.entry(&e)?;
+            self.check_inner(e.pack, &e.path, &key, inner(&value))?;
+            map.insert(K::from(key), value);
+        }
+        Ok(map)
     }
 
     /// A table kept as a list sorted by `order`, then id. An entry without `order` keeps the order of the
@@ -610,42 +637,13 @@ impl Loader<'_> {
         table: Table,
         inner: impl Fn(&T) -> &str,
     ) -> Result<Vec<T>, ContentError> {
-        let map: std::cell::RefCell<KeyMap<String, (i64, T)>> =
-            std::cell::RefCell::new(KeyMap::new());
-        self.each_entry(
-            table,
-            || map.borrow_mut().clear(),
-            |l, pack, path, key: String, value: Option<Ordered<T>>| {
-                if let Some(v) = &value {
-                    l.check_inner(pack, path, &key, inner(&v.value))?;
-                }
-                let origin = value.is_some().then(|| Origin {
-                    pack,
-                    path: Cow::Owned(path.to_owned()),
-                });
-                l.record(table, &key, origin);
-                let mut map = map.borrow_mut();
-                match value {
-                    Some(v) => {
-                        let order = v
-                            .order
-                            .or_else(|| map.get(&key).map(|(o, _)| *o))
-                            .unwrap_or(i64::MAX);
-                        map.insert(key, (order, v.value));
-                    }
-                    None => {
-                        map.remove(&key);
-                    }
-                }
-                Ok(())
-            },
-        )?;
-        let mut list: Vec<(i64, String, T)> = map
-            .into_inner()
-            .into_inner()
-            .into_iter()
-            .map(|(k, (o, v))| (o, k, v))
-            .collect();
+        let mut list: Vec<(i64, String, T)> = Vec::new();
+        for (key, e) in self.merged(table)? {
+            // `order` is an unknown field to the entry type and is ignored there.
+            let value: T = self.entry(&e)?;
+            self.check_inner(e.pack, &e.path, &key, inner(&value))?;
+            list.push((e.order.unwrap_or(i64::MAX), key, value));
+        }
         list.sort_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
         Ok(list.into_iter().map(|(_, _, v)| v).collect())
     }
