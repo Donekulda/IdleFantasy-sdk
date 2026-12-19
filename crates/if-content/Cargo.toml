@@ -18,7 +18,7 @@ fs = []
 
 [dependencies]
 serde = { workspace = true }
-serde_json = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
 thiserror = { workspace = true }
 toml = { version = "1", default-features = false, features = ["std", "serde", "parse"] }
 
