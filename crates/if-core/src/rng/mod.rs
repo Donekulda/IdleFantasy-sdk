@@ -25,11 +25,10 @@ pub trait Rng {
     /// When `n` is 0.
     fn below(&mut self, n: u64) -> u64 {
         assert!(n > 0, "there is no number below 0");
-        // The first value that would make the remainders uneven.
-        let rejected_from = n.wrapping_neg() % n;
+        let accept_from = n.wrapping_neg() % n;
         loop {
             let draw = self.next_u64();
-            if draw >= rejected_from {
+            if draw >= accept_from {
                 return draw % n;
             }
         }

@@ -1,7 +1,6 @@
-//! Whether a save can be trusted (ADR 0010). Every ingress reports here: load, import, later a server sync.
+//! Whether a save can be trusted (ADR 0010). Every ingress reports here.
 //!
-//! Built so far: the verdict and the clock signal, each check switched by a variable. The save signature verifier
-//! comes with persistence. A signal changes no verdict yet.
+//! Each check is switched by a variable.
 
 use if_content::Content;
 use serde::{Deserialize, Serialize};

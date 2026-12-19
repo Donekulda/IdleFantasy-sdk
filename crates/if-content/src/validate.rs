@@ -49,7 +49,7 @@ pub(crate) fn run(c: &Content) -> ValidationReport {
 pub(crate) fn item_universe(c: &Content) -> BTreeSet<ItemId> {
     let mut s: BTreeSet<ItemId> = UNLISTED_ITEMS.iter().map(|s| ItemId::from(*s)).collect();
     // Recipe keys are recipe ids; in these tables the key is also the item the recipe makes.
-    let made = |keys: Vec<&RecipeId>| -> Vec<ItemId> {
+    let as_items = |keys: Vec<&RecipeId>| -> Vec<ItemId> {
         keys.into_iter().map(|k| ItemId::from(k.as_str())).collect()
     };
     s.extend(c.item_categories.values().flatten().cloned());
@@ -65,10 +65,10 @@ pub(crate) fn item_universe(c: &Content) -> BTreeSet<ItemId> {
         s.insert(r.raw_item.clone());
         s.insert(r.cooked_item.clone());
     }
-    s.extend(made(c.smithing_recipes.keys().collect()));
-    s.extend(made(c.fletching_recipes.keys().collect()));
-    s.extend(made(c.crafting_recipes.keys().collect()));
-    s.extend(made(c.construction_recipes.keys().collect()));
+    s.extend(as_items(c.smithing_recipes.keys().collect()));
+    s.extend(as_items(c.fletching_recipes.keys().collect()));
+    s.extend(as_items(c.crafting_recipes.keys().collect()));
+    s.extend(as_items(c.construction_recipes.keys().collect()));
     for k in c.herblore_recipes.keys() {
         s.insert(ItemId::from(k.as_str()));
         s.insert(ItemId::from(crate::id::prefixed("enhanced_", k.as_str())));
@@ -991,7 +991,6 @@ impl Check<'_> {
     fn naming(&mut self) {
         let c = self.c;
         for (table, key) in c.entry_keys() {
-            // A removed entry keeps its origin; only entries that exist are checked.
             // A qualified id (`my_mod:iron_ore`) is checked part by part: namespace and key.
             let snake = key.split(':').all(is_snake_case) && key.matches(':').count() <= 1;
             if c.contains(table, key) && !snake {
@@ -1205,10 +1204,6 @@ impl Check<'_> {
     }
 }
 
-/// How many of the matched items can be worn together: distinct slots, except that weapons count once per
-/// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
-/// that can never be reached.
-/// Recipe kinds that make armour lines, and the combat style each must produce.
 /// Lower-case ASCII words and digits joined by single underscores.
 fn is_snake_case(key: &str) -> bool {
     key.split('_').all(|word| {
@@ -1219,6 +1214,7 @@ fn is_snake_case(key: &str) -> bool {
     })
 }
 
+/// Recipe kinds that make armour lines, and the combat style each must produce.
 fn armour_style(kind: &str) -> Option<CombatStyle> {
     match kind {
         "ranged_armour" => Some(CombatStyle::Ranged),
@@ -1235,6 +1231,9 @@ const ARMOUR_SLOTS: [EquipSlot; 4] = [
     EquipSlot::Boots,
 ];
 
+/// How many of the matched items can be worn together: distinct slots, except that weapons count once per
+/// combat style (a loadout has one weapon position per style). An upper bound, used only to reject thresholds
+/// that can never be reached.
 fn worn_together(items: &[&EquipmentData]) -> usize {
     let mut slots = BTreeSet::new();
     let mut styles = BTreeSet::new();

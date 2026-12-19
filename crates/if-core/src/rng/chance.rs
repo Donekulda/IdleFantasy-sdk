@@ -153,10 +153,8 @@ impl ChanceVars {
         Self {
             scale,
             entropy: fraction("entropy").map_or(d.entropy, |c| Entropy(c.units())),
-            chaos_max: fraction("chaos_intervention_max").unwrap_or_else(|| {
-                // The default share, on this scale.
-                Chance(scale.get() / 2)
-            }),
+            chaos_max: fraction("chaos_intervention_max")
+                .unwrap_or_else(|| Chance(scale.get() / 2)),
             chaos_max_extra: whole("chaos_intervention_max_extra").unwrap_or(d.chaos_max_extra),
         }
     }

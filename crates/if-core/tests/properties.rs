@@ -1,4 +1,4 @@
-//! Phase 2 property tests: XP and levels, prestige points and tower scaling.
+//! Property tests: XP and levels, prestige points and tower scaling.
 
 mod common;
 

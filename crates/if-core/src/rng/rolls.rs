@@ -141,7 +141,6 @@ impl<'a> Rolls<'a> {
     pub fn pick<'t, T>(&mut self, table: &'t WeightedTable<T>, cap: u32) -> Option<Picks<'t, T>> {
         let mut left: Vec<&WeightedEntry<T>> =
             table.entries.iter().filter(|e| e.weight > 0).collect();
-        // Blended weights as exact integers: `w * n * (S - e) + sum * e`.
         let n = left.len() as u128;
         let sum: u128 = left.iter().map(|e| u128::from(e.weight)).sum();
         let s = u128::from(self.scale.get());
@@ -164,7 +163,6 @@ impl<'a> Rolls<'a> {
             taken += 1;
             let next = self.draw(&mut left, weight)?;
             match next.exclusive.as_deref() {
-                // Dropped, not drawn again.
                 Some(group) if groups.contains(&group) => {}
                 group => {
                     groups.extend(group);

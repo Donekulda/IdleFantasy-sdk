@@ -7,21 +7,19 @@ use if_content::{CombatStat, EquipmentSetId, ItemId, ModifierKind, SkillId};
 use super::kind::kind_spec;
 
 /// Where a term comes from. The rank is the order of application and of the trace, never insertion order.
-/// Phase 1 fixes only what Android fixes (boost, blessing, prestige) plus gear; every other source gets a rank,
-/// with gaps left in the numbers, when it is wired.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum ModifierSource {
     Boost2x,
     PostPrestigeBoost,
     Blessing,
-    /// The Golden Goose pet's coin bonus. Rank 35 is provisional until the pets proposal.
+    /// The Golden Goose pet's coin bonus.
     Pet,
     Prestige,
     Gear,
-    /// A sphere's own modifiers. Rank provisional.
+    /// A sphere's own modifiers.
     Sphere,
-    /// An effect without a class of its own. Rank provisional.
+    /// An effect without a class of its own.
     Effect,
 }
 

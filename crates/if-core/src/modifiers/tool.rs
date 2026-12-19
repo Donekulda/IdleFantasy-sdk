@@ -76,7 +76,7 @@ fn adjusted(
         return Some(base);
     };
     let tool_level = match heirloom_skill {
-        // "acts as the tier its wielder can wield"
+        // An heirloom acts as the tier its wielder can wield.
         Some(hs) => levels.get(hs).copied().unwrap_or(1).min(GATE_LEVEL),
         None => eq.requirements.get(skill).copied().unwrap_or(1),
     };
