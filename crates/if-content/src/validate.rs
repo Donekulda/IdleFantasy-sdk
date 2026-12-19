@@ -997,6 +997,18 @@ impl Check<'_> {
             if c.contains(table, key) && !snake {
                 self.bad(table, key, "", "must be snake_case");
             }
+            // A pack's own entry under a reserved name (`my_mod:mining`) is legal but easy to mistake for the
+            // SDK's: say so, also when the name became reserved after the pack was written.
+            if let Some((_, local)) = key.split_once(':')
+                && crate::schema::is_reserved(local)
+                && c.contains(table, key)
+            {
+                let message = format!(
+                    "shadows the reserved ID `{local}`; a bare `{local}` means the SDK's, so name this entry differently \
+                     or write `{local}` to override the shared one"
+                );
+                self.warn(table, key, "", message);
+            }
         }
     }
 

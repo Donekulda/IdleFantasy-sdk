@@ -56,6 +56,13 @@ CK3 mods (`descriptor.mod`, `replace_path`, `00_` file ordering) and Minecraft d
     every key the SDK itself names (`mining`, `combat`) works whatever base is loaded.
   - A mod therefore qualifies references to base entries (`android_base:iron_ore`). Its own entries are
     `mymod:iron_ore` and coexist with the base's.
+  - **Reserved IDs** form a global range next to the per-pack ranges: the keys SDK code names (skills, combat
+    guilds, `combat`, the unlisted items, and the variables and flags the SDK reads) are one explicit list in
+    `if-content` (`is_reserved`). A bare reserved key stays bare in every pack, so `combat` in a mod is the SDK's
+    `combat` and `mining` written in a mod's own folder overrides the shared `mining`. Packs supply and override
+    the data behind reserved IDs but cannot add reserved IDs. When the SDK reserves a key later, bare uses of it
+    become the shared entry; an entry written in full (`mymod:mining`) stays the pack's own, and validation warns
+    that it shadows the reserved name.
 - **Merge stays whole-entry.** A later pack wins, `"id": null` removes an entry, and `replace_paths` empties a
   table of earlier packs' entries before the pack's own files merge. `Content::origin` records the pack and file of
   every entry.

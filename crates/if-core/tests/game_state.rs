@@ -92,16 +92,16 @@ fn items_stack_up_to_the_limit_and_never_below_zero() {
     assert_eq!(s.add_item(&c, &id("iron_ore"), 5), Ok(5));
     assert_eq!(s.add_item(&c, &id("iron_ore"), u32::MAX), Ok(MAX_STACK - 5));
     assert_eq!(s.inventory().count("iron_ore"), MAX_STACK);
-    s.remove_item(&id("iron_ore"), MAX_STACK - 2).unwrap();
+    s.remove_item(&c, &id("iron_ore"), MAX_STACK - 2).unwrap();
     assert_eq!(
-        s.remove_item(&id("iron_ore"), 3),
+        s.remove_item(&c, &id("iron_ore"), 3),
         Err(StateError::NotEnough {
             what: Resource::Item(id("iron_ore")),
             need: 3,
             have: 2
         })
     );
-    s.remove_item(&id("iron_ore"), 2).unwrap();
+    s.remove_item(&c, &id("iron_ore"), 2).unwrap();
     assert_eq!(s.inventory().iter().count(), 0, "an empty stack is gone");
     assert_eq!(
         s.add_item(&c, &id("moon_cheese"), 1),
@@ -210,7 +210,7 @@ fn removing_the_last_copy_unequips_it() {
     s.equip(&c, LoadoutSlot::WeaponAttack, &id("bronze_sword"))
         .unwrap();
     assert_eq!(
-        s.remove_item(&id("bronze_sword"), 1),
+        s.remove_item(&c, &id("bronze_sword"), 1),
         Ok(vec![LoadoutSlot::WeaponAttack])
     );
     assert!(s.equipment().item(LoadoutSlot::WeaponAttack).is_none());
@@ -264,4 +264,7 @@ fn a_base_item_is_one_stack_whether_its_namespace_is_written_or_not() {
             .iter()
             .any(|(_, item)| item.as_str() == "bronze_sword")
     );
+    s.remove_item(&c, &id("android_base:iron_sword"), 2)
+        .unwrap();
+    assert_eq!(s.inventory().count("iron_sword"), 0);
 }

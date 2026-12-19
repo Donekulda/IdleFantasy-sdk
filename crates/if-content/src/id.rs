@@ -47,12 +47,14 @@ pub(crate) fn reading_in<R>(ns: &Namespaces, f: impl FnOnce() -> R) -> R {
 }
 
 /// The canonical form of `key` written in a file of namespace `file`: a bare key gets `file:`, and the base
-/// namespace is dropped (`android_base:iron_ore` and a bare `iron_ore` in a base file are both `iron_ore`).
+/// namespace is dropped (`android_base:iron_ore` and a bare `iron_ore` in a base file are both `iron_ore`). A
+/// bare reserved key ([`is_reserved`](crate::is_reserved): skills, SDK variables, ...) stays bare in every
+/// namespace, so `combat` in a mod file is the SDK's `combat`; written out (`my_mod:combat`) it is the mod's own.
 pub fn qualify<'a>(key: &'a str, file: &str, base: &str) -> Cow<'a, str> {
     match key.split_once(':') {
         Some((ns, rest)) if ns == base => Cow::Borrowed(rest),
         Some(_) => Cow::Borrowed(key),
-        None if file == base => Cow::Borrowed(key),
+        None if file == base || crate::schema::is_reserved(key) => Cow::Borrowed(key),
         None => Cow::Owned(format!("{file}:{key}")),
     }
 }

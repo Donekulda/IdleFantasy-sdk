@@ -143,8 +143,16 @@ impl GameState {
             .add(&item, qty, &Limits::from_content(content))
     }
 
-    /// Removes `qty` of `item`. Running out also empties the slots that wear it, which are returned.
-    pub fn remove_item(&mut self, item: &ItemId, qty: u32) -> Result<Vec<LoadoutSlot>, StateError> {
+    /// Removes `qty` of `item`, written bare or with the base namespace. Running out also empties the slots
+    /// that wear it, which are returned.
+    pub fn remove_item(
+        &mut self,
+        content: &Content,
+        item: &ItemId,
+        qty: u32,
+    ) -> Result<Vec<LoadoutSlot>, StateError> {
+        let canonical = ItemId::new(content.canonical(item.as_str()));
+        let item = &canonical;
         self.inventory.remove(item, qty)?;
         Ok(if self.inventory.count(item.as_str()) == 0 {
             self.equipment.clear_item(item)

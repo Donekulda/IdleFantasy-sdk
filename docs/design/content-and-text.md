@@ -115,6 +115,11 @@ An ID is `namespace:key` ([ADR 0011](../architecture/decisions/0011-content-pack
   qualified key.
 - A mod's own entries are `mymod:key` and coexist with the base's. A mod refers to a base entry by its full id
   (`android_base:iron_ore`); a bare key in a mod file means the mod's own entry.
+- Reserved IDs are the exception: the keys SDK code names (`SKILLS`, `COMBAT_GUILDS`, `combat`,
+  `UNLISTED_ITEMS`, `SDK_VARIABLES`, `SDK_FLAGS`, `SDK_KEYS` in `schema/registry.rs`; `is_reserved(key)`) stay
+  bare in every namespace. `"skill": "combat"` in a mod means the SDK's `combat`, and an entry keyed `mining` in
+  a mod's own folder overrides the shared `mining`. A pack's own entry under a reserved name, written in full
+  (`my_mod:mining`), is allowed with a validation warning.
 - Each part of `ns:key` must be snake_case (validation).
 
 ## Merge rules

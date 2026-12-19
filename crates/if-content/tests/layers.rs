@@ -499,9 +499,8 @@ fn an_entry_in_a_mod_namespace_may_name_itself_bare_or_qualified() {
 
 #[test]
 fn entry_requirements_resolve_in_the_file_namespace() {
-    let mut quest = base_table("quests")["combat_kills_1"].clone();
-    // Skills are base entries too: a mod names them in full.
-    quest["skill"] = json!("android_base:combat");
+    // `skill: combat` stays bare: `combat` is a reserved ID, the same in every pack.
+    let quest = base_table("quests")["combat_kills_1"].clone();
     let mut first = quest.clone();
     first["id"] = json!("first");
     let mut second = quest;
@@ -544,6 +543,45 @@ fn infinite_runes_resolve_like_item_ids() {
     let report = c.validate();
     assert!(
         !report.errors.iter().any(|e| e.message.contains("rune")),
+        "{report}"
+    );
+}
+
+#[test]
+fn a_reserved_key_means_the_shared_entry_in_every_pack() {
+    let mut mining = base_table("skills")["mining"].clone();
+    mining["max_level"] = json!(120);
+    let m = Mem::new()
+        .with("data/my_mod/skills/mining.json", json!({ "mining": mining }))
+        .with(
+            "data/my_mod/defines/limits.json",
+            json!({ "variables": { "int": { "blessing_limit": { "value": 3, "doc": "More blessings." } } } }),
+        );
+    let c = with_mod(&m).unwrap();
+    assert!(!c.skills.contains_key("my_mod:mining"));
+    // The shared entry is replaced; its other bare references are still the mod's own (`my_mod:copper_ore`).
+    assert_eq!(c.skills["mining"].max_level, 120);
+    assert_eq!(c.variable("blessing_limit"), Some(3.0));
+    assert!(if_content::is_reserved("mining") && !if_content::is_reserved("iron_ore"));
+}
+
+#[test]
+fn a_mod_entry_under_a_reserved_name_is_its_own_with_a_warning() {
+    let mining = base_table("skills")["mining"].clone();
+    let mut own = mining;
+    own["name"] = json!("my_mod:mining");
+    let m = Mem::new().with(
+        "data/my_mod/skills/mining.json",
+        json!({ "my_mod:mining": own }),
+    );
+    let c = with_mod(&m).unwrap();
+    assert!(c.skills.contains_key("my_mod:mining"));
+    let report = c.validate();
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|w| w.key == "my_mod:mining" && w.message.contains("reserved ID `mining`")),
         "{report}"
     );
 }

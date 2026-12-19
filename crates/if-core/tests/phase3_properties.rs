@@ -46,7 +46,9 @@ fn op() -> impl Strategy<Value = Op> {
 fn apply(s: &mut GameState, op: &Op) -> Result<(), StateError> {
     match *op {
         Op::Add(i, n) => s.add_item(&CONTENT, &ItemId::from(ITEMS[i]), n).map(|_| ()),
-        Op::Remove(i, n) => s.remove_item(&ItemId::from(ITEMS[i]), n).map(|_| ()),
+        Op::Remove(i, n) => s
+            .remove_item(&CONTENT, &ItemId::from(ITEMS[i]), n)
+            .map(|_| ()),
         Op::Equip(slot, i) => s.equip(&CONTENT, slot, &ItemId::from(ITEMS[i])).map(|_| ()),
         Op::Unequip(slot) => {
             s.unequip(slot);
