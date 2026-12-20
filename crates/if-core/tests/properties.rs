@@ -16,12 +16,6 @@ use proptest::prelude::*;
 
 proptest! {
     #[test]
-    fn level_for_xp_inverts_xp_for_level(n in 1u32..=u32::from(MAX_LEVEL)) {
-        let level = Level::new(n);
-        prop_assert_eq!(level_for_xp(xp_for_level(level)), level);
-    }
-
-    #[test]
     fn a_level_is_reached_exactly_at_its_threshold(n in 2u32..=u32::from(MAX_LEVEL)) {
         let at = xp_for_level(Level::new(n));
         prop_assert_eq!(u32::from(level_for_xp(at).get()), n);

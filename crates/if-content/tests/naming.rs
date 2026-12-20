@@ -55,3 +55,19 @@ fn digits_and_single_underscores_are_allowed() {
     );
     assert!(errors.is_empty(), "{errors:?}");
 }
+
+#[test]
+fn a_key_removed_by_a_later_mod_is_not_checked() {
+    let adds = Mem::new().put(
+        "variables",
+        json!({ "int": { "BadName": { "value": 1, "doc": "d" } } }),
+    );
+    let removes = Mem::new().put("variables", json!({ "int": { "BadName": null } }));
+    let report = common::with_mods(&[&adds, &removes]).unwrap().validate();
+    let errors: Vec<_> = report
+        .errors
+        .iter()
+        .filter(|i| i.message.contains("snake_case"))
+        .collect();
+    assert!(errors.is_empty(), "{errors:?}");
+}

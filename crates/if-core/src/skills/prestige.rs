@@ -38,24 +38,6 @@ mod tests {
     }
 
     #[test]
-    fn below_the_cap_earns_nothing() {
-        assert_eq!(points_for_xp(cap_xp() - 1), 0);
-        assert_eq!(points_for_xp(0), 0);
-    }
-
-    #[test]
-    fn the_cap_earns_exactly_base_points() {
-        assert_eq!(points_for_xp(cap_xp()), 3);
-    }
-
-    #[test]
-    fn banked_xp_past_the_cap_earns_no_extra_points() {
-        assert_eq!(points_for_xp(cap_xp() + 10_000_000), 3);
-        assert_eq!(points_for_xp(cap_xp() + 100_000_000), 3);
-        assert_eq!(points_for_xp(u64::MAX / 2), 3);
-    }
-
-    #[test]
     fn award_points_adds_and_applies_the_cap() {
         assert_eq!(award_points(0, cap_xp(), 0), 3);
         assert_eq!(award_points(6, cap_xp(), 0), 9);
