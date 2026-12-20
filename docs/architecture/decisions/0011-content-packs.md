@@ -2,7 +2,8 @@
 
 > Status: accepted (2026-12-13). Supersedes the layer, `layer.json`, `locales/` path and UI-text clauses of
 > [ADR 0002](0002-content-model-layers-and-text.md) and extends [ADR 0006](0006-typed-ids.md) with namespaces.
-> Implementation is phased; see *Consequences*.
+> Implementation is phased; see *Consequences*. The "merge stays whole-entry" clause is superseded by
+> [ADR 0012](0012-content-patches-and-build-parameters.md) (proposed).
 
 ## Context
 
