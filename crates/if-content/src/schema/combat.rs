@@ -332,8 +332,6 @@ pub struct EquipmentData {
     pub infinite_runes: Option<String>,
     #[serde(default)]
     pub attack_speed: Option<f64>,
-    // Gathering/skilling tool efficiency (absent for combat gear). Legacy inputs: folded into `modifiers`
-    // at load and never written back.
     #[serde(default, skip_serializing)]
     pub mining_efficiency: Option<f32>,
     #[serde(default, skip_serializing)]

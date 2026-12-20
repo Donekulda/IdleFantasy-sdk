@@ -137,7 +137,6 @@ impl GameState {
         if !content.has_item(item.as_str()) {
             return Err(StateError::UnknownItem { item: item.clone() });
         }
-        // One stack per item, whether the caller wrote the base namespace out or not.
         let item = ItemId::new(content.canonical(item.as_str()));
         self.inventory
             .add(&item, qty, &Limits::from_content(content))
@@ -270,7 +269,6 @@ impl GameState {
             .pouch
             .replace(slot, (qty > 0).then(|| (item.clone(), qty)))
         {
-            // It came out of the inventory, so there is room for its stack.
             self.inventory.give_back(&old, n);
         }
         Ok(())
@@ -298,12 +296,11 @@ impl GameState {
     /// `(max((attack + strength) / 2, ranged, magic) * 0.65 + (defense + hitpoints) / 4)`, rounded down, as Android.
     pub fn combat_level(&self) -> u32 {
         let level = |name: &str| u32::from(self.skills.level(&SkillId::from(name)).get());
-        // Hundredths of a level, so no float rounding is involved.
-        let offence = (65 * (level("attack") + level("strength")) / 2)
+        let offence_x100 = (65 * (level("attack") + level("strength")) / 2)
             .max(65 * level("ranged"))
             .max(65 * level("magic"));
-        let defence = 25 * (level("defense") + level("hitpoints"));
-        ((offence + defence) / 100).max(1)
+        let defence_x100 = 25 * (level("defense") + level("hitpoints"));
+        ((offence_x100 + defence_x100) / 100).max(1)
     }
 
     /// The sum of every skill's level; a skill never trained counts 1.
@@ -315,7 +312,6 @@ impl GameState {
     }
 }
 
-/// Guilds, entries and badges arrive with their own units: until then nothing gated on them is met.
 impl RequirementState for GameState {
     fn skill_level(&self, skill: &SkillId) -> u32 {
         u32::from(self.skills.level(skill).get())

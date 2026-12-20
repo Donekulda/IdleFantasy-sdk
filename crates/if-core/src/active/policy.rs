@@ -87,7 +87,6 @@ impl<'c> Policy<'c> {
         };
         let mut seen = BTreeSet::new();
         for id in spheres {
-            // Depth first through `extends`; each sphere's rules count once.
             let mut todo = vec![id];
             while let Some(id) = todo.pop() {
                 if seen.insert(id)

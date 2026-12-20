@@ -1,6 +1,4 @@
 //! `SigilScaledQtyTest` (Android `inspiration/android` @ `acb5e303`), mapped to explicit rolls `u`.
-//! The statistical case ("single drop gains an extra at roughly the stone percentage", 100,000 draws)
-//! waits for the Phase 3 `Rng` port; the boundary cases here pin the exact comparison instead.
 
 use if_core::economy::sigil::sigil_scaled_qty;
 use proptest::prelude::*;

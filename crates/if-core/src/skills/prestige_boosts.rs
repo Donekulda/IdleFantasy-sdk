@@ -229,7 +229,7 @@ impl<'c> PrestigeBoosts<'c> {
             .keys()
             .map(|skill| {
                 let v = self.effect_total(p, skill.as_str(), PrestigeEffect::CapeScaling);
-                (skill.clone(), v as u32) // truncates, saturates, NaN is 0
+                (skill.clone(), v as u32)
             })
             .filter(|(_, v)| *v > 1)
             .collect()

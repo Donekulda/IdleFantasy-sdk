@@ -24,7 +24,7 @@ pub enum ModifierKind {
     BlessingCost,
     BlessingDuration,
     WorkerXp,
-    /// Combat kinds: accepted by content now, read by the simulators from Phase 2.
+    /// Combat kinds.
     DamageDealt,
     DamageTaken,
     /// Targets one stat through [`GearModifier::stat`].

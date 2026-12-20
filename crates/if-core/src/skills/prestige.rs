@@ -9,8 +9,7 @@ use super::xp::{Level, xp_for_level};
 /// Points awarded for prestiging a skill at the level cap.
 pub const BASE_POINTS: u32 = 3;
 
-/// Points granted per legacy prestige level in Android's one-time v1.14.0 migration. Only the constant
-/// lives here; the migration itself belongs to the save importer (roadmap phase 5).
+/// Points granted per legacy prestige level in Android's one-time v1.14.0 migration.
 pub const LEGACY_POINTS_PER_LEVEL: u32 = 3;
 
 /// Points awarded for prestiging a skill that holds `xp` total XP (0 below the level cap).

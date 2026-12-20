@@ -75,7 +75,7 @@ impl Default for Requirement {
     }
 }
 
-/// The player state a [`Requirement`] is evaluated against. Implemented by the engine (Phase 3) and by tests.
+/// The player state a [`Requirement`] is evaluated against. Implemented by the engine and by tests.
 pub trait RequirementState {
     fn skill_level(&self, skill: &SkillId) -> u32;
     fn total_level(&self) -> u32;
