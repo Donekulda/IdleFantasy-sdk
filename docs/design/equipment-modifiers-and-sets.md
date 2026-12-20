@@ -33,7 +33,7 @@ other kind states its `op`. The nine Android `*_efficiency` fields are folded in
 `traits` in ADR 0002, so Android JSON stays importable. Heirloom entries carry `base` (item level 1) and `max` (item level
 `MAX_LEVEL`) instead of `value`; resolve lerps all of them with one factor. Combat stat fields stay plain fields; combat
 kinds (`damage_dealt`, `damage_taken`, `combat_stat` with a stat target) are accepted by content and the stack in Phase 1 and
-wired into the simulators in Phase 2. The full rules (composition, floors, rounding, trace) are in `proposals/core/modifiers.md`.
+wired into the simulators in roadmap phase 4. The full rules (composition, floors, rounding, trace) are in `proposals/core/modifiers.md`.
 
 ## Tags
 

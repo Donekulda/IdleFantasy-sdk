@@ -162,7 +162,7 @@ class Engine {
 | `mercantileBuyDiscount` `ShopViewModel.kt:341-345` | `BuyPrice` | add, base 1.0 | Mercantile, Cape | min 0.50 |
 | `mercantileSellBonus` `:347-348` and `sellPriceMult` `BoostRepository.kt:223-224` | `SellPrice` | add then mul | Mercantile + Cape (add), Prestige (mul) | none |
 | `combatStatBonus` `:62-66`, `potionBonusFlat` `:200-208` | `CombatStat` scoped by `CombatStat`, flat | add (integers) | Prestige, Potion, Gear | none |
-| (new, no Android source) | `DamageDealt`, `DamageTaken` | as `Xp`-style percent kinds | Gear (and later sources); accepted by content and the stack in Phase 1, wired into simulators in Phase 2 | floor 0 |
+| (new, no Android source) | `DamageDealt`, `DamageTaken` | as `Xp`-style percent kinds | Gear (and later sources); accepted by content and the stack in Phase 1, wired into simulators in roadmap phase 4 | floor 0 |
 
 - **Shape:** types and one composition function; Rust sketch only.
 
@@ -174,7 +174,7 @@ class Engine {
 pub enum ModifierKind {
     Xp, Yield, Coins, ToolEfficiency, SessionDuration, BonusRoll, DeathKeep, InputSave,
     BuyPrice, SellPrice, BlessingCost, BlessingDuration, WorkerXp,
-    DamageDealt, DamageTaken,   // combat kinds: accepted now, wired into simulators in Phase 2
+    DamageDealt, DamageTaken,   // combat kinds: accepted now, wired into simulators in roadmap phase 4
     CombatStat,                 // targets one stat through `GearModifier::stat` / `ModifierScope::Stat`
 }
 #[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -360,7 +360,7 @@ pub fn gear_modifiers<'c>(equipped: impl IntoIterator<Item = (&'c ItemId, &'c Eq
       (xp/yield >= 0, speed minimum 0.1) and every clamp is marked in the trace (`clamped_here`, `ClampSide`).
   11. **Combat kinds before the simulators** (decided): `damage_dealt`, `damage_taken` and `combat_stat` (a way to target one
       stat, e.g. `strength_bonus`) join the closed `ModifierKind` now; content and the stack accept them in Phase 1, the combat
-      simulators read them in Phase 2.
+      simulators read them in roadmap phase 4.
   12. **Prestige percentages compose as `Mul(1 + pct / 100)`** (decided, as Android multiplies a `1 + pct/100` factor with the
       other XP terms, `BoostRepository.kt:41,47`), not as an additive bucket.
 - **Alternatives:**
@@ -487,3 +487,9 @@ pub fn gear_modifiers<'c>(equipped: impl IntoIterator<Item = (&'c ItemId, &'c Eq
   the rules are compiled into a per-term bitmask, and `SkipReason` becomes `Sphere(SphereId) | OtherScope` (first match). `ModifierContext`
   becomes the active set. Timed sources (2x boost, post-prestige boosts, blessings) become effects in the active set. Design to come in
   `core/spheres-and-effects`; terms in the [glossary](../../domains/glossary.md).
+- `2026-12-19` — adapted (decision value unchanged): the authored value range depends only on the operation, never on the kind
+  (`Add` -1000..=1000, `Mul` 0.001..=100). `ModifierKind::value_range(op)` moves to `ModifierOp::value_range()`; the per-kind
+  `KindSpec::value_range` sketched above is not built. Decided in the SDK simplification grilling; the move lands with the
+  `simplify/shared-helpers` cleanup (the one public API removal that cleanup allows).
+- `2026-12-19` — renumbered (decision value unchanged): the combat simulators that read `DamageDealt`, `DamageTaken` and
+  `CombatStat` are roadmap phase 4; the body's "Phase 2" used the earlier SDK numbering and now says roadmap phase 4.

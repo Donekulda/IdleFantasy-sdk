@@ -18,8 +18,8 @@ Rules as implemented by the SDK. Code: `crates/if-core/src/state/`. Sources:
 - A two-handed weapon takes off the shield; a shield takes off the active (first filled) weapon when it is two-handed.
 - Combat level: `0.65 * max((attack + strength) / 2, ranged, magic) + (defense + hitpoints) / 4`, rounded down,
   at least 1. Total level counts every skill, an untrained one as 1.
-- Not built: loadouts, item locks, capes, the Elder Isle skills, flags, guilds, entries and badges (requirements on
-  those are not met yet).
+- Not built: loadouts, item locks, capes, the Elder Isle skills, guilds, entries and badges (requirements on
+  those are not met yet). Flags are built: `GameState::set_flag` sets one and a flag requirement reads it.
 
 ## Active set, policy and pouch
 
@@ -35,5 +35,6 @@ Code: `crates/if-core/src/active/`. Source: [`core/spheres-and-effects`](../../p
 - On the Elder Isle: boosts, pets and blessings (overridable), prestige XP, yield and duration, and gear tool, XP,
   yield, coin and input-save terms are denied. Combat gear and prestige combat bonuses stay.
 - The pouch has `pouch_slots` slots (1), each holding up to `pouch_stack` potions (0, unlimited). Potions in it have
-  left the inventory. It is locked from the start of a combat session until
-  settlement removes the used potions.
+  left the inventory. It is locked from the start of a combat session until settlement removes the used potions.
+- `pouch_slots` validates from 1 to 128. The upper bound is a typo guard, not a design limit: the pouch is the
+  equipment slot for potions, and no real loadout comes near 128.

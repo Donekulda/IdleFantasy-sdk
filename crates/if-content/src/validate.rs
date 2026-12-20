@@ -1082,8 +1082,8 @@ impl Check<'_> {
         self.variable_in_range("max_stack", "a whole number from 1 to 2^31 - 1", |n| {
             (1.0..=f64::from(i32::MAX)).contains(&n) && n.fract() == 0.0
         });
-        self.variable_in_range("pouch_slots", "a whole number from 1 to 64", |n| {
-            (1.0..=64.0).contains(&n) && n.fract() == 0.0
+        self.variable_in_range("pouch_slots", "a whole number from 1 to 128", |n| {
+            (1.0..=128.0).contains(&n) && n.fract() == 0.0
         });
     }
 
