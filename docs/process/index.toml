@@ -3,7 +3,7 @@
 [folder]
 name = "process"
 title = "Development process"
-summary = "Proposal workflow, testing and documentation conventions."
+summary = "Proposal workflow, testing, code review, simplification and documentation conventions."
 layer = "meta"
 parent = "../index.toml"
 
@@ -23,6 +23,12 @@ status = "draft"
 path = "code-review.md"
 title = "Code review with CodeRabbit"
 summary = "How CodeRabbit is configured, which branches it reviews and how to read it as a progress tracker."
+status = "draft"
+
+[[documents]]
+path = "simplification.md"
+title = "Code simplification"
+summary = "Rules for behaviour-preserving simplification: simplify/ branches, code that does nothing, comments, tests."
 status = "draft"
 
 [[folders]]
